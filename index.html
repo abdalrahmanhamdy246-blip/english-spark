@@ -315,7 +315,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .story-text{font-size:19px;line-height:1.95;color:var(--ink);direction:ltr;unicode-bidi:plaintext;text-align:left}
 .story-text p{margin:0 0 14px}
 .story-text p:last-child{margin-bottom:0}
-.wd{cursor:pointer;border-radius:6px;padding:0 1px}
+.wd{cursor:pointer;border-radius:6px;padding:0 1px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(227,182,75,.35)}
 .wd.on{background:#fbf0d6}
 .story-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .word-sheet{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(13,35,64,.25);padding:14px;z-index:95}
@@ -2127,7 +2127,7 @@ function renderStories() {
   const rows = STORY.chapters.map(function (ch, i) {
     const b = store.best[storyKey(i)];
     const passed = !!(b && b.passed);
-    return '<div class="ch-row">' +
+    return '<div class="ch-row" data-ch="' + i + '">' +
       '<div class="ch-num' + (passed ? " ch-done" : "") + '">' + (passed ? "✓" : (i + 1)) + "</div>" +
       '<div class="ch-body">' +
         '<div class="ch-title">' + esc(ch.title) + "</div>" +
@@ -2139,16 +2139,13 @@ function renderStories() {
     "</div>";
   }).join("");
   el.innerHTML = '<h2 class="section-title">' + L("قصص", "Stories") + "</h2>" +
-    '<div class="story-hero">' +
+    '<div class="story-hero" id="storyHero" role="button" tabindex="0">' +
       '<div class="story-level">' + L("مستوى مبتدئ", "Beginner") + "</div>" +
       '<h2 dir="auto">' + esc(STORY.title) + "</h2>" +
       '<div class="s-sub" dir="auto">' + esc(STORY.titleAr) + "</div>" +
       '<div class="s-sub" style="margin-top:8px">' + done + L(" من 3 فصول", " of 3 chapters") + "</div>" +
     "</div>" +
     '<div class="card">' + rows + "</div>";
-  el.querySelectorAll("[data-ch]").forEach(function (b) {
-    b.addEventListener("click", function () { openChapter(parseInt(b.getAttribute("data-ch"), 10)); });
-  });
 }
 
 function openChapter(i) {
@@ -2194,13 +2191,43 @@ function renderReader() {
     if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   });
   document.getElementById("storyGo").addEventListener("click", startStoryQuiz);
-  document.getElementById("storyText").addEventListener("click", function (e) {
-    const w = e.target.closest(".wd");
-    if (!w) return;
-    const all = document.querySelectorAll("#storyText .wd.on");
+  const txt = document.getElementById("storyText");
+  function tapWord(el) {
+    if (!el) return;
+    const all = txt.querySelectorAll(".wd.on");
     for (let i = 0; i < all.length; i++) all[i].classList.remove("on");
-    w.classList.add("on");
-    showWord(w.getAttribute("data-w"));
+    el.classList.add("on");
+    showWord(el.getAttribute("data-w"));
+  }
+  let tStart = null, tMoved = false, lastTouch = 0;
+  txt.addEventListener("touchstart", function (e) {
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    tStart = { x: t.clientX, y: t.clientY, at: Date.now() };
+    tMoved = false;
+  }, { passive: true });
+  txt.addEventListener("touchmove", function (e) {
+    if (!tStart) return;
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    if (Math.abs(t.clientX - tStart.x) > 10 || Math.abs(t.clientY - tStart.y) > 10) tMoved = true;
+  }, { passive: true });
+  txt.addEventListener("touchend", function (e) {
+    const started = tStart;
+    const moved = tMoved;
+    tStart = null;
+    if (!started || moved) return;
+    if (Date.now() - started.at > 700) return;
+    const target = e.target && e.target.closest ? e.target.closest(".wd") : null;
+    if (!target) return;
+    lastTouch = Date.now();
+    if (e.cancelable) e.preventDefault();
+    tapWord(target);
+  }, { passive: false });
+  txt.addEventListener("click", function (e) {
+    if (Date.now() - lastTouch < 900) return;
+    const w = e.target && e.target.closest ? e.target.closest(".wd") : null;
+    if (w) tapWord(w);
   });
 }
 
@@ -2388,6 +2415,34 @@ function init() {
     else if (t.hasAttribute("data-cert")) renderCertView(t.getAttribute("data-cert"));
     else if (t.hasAttribute("data-quick")) startQuick();
   });
+  document.addEventListener("click", function (e) {
+    if (Date.now() < (window.__tapGuard || 0)) return;
+    const card = e.target.closest ? e.target.closest("[data-ch], #storyHero") : null;
+    if (!card) return;
+    if (card.id === "storyHero") { openChapter(0); return; }
+    if (card.hasAttribute("data-ch")) openChapter(parseInt(card.getAttribute("data-ch"), 10));
+  });
+  let tapStart = null;
+  document.addEventListener("pointerdown", function (e) {
+    tapStart = { x: e.clientX, y: e.clientY, at: Date.now(), id: e.pointerId };
+  }, { passive: true });
+  document.addEventListener("pointerup", function (e) {
+    const st = tapStart;
+    tapStart = null;
+    if (!st || st.id !== e.pointerId) return;
+    if (Date.now() - st.at > 700) return;
+    if (Math.abs(e.clientX - st.x) > 12 || Math.abs(e.clientY - st.y) > 12) return;
+    const wd = e.target.closest ? e.target.closest(".wd") : null;
+    if (!wd) return;
+    window.__tapGuard = Date.now() + 700;
+    const txt = document.getElementById("storyText");
+    if (txt) {
+      const all = txt.querySelectorAll(".wd.on");
+      for (let i = 0; i < all.length; i++) all[i].classList.remove("on");
+    }
+    wd.classList.add("on");
+    showWord(wd.getAttribute("data-w"));
+  }, { passive: true });
   if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
   const langBtn = document.getElementById("langBtn");
   if (langBtn) langBtn.addEventListener("click", function () { setLang(store.lang === "en" ? "ar" : "en"); });
@@ -2448,4 +2503,4 @@ init();
 })();
 </script>
 </body>
-  </html>
+    </html>
