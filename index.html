@@ -323,6 +323,9 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .ws-ar{font-size:15px;color:var(--ink);margin-top:4px;unicode-bidi:plaintext}
 .ws-note{font-size:12.5px;color:var(--muted);margin-top:4px}
 .ws-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+.updbar{position:fixed;left:12px;right:12px;bottom:78px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(13,35,64,.3);z-index:120;font-size:14px;font-weight:700}
+.updbar button{margin-inline-start:auto;background:var(--gold);color:#2a1e00;border:0;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -967,7 +970,9 @@ const EN_UI = {
   "الفصل خلص": "Chapter complete",
   "كلمات الفصل اتضافت لكلماتي": "The chapter words were added to My words",
   "الفصل اللي بعده": "Next chapter",
-  "رجوع للقصص": "Back to stories"
+  "رجوع للقصص": "Back to stories",
+  "فيه تحديث جديد": "A new version is ready",
+  "حدّث": "Refresh"
 };
 
 function L(ar, en) { return store.lang === "en" ? en : ar; }
@@ -2398,11 +2403,49 @@ function init() {
 init();
 </script>
 <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  let shown = false;
+  function showUpdate() {
+    if (shown || !document.body) return;
+    shown = true;
+    if (document.getElementById("updBar")) return;
+    const bar = document.createElement("div");
+    bar.className = "updbar";
+    bar.id = "updBar";
+    const msg = document.createElement("span");
+    msg.textContent = (document.documentElement.lang === "en") ? "A new version is ready" : "فيه تحديث جديد";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = (document.documentElement.lang === "en") ? "Refresh" : "حدّث";
+    btn.addEventListener("click", function () {
+      try { caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }); } catch (e) {}
+      setTimeout(function () { location.reload(); }, 120);
     });
+    bar.appendChild(msg);
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
   }
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (reloading) return;
+    showUpdate();
+  });
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+      reg.addEventListener("updatefound", function () {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", function () {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+      if (reg.update) { try { reg.update(); } catch (e) {} }
+    }).catch(function () {});
+  });
+  window.__showUpdateBar = showUpdate;
+})();
 </script>
 </body>
   </html>
