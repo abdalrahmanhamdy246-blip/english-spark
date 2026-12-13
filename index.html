@@ -29,6 +29,26 @@
   --line:#e7e1d3; --green:#1e8a5f; --red:#c0392b;
   --radius:18px;
 }
+[data-theme="dark"]{
+  --cream:#0a1420; --card:#12202f; --ink:#e9f0f8; --muted:#9fb0c3;
+  --line:#22364b; --green:#37b184; --red:#e06a5c;
+}
+[data-theme="dark"] .qcard,[data-theme="dark"] .opt,[data-theme="dark"] .word-sheet,
+[data-theme="dark"] .stat,[data-theme="dark"] .ch-num,[data-theme="dark"] .note-input,
+[data-theme="dark"] .saved-item,[data-theme="dark"] .cert-card{
+  background:var(--card);border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .opt .key{background:#1b2c3f;color:#cfe0f2}
+[data-theme="dark"] .opt.correct{background:#12332a;border-color:var(--green);color:#a9e7cc}
+[data-theme="dark"] .opt.wrong{background:#3a1d1a;border-color:var(--red);color:#f3b7ae}
+[data-theme="dark"] .explain{background:#2a2412;border-color:#4a3f1d;color:#f0e2b6}
+[data-theme="dark"] .explain b{color:#fff3cf}
+[data-theme="dark"] .bar,[data-theme="dark"] .ladder>div{background:#1b2c3f}
+[data-theme="dark"] .phrase-card{background:linear-gradient(180deg,#14222f,#12202f);border-color:#2b3d24}
+[data-theme="dark"] .next-card{background:#101c14;border-color:#2b3d24}
+[data-theme="dark"] .story-hero{background:linear-gradient(160deg,#0f2a49,#17395f)}
+[data-theme="dark"] .wd.on{background:#3a3117}
+[data-theme="dark"] .updbar{background:#17395f}
+[data-theme="dark"] .story-level{background:rgba(227,182,75,.22)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
@@ -318,7 +338,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .wd{cursor:pointer;border-radius:6px;padding:0 1px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(227,182,75,.35)}
 .wd.on{background:#fbf0d6}
 .story-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.word-sheet{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(13,35,64,.25);padding:14px;z-index:95}
+.word-sheet{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(13,35,64,.25);padding:14px;z-index:130}
 .ws-word{font-size:22px;font-weight:800;color:var(--navy);direction:ltr;unicode-bidi:isolate}
 .ws-ar{font-size:15px;color:var(--ink);margin-top:4px;unicode-bidi:plaintext}
 .ws-note{font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -326,6 +346,24 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 
 .updbar{position:fixed;left:12px;right:12px;bottom:78px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(13,35,64,.3);z-index:120;font-size:14px;font-weight:700}
 .updbar button{margin-inline-start:auto;background:var(--gold);color:#2a1e00;border:0;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+
+.series-tile{cursor:pointer;touch-action:manipulation}
+.series-tile:active{background:#fbf6e6}
+.tile-arrow{font-size:22px;color:var(--muted);line-height:1;padding-inline-start:6px}
+.greet-card{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.greet-hi{font-size:17px;font-weight:800}
+.greet-line{font-size:13px;color:#c8d6e6;margin-top:4px;unicode-bidi:plaintext}
+[data-theme="dark"] .series-tile:active{background:#1a2b3d}
+.theme-row{display:flex;gap:8px;margin-top:10px}
+.theme-row button{flex:1;border:1.6px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 4px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.theme-row button.on{background:var(--gold);border-color:var(--gold2);color:#2a1e00}
+.about-line{font-size:13.5px;color:var(--ink);margin-top:6px}
+.about-line a{color:var(--navy3);font-weight:700}
+[data-theme="dark"] .about-line a{color:#8fc0ee}
+.cheer{font-size:13.5px;font-weight:700;color:var(--green);margin-top:8px}
+[data-theme="dark"] .cheer{color:#6fd6a8}
+.bigcheer{font-size:14px;color:#0f5c3e;background:#e7f6ee;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
+[data-theme="dark"] .bigcheer{background:#12332a;color:#a9e7cc}
 </style>
 </head>
 <body>
@@ -821,7 +859,8 @@ function normStore(d) {
     streak: { cur: +st.cur || 0, best: +st.best || 0, last: typeof st.last === "string" ? st.last : "" },
     quick: { best: +qk.best || 0, total: +qk.total || 0, runs: +qk.runs || 0 },
     certName: typeof d.certName === "string" ? d.certName : "",
-    lang: d.lang === "en" ? "en" : "ar"
+    lang: d.lang === "en" ? "en" : "ar",
+    theme: (d.theme === "light" || d.theme === "dark") ? d.theme : "system"
   };
 }
 function emptyStore() { return normStore({}); }
@@ -972,11 +1011,77 @@ const EN_UI = {
   "الفصل اللي بعده": "Next chapter",
   "رجوع للقصص": "Back to stories",
   "فيه تحديث جديد": "A new version is ready",
-  "حدّث": "Refresh"
+  "حدّث": "Refresh",
+  "السلاسل": "Series",
+  "المظهر": "Theme",
+  "فاتح": "Light",
+  "غامق": "Dark",
+  "النظام": "System",
+  "عن التطبيق": "About",
+  "قصة قصيرة بفصول وأسئلة": "A short story in chapters, with questions",
+  "قناته على يوتيوب": "His YouTube channel"
 };
 
 function L(ar, en) { return store.lang === "en" ? en : ar; }
 function levelName(l) { return (store.lang === "en" && l.en) ? l.en : l.name; }
+
+/* ---------- المظهر ---------- */
+function resolvedTheme() {
+  if (store.theme === "light" || store.theme === "dark") return store.theme;
+  try { return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+  catch (e) { return "light"; }
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", resolvedTheme());
+}
+function setTheme(v) {
+  store.theme = (v === "light" || v === "dark") ? v : "system";
+  writeStore();
+  applyTheme();
+  renderProgress();
+}
+
+/* ---------- كلام التشجيع ---------- */
+const CHEERS = [
+  ["برافو، كده صح", "Nice, that is right"],
+  ["تمام كده", "That is right"],
+  ["إجابة صح، كمّل", "Correct, keep going"],
+  ["شاطر، صح", "Well done"],
+  ["أيوه كده بالظبط", "Exactly right"],
+  ["مظبوط، برافو عليك", "Spot on"],
+  ["كده أنت ماشي صح", "You are on the right track"],
+  ["صح، وده اللي عايزينه", "Correct, that is the one"],
+  ["عاش، إجابة صح", "Yes, correct"],
+  ["كده تمام", "That is right"]
+];
+let lastCheer = -1;
+function cheerLine() {
+  let i = Math.floor(Math.random() * CHEERS.length);
+  if (CHEERS.length > 1 && i === lastCheer) i = (i + 1) % CHEERS.length;
+  lastCheer = i;
+  return L(CHEERS[i][0], CHEERS[i][1]);
+}
+function bigCheer(pct) {
+  if (pct >= 90) return L("ده شغل ممتاز. كمّل بنفس الروح.", "Excellent work. Keep it up.");
+  if (pct >= 70) return L("نتيجة كويسة، وأنت قادر على أحسن.", "A good result, and you can do better.");
+  return L("محاولة كويسة. راجع الحلقة وحاول تاني، أنت هتوصل.", "Good try. Review the lesson and go again.");
+}
+const DAILY = [
+  ["كل يوم كلمة جديدة، وبعد سنة هتكون بتتكلم.", "A new word a day and in a year you will be speaking."],
+  ["مش لازم تكون سريع، لازم تكون مستمر.", "You do not need to be fast, you need to keep going."],
+  ["اللي بيتكلم غلط ويتعلم، أحسن من اللي ساكت.", "Someone who speaks and learns beats someone who stays silent."],
+  ["دقيقة كل يوم أحسن من ساعة كل شهر.", "A minute every day beats an hour once a month."],
+  ["اسمع كتير، وهتلاقي لسانك سبقك.", "Listen a lot and your tongue will follow."],
+  ["الغلط جزء من الطريق، مش نهايته.", "Mistakes are part of the road, not the end of it."],
+  ["كل جملة تقولها، أنت أقرب خطوة.", "Every sentence you say is one step closer."],
+  ["ابدأ صغير، وكمّل.", "Start small, then keep going."]
+];
+function dailyLine() {
+  const d = Math.floor(Date.now() / 86400000);
+  const row = DAILY[d % DAILY.length];
+  return L(row[0], row[1]);
+}
+function greetLine() { return L("أهلاً يا عبدالرحمن", "Welcome, Abdalrahman"); }
 
 function applyLangDir() {
   const en = store.lang === "en";
@@ -1133,29 +1238,80 @@ function epRow(ep) {
       '<button class="btn btn-quiz' + (passed ? " done" : "") + '" type="button" data-quiz="' + esc(ep.id) + '">' + quizLabel + "</button>" +
     "</div></div>";
 }
+let seriesView = null;
 function seriesCard(s) {
   const done = s.episodes.filter(function (e) { return isPassed(e.id); }).length;
   const total = s.episodes.length;
   const pct = total ? Math.round(done / total * 100) : 0;
-  return '<div class="card">' +
+  return '<div class="card series-tile" data-series="' + esc(s.id) + '">' +
     '<div class="series-head">' +
       '<div class="series-icon">' + (ICONS[s.icon] || ICONS.grammar) + "</div>" +
       '<div style="flex:1;min-width:0">' +
         '<div class="series-title">' + esc(s.name) + "</div>" +
         '<div class="series-sub">' + esc(s.sub) + "</div>" +
-      "</div></div>" +
+      "</div>" +
+      '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + "</div>" +
+    "</div>" +
     '<div class="series-prog">' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="bar-label"><span>' + done + L(" من ", " of ") + total + L(" حلقات مكتملة", " episodes done") + "</span><span>" + pct + "%</span></div>" +
+      '<div class="bar-label"><span>' + done + L(" من ", " of ") + total + L(" حلقات", " episodes") + "</span><span>" + pct + "%</span></div>" +
     "</div>" +
-    s.episodes.map(function (e) { return epRow(epById(e.id)); }).join("") +
   "</div>";
+}
+function openSeries(id) {
+  seriesView = id;
+  renderLessons();
+  window.scrollTo(0, 0);
+}
+function closeSeries() {
+  seriesView = null;
+  renderLessons();
+  window.scrollTo(0, 0);
+}
+function renderSeriesView(el) {
+  const s = SERIES.filter(function (x) { return x.id === seriesView; })[0];
+  if (!s) { seriesView = null; renderLessons(); return; }
+  const done = s.episodes.filter(function (e) { return isPassed(e.id); }).length;
+  const total = s.episodes.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  el.innerHTML =
+    '<div class="quiz-top">' +
+      '<button class="quiz-close" type="button" id="seriesBack">' + L("رجوع", "Back") + "</button>" +
+      '<div class="quiz-head"><h3>' + esc(s.name) + '</h3><p>' + esc(s.sub) + "</p></div>" +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="bar-label" style="margin-bottom:10px"><span>' + done + L(" من ", " of ") + total + L(" حلقات مكتملة", " episodes done") + "</span><span>" + pct + "%</span></div>" +
+      s.episodes.map(function (e) { return epRow(epById(e.id)); }).join("") +
+    "</div>";
+  document.getElementById("seriesBack").addEventListener("click", closeSeries);
+  el.querySelectorAll("[data-quiz]").forEach(function (b) {
+    b.addEventListener("click", function () { startQuiz(b.getAttribute("data-quiz")); });
+  });
+  el.querySelectorAll("[data-say],[data-say-slow]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.hasAttribute("data-say")) speak(b.getAttribute("data-say"), 0.95);
+      else speak(b.getAttribute("data-say-slow"), 0.55);
+    });
+  });
 }
 function renderLessons() {
   const el = document.getElementById("view-lessons");
-  el.innerHTML = '<h2 class="section-title">دروسك</h2>' +
+  if (seriesView) { renderSeriesView(el); return; }
+  el.innerHTML =
+    '<div class="greet-card"><div class="greet-hi">' + esc(greetLine()) + '</div>' +
+      '<div class="greet-line">' + esc(dailyLine()) + "</div></div>" +
     dailyPhraseCard() + quickQuizCard() +
-    SERIES.map(seriesCard).join("");
+    '<h2 class="section-title">' + L("السلاسل", "Series") + "</h2>" +
+    SERIES.map(seriesCard).join("") +
+    '<div class="card series-tile" data-gostories="1">' +
+      '<div class="series-head">' +
+        '<div class="series-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg></div>' +
+        '<div style="flex:1;min-width:0"><div class="series-title">' + L("قصص", "Stories") + '</div>' +
+        '<div class="series-sub">' + L("قصة قصيرة بفصول وأسئلة", "A short story in chapters, with questions") + "</div></div>" +
+        '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + "</div>" +
+      "</div>" +
+    "</div>";
   el.querySelectorAll("[data-quiz]").forEach(function (b) {
     b.addEventListener("click", function () { startQuiz(b.getAttribute("data-quiz")); });
   });
@@ -1256,7 +1412,7 @@ function answer(pick) {
     else if (i === pick) b.classList.add("wrong");
   });
   const ex = document.getElementById("explain");
-  ex.innerHTML = "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") + '<span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' + esc(q.expl) + "</span>";
+  ex.innerHTML = (right ? '<div class="cheer">' + esc(cheerLine()) + "</div>" : "") + "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") + '<span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' + esc(q.expl) + "</span>";
   ex.classList.remove("hidden");
   const next = document.getElementById("nextBtn");
   next.textContent = (quiz.i + 1 >= quiz.qs.length) ? "شوف النتيجة" : "السؤال التالي";
@@ -1292,6 +1448,7 @@ function renderResult() {
       '<div class="qcard"><div class="result">' +
         '<div class="big">' + correct + "/" + total + "</div>" +
         '<div class="sub">' + pct + L("% صح · ", "% correct · ") + bestTxt + "</div>" +
+        '<div class="bigcheer">' + esc(bigCheer(pct)) + "</div>" +
         '<div class="stamp ' + (pct >= 70 ? "pass" : "fail") + '">' + (pct >= 70 ? "تمام، مستواك ماشي" : "جرّب تاني بعد ما تراجع شوية") + "</div>" +
         '<div class="xp-chip">الاختبار السريع مش بيضيف نقاط. النقاط بتيجي من تمارين الحلقات.</div>' +
         nextEpCard(null) +
@@ -1325,6 +1482,7 @@ function renderResult() {
     '<div class="qcard"><div class="result">' +
       '<div class="big">' + correct + "/" + total + "</div>" +
       '<div class="sub">' + pct + L("% صح", "% correct") + (newCorrect > correct ? L(" · أحسن نتيجة ليك ", " · Your best ") + newCorrect + "/" + total : "") + "</div>" +
+      '<div class="bigcheer">' + esc(bigCheer(pct)) + "</div>" +
       '<div class="stamp ' + (pass ? "pass" : "fail") + '">' + (pass ? "تمام، الحلقة اتقفلت" : L("محتاج ", "You need ") + Math.ceil(total * PASS_RATIO) + L(" إجابات صح عشان الحلقة تتقفل", " correct answers to complete this episode")) + "</div>" +
       '<div class="xp-chip">' + (gained > 0 ? L("كسبت ", "You earned ") + gained + L(" نقطة", " XP") : "مفيش نقاط جديدة") + L(" • إجمالي ", " · ") + totalXP() + L(" نقطة", " XP total") + "</div>" +
       nextEpCard(quiz.epId) +
@@ -1535,6 +1693,20 @@ function renderProgress() {
       '<div class="series-title">الاختبار السريع</div>' +
       '<div class="series-sub">' + (q.total ? L("أفضل نتيجة ", "Best ") + q.best + "/" + q.total + L(" · ", " · ") + (q.runs || 0) + L(" محاولة", " attempts") : "٥ أسئلة عشوائية من الحلقات اللي خدتها، في دقيقة.") + "</div>" +
       '<button class="btn btn-quiz btn-block" type="button" data-quick="1" style="margin-top:12px">ابدأ اختبار سريع</button>' +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="series-title">' + L("المظهر", "Theme") + "</div>" +
+      '<div class="series-sub">' + L("فاتح، غامق، أو زي إعدادات الموبايل.", "Light, dark, or follow your phone.") + "</div>" +
+      '<div class="theme-row">' +
+        '<button type="button" data-theme-set="light" class="' + (store.theme === "light" ? "on" : "") + '">' + L("فاتح", "Light") + "</button>" +
+        '<button type="button" data-theme-set="dark" class="' + (store.theme === "dark" ? "on" : "") + '">' + L("غامق", "Dark") + "</button>" +
+        '<button type="button" data-theme-set="system" class="' + (store.theme === "system" ? "on" : "") + '">' + L("النظام", "System") + "</button>" +
+      "</div>" +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="series-title">' + L("عن التطبيق", "About") + "</div>" +
+      '<div class="about-line">' + L("من عبدالرحمن حمدي · الباشمترجم", "By Abdalrahman Hamdy · El Bashelmotargem") + "</div>" +
+      '<div class="about-line"><a href="https://youtube.com/@abdalrahmanhamdy8458" target="_blank" rel="noopener noreferrer">' + L("قناته على يوتيوب", "His YouTube channel") + "</a></div>" +
     "</div>" +
     certCards +
     '<div class="card"><div class="series-title" style="margin-bottom:6px">تقدمك في كل سلسلة</div>' + seriesRows + "</div>" +
@@ -2319,7 +2491,7 @@ function answerStory(pick) {
     else if (i === pick) b.classList.add("wrong");
   });
   const ex = document.getElementById("explain");
-  ex.innerHTML = "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") +
+  ex.innerHTML = (right ? '<div class="cheer">' + esc(cheerLine()) + "</div>" : "") + "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") +
     '<span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' +
     esc(q.expl) + "</span>";
   ex.classList.remove("hidden");
@@ -2370,6 +2542,7 @@ function finishStory() {
     '<div class="qcard"><div class="result">' +
       '<div class="big">' + correct + "/" + total + "</div>" +
       '<div class="sub">' + pct + L("% صح", "% correct") + "</div>" +
+      '<div class="bigcheer">' + esc(bigCheer(pct)) + "</div>" +
       '<div class="stamp ' + (pass ? "pass" : "fail") + '">' +
         (pass ? L("تمام، الفصل اتقفل", "Nice, chapter done") : L("جرّب تاني، محتاج 2 من 3", "Try again, you need 2 of 3")) + "</div>" +
       '<div class="xp-chip">' + (gained > 0 ? L("كسبت ", "You earned ") + gained + L(" نقطة", " XP") : L("مفيش نقاط جديدة", "No new XP")) + "</div>" +
@@ -2447,6 +2620,18 @@ function init() {
   const langBtn = document.getElementById("langBtn");
   if (langBtn) langBtn.addEventListener("click", function () { setLang(store.lang === "en" ? "ar" : "en"); });
   applyLangDir();
+  applyTheme();
+  try {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", function () { if (store.theme === "system") applyTheme(); });
+  } catch (e) {}
+  document.addEventListener("click", function (e) {
+    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set]") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
+    if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }
+    if (t.hasAttribute("data-theme-set")) { setTheme(t.getAttribute("data-theme-set")); return; }
+  });
   refreshHeader();
   renderLessons();
   renderWords();
@@ -2503,4 +2688,4 @@ init();
 })();
 </script>
 </body>
-    </html>
+</html>
