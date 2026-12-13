@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Qulha · قولها",
+  "short_name": "Qulha",
+  "description": "Qulha — Learn it. Say it. دروس إنجليزي من القناة، تمارين، ونطق الكلمات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d2340",
+  "theme_color": "#0d2340",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
