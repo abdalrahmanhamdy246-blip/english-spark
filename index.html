@@ -37,6 +37,9 @@ h1,h2,h3,h4,p{margin:0}
   color:#fff;padding:18px 16px 22px;border-radius:0 0 26px 26px;
 }
 .appbar-top{display:flex;align-items:center;gap:10px}
+.lang-btn{margin-inline-start:auto;background:rgba(255,255,255,.16);color:#fff;border:0;font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:.4px}
+[dir="ltr"] .opt{text-align:left}
+[dir="ltr"] .saved-word{text-align:left}
 .spark{width:38px;height:38px;flex:0 0 auto}
 .brand{font-size:20px;font-weight:700;letter-spacing:.3px;line-height:1.2}
 .brand small{display:block;font-size:12px;font-weight:400;color:#c8d6e6;letter-spacing:0}
@@ -293,6 +296,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
       <path d="M30.5 30.5 L39 39" stroke="#e3b64b" stroke-width="6.4" stroke-linecap="round"/>
     </svg>
     <div class="brand">Qulha<small>قولها · <bdi dir="ltr">Learn it. Say it.</bdi></small></div>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
   </div>
   <div class="levelbar">
     <span class="level-pill" id="levelPill">مبتدئ</span>
@@ -752,10 +756,10 @@ const VOCAB = [
 const KEY = "qulha.v1";
 const OLD_KEY = "englishSpark.v1";
 const LEVELS = [
-  { name: "مبتدئ",  min: 0 },
-  { name: "متعلم",  min: 250 },
-  { name: "متقدم",  min: 700 },
-  { name: "متمكن",  min: 1200 }
+  { name: "مبتدئ",  en: "Beginner",   min: 0 },
+  { name: "متعلم",  en: "Learner",    min: 250 },
+  { name: "متقدم",  en: "Advanced",   min: 700 },
+  { name: "متمكن",  en: "Confident",  min: 1200 }
 ];
 const XP_PER_CORRECT = 10;
 const PASS_RATIO = 0.7;
@@ -769,7 +773,8 @@ function normStore(d) {
     words: Array.isArray(d.words) ? d.words : [],
     streak: { cur: +st.cur || 0, best: +st.best || 0, last: typeof st.last === "string" ? st.last : "" },
     quick: { best: +qk.best || 0, total: +qk.total || 0, runs: +qk.runs || 0 },
-    certName: typeof d.certName === "string" ? d.certName : ""
+    certName: typeof d.certName === "string" ? d.certName : "",
+    lang: d.lang === "en" ? "en" : "ar"
   };
 }
 function emptyStore() { return normStore({}); }
@@ -795,6 +800,200 @@ function writeStore() {
     toast("مش قادر أحفظ على الجهاز ده. يمكن الذاكرة مليانة.");
     return false;
   }
+}
+
+/* ============================================================
+   اللغة: عربي / إنجليزي — واجهة التطبيق بس، المحتوى زي ما هو
+   ============================================================ */
+const EN_UI = {
+  "الدروس": "Lessons",
+  "الكلمات": "Words",
+  "تقدمي": "Progress",
+  "مبتدئ": "Beginner",
+  "متعلم": "Learner",
+  "متقدم": "Advanced",
+  "متمكن": "Confident",
+  "أيام متتالية": "Days in a row",
+  "تغيير اللغة": "Switch language",
+  "دروسك": "Your lessons",
+  "شاهد على يوتيوب": "Watch on YouTube",
+  "الحلقة لسه ما نزلتش على القناة": "This episode isn't on the channel yet",
+  "ابدأ التمرين": "Start exercise",
+  "راجع التمرين": "Review exercise",
+  "حاول تاني": "Try again",
+  "مكتمل": "Done",
+  "الفيديو لسه": "Video soon",
+  "جملة اليوم": "Phrase of the day",
+  "اسمع الجملة": "Hear the phrase",
+  "بالراحة": "Slowly",
+  "اختبار سريع": "Quick quiz",
+  "٥ أسئلة عشوائية في دقيقة": "5 random questions in a minute",
+  "ابدأ اختبار سريع": "Start quick quiz",
+  "أسئلة من الحلقات اللي خدتها": "Questions from episodes you've done",
+  "رجوع": "Back",
+  "السؤال التالي": "Next question",
+  "شوف النتيجة": "See result",
+  "صح": "Correct",
+  "أحسن نتيجة ليك لحد دلوقتي": "Your best so far",
+  "تمام، مستواك ماشي": "Nice, you're on track",
+  "جرّب تاني بعد ما تراجع شوية": "Try again after a short review",
+  "الاختبار السريع مش بيضيف نقاط. النقاط بتيجي من تمارين الحلقات.": "The quick quiz doesn't add XP. XP comes from episode exercises.",
+  "اختبار سريع تاني": "Another quick quiz",
+  "رجوع للدروس": "Back to lessons",
+  "تمام، الحلقة اتقفلت": "Nice, episode complete",
+  "مفيش نقاط جديدة": "No new XP",
+  "خلصت السلسلة كلها · طلع شهادتك": "Series finished · Get your certificate",
+  "شاهد الحلقة على يوتيوب": "Watch the episode on YouTube",
+  "المتصفح ده مش بيدعم النطق الصوتي": "This browser doesn't support speech",
+  "مفيش صوت إنجليزي على الجهاز ده. جرّب تضيف صوت إنجليزي من إعدادات الموبايل.": "No English voice on this device. Try adding one in your phone settings.",
+  "النطق مش شغال على الجهاز ده": "Speech isn't working on this device",
+  "كلماتي": "My words",
+  "لسه محفظتش كلمات. دوّر على كلمة واضغط «احفظ الكلمة» وهتلاقيها هنا مع ملاحظاتك.": "No saved words yet. Search for a word and tap «Save word» to keep it here with your notes.",
+  "اكتب ملاحظتك على الكلمة…": "Your note on this word…",
+  "اسمع": "Hear",
+  "امسح": "Delete",
+  "في القائمة": "Saved",
+  "اسمع النطق": "Hear it",
+  "محفوظة": "Saved",
+  "احفظ الكلمة": "Save word",
+  "الكلمات اللي في التطبيق هي كلمات دروس القناة. مش هخترعلك معنى مش موجود، بس تقدر تفتح قاموس عربي-إنجليزي وتشوف المعنى بنفسك.": "The app's words come from the channel's lessons. I won't invent a meaning that isn't there, but you can open an Arabic-English dictionary and check it yourself.",
+  "افتح قاموس": "Open a dictionary",
+  "الكلمة دي محفوظة عندك بالفعل": "That word is already saved",
+  "اتحفظت في كلماتي": "Saved to your words",
+  "اتمسحت": "Deleted",
+  "اكتب كلمة إنجليزي…": "Type an English word…",
+  "دوّر": "Search",
+  "اكتب الكلمة بالإنجليزي، وهتلاقي معناها بالعربي ومثال عليها، وتسمع نطقها من صوت الموبايل.": "Type the word in English to get its meaning in Arabic, an example, and hear it spoken.",
+  "مراجعة الكلمات": "Word review",
+  "احفظ كلمة من فوق، وهتلاقي هنا كارت تراجع بيه كل الكلمات اللي حفظتها.": "Save a word above and a review card appears here for everything you've saved.",
+  "مش في القائمة": "Not in the list",
+  "دوس على الكارت تاني ترجع للكلمة": "Tap the card again to go back to the word",
+  "دوس على الكارت تشوف المعنى": "Tap the card to see the meaning",
+  "السابق": "Previous",
+  "الكلمة اللي بعدها": "Next word",
+  "مستواك الحالي": "Your level",
+  "وصلت لآخر مستوى": "You're at the top level",
+  "برافو": "Nice",
+  "حلقة مكتملة": "Episodes done",
+  "إجابة صح": "Correct answers",
+  "كلمة محفوظة": "Words saved",
+  "سؤال متاح": "Questions available",
+  "الستريك": "Streak",
+  "أحسن ستريك": "Best streak",
+  "عدّيت النهاردة. كمّل بكرة عشان السلسلة تفضل شغالة.": "Done today. Come back tomorrow to keep the streak.",
+  "لسه ما عملتش حاجة النهاردة. جملة اليوم أو تمرين واحد يكفي.": "Nothing yet today. The phrase of the day or one exercise is enough.",
+  "ابدأ بجملة اليوم أو تمرين، والسلسلة تبدأ من ١.": "Start with the phrase of the day or an exercise, and the streak begins at 1.",
+  "الاختبار السريع": "Quick quiz",
+  "٥ أسئلة عشوائية من الحلقات اللي خدتها، في دقيقة.": "5 random questions from episodes you've done, in a minute.",
+  "تقدمك في كل سلسلة": "Your progress by series",
+  "إعادة البداية": "Start over",
+  "ده هيمسح نتايج التمارين وكل الكلمات اللي حفظتها والستريك من الجهاز.": "This clears exercise results, saved words and your streak from this device.",
+  "امسح كل التقدم": "Clear all progress",
+  "متأكد؟ هتمسح كل نتايج التمارين والكلمات المحفوظة والستريك.": "Are you sure? This clears all exercise results, saved words and your streak.",
+  "اتمسح كله، بداية جديدة": "All cleared, fresh start",
+  "شهادة إتمام": "Certificate of completion",
+  "خلصت كل حلقات السلسلة دي. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.": "You finished every episode in this series. Type your name and get a certificate you can download and share.",
+  "طلع الشهادة": "Get the certificate",
+  "اسمك على الشهادة": "Your name on the certificate",
+  "اكتب اسمك هنا": "Type your name",
+  "الاسم بيتحفظ على جهازك بس، ومش بيتبعت لأي مكان.": "The name stays on your device and is never sent anywhere.",
+  "حمّل الشهادة كصورة": "Download the certificate as an image",
+  "لو التحميل مفتحش، اضغط مطولاً على الصورة فوق واحفظها.": "If the download doesn't open, long-press the image above and save it.",
+  "اكتب اسمك الأول عشان يطلع على الشهادة": "Type your name first so it shows on the certificate",
+  "الشهادة اتنزلت": "Certificate downloaded",
+  "الملاحظة اتحفظت": "Note saved",
+  "مش قادر أحفظ على الجهاز ده. يمكن الذاكرة مليانة.": "Can't save on this device. Storage may be full.",
+  "خلصت كل حلقات التطبيق": "You've finished every episode",
+  "مفيش حلقة جاية مقترحة. راجع أي حلقة تحبها من الدروس، أو اطلع شهادتك من صفحة تقدمي.": "No next episode to suggest. Review any episode from Lessons, or get your certificate from Progress.",
+  "الحلقة الجاية المقترحة": "Suggested next episode",
+  "ابدأ تمرين الحلقة دي": "Start this episode's exercise",
+  "لسه مفيش حلقات متاحة للاختبار": "No episodes available for a quiz yet",
+  "مفيش أسئلة للحلقة دي": "No questions for this episode"
+};
+
+function L(ar, en) { return store.lang === "en" ? en : ar; }
+function levelName(l) { return (store.lang === "en" && l.en) ? l.en : l.name; }
+
+function applyLangDir() {
+  const en = store.lang === "en";
+  document.documentElement.lang = en ? "en" : "ar";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  const b = document.getElementById("langBtn");
+  if (b) {
+    b.textContent = en ? "ع" : "EN";
+    b.setAttribute("aria-label", en ? "التبديل للعربي" : "Switch language");
+  }
+}
+
+function trText(s) {
+  if (!s) return s;
+  const key = s.trim();
+  if (!key) return s;
+  if (Object.prototype.hasOwnProperty.call(EN_UI, key)) return s.replace(key, EN_UI[key]);
+  return s;
+}
+
+const TR_ATTRS = ["placeholder", "title", "aria-label", "alt"];
+function trWalk(node, en) {
+  if (node.nodeType === 3) {
+    if (node.__ar === undefined) node.__ar = node.nodeValue;
+    const out = en ? trText(node.__ar) : node.__ar;
+    if (node.nodeValue !== out) node.nodeValue = out;
+    return;
+  }
+  if (node.nodeType !== 1) return;
+  const el = node;
+  if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+  for (let i = 0; i < TR_ATTRS.length; i++) {
+    const a = TR_ATTRS[i];
+    if (el.hasAttribute(a)) {
+      if (!el.__arAttr) el.__arAttr = {};
+      if (el.__arAttr[a] === undefined) el.__arAttr[a] = el.getAttribute(a);
+      const out = en ? trText(el.__arAttr[a]) : el.__arAttr[a];
+      if (el.getAttribute(a) !== out) el.setAttribute(a, out);
+    }
+  }
+  const kids = el.childNodes;
+  for (let i = 0; i < kids.length; i++) trWalk(kids[i], en);
+}
+
+let i18nBusy = false;
+function applyI18n() {
+  if (i18nBusy) return;
+  i18nBusy = true;
+  try { trWalk(document.body, store.lang === "en"); } catch (e) {} finally { i18nBusy = false; }
+}
+
+function rerenderAll() {
+  applyLangDir();
+  refreshHeader();
+  renderLessons();
+  renderWords();
+  renderProgress();
+  const qv = document.getElementById("quiz");
+  if (qv && !qv.classList.contains("hidden") && quiz) {
+    const wasAnswered = quiz.answered, pick = quiz.picked, keep = quiz.correct;
+    quiz.answered = false; quiz.picked = -1;
+    renderQuiz();
+    if (wasAnswered) { answer(pick); quiz.correct = keep; }
+  }
+  const cv = document.getElementById("cert");
+  if (cv && !cv.classList.contains("hidden") && certSeriesId) renderCertView(certSeriesId);
+  applyI18n();
+}
+
+function setLang(lang) {
+  store.lang = lang === "en" ? "en" : "ar";
+  writeStore();
+  rerenderAll();
+}
+
+function startI18nObserver() {
+  if (!window.MutationObserver) return;
+  const mo = new MutationObserver(function () {
+    if (store.lang === "en") applyI18n();
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 
 const ALL_EPS = SERIES.reduce(function (acc, s) {
@@ -859,7 +1058,7 @@ function epRow(ep) {
     : '<span class="btn btn-yt" aria-disabled="true" title="الحلقة لسه ما نزلتش على القناة">شاهد على يوتيوب</span>';
   const quizLabel = !best ? "ابدأ التمرين" : (passed ? "راجع التمرين" : "حاول تاني");
   const badge = passed ? '<span class="badge">مكتمل</span>' : (!url ? '<span class="badge soon">الفيديو لسه</span>' : "");
-  const meta = ep.tag + (n ? " • " + n + " أسئلة" : "") + (best ? " • أفضل نتيجة " + best.correct + "/" + best.total : "");
+  const meta = ep.tag + (n ? " • " + n + L(" أسئلة", " questions") : "") + (best ? L(" • أفضل نتيجة ", " • Best ") + best.correct + "/" + best.total : "");
   return '<div class="ep">' +
     '<div class="ep-head"><div class="ep-body">' +
       '<div class="ep-title">' + esc(ep.title) + " " + badge + "</div>" +
@@ -883,7 +1082,7 @@ function seriesCard(s) {
       "</div></div>" +
     '<div class="series-prog">' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="bar-label"><span>' + done + " من " + total + " حلقات مكتملة</span><span>" + pct + "%</span></div>" +
+      '<div class="bar-label"><span>' + done + L(" من ", " of ") + total + L(" حلقات مكتملة", " episodes done") + "</span><span>" + pct + "%</span></div>" +
     "</div>" +
     s.episodes.map(function (e) { return epRow(epById(e.id)); }).join("") +
   "</div>";
@@ -906,7 +1105,7 @@ function renderLessons() {
 }
 function refreshHeader() {
   const li = levelInfo();
-  document.getElementById("levelPill").textContent = li.cur.name;
+  document.getElementById("levelPill").textContent = levelName(li.cur);
   document.getElementById("xpText").textContent = li.xp + " XP";
   document.getElementById("levelFill").style.width = li.pct + "%";
   const sp = document.getElementById("streakPill");
@@ -925,12 +1124,12 @@ function refreshHeader() {
 /* ============================================================
    التمارين
    ============================================================ */
-const KEYS = ["أ", "ب", "ج", "د"];
+const KEYS = ["A", "B", "C", "D"];
 let quiz = null;
 
 function startQuiz(epId) {
   const ep = epById(epId);
-  const qs = qsFor(epId);
+  const qs = qsFor(epId).map(shuffleQ);
   if (!ep || !qs.length) { toast("مفيش أسئلة للحلقة دي"); return; }
   quiz = { epId: epId, ep: ep, qs: qs, i: 0, correct: 0, answered: false, picked: -1 };
   document.getElementById("quiz").classList.remove("hidden");
@@ -965,7 +1164,7 @@ function renderQuiz() {
     "</div>" +
     quizBar() +
     '<div class="qcard">' +
-      '<div class="q-index">سؤال ' + (quiz.i + 1) + " من " + total + (q.epTitle ? " · " + esc(q.epTitle) : "") + "</div>" +
+      '<div class="q-index">' + L("سؤال ", "Question ") + (quiz.i + 1) + L(" من ", " of ") + total + (q.epTitle ? " · " + esc(q.epTitle) : "") + "</div>" +
       '<div class="q-text">' + esc(q.text) + "</div>" +
       '<div class="opts">' + opts + "</div>" +
       '<div class="explain hidden" id="explain"></div>' +
@@ -993,7 +1192,7 @@ function answer(pick) {
     else if (i === pick) b.classList.add("wrong");
   });
   const ex = document.getElementById("explain");
-  ex.innerHTML = "<b>" + (right ? "صح" : 'الصح: <span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' + esc(q.expl) + "</span>";
+  ex.innerHTML = "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") + '<span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' + esc(q.expl) + "</span>";
   ex.classList.remove("hidden");
   const next = document.getElementById("nextBtn");
   next.textContent = (quiz.i + 1 >= quiz.qs.length) ? "شوف النتيجة" : "السؤال التالي";
@@ -1023,12 +1222,12 @@ function renderResult() {
     markActive();
     const bestTxt = better
       ? "أحسن نتيجة ليك لحد دلوقتي"
-      : "أحسن نتيجة " + store.quick.best + "/" + store.quick.total;
+      : L("أحسن نتيجة ", "Best ") + store.quick.best + "/" + store.quick.total;
     z.innerHTML =
       '<div class="quiz-top"><div class="quiz-head"><h3>اختبار سريع</h3><p>أسئلة من الحلقات اللي خدتها</p></div></div>' +
       '<div class="qcard"><div class="result">' +
         '<div class="big">' + correct + "/" + total + "</div>" +
-        '<div class="sub">' + pct + "% صح · " + bestTxt + "</div>" +
+        '<div class="sub">' + pct + L("% صح · ", "% correct · ") + bestTxt + "</div>" +
         '<div class="stamp ' + (pct >= 70 ? "pass" : "fail") + '">' + (pct >= 70 ? "تمام، مستواك ماشي" : "جرّب تاني بعد ما تراجع شوية") + "</div>" +
         '<div class="xp-chip">الاختبار السريع مش بيضيف نقاط. النقاط بتيجي من تمارين الحلقات.</div>' +
         nextEpCard(null) +
@@ -1061,9 +1260,9 @@ function renderResult() {
     '<div class="quiz-top"><div class="quiz-head"><h3>' + esc(quiz.ep.title) + "</h3><p>" + esc(quiz.ep.seriesName) + "</p></div></div>" +
     '<div class="qcard"><div class="result">' +
       '<div class="big">' + correct + "/" + total + "</div>" +
-      '<div class="sub">' + pct + "% صح" + (newCorrect > correct ? " · أحسن نتيجة ليك " + newCorrect + "/" + total : "") + "</div>" +
-      '<div class="stamp ' + (pass ? "pass" : "fail") + '">' + (pass ? "تمام، الحلقة اتقفلت" : "محتاج " + Math.ceil(total * PASS_RATIO) + " إجابات صح عشان الحلقة تتقفل") + "</div>" +
-      '<div class="xp-chip">' + (gained > 0 ? "كسبت " + gained + " نقطة" : "مفيش نقاط جديدة") + " • إجمالي " + totalXP() + " نقطة</div>" +
+      '<div class="sub">' + pct + L("% صح", "% correct") + (newCorrect > correct ? L(" · أحسن نتيجة ليك ", " · Your best ") + newCorrect + "/" + total : "") + "</div>" +
+      '<div class="stamp ' + (pass ? "pass" : "fail") + '">' + (pass ? "تمام، الحلقة اتقفلت" : L("محتاج ", "You need ") + Math.ceil(total * PASS_RATIO) + L(" إجابات صح عشان الحلقة تتقفل", " correct answers to complete this episode")) + "</div>" +
+      '<div class="xp-chip">' + (gained > 0 ? L("كسبت ", "You earned ") + gained + L(" نقطة", " XP") : "مفيش نقاط جديدة") + L(" • إجمالي ", " · ") + totalXP() + L(" نقطة", " XP total") + "</div>" +
       nextEpCard(quiz.epId) +
     "</div>" +
     '<div class="quiz-actions" style="flex-direction:column">' +
@@ -1127,7 +1326,7 @@ function savedCard() {
         '<button class="btn btn-danger btn-sm" type="button" data-del="' + esc(w.w) + '">امسح</button>' +
       "</div></div>";
   }).join("");
-  return '<div class="card"><div class="series-title">كلماتي (' + store.words.length + ")</div>" + items + "</div>";
+  return '<div class="card"><div class="series-title">' + L("كلماتي", "My words") + ' (' + store.words.length + ")</div>" + items + "</div>";
 }
 function lookupWord(raw) {
   const q = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -1237,7 +1436,7 @@ function renderProgress() {
       '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
   }).join("");
   const certCards = SERIES.filter(seriesDone).map(function (s) {
-    return '<div class="card"><div class="series-title">شهادة إتمام · ' + esc(s.name) + "</div>" +
+    return '<div class="card"><div class="series-title">' + L("شهادة إتمام · ", "Certificate of completion · ") + esc(s.name) + "</div>" +
       '<div class="series-sub">خلصت كل حلقات السلسلة دي. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(s.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
   }).join("");
@@ -1245,11 +1444,11 @@ function renderProgress() {
     '<h2 class="section-title">تقدمي</h2>' +
     '<div class="card">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-        '<div><div class="series-sub">مستواك الحالي</div><div class="series-title" style="font-size:22px">' + li.cur.name + "</div></div>" +
+        '<div><div class="series-sub">مستواك الحالي</div><div class="series-title" style="font-size:22px">' + levelName(li.cur) + "</div></div>" +
         '<span class="level-pill">' + li.xp + " XP</span>" +
       "</div>" +
       '<div class="bar" style="margin-top:12px"><i style="width:' + li.pct + '%"></i></div>' +
-      '<div class="bar-label"><span>' + (li.next ? "اللي بعده: " + li.next.name : "وصلت لآخر مستوى") + "</span><span>" + (li.next ? "فاضل " + (li.next.min - li.xp) + " نقطة" : "برافو") + "</span></div>" +
+      '<div class="bar-label"><span>' + (li.next ? L("اللي بعده: ", "Next: ") + levelName(li.next) : "وصلت لآخر مستوى") + "</span><span>" + (li.next ? L("فاضل ", "") + (li.next.min - li.xp) + L(" نقطة", " XP to go") : "برافو") + "</span></div>" +
       '<div class="ladder">' + ladder + "</div>" +
       '<div class="stat-grid">' +
         '<div class="stat"><b>' + doneEps + "/" + ALL_EPS.length + "</b><span>حلقة مكتملة</span></div>" +
@@ -1270,7 +1469,7 @@ function renderProgress() {
     "</div>" +
     '<div class="card">' +
       '<div class="series-title">الاختبار السريع</div>' +
-      '<div class="series-sub">' + (q.total ? "أفضل نتيجة " + q.best + "/" + q.total + " · " + (q.runs || 0) + " محاولة" : "٥ أسئلة عشوائية من الحلقات اللي خدتها، في دقيقة.") + "</div>" +
+      '<div class="series-sub">' + (q.total ? L("أفضل نتيجة ", "Best ") + q.best + "/" + q.total + L(" · ", " · ") + (q.runs || 0) + L(" محاولة", " attempts") : "٥ أسئلة عشوائية من الحلقات اللي خدتها، في دقيقة.") + "</div>" +
       '<button class="btn btn-quiz btn-block" type="button" data-quick="1" style="margin-top:12px">ابدأ اختبار سريع</button>' +
     "</div>" +
     certCards +
@@ -1375,6 +1574,7 @@ function streakNow() {
   return { cur: cur, best: Math.max(best, cur), activeToday: gap === 0 };
 }
 function streakText(n) {
+  if (store.lang === "en") return n === 1 ? "1 day" : n + " days";
   if (n === 1) return "يوم واحد";
   if (n === 2) return "يومين";
   return n + " أيام";
@@ -1386,17 +1586,17 @@ function dailyPhraseCard() {
     '<span class="phrase-label">جملة اليوم</span>' +
     '<div class="phrase-en">' + esc(p.en) + '</div>' +
     '<div class="phrase-ar">' + esc(p.ar) + '</div>' +
-    '<div class="phrase-src">من ' + esc(p.src) + '</div>' +
+    '<div class="phrase-src">' + L("من ", "From ") + esc(p.src) + '</div>' +
     '<div class="phrase-actions">' +
       '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(p.en) + '">اسمع الجملة</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(p.en) + '">بالراحة</button>' +
     '</div>' +
-    (st.activeToday ? '<div class="done-line">تمام، عدّيت النهاردة · ستريكك ' + streakText(st.cur) + '</div>' : '') +
+    (st.activeToday ? '<div class="done-line">' + L("تمام، عدّيت النهاردة · ستريكك ", "Done for today · streak ") + streakText(st.cur) + '</div>' : '') +
   '</div>';
 }
 function quickQuizCard() {
   const q = store.quick || {};
-  const sub = q.total ? "أفضل نتيجة " + q.best + "/" + q.total : "٥ أسئلة عشوائية في دقيقة";
+  const sub = q.total ? L("أفضل نتيجة ", "Best ") + q.best + "/" + q.total : "٥ أسئلة عشوائية في دقيقة";
   return '<div class="card quick-card">' +
     '<div class="quick-head"><div class="quick-ic">' + ICONS.bolt + '</div>' +
       '<div style="flex:1;min-width:0"><div class="quick-t">اختبار سريع</div>' +
@@ -1433,7 +1633,7 @@ function reviewCard() {
   }
   return '<div class="card">' +
     '<div class="review-top"><div class="series-title">مراجعة الكلمات</div>' +
-      '<div class="review-count">' + (flipIdx + 1) + ' من ' + ws.length + '</div></div>' +
+      '<div class="review-count">' + (flipIdx + 1) + L(" من ", " of ") + ws.length + '</div></div>' +
     '<div class="flip' + (flipOpen ? ' flip-in' : '') + '" id="flipCard">' + face + '</div>' +
     '<div class="review-nav">' +
       '<button class="btn btn-ghost btn-sm" type="button" id="flipPrev">السابق</button>' +
@@ -1450,6 +1650,16 @@ function shuffleArr(a) {
     const t = a[i]; a[i] = a[j]; a[j] = t;
   }
   return a;
+}
+function shuffleQ(q) {
+  const order = shuffleArr(q.opts.map(function (_, i) { return i; }));
+  return {
+    text: q.text,
+    opts: order.map(function (i) { return q.opts[i]; }),
+    ans: order.indexOf(q.ans),
+    expl: q.expl,
+    epTitle: q.epTitle
+  };
 }
 function quickPool() {
   const pool = [];
@@ -1486,7 +1696,7 @@ function startQuick() {
     picked.push(row);
   });
   const items = shuffleArr(picked).map(function (r) {
-    return { text: r.q.text, opts: r.q.opts, ans: r.q.ans, expl: r.q.expl, epTitle: r.ep.title };
+    return shuffleQ({ text: r.q.text, opts: r.q.opts, ans: r.q.ans, expl: r.q.expl, epTitle: r.ep.title });
   });
   quiz = {
     kind: "quick", epId: null,
@@ -1548,6 +1758,7 @@ function nextEpCard(afterEpId) {
    الشهادة
    ============================================================ */
 const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function seriesDone(s) {
   return s.episodes.every(function (e) { return isPassed(e.id); });
 }
@@ -1595,10 +1806,10 @@ function paintCert() {
   x.direction = "ltr";
   x.fillStyle = "#e3b64b"; x.font = "bold 52px " + F; x.fillText("Qulha", W / 2, 352);
   x.direction = "rtl";
-  x.fillStyle = "#9fb3c9"; x.font = "26px " + F; x.direction = "ltr"; x.fillText("Learn it. Say it.", W / 2, 408); x.direction = "rtl";
-  x.fillStyle = "#ffffff"; x.font = "bold 84px " + F; x.fillText("شهادة إتمام", W / 2, 530);
+  x.fillStyle = "#9fb3c9"; x.font = "26px " + F; x.direction = "ltr"; x.fillText("Learn it. Say it.", W / 2, 408); x.direction = store.lang === "en" ? "ltr" : "rtl";
+  x.fillStyle = "#ffffff"; x.font = "bold 84px " + F; x.fillText(L("شهادة إتمام", "Certificate of Completion"), W / 2, 530);
   x.fillStyle = "#e3b64b"; x.fillRect(W / 2 - 120, 592, 240, 4);
-  x.fillStyle = "#c8d6e6"; x.font = "30px " + F; x.fillText("تشهد أن", W / 2, 668);
+  x.fillStyle = "#c8d6e6"; x.font = "30px " + F; x.fillText(L("تشهد أن", "This certifies that"), W / 2, 668);
   const name = (store.certName || "").trim();
   if (name) {
     x.fillStyle = "#f6d98a";
@@ -1608,17 +1819,17 @@ function paintCert() {
   } else {
     x.fillStyle = "rgba(255,255,255,.35)";
     x.font = "bold 60px " + F;
-    x.fillText("اسمك هنا", W / 2, 782);
+    x.fillText(L("اسمك هنا", "Your name"), W / 2, 782);
     x.fillStyle = "rgba(227,182,75,.35)"; x.fillRect(W / 2 - 280, 846, 560, 3);
   }
-  x.fillStyle = "#c8d6e6"; x.font = "30px " + F; x.fillText("أكمل كل حلقات", W / 2, 928);
+  x.fillStyle = "#c8d6e6"; x.font = "30px " + F; x.fillText(L("أكمل كل حلقات", "completed every episode of"), W / 2, 928);
   x.fillStyle = "#ffffff";
   fitFont(x, s.name, W - 200, 56, "bold", F);
   x.fillText(s.name, W / 2, 1004);
-  x.fillStyle = "#9fb3c9"; x.font = "26px " + F; x.fillText("في تعلّم اللغة الإنجليزية", W / 2, 1076);
+  x.fillStyle = "#9fb3c9"; x.font = "26px " + F; x.fillText(L("في تعلّم اللغة الإنجليزية", "in learning English"), W / 2, 1076);
   const now = new Date();
   x.fillStyle = "#c8d6e6"; x.font = "26px " + F;
-  x.fillText(now.getDate() + " " + MONTHS_AR[now.getMonth()] + " " + now.getFullYear(), W / 2, 1196);
+  x.fillText(now.getDate() + " " + (store.lang === "en" ? MONTHS_EN[now.getMonth()] : MONTHS_AR[now.getMonth()]) + " " + now.getFullYear(), W / 2, 1196);
   x.fillStyle = "#e3b64b"; x.font = "bold 26px " + F;
   x.fillText("Qulha · قولها", W / 2, 1252);
   certCanvas = c;
@@ -1724,11 +1935,16 @@ function init() {
     else if (t.hasAttribute("data-quick")) startQuick();
   });
   if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  const langBtn = document.getElementById("langBtn");
+  if (langBtn) langBtn.addEventListener("click", function () { setLang(store.lang === "en" ? "ar" : "en"); });
+  applyLangDir();
   refreshHeader();
   renderLessons();
   renderWords();
   renderProgress();
   showTab("lessons");
+  applyI18n();
+  startI18nObserver();
 }
 init();
 </script>
