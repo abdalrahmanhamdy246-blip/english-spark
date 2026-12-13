@@ -295,6 +295,30 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
   font-family:inherit;font-size:16px;color:var(--ink);background:#fff;
 }
 .cert-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+/* ---------- القصص ---------- */
+.story-hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.story-hero h2{font-size:19px;margin:0 0 4px;unicode-bidi:plaintext}
+.story-hero .s-sub{font-size:12.5px;color:#c8d6e6;unicode-bidi:plaintext}
+.story-level{display:inline-block;background:rgba(227,182,75,.18);color:#f6d98a;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.ch-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.ch-row:first-child{border-top:0}
+.ch-num{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#f1ece0;color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ch-num.ch-done{background:var(--green);color:#fff}
+.ch-body{flex:1;min-width:0}
+.ch-title{font-size:15px;font-weight:700;unicode-bidi:plaintext}
+.ch-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.story-text{font-size:19px;line-height:1.95;color:var(--ink);direction:ltr;unicode-bidi:plaintext;text-align:left}
+.story-text p{margin:0 0 14px}
+.story-text p:last-child{margin-bottom:0}
+.wd{cursor:pointer;border-radius:6px;padding:0 1px}
+.wd.on{background:#fbf0d6}
+.story-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.word-sheet{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(13,35,64,.25);padding:14px;z-index:95}
+.ws-word{font-size:22px;font-weight:800;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.ws-ar{font-size:15px;color:var(--ink);margin-top:4px;unicode-bidi:plaintext}
+.ws-note{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ws-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -321,6 +345,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
   <section id="view-lessons" class="view"></section>
   <section id="view-words" class="view hidden"></section>
   <section id="view-progress" class="view hidden"></section>
+  <section id="view-stories" class="view hidden"></section>
 </main>
 
 <nav class="tabbar">
@@ -336,10 +361,16 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/></svg>
     تقدمي
   </button>
+  <button class="tab" data-tab="stories" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>
+    قصص
+  </button>
 </nav>
 
 <div id="quiz" class="hidden"></div>
 <div id="cert" class="hidden"></div>
+<div id="story" class="hidden"></div>
+<div id="wordSheet" class="word-sheet hidden"></div>
 <script>
 /* ============================================================
    روابط يوتيوب — هنا وبس
@@ -917,7 +948,22 @@ const EN_UI = {
   "الحلقة الجاية المقترحة": "Suggested next episode",
   "ابدأ تمرين الحلقة دي": "Start this episode's exercise",
   "لسه مفيش حلقات متاحة للاختبار": "No episodes available for a quiz yet",
-  "مفيش أسئلة للحلقة دي": "No questions for this episode"
+  "مفيش أسئلة للحلقة دي": "No questions for this episode",
+  "قصص": "Stories",
+  "مستوى مبتدئ": "Beginner",
+  "اقرأ": "Read",
+  "اقرأ تاني": "Read again",
+  "اسمع الفصل": "Listen to the chapter",
+  "وقف": "Stop",
+  "جاوب على الأسئلة": "Answer the questions",
+  "دوس على أي كلمة تشوف معناها وتسمع نطقها.": "Tap any word to see its meaning and hear it.",
+  "3 أسئلة · 5 كلمات": "3 questions · 5 words",
+  "الكلمة دي مش في قاموس القصص.": "This word is not in the story dictionary.",
+  "قفل": "Close",
+  "الفصل خلص": "Chapter complete",
+  "كلمات الفصل اتضافت لكلماتي": "The chapter words were added to My words",
+  "الفصل اللي بعده": "Next chapter",
+  "رجوع للقصص": "Back to stories"
 };
 
 function L(ar, en) { return store.lang === "en" ? en : ar; }
@@ -1913,9 +1959,399 @@ function showTab(name) {
   });
   if (name === "words") renderWords();
   if (name === "progress") renderProgress();
+  if (name === "stories") renderStories();
   refreshHeader();
   window.scrollTo(0, 0);
 }
+/* ============================================================
+   القصص — قصة واحدة كنموذج
+   ============================================================ */
+const STORY = {
+  id: "story1",
+  title: "The Blue Notebook",
+  titleAr: "الدفتر الأزرق",
+  chapters: [
+    {
+      title: "Chapter 1 · The Last Page",
+      text: "Omar is a student in Assiut. Every evening he sits at his small desk and writes new English words in a blue notebook. The notebook is his treasure. He writes one word a day, and at the end of the week he says all seven words to his little sister, Nour.\n\nOn Sunday morning, Omar opens his bag before school. The notebook is not there. He looks under the bed. He looks in the kitchen. He asks his mother. \"I saw it on the table yesterday,\" she says.\n\nOmar runs to school without it. In class, the teacher writes a question on the board: \"What is your favourite word?\" Omar's face goes red. He knows many words, but today he cannot remember one.\n\nAt the end of the lesson, the teacher says, \"Tomorrow we have a small test. Open your notebooks and study page ten.\" Omar looks at his empty desk. Then he remembers something. Yesterday he carried the notebook to the roof.",
+      words: [
+        { w: "notebook", ar: "دفتر" },
+        { w: "treasure", ar: "كنز" },
+        { w: "remember", ar: "يتذكر" },
+        { w: "test", ar: "اختبار" },
+        { w: "roof", ar: "سطح" }
+      ],
+      qs: [
+        { q: "Where does Omar write his English words?", opts: ["In a blue notebook", "On his phone", "On the wall", "In a red book"], ans: 0, expl: "بيكتب كلماته في دفتر أزرق." },
+        { q: "What does Omar do every evening?", opts: ["He watches TV", "He writes one new word", "He plays football", "He reads a long story"], ans: 1, expl: "كل يوم بالليل بيكتب كلمة إنجليزي جديدة." },
+        { q: "Why does Omar's face go red in class?", opts: ["He is very hot", "He cannot remember a word", "He is late for school", "He is hungry"], ans: 1, expl: "وشه احمر لأنه مافتكرش كلمة قدام الفصل." }
+      ]
+    },
+    {
+      title: "Chapter 2 · The Roof",
+      text: "After school, Omar runs home. He climbs the stairs to the roof. The sun is hot and the air is full of dust. He looks everywhere: behind the water tank, near the old chair, under the washing lines. No notebook.\n\nThen he hears a small sound. \"Mew.\" A thin grey cat sits on the wall. In its mouth there is something blue.\n\n\"Not my notebook!\" Omar says. He moves slowly. The cat jumps down and runs behind the water tank. Omar follows. The cat is under the tank with two small kittens. The blue notebook lies open on the ground, and the kittens sleep on it.\n\nOmar laughs. \"You like my words,\" he says. He waits. The cat looks at him, then walks away with her kittens.\n\nOmar picks up the notebook. Most pages are clean. Only page ten has a small tear. He sits on the old chair and reads his words: morning, window, hungry, quiet, heavy, brave, hope. The test is tomorrow, but there is one word he still cannot say well.",
+      words: [
+        { w: "stairs", ar: "سلم" },
+        { w: "dust", ar: "تراب" },
+        { w: "kitten", ar: "قطة صغيرة" },
+        { w: "slowly", ar: "ببطء" },
+        { w: "brave", ar: "شجاع" }
+      ],
+      qs: [
+        { q: "Where does Omar go after school?", opts: ["To the roof", "To the shop", "To his friend's house", "Back to the classroom"], ans: 0, expl: "طلع على السطح يدوّر على الدفتر." },
+        { q: "What does Omar find on the roof?", opts: ["A cat with two kittens", "His teacher", "A new notebook", "A big bird"], ans: 0, expl: "لقى قطة ومعاها قطتين صغيرين." },
+        { q: "Where is the blue notebook?", opts: ["Under the water tank", "In the kitchen", "At school", "In his bag"], ans: 0, expl: "الدفتر كان تحت خزان المية والقطط نايمة عليه." }
+      ]
+    },
+    {
+      title: "Chapter 3 · The Word",
+      text: "On Monday morning, Omar walks to school with the notebook under his arm. He feels brave.\n\nThe teacher gives the test. There are ten questions. Omar reads them slowly. He knows eight answers. The ninth question is about the word \"hope\". He stops.\n\nHe remembers the cat, the kittens, the hot roof, and his mother's words: \"You learn something every day, even from a cat.\" He smiles. He writes: \"Hope is when you wait for something good.\"\n\nAfter the lesson, the teacher puts the tests on the desk. \"Omar,\" she says, \"come here.\" His face goes red again. He walks to the front. The teacher holds his paper. \"Who helped you with this answer?\" she asks.\n\nOmar looks at the floor. \"Nobody,\" he says. \"I learned it on the roof.\"\n\nThe teacher is quiet for a moment. Then she says, \"Sit down, Omar. And bring your notebook tomorrow. I want to see page ten.\" Omar sits down. He opens the notebook. Page ten has the tear, and under the tear, in small letters, someone wrote a word he never wrote before.",
+      words: [
+        { w: "answer", ar: "إجابة" },
+        { w: "quiet", ar: "هادي" },
+        { w: "floor", ar: "أرضية" },
+        { w: "hope", ar: "أمل" },
+        { w: "letters", ar: "حروف" }
+      ],
+      qs: [
+        { q: "How many answers does Omar know in the test?", opts: ["Eight", "Ten", "Two", "None"], ans: 0, expl: "كان عارف ٨ إجابات من ١٠." },
+        { q: "What does Omar write about the word hope?", opts: ["Waiting for something good", "A cat on the wall", "His blue notebook", "A very hot day"], ans: 0, expl: "كتب إن الأمل إنك تستنى حاجة كويسة." },
+        { q: "What does the teacher ask Omar to bring tomorrow?", opts: ["His notebook", "His test paper", "A new book", "His sister"], ans: 0, expl: "طلبت منه يجيب الدفتر عشان تشوف صفحة ١٠." }
+      ]
+    }
+  ]
+};
+
+const STORY_DICT = {
+  "student": "طالب", "evening": "مساء", "sits": "يقعد", "sit": "يقعد", "desk": "مكتب",
+  "writes": "يكتب", "write": "يكتب", "wrote": "كتب", "words": "كلمات", "word": "كلمة",
+  "blue": "أزرق", "notebook": "دفتر", "notebooks": "دفاتر", "treasure": "كنز", "week": "أسبوع",
+  "says": "يقول", "say": "يقول", "little": "صغير", "sister": "أخت", "morning": "صباح",
+  "opens": "يفتح", "open": "مفتوح", "bag": "شنطة", "school": "مدرسة", "under": "تحت",
+  "bed": "سرير", "kitchen": "مطبخ", "table": "ترابيزة", "yesterday": "امبارح", "saw": "شاف",
+  "runs": "يجري", "run": "يجري", "class": "حصة", "teacher": "مدرّس", "question": "سؤال",
+  "questions": "أسئلة", "board": "سبورة", "favourite": "مفضّل", "face": "وش", "red": "أحمر",
+  "knows": "يعرف", "know": "يعرف", "many": "كتير", "remember": "يتذكر", "remembers": "يتذكر",
+  "lesson": "درس", "tomorrow": "بكرة", "small": "صغير", "test": "اختبار", "study": "يذاكر",
+  "page": "صفحة", "ten": "عشرة", "empty": "فاضي", "something": "حاجة", "carried": "شال",
+  "roof": "سطح", "home": "بيت", "climbs": "يطلع", "stairs": "سلم", "sun": "شمس", "hot": "حر",
+  "air": "هوا", "full": "مليان", "dust": "تراب", "everywhere": "كل مكان", "behind": "ورا",
+  "water": "مية", "tank": "خزان", "near": "جنب", "old": "قديم", "chair": "كرسي",
+  "washing": "غسيل", "lines": "حبال", "hears": "يسمع", "sound": "صوت", "thin": "رفيع",
+  "grey": "رمادي", "cat": "قطة", "wall": "حيطة", "mouth": "بق", "jumps": "ينط", "down": "تحت",
+  "follows": "يتبع", "kittens": "قطط صغيرة", "kitten": "قطة صغيرة", "lies": "ممدد",
+  "ground": "أرض", "sleep": "ينام", "laughs": "يضحك", "like": "يحب", "waits": "يستنى",
+  "wait": "يستنى", "looks": "يبص", "look": "يبص", "walks": "يمشي", "away": "بعيد",
+  "picks": "يلم", "clean": "نضيف", "tear": "قطع", "reads": "يقرأ", "read": "يقرأ",
+  "window": "شباك", "hungry": "جعان", "quiet": "هادي", "heavy": "تقيل", "brave": "شجاع",
+  "hope": "أمل", "arm": "دراع", "feels": "يحس", "gives": "يدّي", "ninth": "التاسع",
+  "stops": "يقف", "stop": "يقف", "mother": "أم", "learn": "يتعلم", "learned": "اتعلم",
+  "smiles": "يبتسم", "good": "كويس", "puts": "يحط", "here": "هنا", "front": "قدام",
+  "holds": "يمسك", "paper": "ورقة", "helped": "ساعد", "nobody": "محدش", "floor": "أرضية",
+  "moment": "لحظة", "bring": "يجيب", "want": "عايز", "see": "يشوف", "letters": "حروف",
+  "someone": "حد", "before": "قبل", "never": "أبداً", "student": "طالب", "name": "اسم",
+  "day": "يوم", "days": "أيام", "week": "أسبوع", "hot": "حر", "big": "كبير", "new": "جديد"
+};
+
+let storyState = null;
+
+function storyKey(i) { return "story1:c" + i; }
+function storyDoneCount() {
+  let n = 0;
+  for (let i = 0; i < STORY.chapters.length; i++) if (isPassed(storyKey(i))) n++;
+  return n;
+}
+
+function wordMeaning(w) {
+  const k = String(w || "").toLowerCase().replace(/[^a-z']/g, "");
+  if (!k) return null;
+  if (STORY_DICT[k]) return STORY_DICT[k];
+  const v = VOCAB.filter(function (x) { return x[0].toLowerCase() === k; })[0];
+  if (v) return v[1];
+  const stems = [
+    k.replace(/'s$/, ""), k.replace(/ing$/, ""), k.replace(/ing$/, "e"),
+    k.replace(/ed$/, ""), k.replace(/ed$/, "e"), k.replace(/es$/, ""), k.replace(/s$/, "")
+  ];
+  for (let i = 0; i < stems.length; i++) {
+    const st = stems[i];
+    if (!st || st === k) continue;
+    if (STORY_DICT[st]) return STORY_DICT[st];
+    const vv = VOCAB.filter(function (x) { return x[0].toLowerCase() === st; })[0];
+    if (vv) return vv[1];
+  }
+  return null;
+}
+
+function wordsHtml(text) {
+  return esc(text).split(/(\s+)/).map(function (tok) {
+    if (!tok || /^\s+$/.test(tok)) return tok;
+    const clean = tok.replace(/[^A-Za-z']/g, "");
+    if (!clean) return tok;
+    return '<span class="wd" data-w="' + clean.toLowerCase() + '">' + tok + "</span>";
+  }).join("");
+}
+
+function speakChunks(text, rate) {
+  if (!("speechSynthesis" in window)) { toast("المتصفح ده مش بيدعم النطق الصوتي"); return; }
+  const v = pickVoice();
+  if (!v) { toast("مفيش صوت إنجليزي على الجهاز ده. جرّب تضيف صوت إنجليزي من إعدادات الموبايل."); return; }
+  const synth = window.speechSynthesis;
+  try {
+    synth.cancel();
+    const parts = String(text).split(/\n+/).join(" ").match(/[^.!?]+[.!?]*/g) || [text];
+    parts.forEach(function (part) {
+      const t = part.trim();
+      if (!t) return;
+      const u = new SpeechSynthesisUtterance(t);
+      u.voice = v;
+      u.lang = v.lang;
+      u.rate = rate || 0.9;
+      synth.speak(u);
+    });
+  } catch (e) { toast("النطق مش شغال على الجهاز ده"); }
+}
+
+function renderStories() {
+  const el = document.getElementById("view-stories");
+  if (!el) return;
+  const done = storyDoneCount();
+  const rows = STORY.chapters.map(function (ch, i) {
+    const b = store.best[storyKey(i)];
+    const passed = !!(b && b.passed);
+    return '<div class="ch-row">' +
+      '<div class="ch-num' + (passed ? " ch-done" : "") + '">' + (passed ? "✓" : (i + 1)) + "</div>" +
+      '<div class="ch-body">' +
+        '<div class="ch-title">' + esc(ch.title) + "</div>" +
+        '<div class="ch-meta">' + L("3 أسئلة · 5 كلمات", "3 questions · 5 words") +
+          (b ? L(" · أفضل نتيجة ", " · Best ") + b.correct + "/" + b.total : "") + "</div>" +
+      "</div>" +
+      '<button class="btn btn-quiz btn-sm" type="button" data-ch="' + i + '">' +
+        (b ? L("اقرأ تاني", "Read again") : L("اقرأ", "Read")) + "</button>" +
+    "</div>";
+  }).join("");
+  el.innerHTML = '<h2 class="section-title">' + L("قصص", "Stories") + "</h2>" +
+    '<div class="story-hero">' +
+      '<div class="story-level">' + L("مستوى مبتدئ", "Beginner") + "</div>" +
+      '<h2 dir="auto">' + esc(STORY.title) + "</h2>" +
+      '<div class="s-sub" dir="auto">' + esc(STORY.titleAr) + "</div>" +
+      '<div class="s-sub" style="margin-top:8px">' + done + L(" من 3 فصول", " of 3 chapters") + "</div>" +
+    "</div>" +
+    '<div class="card">' + rows + "</div>";
+  el.querySelectorAll("[data-ch]").forEach(function (b) {
+    b.addEventListener("click", function () { openChapter(parseInt(b.getAttribute("data-ch"), 10)); });
+  });
+}
+
+function openChapter(i) {
+  storyState = { ch: i, mode: "read", qs: null, qi: 0, correct: 0, answered: false, picked: -1 };
+  const box = document.getElementById("story");
+  box.classList.remove("hidden");
+  renderReader();
+  window.scrollTo(0, 0);
+}
+
+function closeStory() {
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  const box = document.getElementById("story");
+  box.classList.add("hidden");
+  box.innerHTML = "";
+  hideWord();
+  renderStories();
+  window.scrollTo(0, 0);
+}
+
+function renderReader() {
+  const ch = STORY.chapters[storyState.ch];
+  const paras = ch.text.split("\n\n").map(function (p) { return "<p>" + wordsHtml(p) + "</p>"; }).join("");
+  const box = document.getElementById("story");
+  box.innerHTML =
+    '<div class="quiz-top">' +
+      '<button class="quiz-close" type="button" id="storyBack">' + L("رجوع", "Back") + "</button>" +
+      '<div class="quiz-head"><h3 dir="auto">' + esc(ch.title) + "</h3><p>" +
+        L("فصل ", "Chapter ") + (storyState.ch + 1) + L(" من 3", " of 3") + "</p></div>" +
+    "</div>" +
+    '<div class="qcard">' +
+      '<div class="story-text" id="storyText">' + paras + "</div>" +
+      '<div class="story-actions">' +
+        '<button class="btn btn-gold btn-sm" type="button" id="storyListen">' + L("اسمع الفصل", "Listen to the chapter") + "</button>" +
+        '<button class="btn btn-ghost btn-sm" type="button" id="storyStop">' + L("وقف", "Stop") + "</button>" +
+      "</div>" +
+      '<button class="btn btn-quiz btn-block" type="button" id="storyGo" style="margin-top:12px">' + L("جاوب على الأسئلة", "Answer the questions") + "</button>" +
+      '<div class="hintline">' + L("دوس على أي كلمة تشوف معناها وتسمع نطقها.", "Tap any word to see its meaning and hear it.") + "</div>" +
+    "</div>";
+  document.getElementById("storyBack").addEventListener("click", closeStory);
+  document.getElementById("storyListen").addEventListener("click", function () { speakChunks(ch.text, 0.9); });
+  document.getElementById("storyStop").addEventListener("click", function () {
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  });
+  document.getElementById("storyGo").addEventListener("click", startStoryQuiz);
+  document.getElementById("storyText").addEventListener("click", function (e) {
+    const w = e.target.closest(".wd");
+    if (!w) return;
+    const all = document.querySelectorAll("#storyText .wd.on");
+    for (let i = 0; i < all.length; i++) all[i].classList.remove("on");
+    w.classList.add("on");
+    showWord(w.getAttribute("data-w"));
+  });
+}
+
+function showWord(w) {
+  const sheet = document.getElementById("wordSheet");
+  const m = wordMeaning(w);
+  sheet.innerHTML =
+    '<div class="ws-word">' + esc(w) + "</div>" +
+    (m ? '<div class="ws-ar">' + esc(m) + "</div>" : '<div class="ws-note">' + L("الكلمة دي مش في قاموس القصص.", "This word is not in the story dictionary.") + "</div>") +
+    '<div class="ws-actions">' +
+      '<button class="btn btn-gold btn-sm" type="button" id="wsSay">' + L("اسمع النطق", "Hear it") + "</button>" +
+      (m ? '<button class="btn btn-ghost btn-sm" type="button" id="wsSave">' + L("احفظ الكلمة", "Save word") + "</button>" : "") +
+      '<button class="btn btn-ghost btn-sm" type="button" id="wsClose">' + L("قفل", "Close") + "</button>" +
+    "</div>";
+  sheet.classList.remove("hidden");
+  document.getElementById("wsSay").addEventListener("click", function () { speak(w, 0.9); });
+  document.getElementById("wsClose").addEventListener("click", hideWord);
+  if (m) {
+    document.getElementById("wsSave").addEventListener("click", function () {
+      const before = store.words.length;
+      saveWord(w);
+      if (store.words.length === before && before === store.words.length) hideWord();
+    });
+  }
+  speak(w, 0.9);
+}
+
+function hideWord() {
+  const sheet = document.getElementById("wordSheet");
+  if (sheet) { sheet.classList.add("hidden"); sheet.innerHTML = ""; }
+}
+
+function startStoryQuiz() {
+  const ch = STORY.chapters[storyState.ch];
+  const qs = ch.qs.map(function (q) {
+    return shuffleQ({ text: q.q, opts: q.opts.slice(), ans: q.ans, expl: q.expl, epTitle: "" });
+  });
+  storyState = { ch: storyState.ch, mode: "quiz", qs: qs, qi: 0, correct: 0, answered: false, picked: -1 };
+  hideWord();
+  renderStoryQuiz();
+  window.scrollTo(0, 0);
+}
+
+function renderStoryQuiz() {
+  const st = storyState;
+  const q = st.qs[st.qi];
+  const total = st.qs.length;
+  const pct = Math.round(st.qi / total * 100);
+  let opts = "";
+  q.opts.forEach(function (o, i) {
+    opts += '<button class="opt" type="button" data-opt="' + i + '"><span class="key">' + KEYS[i] +
+      '</span><span class="iso" dir="auto">' + esc(o) + "</span></button>";
+  });
+  const box = document.getElementById("story");
+  box.innerHTML =
+    '<div class="quiz-top">' +
+      '<button class="quiz-close" type="button" id="storyBack2">' + L("رجوع", "Back") + "</button>" +
+      '<div class="quiz-head"><h3 dir="auto">' + esc(STORY.chapters[st.ch].title) + "</h3><p>" +
+        L("أسئلة الفصل", "Chapter questions") + "</p></div>" +
+    "</div>" +
+    '<div class="bar" style="margin:6px 0 12px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="qcard">' +
+      '<div class="q-index">' + L("سؤال ", "Question ") + (st.qi + 1) + L(" من ", " of ") + total + "</div>" +
+      '<div class="q-text" dir="auto">' + esc(q.text) + "</div>" +
+      '<div class="opts">' + opts + "</div>" +
+      '<div class="explain hidden" id="explain"></div>' +
+      '<div class="quiz-actions"><button class="btn btn-gold btn-block hidden" type="button" id="nextBtn">' +
+        L("السؤال التالي", "Next question") + "</button></div>" +
+    "</div>";
+  document.getElementById("storyBack2").addEventListener("click", function () { renderReader(); });
+  box.querySelectorAll("[data-opt]").forEach(function (b) {
+    b.addEventListener("click", function () { answerStory(parseInt(b.getAttribute("data-opt"), 10)); });
+  });
+  document.getElementById("nextBtn").addEventListener("click", nextStoryQ);
+}
+
+function answerStory(pick) {
+  const st = storyState;
+  if (st.answered) return;
+  st.answered = true;
+  st.picked = pick;
+  const q = st.qs[st.qi];
+  const right = pick === q.ans;
+  if (right) st.correct++;
+  const opts = document.querySelectorAll("#story .opt");
+  opts.forEach(function (b, i) {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add("correct");
+    else if (i === pick) b.classList.add("wrong");
+  });
+  const ex = document.getElementById("explain");
+  ex.innerHTML = "<b>" + (right ? L("صح", "Correct") : L("الصح: ", "Answer: ") +
+    '<span class="iso" dir="auto">' + esc(q.opts[q.ans]) + "</span>") + '</b> <br><span class="iso" dir="auto">' +
+    esc(q.expl) + "</span>";
+  ex.classList.remove("hidden");
+  const next = document.getElementById("nextBtn");
+  next.textContent = (st.qi + 1 >= st.qs.length) ? L("شوف النتيجة", "See result") : L("السؤال التالي", "Next question");
+  next.classList.remove("hidden");
+}
+
+function nextStoryQ() {
+  const st = storyState;
+  if (st.qi + 1 >= st.qs.length) { finishStory(); return; }
+  st.qi++;
+  st.answered = false;
+  st.picked = -1;
+  renderStoryQuiz();
+}
+
+function finishStory() {
+  const st = storyState;
+  const ch = STORY.chapters[st.ch];
+  const key = storyKey(st.ch);
+  const total = st.qs.length;
+  const correct = st.correct;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 70;
+  const prev = store.best[key];
+  const better = !prev || correct > prev.correct;
+  if (better) store.best[key] = { correct: correct, total: total, passed: pass || !!(prev && prev.passed), at: new Date().toISOString() };
+  else if (pass && !prev.passed) prev.passed = true;
+  let added = 0;
+  ch.words.forEach(function (w) {
+    if (!store.words.some(function (x) { return x.w === w.w; })) {
+      store.words.unshift({ w: w.w, note: "", at: new Date().toISOString() });
+      added++;
+    }
+  });
+  writeStore();
+  markActive();
+  refreshHeader();
+  renderStories();
+  renderWords();
+  const gained = better ? Math.max(0, correct - (prev ? prev.correct : 0)) * XP_PER_CORRECT : 0;
+  const hasNext = st.ch + 1 < STORY.chapters.length;
+  const box = document.getElementById("story");
+  box.innerHTML =
+    '<div class="quiz-top"><div class="quiz-head"><h3>' + L("الفصل خلص", "Chapter complete") + "</h3><p>" +
+      esc(ch.title) + "</p></div></div>" +
+    '<div class="qcard"><div class="result">' +
+      '<div class="big">' + correct + "/" + total + "</div>" +
+      '<div class="sub">' + pct + L("% صح", "% correct") + "</div>" +
+      '<div class="stamp ' + (pass ? "pass" : "fail") + '">' +
+        (pass ? L("تمام، الفصل اتقفل", "Nice, chapter done") : L("جرّب تاني، محتاج 2 من 3", "Try again, you need 2 of 3")) + "</div>" +
+      '<div class="xp-chip">' + (gained > 0 ? L("كسبت ", "You earned ") + gained + L(" نقطة", " XP") : L("مفيش نقاط جديدة", "No new XP")) + "</div>" +
+      '<div class="hintline" style="margin-top:10px">' +
+        (added ? added + L(" كلمة اتضافت لكلماتي", " words added to My words") : L("كلمات الفصل موجودة عندك بالفعل", "The chapter words are already saved")) +
+      "</div>" +
+    "</div>" +
+    '<div class="quiz-actions" style="flex-direction:column">' +
+      (hasNext ? '<button class="btn btn-gold btn-block" type="button" id="storyNextCh">' + L("الفصل اللي بعده", "Next chapter") + "</button>" : "") +
+      '<button class="btn btn-ghost btn-block" type="button" id="storyBackList">' + L("رجوع للقصص", "Back to stories") + "</button>" +
+    "</div></div>";
+  document.getElementById("storyBackList").addEventListener("click", closeStory);
+  if (hasNext) {
+    document.getElementById("storyNextCh").addEventListener("click", function () { openChapter(st.ch + 1); });
+  }
+  window.scrollTo(0, 0);
+}
+
 function init() {
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () { showTab(t.getAttribute("data-tab")); });
@@ -1965,4 +2401,4 @@ init();
   }
 </script>
 </body>
-</html>
+  </html>
