@@ -1,7 +1,7 @@
 /* Qulha service worker: keeps the app shell available offline.
    Navigations go to the network first so a new deploy lands, and fall back
    to the cached shell when there is no connection. */
-const CACHE = "qulha-v2";
+const CACHE = "qulha-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (e) {
