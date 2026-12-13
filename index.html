@@ -509,7 +509,8 @@ const YOUTUBE = {
   kAt:    "https://www.youtube.com/shorts/Xm3KKqCLa8g",
   /* --- مغامرات ليلى وعمر --- */
   l1: "https://www.youtube.com/shorts/rfrmN2BNquU",
-  l2: "https://www.youtube.com/shorts/lTrB7EJ3cT0"
+  l2: "https://www.youtube.com/shorts/lTrB7EJ3cT0",
+  l3: "https://www.youtube.com/shorts/9bIhb8gGkeE"
 };
 
 /* ============================================================
@@ -563,7 +564,8 @@ const SERIES = [
     sub: "كارتون قصير بإنجليزي بسيط",
     episodes: [
       { id:"l1", tag:"حلقة ١", title:"القطة فين؟",           sub:"in / on / under" },
-      { id:"l2", tag:"حلقة ٢", title:"مشمش مش عايزة تاكل",   sub:"Do you like…? Yes, I do" }
+      { id:"l2", tag:"حلقة ٢", title:"مشمش مش عايزة تاكل",   sub:"Do you like…? Yes, I do" },
+      { id:"l3", tag:"حلقة ٣", title:"كام واحدة؟",            sub:"How many…? · one to five" }
     ]
   }
 ];
@@ -1601,7 +1603,7 @@ function epRow(ep) {
       '<div class="ep-meta">' + esc(ep.sub || "") + "</div>" +
     "</div></div>" +
     '<div class="ep-actions">' + yt +
-      '<button class="btn btn-quiz' + (passed ? " done" : "") + '" type="button" data-quiz="' + esc(ep.id) + '">' + quizLabel + "</button>" +
+      (n ? '<button class="btn btn-quiz' + (passed ? " done" : "") + '" type="button" data-quiz="' + esc(ep.id) + '">' + quizLabel + "</button>" : "") +
     "</div></div>";
 }
 let seriesView = null;
@@ -3197,4 +3199,4 @@ init();
 })();
 </script>
 </body>
-          </html>
+  </html>
