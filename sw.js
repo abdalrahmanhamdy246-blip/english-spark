@@ -1,5 +1,7 @@
-/* Qulha service worker: caches the app shell so it opens offline. */
-const CACHE = "qulha-v1";
+/* Qulha service worker: keeps the app shell available offline.
+   Navigations go to the network first so a new deploy lands, and fall back
+   to the cached shell when there is no connection. */
+const CACHE = "qulha-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (e) {
@@ -25,6 +27,22 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put("./index.html", copy); }).catch(function () {});
+        return res;
+      }).catch(function () {
+        return caches.match("./index.html").then(function (hit) {
+          return hit || caches.match("./");
+        });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
@@ -34,10 +52,7 @@ self.addEventListener("fetch", function (e) {
           caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
         }
         return res;
-      }).catch(function () {
-        if (req.mode === "navigate") return caches.match("./index.html");
-        return Response.error();
-      });
+      }).catch(function () { return Response.error(); });
     })
   );
 });
