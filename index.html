@@ -382,6 +382,15 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 [data-theme="dark"] .cheer{color:#6fd6a8}
 .bigcheer{font-size:14px;color:#0f5c3e;background:#e7f6ee;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
 [data-theme="dark"] .bigcheer{background:#12332a;color:#a9e7cc}
+/* ---------- المراجعة والنطق ---------- */
+#review{position:fixed;inset:0;background:var(--cream);z-index:80;overflow-y:auto;padding:14px 14px 30px;display:flex;flex-direction:column}
+#review.hidden{display:none !important}
+.ws-big{font-size:26px;font-weight:800;text-align:center;margin-bottom:14px;letter-spacing:.3px}
+.pron-box{margin-top:8px}
+.pron-line{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.pron-line.good{color:var(--ok-ink)}
+.pron-line.bad{color:var(--err-ink)}
+.pron-heard{font-size:12.5px;color:var(--muted);margin-top:2px}
 /* ---------- أول تشغيل ---------- */
 #onboard{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 #onboard .on-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(13,35,64,.18)}
@@ -446,6 +455,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 <div id="cert" class="hidden"></div>
 <div id="story" class="hidden"></div>
 <div id="wordSheet" class="word-sheet hidden"></div>
+<div id="review" class="hidden"></div>
 <script>
 /* ============================================================
    روابط يوتيوب — هنا وبس
@@ -883,9 +893,27 @@ function normStore(d) {
   d = d || {};
   const st = (d.streak && typeof d.streak === "object") ? d.streak : {};
   const qk = (d.quick && typeof d.quick === "object") ? d.quick : {};
+  const gl = (d.goal && typeof d.goal === "object") ? d.goal : {};
+  const gtype = (gl.type === "episodes" || gl.type === "words") ? gl.type : "minutes";
+  const gval = +gl.value > 0 ? +gl.value : (gtype === "minutes" ? 10 : (gtype === "episodes" ? 1 : 20));
+  const td = (d.today && typeof d.today === "object") ? d.today : {};
   return {
     best: (d.best && typeof d.best === "object") ? d.best : {},
-    words: Array.isArray(d.words) ? d.words : [],
+    words: Array.isArray(d.words) ? d.words.map(function (w) {
+      w = w || {};
+      return {
+        w: typeof w.w === "string" ? w.w : "",
+        note: typeof w.note === "string" ? w.note : "",
+        at: typeof w.at === "string" ? w.at : "",
+        due: typeof w.due === "string" ? w.due : "",
+        step: +w.step > 0 ? Math.min(3, +w.step) : 0
+      };
+    }).filter(function (w) { return w.w; }) : [],
+    goal: { type: gtype, value: gval },
+    today: {
+      date: typeof td.date === "string" ? td.date : "",
+      minutes: +td.minutes || 0, eps: +td.eps || 0, words: +td.words || 0
+    },
     streak: { cur: +st.cur || 0, best: +st.best || 0, last: typeof st.last === "string" ? st.last : "" },
     quick: { best: +qk.best || 0, total: +qk.total || 0, runs: +qk.runs || 0 },
     certName: typeof d.certName === "string" ? d.certName : "",
@@ -1118,6 +1146,246 @@ function greetLine() {
   if (!n) return L("أهلاً بيك", "Welcome");
   return L("أهلاً يا " + n, "Welcome, " + n);
 }
+/* ---------- اليوم والهدف ---------- */
+function todayKey(d) {
+  const t = d || new Date();
+  const m = t.getMonth() + 1, day = t.getDate();
+  return t.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+function addDays(n) { const t = new Date(); t.setDate(t.getDate() + n); return todayKey(t); }
+function ensureToday() {
+  const k = todayKey();
+  if (!store.today || store.today.date !== k) {
+    store.today = { date: k, minutes: 0, eps: 0, words: 0 };
+    writeStore();
+  }
+  return store.today;
+}
+function bumpToday(kind, n) {
+  const t = ensureToday();
+  t[kind] = (t[kind] || 0) + (n || 1);
+  writeStore();
+}
+function goalProgress() {
+  const g = store.goal, t = ensureToday();
+  const cur = g.type === "minutes" ? t.minutes : (g.type === "episodes" ? t.eps : t.words);
+  return { g: g, cur: cur, pct: Math.min(100, Math.round(cur / g.value * 100)), done: cur >= g.value };
+}
+function goalName(g) {
+  if (g.type === "minutes") return L(g.value + " دقايق", g.value + " minutes");
+  if (g.type === "episodes") return L(g.value + " حلقة", g.value + " episode");
+  return L(g.value + " كلمة", g.value + " words");
+}
+function goalCard() {
+  const p = goalProgress();
+  return '<div class="card goal-card">' +
+    '<div class="series-title">' + L("هدف النهاردة", "Today's goal") + "</div>" +
+    '<div class="series-sub">' + L("هدفك: ", "Your goal: ") + esc(goalName(p.g)) + "</div>" +
+    '<div class="bar" style="margin-top:10px"><i style="width:' + p.pct + '%"></i></div>' +
+    '<div class="bar-label"><span>' + p.cur + L(" من ", " of ") + p.g.value + "</span><span>" + p.pct + "%</span></div>" +
+    (p.done ? '<div class="done-line">' + L("خلصت هدف النهاردة، برافو عليك.", "You hit today's goal. Well done.") + "</div>" : "") +
+    "</div>";
+}
+
+/* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
+const SRS_STEPS = [1, 3, 7, 21];
+function meaningOf(w) {
+  const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
+  if (v) return v[1];
+  try { return wordMeaning(w) || ""; } catch (e) { return ""; }
+}
+function dueWords() {
+  const k = todayKey();
+  return store.words.filter(function (w) { return !w.due || w.due <= k; });
+}
+function srsShuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+function srsCard() {
+  if (!store.words.length) return "";
+  const due = dueWords();
+  if (!due.length) {
+    const next = store.words.map(function (w) { return w.due; }).filter(Boolean).sort()[0];
+    return '<div class="card"><div class="series-title">' + L("مراجعة", "Review") + "</div>" +
+      '<div class="series-sub">' + L("مفيش كلمات مستحقة النهاردة" + (next ? "، واللي جاية يوم " + next : "") + ".",
+        "Nothing is due today" + (next ? ", next up on " + next : "") + ".") + "</div></div>";
+  }
+  return '<div class="card"><div class="series-title">' + L("مراجعة", "Review") + "</div>" +
+    '<div class="series-sub">' + L("عندك " + due.length + " كلمة مستحقة النهاردة.", due.length + " words are due today.") + "</div>" +
+    '<button class="btn btn-gold btn-block" type="button" id="srsStart" style="margin-top:10px">' +
+      L("ابدأ المراجعة", "Start review") + "</button></div>";
+}
+let srs = null;
+function startReview() {
+  const due = dueWords().filter(function (w) { return meaningOf(w.w); });
+  if (!due.length) { toast(L("مفيش كلمات مستحقة النهاردة", "Nothing is due today")); return; }
+  const bank = [];
+  store.words.forEach(function (w) { const m = meaningOf(w.w); if (m && bank.indexOf(m) < 0) bank.push(m); });
+  VOCAB.forEach(function (v) { if (v[1] && bank.indexOf(v[1]) < 0) bank.push(v[1]); });
+  const qs = srsShuffle(due).slice(0, 12).map(function (w) {
+    const right = meaningOf(w.w);
+    const wrong = srsShuffle(bank.filter(function (m) { return m !== right; })).slice(0, 3);
+    const all = srsShuffle(wrong.concat([right]));
+    return { w: w.w, right: right, opts: all, ans: all.indexOf(right) };
+  });
+  srs = { qs: qs, i: 0, ok: 0, answered: false, picked: -1 };
+  renderReview();
+}
+function renderReview() {
+  const box = document.getElementById("review");
+  if (!srs) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  const st = srs;
+  box.classList.remove("hidden");
+  if (st.i >= st.qs.length) {
+    box.innerHTML = '<div class="quiz-top"><button class="quiz-close" type="button" id="rvClose">' +
+        L("تمام", "Done") + "</button>" +
+        '<div class="quiz-head"><h3>' + L("مراجعة الكلمات", "Word review") + "</h3></div></div>" +
+      '<div class="qcard"><div class="result">' +
+        '<div class="big">' + st.ok + "/" + st.qs.length + "</div>" +
+        '<div class="sub">' + L("كلمة صح من " + st.qs.length, "correct out of " + st.qs.length) + "</div>" +
+        '<div class="bigcheer">' + esc(bigCheer(Math.round(st.ok / st.qs.length * 100))) + "</div>" +
+      "</div></div>";
+    document.getElementById("rvClose").addEventListener("click", function () {
+      srs = null;
+      const z = document.getElementById("review"); z.classList.add("hidden"); z.innerHTML = "";
+      renderWords(); renderLessons(); renderProgress(); refreshHeader();
+    });
+    window.scrollTo(0, 0);
+    return;
+  }
+  const q = st.qs[st.i];
+  let opts = "";
+  q.opts.forEach(function (o, i) {
+    let cls = "opt";
+    if (st.answered) {
+      if (i === q.ans) cls += " correct";
+      else if (i === st.picked) cls += " wrong";
+    }
+    opts += '<button class="' + cls + '" type="button" data-rv-opt="' + i + '"><span class="key">' +
+      KEYS[i] + '</span><span class="iso" dir="auto">' + esc(o) + "</span></button>";
+  });
+  box.innerHTML =
+    '<div class="quiz-top">' +
+      '<button class="quiz-close" type="button" id="rvBack">' + L("رجوع", "Back") + "</button>" +
+      '<div class="quiz-head"><h3>' + L("مراجعة الكلمات", "Word review") + "</h3><p>" +
+        L("كلمة ", "Word ") + (st.i + 1) + L(" من ", " of ") + st.qs.length + "</p></div>" +
+    "</div>" +
+    '<div class="bar" style="margin:6px 0 12px"><i style="width:' + Math.round(st.i / st.qs.length * 100) + '%"></i></div>' +
+    '<div class="qcard">' +
+      '<div class="q-index">' + L("معنى الكلمة إيه؟", "What does it mean?") + "</div>" +
+      '<div class="q-text ws-big" dir="ltr">' + esc(q.w) + "</div>" +
+      '<div class="opts">' + opts + "</div>" +
+      (st.answered ? '<div class="explain">' + L("المعنى: ", "Meaning: ") + "<b>" + esc(q.right) + "</b></div>" +
+        '<div class="quiz-actions"><button class="btn btn-quiz btn-block" type="button" id="rvNext">' +
+        L("اللي بعده", "Next") + "</button></div>" : "") +
+    "</div>";
+  document.getElementById("rvBack").addEventListener("click", function () {
+    srs = null;
+    const z = document.getElementById("review"); z.classList.add("hidden"); z.innerHTML = "";
+    renderWords();
+  });
+  box.querySelectorAll("[data-rv-opt]").forEach(function (b) {
+    b.addEventListener("click", function () { answerReview(+b.getAttribute("data-rv-opt")); });
+  });
+  const nx = document.getElementById("rvNext");
+  if (nx) nx.addEventListener("click", function () { srs.i++; srs.answered = false; srs.picked = -1; renderReview(); });
+  window.scrollTo(0, 0);
+}
+function answerReview(i) {
+  const st = srs;
+  if (!st || st.answered) return;
+  const q = st.qs[st.i];
+  st.answered = true; st.picked = i;
+  const item = store.words.filter(function (w) { return w.w === q.w; })[0];
+  if (item) {
+    if (i === q.ans) {
+      item.step = Math.min(3, (item.step || 0) + 1);
+      item.due = addDays(SRS_STEPS[Math.min(item.step, 3)]);
+      st.ok++;
+    } else {
+      item.step = 0;
+      item.due = todayKey();
+    }
+  }
+  bumpToday("words", 1);
+  writeStore();
+  renderReview();
+}
+
+/* ---------- النطق بالتسجيل ---------- */
+function pronSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function normTxt(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ").trim();
+}
+function judgePron(target, said, box) {
+  const t = normTxt(target), sp = normTxt(said);
+  const tw = t ? t.split(" ") : [], sw = sp ? sp.split(" ") : [];
+  let hit = 0;
+  tw.forEach(function (w) { if (sw.indexOf(w) > -1) hit++; });
+  const ok = !!t && (t === sp || (tw.length && hit === tw.length) || (tw.length && hit / tw.length >= 0.8));
+  box.innerHTML = '<div class="pron-line ' + (ok ? "good" : "bad") + '">' +
+      (ok ? L("نطقك واضح، تمام!", "Clear, that is right!") : L("قربت، جرّب تاني.", "Close. Try again.")) + "</div>" +
+    '<div class="pron-heard">' + L("اللي سمعته: ", "I heard: ") +
+      '<bdi dir="ltr">' + esc(said || "—") + "</bdi></div>";
+}
+let pronRec = null;
+function startPron(target, boxId) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    box.innerHTML = '<div class="pron-line bad">' + L("المتصفح ده مش بيدعم التسجيل، جرّب على كروم.", "This browser does not support recording. Try Chrome.") + "</div>";
+    return;
+  }
+  try { if (pronRec) pronRec.abort(); } catch (e) {}
+  const rec = new SR();
+  pronRec = rec;
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  box.innerHTML = '<div class="pron-line">' + L("بسمعك… اتكلم دلوقتي", "Listening… say it now") + "</div>";
+  rec.onresult = function (ev) {
+    const said = (ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "").trim();
+    judgePron(target, said, box);
+  };
+  rec.onerror = function () {
+    box.innerHTML = '<div class="pron-line bad">' + L("مش سامعك، جرّب تاني.", "I could not hear you. Try again.") + "</div>";
+  };
+  rec.onend = function () { if (pronRec === rec) pronRec = null; };
+  try { rec.start(); } catch (e) {
+    box.innerHTML = '<div class="pron-line bad">' + L("مش قادر أبدأ التسجيل، جرّب تاني.", "Could not start recording. Try again.") + "</div>";
+  }
+}
+
+/* ---------- مشاركة الشهادة ---------- */
+function downloadBlob(blob) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = u; a.download = "qulha-certificate.png";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(u); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+}
+function shareCert() {
+  if (!certCanvas) return;
+  certCanvas.toBlob(function (blob) {
+    if (!blob) { toast(L("مش قادر أجهز الصورة", "Could not prepare the image")); return; }
+    const file = new File([blob], "qulha-certificate.png", { type: "image/png" });
+    if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        files: [file],
+        title: L("شهادتي من قولها", "My Qulha certificate"),
+        text: L("خلصت سلسلة على تطبيق قولها", "I finished a series on Qulha")
+      }).catch(function () {});
+    } else {
+      downloadBlob(blob);
+      toast(L("جهازك مش بيدعم المشاركة، نزّلنا الصورة بدالها", "Sharing is not available here, so the image was downloaded"));
+    }
+  }, "image/png");
+}
+
 /* ---------- أول تشغيل: يسأل عن الاسم ---------- */
 function showOnboard() {
   if (document.getElementById("onboard")) return;
@@ -1373,7 +1641,7 @@ function renderLessons() {
   el.innerHTML =
     '<div class="greet-card"><div class="greet-hi">' + esc(greetLine()) + '</div>' +
       '<div class="greet-line">' + esc(dailyLine()) + "</div></div>" +
-    dailyPhraseCard() + quickQuizCard() +
+    goalCard() + dailyPhraseCard() + quickQuizCard() +
     '<h2 class="section-title">' + L("السلاسل", "Series") + "</h2>" +
     SERIES.map(seriesCard).join("") +
     '<div class="card series-tile" data-gostories="1">' +
@@ -1394,6 +1662,8 @@ function renderLessons() {
       if (b.closest(".phrase-card")) { markActive(); renderLessons(); }
     });
   });
+  const pt = document.getElementById("phraseTalk");
+  if (pt) pt.addEventListener("click", function () { startPron(phraseOfDay().en, "phrasePron"); markActive(); });
 }
 function refreshHeader() {
   const li = levelInfo();
@@ -1542,6 +1812,7 @@ function renderResult() {
   const wasPassed = !!(prev && prev.passed);
   store.best[quiz.epId] = { correct: newCorrect, total: total, passed: wasPassed || pass, at: new Date().toISOString() };
   writeStore();
+  if (pass && !wasPassed) bumpToday("eps", 1);
   markActive();
   refreshHeader();
 
@@ -1653,8 +1924,9 @@ function lookupWord(raw) {
 }
 function saveWord(word) {
   if (store.words.some(function (w) { return w.w === word; })) { toast("الكلمة دي محفوظة عندك بالفعل"); return; }
-  store.words.unshift({ w: word, note: "", at: new Date().toISOString() });
+  store.words.unshift({ w: word, note: "", at: new Date().toISOString(), due: todayKey(), step: 0 });
   writeStore();
+  bumpToday("words", 1);
   renderWords();
   toast("اتحفظت في كلماتي");
 }
@@ -1676,7 +1948,9 @@ function renderWords() {
       '<div class="hintline">اكتب الكلمة بالإنجليزي، وهتلاقي معناها بالعربي ومثال عليها، وتسمع نطقها من صوت الموبايل.</div>' +
       '<div id="wordResult"></div>' +
     "</div>" +
-    reviewCard() + savedCard();
+    srsCard() + reviewCard() + savedCard();
+  const srsBtn = document.getElementById("srsStart");
+  if (srsBtn) srsBtn.addEventListener("click", startReview);
   const fc = document.getElementById("flipCard");
   if (fc) {
     fc.addEventListener("click", function (e) {
@@ -1771,6 +2045,15 @@ function renderProgress() {
       '<div class="series-sub">' + L("بيظهر في الترحيب على الجهاز ده.", "Shown in the greeting on this device.") + "</div>" +
       '<input id="setName" type="text" maxlength="30" autocomplete="off" value="' + esc(store.name || "") + '">' +
       '<button class="btn btn-gold btn-block" type="button" id="saveName" style="margin-top:10px">' + L("احفظ الاسم", "Save name") + "</button>" +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="series-title">' + L("هدف النهاردة", "Daily goal") + "</div>" +
+      '<div class="series-sub">' + L("اختار حاجة تقدر تعملها كل يوم.", "Pick something you can do every day.") + "</div>" +
+      '<div class="theme-row">' +
+        '<button type="button" data-goal="minutes:10" class="' + (store.goal.type === "minutes" ? "on" : "") + '">' + L("١٠ دقايق", "10 minutes") + "</button>" +
+        '<button type="button" data-goal="episodes:1" class="' + (store.goal.type === "episodes" ? "on" : "") + '">' + L("حلقة", "1 episode") + "</button>" +
+        '<button type="button" data-goal="words:20" class="' + (store.goal.type === "words" ? "on" : "") + '">' + L("٢٠ كلمة", "20 words") + "</button>" +
+      "</div>" +
     "</div>" +
     '<div class="card">' +
       '<div class="series-title">' + L("المظهر", "Theme") + "</div>" +
@@ -1920,7 +2203,9 @@ function dailyPhraseCard() {
     '<div class="phrase-actions">' +
       '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(p.en) + '">اسمع الجملة</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(p.en) + '">بالراحة</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="phraseTalk">' + L("قولها", "Say it") + '</button>' +
     '</div>' +
+    '<div id="phrasePron" class="pron-box"></div>' +
     (st.activeToday ? '<div class="done-line">' + L("تمام، عدّيت النهاردة · ستريكك ", "Done for today · streak ") + streakText(st.cur) + '</div>' : '') +
   '</div>';
 }
@@ -2203,7 +2488,8 @@ function renderCertView(seriesId) {
       '<div class="hintline">الاسم بيتحفظ على جهازك بس، ومش بيتبعت لأي مكان.</div>' +
       '<img class="cert-img" id="certImg" alt="شهادة إتمام">' +
       '<div class="cert-actions">' +
-        '<button class="btn btn-gold btn-block" type="button" id="certDl">حمّل الشهادة كصورة</button>' +
+        '<button class="btn btn-gold btn-block" type="button" id="certShare">' + L("شارك الشهادة", "Share certificate") + "</button>" +
+        '<button class="btn btn-ghost btn-block" type="button" id="certDl">' + L("حمّل الشهادة كصورة", "Download as image") + "</button>" +
         '<div class="hintline">لو التحميل مفتحش، اضغط مطولاً على الصورة فوق واحفظها.</div>' +
       '</div>' +
     '</div>';
@@ -2219,6 +2505,7 @@ function renderCertView(seriesId) {
     renderProgress(); refreshHeader();
   });
   document.getElementById("certDl").addEventListener("click", downloadCert);
+  document.getElementById("certShare").addEventListener("click", shareCert);
   paintCert();
   window.scrollTo(0, 0);
 }
@@ -2506,11 +2793,14 @@ function showWord(w) {
     (m ? '<div class="ws-ar">' + esc(m) + "</div>" : '<div class="ws-note">' + L("الكلمة دي مش في قاموس القصص.", "This word is not in the story dictionary.") + "</div>") +
     '<div class="ws-actions">' +
       '<button class="btn btn-gold btn-sm" type="button" id="wsSay">' + L("اسمع النطق", "Hear it") + "</button>" +
+      '<button class="btn btn-ghost btn-sm" type="button" id="wsTalk">' + L("اتكلم", "Say it") + "</button>" +
       (m ? '<button class="btn btn-ghost btn-sm" type="button" id="wsSave">' + L("احفظ الكلمة", "Save word") + "</button>" : "") +
       '<button class="btn btn-ghost btn-sm" type="button" id="wsClose">' + L("قفل", "Close") + "</button>" +
-    "</div>";
+    "</div>" +
+    '<div id="wsPron" class="pron-box"></div>';
   sheet.classList.remove("hidden");
   document.getElementById("wsSay").addEventListener("click", function () { speak(w, 0.9); });
+  document.getElementById("wsTalk").addEventListener("click", function () { startPron(w, "wsPron"); });
   document.getElementById("wsClose").addEventListener("click", hideWord);
   if (m) {
     document.getElementById("wsSave").addEventListener("click", function () {
@@ -2721,12 +3011,21 @@ function init() {
     if (mq.addEventListener) mq.addEventListener("change", function () { if (store.theme === "system") applyTheme(); });
   } catch (e) {}
   document.addEventListener("click", function (e) {
-    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set]") : null;
+    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal]") : null;
     if (!t) return;
+    if (t.hasAttribute("data-goal")) {
+      const p = String(t.getAttribute("data-goal")).split(":");
+      store.goal = { type: p[0], value: +p[1] || 10 };
+      writeStore();
+      renderProgress(); renderLessons();
+      toast(L("تم، الهدف بقى " + goalName(store.goal), "Saved, your goal is now " + goalName(store.goal)));
+      return;
+    }
     if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
     if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }
     if (t.hasAttribute("data-theme-set")) { setTheme(t.getAttribute("data-theme-set")); return; }
   });
+  setInterval(function () { if (!document.hidden) bumpToday("minutes", 1); }, 60000);
   refreshHeader();
   renderLessons();
   renderWords();
@@ -2784,4 +3083,4 @@ init();
 })();
 </script>
 </body>
-</html>
+  </html>
