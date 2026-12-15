@@ -288,7 +288,15 @@
 
   /* ---------- صوت الترحيب: جملة قصيرة أول ما يفتح التطبيق ---------- */
   /* ضيف هنا كل مقطع: { id: "g1", src: "media/greet-1.mp3" } */
-  window.QULHA_GREET = window.QULHA_GREET || { items: [] };
+  window.QULHA_GREET = window.QULHA_GREET || { items: [
+    { id: "m01", src: "media/m01.mp3" },
+    { id: "m02", src: "media/m02.mp3" },
+    { id: "m03", src: "media/m03.mp3" },
+    { id: "m04", src: "media/m04.mp3" },
+    { id: "m05", src: "media/m05.mp3" },
+    { id: "m06", src: "media/m06.mp3" },
+    { id: "m07", src: "media/m07.mp3" }
+  ] };
   var GREET = window.QULHA_GREET;
   function greetOff() { try { return localStorage.getItem("qulha.greet.off") === "1"; } catch (e) { return false; } }
   function greetSetOff(v) { try { if (v) localStorage.setItem("qulha.greet.off", "1"); else localStorage.removeItem("qulha.greet.off"); } catch (e) {} }
