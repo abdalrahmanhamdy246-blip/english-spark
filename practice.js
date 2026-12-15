@@ -30,7 +30,7 @@
         { a: "May I see your passport and your booking, please?", aa: "ممكن أشوف جواز السفر والحجز؟",
           opts: [
             { t: "Sure, here you are.", ar: "أكيد، اتفضل.", ok: 1, why: "Here you are هي الجملة المعتادة وقت التسليم." },
-            { t: "Yes, take it.", ar: "أيوه خده.", ok: 0, why: "take it بتبان أوامر؛ here you are أأدب." },
+            { t: "Yes, take it.", ar: "أيوه خده.", ok: 0, why: "take it بتبان أوامر؛ here you are أدب." },
             { t: "Give you.", ar: "أعطيك.", ok: 0, why: "مش جملة كاملة؛ قول Here you are." }
           ] },
         { a: "Do you have any bags to check in?", aa: "عندك شنط تسلمها؟",
@@ -58,7 +58,7 @@
           ] },
         { a: "Are you ready to order?", aa: "جاهز تطلب؟",
           opts: [
-            { t: "Yes, I'll have the grilled chicken, please.", ar: "أيوه، هاخد الفراخ المشوية لو سمحت.", ok: 1, why: "I'll have… هي أسهل وأأدب طريقة للطلب." },
+            { t: "Yes, I'll have the grilled chicken, please.", ar: "أيوه، هاخد الفراخ المشوية لو سمحت.", ok: 1, why: "I'll have… هي أسهل وأدب طريقة للطلب." },
             { t: "Yes, I want to eat grilled chicken now.", ar: "أيوه عايز آكل فراخ مشوية دلوقتي.", ok: 0, why: "صح نحوياً بس جافة؛ I'll have أنسب في المطعم." },
             { t: "Yes, give me chicken.", ar: "أيوه هاتلي فراخ.", ok: 0, why: "give me بتبان أوامر؛ قول I'll have…" }
           ] },
