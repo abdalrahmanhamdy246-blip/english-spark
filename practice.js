@@ -1457,11 +1457,12 @@
     });
   }
   /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
-  var NICKKEY = "qulha.board.nick", HIDEKEY = "qulha.board.hidden";
-  function nickGet() { try { return localStorage.getItem(NICKKEY) || ""; } catch (e) { return ""; } }
-  function nickSet(v) { try { if (v) localStorage.setItem(NICKKEY, v); else localStorage.removeItem(NICKKEY); } catch (e) {} }
-  function hideGet() { try { return localStorage.getItem(HIDEKEY) === "1"; } catch (e) { return false; } }
-  function hideSet(v) { try { if (v) localStorage.setItem(HIDEKEY, "1"); else localStorage.removeItem(HIDEKEY); } catch (e) {} }
+  /* الاسم والمخفي مربوطين بالحساب نفسه، مش بالجهاز */
+  function bKey(kind) { var u = authUser(); return "qulha.board." + kind + "." + (u ? u.id : "anon"); }
+  function nickGet() { try { return localStorage.getItem(bKey("nick")) || ""; } catch (e) { return ""; } }
+  function nickSet(v) { try { if (v) localStorage.setItem(bKey("nick"), v); else localStorage.removeItem(bKey("nick")); } catch (e) {} }
+  function hideGet() { try { return localStorage.getItem(bKey("hidden")) === "1"; } catch (e) { return false; } }
+  function hideSet(v) { try { if (v) localStorage.setItem(bKey("hidden"), "1"); else localStorage.removeItem(bKey("hidden")); } catch (e) {} }
   function boardHeaders() { return { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }; }
   function boardPush() {
     var u = authUser(), nick = nickGet();
