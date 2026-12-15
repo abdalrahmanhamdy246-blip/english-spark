@@ -1,97 +1,239 @@
 {
-  "v": 1,
-  "note": "Graded readers. Level 1 = A1, Level 2 = A2, Level 3 = B1. All text original, written for Qulha.",
-  "levels": [
-    {"id": 1, "name_en": "Beginner", "name_ar": "مبتدئ", "desc_en": "Short, simple sentences. Present tense."},
-    {"id": 2, "name_en": "Elementary", "name_ar": "تحت المتوسط", "desc_en": "Past tense, longer sentences, everyday situations."},
-    {"id": 3, "name_en": "Intermediate", "name_ar": "متوسط", "desc_en": "Mixed tenses, phrasal verbs, a story with a turn."}
-  ],
-  "stories": [
+ "v": 1,
+ "note": "Graded readers. Level 1 = A1, Level 2 = A2, Level 3 = B1. All text original, written for Qulha.",
+ "levels": [
+  {
+   "id": 1,
+   "name_en": "Beginner",
+   "name_ar": "مبتدئ",
+   "desc_en": "Short, simple sentences. Present tense.",
+   "desc_ar": "جمل قصيرة بسيطة، زمن حاضر."
+  },
+  {
+   "id": 2,
+   "name_en": "Elementary",
+   "name_ar": "تحت المتوسط",
+   "desc_en": "Past tense, longer sentences, everyday situations.",
+   "desc_ar": "ماضي بسيط وجمل أطول، مواقف من الحياة اليومية."
+  },
+  {
+   "id": 3,
+   "name_en": "Intermediate",
+   "name_ar": "متوسط",
+   "desc_en": "Mixed tenses, phrasal verbs, a story with a turn.",
+   "desc_ar": "أزمنة مختلطة وأفعال مركبة، وقصة فيها تحوّل."
+  }
+ ],
+ "stories": [
+  {
+   "id": "s1-work",
+   "level": 1,
+   "title_en": "Omar's First Day",
+   "title_ar": "أول يوم لعمر",
+   "minutes": 2,
+   "body": [
+    "Omar has a new job. He works in a small office in Cairo. Today is his first day.",
+    "He gets up at six. He eats bread and cheese. He takes the bus to work. He arrives early.",
+    "His manager shows him his desk. The desk is near the window. Three people say hello to him. Their names are Dina, Hany and Salma.",
+    "At one o'clock, they all eat lunch together. Omar eats rice and chicken. He tells them about his family. They laugh a lot.",
+    "At five, Omar goes home. He is tired, but he is happy. Tomorrow he starts again."
+   ],
+   "glossary": [
     {
-      "id": "s1-work",
-      "level": 1,
-      "title_en": "Omar's First Day",
-      "title_ar": "أول يوم لعمر",
-      "minutes": 2,
-      "body": [
-        "Omar has a new job. He works in a small office in Cairo. Today is his first day.",
-        "He gets up at six. He eats bread and cheese. He takes the bus to work. He arrives early.",
-        "His manager shows him his desk. The desk is near the window. Three people say hello to him. Their names are Dina, Hany and Salma.",
-        "At one o'clock, they all eat lunch together. Omar eats rice and chicken. He tells them about his family. They laugh a lot.",
-        "At five, Omar goes home. He is tired, but he is happy. Tomorrow he starts again."
-      ],
-      "glossary": [
-        {"en": "manager", "ar": "المدير"},
-        {"en": "desk", "ar": "مكتب العمل"},
-        {"en": "arrives early", "ar": "يوصل بدري"},
-        {"en": "shows him", "ar": "يوريه"},
-        {"en": "tired", "ar": "تعبان"},
-        {"en": "laugh", "ar": "يضحكوا"}
-      ],
-      "questions": [
-        {"q_en": "Where does Omar work?", "options": ["In a school", "In a small office", "In a shop"], "answer": 1},
-        {"q_en": "What does he eat for lunch?", "options": ["Rice and chicken", "Bread and cheese", "Soup"], "answer": 0}
-      ],
-      "moral_ar": "أول يوم في شغل جديد: اسمع، اسأل، واقعد مع الناس على الغدا."
+     "en": "manager",
+     "ar": "المدير"
     },
     {
-      "id": "s2-call",
-      "level": 2,
-      "title_en": "The Call at Midnight",
-      "title_ar": "المكالمة بعد نص الليل",
-      "minutes": 3,
-      "body": [
-        "Nour was asleep when her phone rang. It was midnight. She looked at the screen. Her sister Mona was calling from Alexandria.",
-        "Mona was in a hurry. She said she missed the last bus home. There was no train until the morning. She did not have enough money for a hotel.",
-        "Nour stayed calm. She opened her phone and found a small hotel near the station. It was not expensive. She paid for the room with her card and sent the address to Mona.",
-        "\"Go straight to the hotel,\" she said. \"The man at the desk knows your name. Call me when you are in the room.\"",
-        "Fifteen minutes later, Mona called. She was safe and warm. In the morning, she took the first train home.",
-        "Nour was tired the next day, but she was not angry. She told her sister, \"Next time, check the time of the last bus before you leave.\" Mona laughed and said she would."
-      ],
-      "glossary": [
-        {"en": "asleep", "ar": "نايم"},
-        {"en": "in a hurry", "ar": "مستعجل"},
-        {"en": "missed the last bus", "ar": "فاتته آخر أتوبيس"},
-        {"en": "stayed calm", "ar": "فضلت هادية"},
-        {"en": "go straight to", "ar": "روح على طول"},
-        {"en": "warm", "ar": "دفيان"},
-        {"en": "next time", "ar": "المرة الجاية"}
-      ],
-      "questions": [
-        {"q_en": "Why did Mona call?", "options": ["She lost her phone", "She missed the last bus", "She wanted to study"], "answer": 1},
-        {"q_en": "What did Nour do to help?", "options": ["She drove to Alexandria", "She paid for a hotel room", "She sent money for a train"], "answer": 1},
-        {"q_en": "How did Nour feel the next day?", "options": ["Angry", "Tired but not angry", "Afraid"], "answer": 1}
-      ],
-      "moral_ar": "لما حد يتصل بيك في مشكلة، اهدى الأول، وبعدين اعمل خطوة واحدة تنفع."
+     "en": "desk",
+     "ar": "مكتب العمل"
     },
     {
-      "id": "s3-shop",
-      "level": 3,
-      "title_en": "The Shop on the Corner",
-      "title_ar": "دكان الناصية",
-      "minutes": 4,
-      "body": [
-        "Ali's grandfather opened a small shop on the corner of the street in 1974. He sold bread, tea, sugar, and cold water. For thirty years, everyone in the neighbourhood bought from him. Ali's father took over the shop, and when he became ill, Ali left his office job and stood behind the counter.",
-        "At first, business was good. Then a large supermarket opened at the end of the road. It was bright and cold inside, and it sold everything under one roof. Slowly, the customers stopped coming. Ali's shop became quiet. Some weeks, he could not make ends meet.",
-        "Ali thought about closing. But his neighbours were older now, and many of them could not walk to the supermarket. One evening, a woman knocked on the shop door after it was closed. Her daughter was sick, and she needed soup and bread. Ali opened the door and gave her what she needed.",
-        "That night, he made a plan. He wrote his number on a piece of paper and put it in every window on the street. The next week, people started calling him. He delivered to their doors. He opened a small page online and posted a photo of his shelves every morning.",
-        "It took a year, but the shop turned around. The supermarket is still there. Ali's shop is smaller, but it is never quiet, and the street has something it did not have before."
-      ],
-      "glossary": [
-        {"en": "took over", "ar": "مسك واستلم"},
-        {"en": "stood behind the counter", "ar": "وقف ورا الكاونتر"},
-        {"en": "under one roof", "ar": "في مكان واحد"},
-        {"en": "make ends meet", "ar": "يغطي مصاريفه بالعافية"},
-        {"en": "knocked on", "ar": "خبط على"},
-        {"en": "turned around", "ar": "اتحسّنت حاله"},
-        {"en": "delivered", "ar": "وصّل للبيوت"}
-      ],
-      "questions": [
-        {"q_en": "Why did the shop become quiet?", "options": ["Ali closed it", "A supermarket opened nearby", "The street was empty"], "answer": 1},
-        {"q_en": "What gave Ali his idea?", "options": ["A woman who needed things after closing", "A newspaper", "His father's advice"], "answer": 0},
-        {"q_en": "What does \"make ends meet\" mean here?", "options": ["Earn enough money for your needs", "Meet a friend", "Finish the work early"], "answer": 0}
-      ],
-      "moral_ar": "الفرق بين دكان بيموت ودكان بيعيش: إنه يعرف محتاجينه فين ويروح لهم."
+     "en": "arrives early",
+     "ar": "يوصل بدري"
+    },
+    {
+     "en": "shows him",
+     "ar": "يوريه"
+    },
+    {
+     "en": "tired",
+     "ar": "تعبان"
+    },
+    {
+     "en": "laugh",
+     "ar": "يضحكوا"
     }
-  ]
+   ],
+   "questions": [
+    {
+     "q_en": "Where does Omar work?",
+     "options": [
+      "In a school",
+      "In a small office",
+      "In a shop"
+     ],
+     "answer": 1
+    },
+    {
+     "q_en": "What does he eat for lunch?",
+     "options": [
+      "Rice and chicken",
+      "Bread and cheese",
+      "Soup"
+     ],
+     "answer": 0
+    }
+   ],
+   "moral_ar": "أول يوم في شغل جديد: اسمع، اسأل، واقعد مع الناس على الغدا."
+  },
+  {
+   "id": "s2-call",
+   "level": 2,
+   "title_en": "The Call at Midnight",
+   "title_ar": "المكالمة بعد نص الليل",
+   "minutes": 3,
+   "body": [
+    "Nour was asleep when her phone rang. It was midnight. She looked at the screen. Her sister Mona was calling from Alexandria.",
+    "Mona was in a hurry. She said she missed the last bus home. There was no train until the morning. She did not have enough money for a hotel.",
+    "Nour stayed calm. She opened her phone and found a small hotel near the station. It was not expensive. She paid for the room with her card and sent the address to Mona.",
+    "\"Go straight to the hotel,\" she said. \"The man at the desk knows your name. Call me when you are in the room.\"",
+    "Fifteen minutes later, Mona called. She was safe and warm. In the morning, she took the first train home.",
+    "Nour was tired the next day, but she was not angry. She told her sister, \"Next time, check the time of the last bus before you leave.\" Mona laughed and said she would."
+   ],
+   "glossary": [
+    {
+     "en": "asleep",
+     "ar": "نايم"
+    },
+    {
+     "en": "in a hurry",
+     "ar": "مستعجل"
+    },
+    {
+     "en": "missed the last bus",
+     "ar": "فاتته آخر أتوبيس"
+    },
+    {
+     "en": "stayed calm",
+     "ar": "فضلت هادية"
+    },
+    {
+     "en": "go straight to",
+     "ar": "روح على طول"
+    },
+    {
+     "en": "warm",
+     "ar": "دفيان"
+    },
+    {
+     "en": "next time",
+     "ar": "المرة الجاية"
+    }
+   ],
+   "questions": [
+    {
+     "q_en": "Why did Mona call?",
+     "options": [
+      "She lost her phone",
+      "She missed the last bus",
+      "She wanted to study"
+     ],
+     "answer": 1
+    },
+    {
+     "q_en": "What did Nour do to help?",
+     "options": [
+      "She drove to Alexandria",
+      "She paid for a hotel room",
+      "She sent money for a train"
+     ],
+     "answer": 1
+    },
+    {
+     "q_en": "How did Nour feel the next day?",
+     "options": [
+      "Angry",
+      "Tired but not angry",
+      "Afraid"
+     ],
+     "answer": 1
+    }
+   ],
+   "moral_ar": "لما حد يتصل بيك في مشكلة، اهدى الأول، وبعدين اعمل خطوة واحدة تنفع."
+  },
+  {
+   "id": "s3-shop",
+   "level": 3,
+   "title_en": "The Shop on the Corner",
+   "title_ar": "دكان الناصية",
+   "minutes": 4,
+   "body": [
+    "Ali's grandfather opened a small shop on the corner of the street in 1974. He sold bread, tea, sugar, and cold water. For thirty years, everyone in the neighbourhood bought from him. Ali's father took over the shop, and when he became ill, Ali left his office job and stood behind the counter.",
+    "At first, business was good. Then a large supermarket opened at the end of the road. It was bright and cold inside, and it sold everything under one roof. Slowly, the customers stopped coming. Ali's shop became quiet. Some weeks, he could not make ends meet.",
+    "Ali thought about closing. But his neighbours were older now, and many of them could not walk to the supermarket. One evening, a woman knocked on the shop door after it was closed. Her daughter was sick, and she needed soup and bread. Ali opened the door and gave her what she needed.",
+    "That night, he made a plan. He wrote his number on a piece of paper and put it in every window on the street. The next week, people started calling him. He delivered to their doors. He opened a small page online and posted a photo of his shelves every morning.",
+    "It took a year, but the shop turned around. The supermarket is still there. Ali's shop is smaller, but it is never quiet, and the street has something it did not have before."
+   ],
+   "glossary": [
+    {
+     "en": "took over",
+     "ar": "مسك واستلم"
+    },
+    {
+     "en": "stood behind the counter",
+     "ar": "وقف ورا الكاونتر"
+    },
+    {
+     "en": "under one roof",
+     "ar": "في مكان واحد"
+    },
+    {
+     "en": "make ends meet",
+     "ar": "يغطي مصاريفه بالعافية"
+    },
+    {
+     "en": "knocked on",
+     "ar": "خبط على"
+    },
+    {
+     "en": "turned around",
+     "ar": "اتحسّنت حاله"
+    },
+    {
+     "en": "delivered",
+     "ar": "وصّل للبيوت"
+    }
+   ],
+   "questions": [
+    {
+     "q_en": "Why did the shop become quiet?",
+     "options": [
+      "Ali closed it",
+      "A supermarket opened nearby",
+      "The street was empty"
+     ],
+     "answer": 1
+    },
+    {
+     "q_en": "What gave Ali his idea?",
+     "options": [
+      "A woman who needed things after closing",
+      "A newspaper",
+      "His father's advice"
+     ],
+     "answer": 0
+    },
+    {
+     "q_en": "What does \"make ends meet\" mean here?",
+     "options": [
+      "Earn enough money for your needs",
+      "Meet a friend",
+      "Finish the work early"
+     ],
+     "answer": 0
+    }
+   ],
+   "moral_ar": "الفرق بين دكان بيموت ودكان بيعيش: إنه يعرف محتاجينه فين ويروح لهم."
+  }
+ ]
 }
