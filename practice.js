@@ -252,7 +252,13 @@
   /* أيقونة «تحدي» = فقاعة كلام، و«تقدمي» سايبة أيقونتها الأصلية (الرسم البياني) */
   tabBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 01-8.5 8.5H8l-4 3v-4.6A8.5 8.5 0 1121 11.5z\"/><path d=\"M8 11h8\"/><path d=\"M8 8h5\"/></svg>" +
     '<span class="tab-txt">' + L("تحدي", "Practice") + "</span>";
-  if (navEl) navEl.appendChild(tabBtn);
+  if (navEl) {
+    /* الترتيب المطلوب (من الشمال لليمين): تقدمي، قصص، تحدي، الكلمات، الدروس */
+    var storiesTab = navEl.querySelector('.tab[data-tab="stories"]');
+    if (storiesTab) navEl.insertBefore(tabBtn, storiesTab); else navEl.appendChild(tabBtn);
+    var progTab = navEl.querySelector('.tab[data-tab="progress"]');
+    if (progTab) navEl.appendChild(progTab);
+  }
 
   var _showTab = showTab;
   showTab = function (name) {
