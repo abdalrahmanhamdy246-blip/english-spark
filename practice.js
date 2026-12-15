@@ -242,6 +242,19 @@
   view.className = "view hidden";
   var mainEl = document.querySelector("main");
   mainEl.appendChild(view);
+  /* شاشة الحساب ليها شاشتها الخاصة، مش جوه «تحدي» */
+  var accView = document.createElement("section");
+  accView.id = "view-account";
+  accView.className = "view hidden";
+  mainEl.appendChild(accView);
+  function showAccView() {
+    var vs = document.querySelectorAll(".view");
+    for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
+    accView.classList.remove("hidden");
+    var ts = document.querySelectorAll(".tab");
+    for (var j = 0; j < ts.length; j++) ts[j].classList.toggle("active", ts[j].getAttribute("data-tab") === "progress");
+    window.scrollTo(0, 0);
+  }
   try { if (EX_LANG === "en") view.classList.add("ex-ltr"); } catch (e) {}
 
   var navEl = document.querySelector("nav");
@@ -314,7 +327,7 @@
       '<div class="pr-go">‹</div></div>';
     el.insertAdjacentHTML("afterbegin", card);
     var node = el.querySelector("[data-acccard]");
-    if (node) node.addEventListener("click", function () { try { showTab("practice"); renderAccount(); window.scrollTo(0, 0); } catch (e) {} });
+    if (node) node.addEventListener("click", function () { try { renderAccount(); } catch (e) {} });
     wireAvatars(el);
   }
   function mountAcctBtn() {
@@ -1698,9 +1711,8 @@
           '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ نقطك على أي جهاز.", "An account keeps your points on any device.") + '</div>' +
         '</div></div>';
     } else {
-      html += '<div class="pr-card"><div class="pr-name">' + esc(u.name || u.email || "") + '</div>' +
-        '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Points: ") + arDigits(p.total) + ' · ' + L("هذا الأسبوع: ", "This week: ") + arDigits(p.week) + '</div>' +
-      '<div class="pr-sub" style="margin-top:4px">' + rankBadge(p.total) + flameTag(streakGet()) + '</div>' +
+      html += '<div class="pr-card">' +
+        '<div class="pr-sub" style="margin-top:0">' + L("نقطك: ", "Points: ") + arDigits(p.total) + ' · ' + L("هذا الأسبوع: ", "This week: ") + arDigits(p.week) + '</div>' +
         '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
         '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
     }
@@ -1708,18 +1720,20 @@
       '<div class="pr-sub" style="margin-top:6px">' + L("جملة قصيرة بتطلع أول ما تفتح التطبيق، وبتبدّل كل مرة.", "A short clip when you open the app, and it changes each time.") + '</div>' +
       '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="greet">' +
         (greetOff() ? L("مقفول · شغّله", "Off · turn on") : L("مفتوح · اقفله", "On · turn off")) + '</button></div></div>';
-    view.innerHTML = html;
-    try { wireAvatars(view); } catch (e) {}
+    accView.innerHTML = html;
+    try { showAccView(); } catch (e) {}
+    try { wireAvatars(accView); } catch (e) {}
     try { refreshAcctBtn(); } catch (e) {}
     window.scrollTo(0, 0);
   }
-  view.addEventListener("click", function (e) {
+  var auClick = function (e) {
     var el = e.target.closest ? e.target.closest("[data-au]") : null;
     if (!el) return;
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
     if (a === "goacct") { renderAccount(); return; }
     if (a === "backprog") { try { showTab("progress"); window.scrollTo(0, 0); } catch (e) {} return; }
+    if (a === "backacct") { try { showTab("progress"); window.scrollTo(0, 0); } catch (e) {} return; }
     if (a === "nksave" || a === "nkchange") {
       if (a === "nkchange") { nickSet(""); renderBoard(); return; }
       var inp = document.getElementById("nickIn"), er2 = document.getElementById("nickErr");
@@ -1770,7 +1784,9 @@
       return;
     }
     if (a === "out") { authSignOut(); return; }
-  });
+  };
+  view.addEventListener("click", auClick);
+  accView.addEventListener("click", auClick);
 
   /* ---------- الكروت ---------- */
   var DECK = null, CARD = { queue: [], i: 0, flipped: false, known: 0, again: 0 };
