@@ -1612,7 +1612,7 @@
         if (isMe) { rank = i + 1; mine = 1; }
         list += '<div class="pr-row" style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)">' +
           '<div class="pr-ic" style="width:28px;text-align:center;font-weight:700">' + arDigits(i + 1) + '</div>' +
-          '<div style="flex:1;min-width:0"><div class="pr-name"' + (isMe ? ' style="color:#e3b64b"' : '') + '>' + esc(r.nick) + rankBadge(r.total) + flameTag(r.streak) + (isMe ? " · " + L("إنت", "you") : "") + '</div></div>' +
+          '<div style="flex:1;min-width:0"><div class="pr-name"' + (isMe ? ' style="color:#e3b64b"' : '') + '>' + esc(r.nick) + rankBadge(r.total) + flameTag(isMe && (r.streak === undefined || r.streak === null) ? streakGet() : r.streak) + (isMe ? " · " + L("إنت", "you") : "") + '</div></div>' +
           '<div class="pr-sub" style="font-weight:700">' + arDigits(r.total || 0) + '</div></div>';
       }
       box.innerHTML = '<div class="pr-card">' + list + '</div>' +
