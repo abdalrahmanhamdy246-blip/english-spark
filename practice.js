@@ -485,7 +485,8 @@
     var b = e.target.closest ? e.target.closest("[data-prplay]") : null;
     if (!b) return;
     var id = b.getAttribute("data-prplay");
-    var url = ((window.YOUTUBE || {})[id] || "").trim();
+    var YM = (typeof YOUTUBE !== "undefined") ? YOUTUBE : {};
+    var url = (YM[id] || "").trim();
     var ep = (typeof epById === "function") ? epById(id) : null;
     openPlayer(url, ep ? ep.title : "");
   });
@@ -493,7 +494,8 @@
     var _epRow = epRow;
     epRow = function (ep) {
       var html = _epRow(ep);
-      var url = ((window.YOUTUBE || {})[ep.id] || "").trim();
+      var YM2 = (typeof YOUTUBE !== "undefined") ? YOUTUBE : {};
+      var url = (YM2[ep.id] || "").trim();
       if (!url) return html;
       return html.replace('<div class="ep-actions">',
         '<div class="ep-actions"><button class="btn btn-yt" type="button" data-prplay="' + ep.id + '">' + L("شاهد هنا", "Play here") + '</button>');
