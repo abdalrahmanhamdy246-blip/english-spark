@@ -1194,19 +1194,19 @@
   }
   function syncPoints() {
     var u = authUser();
-    if (!authReady() || !u) return;
+    if (!authReady() || !u) return Promise.resolve(false);
     if (SESSION.exp && SESSION.exp - Date.now() < 120000) {
-      authRefresh().then(function (ok) { if (ok) pushPoints(); });
-      return;
+      return authRefresh().then(function (ok) { return ok ? pushPoints() : false; });
     }
-    pushPoints();
+    return pushPoints();
   }
+  /* بيرجّع true بس لو السيرفر قبل الكتابة، عشان ما نقولش "اتزامن" وهو ما اتزامنش */
   function pushPoints() {
     var u = authUser();
-    if (!u || !SESSION || !SESSION.at) return;
+    if (!u || !SESSION || !SESSION.at) return Promise.resolve(false);
     var p = pointsState();
     try {
-      fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
+      return fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
         method: "POST",
         headers: {
           "apikey": AUTHCFG.anon,
@@ -1215,8 +1215,8 @@
           "Prefer": "resolution=merge-duplicates"
         },
         body: JSON.stringify([{ user_id: u.id, total: p.total, week_key: p.wk, week_total: p.week, updated_at: new Date().toISOString() }])
-      }).catch(function () {});
-    } catch (e) {}
+      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
   }
   /* سحب النقط من الحساب عند الدخول، ودمجها مع نقط الجهاز من غير ما حد يخسر حاجة */
   function pullPoints() {
@@ -1269,7 +1269,12 @@
     if (!el) return;
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
-    if (a === "sync") { syncPoints(); try { toast(L("اتزامن", "Synced")); } catch (er) {} return; }
+    if (a === "sync") {
+      syncPoints().then(function (ok) {
+        try { toast(ok ? L("اتزامن", "Synced") : L("المزامنة ما اشتغلتش دلوقتي. نقطك محفوظة على جهازك.", "Could not sync right now. Your points are saved on this device.")); } catch (er) {}
+      });
+      return;
+    }
     if (a === "out") { authSignOut(); return; }
   });
 
