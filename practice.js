@@ -296,7 +296,8 @@
         '<div class="pr-sub">🧊 ' + U("freeze", "تجميد الستريك") + ": " + fz.n + " " + U("freezeShort", "متاح") + '</div></div>' +
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
-      card("🎧", L("الظل — اسمع وكرر", "Shadowing"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone(), SHADOW.length) : "…"), "shadow") +
+      card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone(), SHADOW.length) : "…"), "shadow") +
+      card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
       order.map(function (k) { return cards[k]; }).join("");
   }
@@ -445,6 +446,104 @@
   }
 
   /* ---------- التفاعل ---------- */
+  /* ---------- قصص بمستويات ---------- */
+  function storyState() { if (!st.story || typeof st.story !== "object") st.story = {}; return st.story; }
+  function storyDone() {
+    var s = storyState(), n = 0, list = (STORY && STORY.stories) || [];
+    for (var i = 0; i < list.length; i++) if (s[list[i].id]) n++;
+    return n;
+  }
+  function storyMark(id) { var s = storyState(); s[id] = 1; save(); }
+  function storyById(id) {
+    var list = (STORY && STORY.stories) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function markGl(txt, gloss) {
+    var terms = gloss.map(function (g, i) { return { t: g.en, i: i, ar: g.ar }; });
+    terms.sort(function (a, b) { return b.t.length - a.t.length; });
+    var parts = terms.map(function (x) { return x.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    var re = new RegExp("(" + parts.join("|") + ")", "gi");
+    return esc(txt).replace(re, function (m) {
+      for (var k = 0; k < terms.length; k++) {
+        if (terms[k].t.toLowerCase() === m.toLowerCase()) {
+          var out = '<span data-st="gl:' + terms[k].i + '" style="border-bottom:1px dashed currentColor;cursor:pointer">' + m + '</span>';
+          if (STCUR.open[terms[k].i]) out += ' <span dir="rtl" style="color:#8fb3d9;font-size:13px">(' + esc(terms[k].ar) + ')</span>';
+          return out;
+        }
+      }
+      return m;
+    });
+  }
+  function renderStoryLevels() {
+    var s = storyState(), list = (STORY && STORY.stories) || [], i;
+    var html = top(L("قصص بمستويات", "Stories")) +
+      '<div class="pr-sub" style="margin-bottom:12px">' + L("اختار مستواك، اقرا القصة، دوس على أي كلمة مسطّرة تشوف معناها، وبعدين جاوب الأسئلة.", "Pick your level, read, tap an underlined word for its meaning, then answer the questions.") + '</div>' +
+      '<div class="pr-sub" style="margin-bottom:12px">' + L("خلصت ", "Done ") + frac(storyDone(), list.length) + '</div>';
+    var lvls = (STORY && STORY.levels) || [];
+    for (i = 0; i < lvls.length; i++) {
+      var lv = lvls[i], mine = list.filter(function (x) { return x.level === lv.id; }), d = 0;
+      for (var j = 0; j < mine.length; j++) if (s[mine[j].id]) d++;
+      html += '<div class="pr-card" data-pr="stl:' + lv.id + '"><div class="pr-row"><div class="pr-ic">📖</div>' +
+        '<div style="flex:1;min-width:0"><div class="pr-name">' + esc(lv.name_ar) + ' · ' + esc(lv.name_en) + '</div>' +
+        '<div class="pr-sub">' + esc(lv.desc_en) + '</div>' +
+        '<div class="pr-sub">' + frac(d, mine.length) + '</div></div><div class="pr-go">‹</div></div></div>';
+    }
+    view.innerHTML = html;
+  }
+  function renderStoryList(level) {
+    var s = storyState(), list = ((STORY && STORY.stories) || []).filter(function (x) { return x.level === +level; });
+    var html = top(L("المستوى ", "Level ") + level);
+    for (var i = 0; i < list.length; i++) {
+      html += '<div class="pr-card" data-pr="story:' + list[i].id + '"><div class="pr-row"><div class="pr-ic">' + (s[list[i].id] ? "✅" : "📖") + '</div>' +
+        '<div style="flex:1;min-width:0"><div class="pr-name">' + esc(list[i].title_ar) + '</div>' +
+        '<div class="pr-sub" dir="ltr" style="text-align:left">' + esc(list[i].title_en) + '</div>' +
+        '<div class="pr-sub">' + list[i].minutes + L(" دقيقة قراية", " min read") + ' · ' + list[i].questions.length + L(" أسئلة", " questions") + '</div></div><div class="pr-go">‹</div></div></div>';
+    }
+    view.innerHTML = html;
+  }
+  function renderStory(id) {
+    var story = storyById(id);
+    if (!story) return;
+    STCUR.id = id;
+    var html = top(story.title_ar) +
+      '<div class="pr-sub" style="margin-bottom:10px">' + esc(story.title_en) + ' · ' + story.minutes + L(" دقيقة", " min") + '</div>';
+    for (var i = 0; i < story.body.length; i++) {
+      html += '<div class="pr-card"><div class="pr-en" dir="ltr" style="font-weight:400;line-height:1.65">' + markGl(story.body[i], story.glossary) + '</div></div>';
+    }
+    html += '<div class="pr-name" style="margin:18px 0 6px">' + L("كلمات مشروحة", "Glossary") + '</div><div class="pr-card">' +
+      story.glossary.map(function (g) {
+        return '<div class="pr-sub" style="margin:5px 0"><b dir="ltr">' + esc(g.en) + '</b> — ' + esc(g.ar) + '</div>';
+      }).join("") + '</div>';
+    var qs = story.questions;
+    if (STCUR.qi < qs.length) {
+      var q = qs[STCUR.qi];
+      html += '<div class="pr-name" style="margin:20px 0 6px">' + L("سؤال ", "Question ") + frac(STCUR.qi + 1, qs.length) + '</div>' +
+        '<div class="pr-card"><div class="pr-en" dir="ltr" style="font-size:16px;font-weight:500">' + esc(q.q_en) + '</div>' +
+        '<div class="pr-btns" style="flex-direction:column;margin-top:10px">' +
+        q.options.map(function (o, k) {
+          var style = "";
+          if (STCUR.picked >= 0) {
+            if (k === q.answer) style = ' style="border-color:#3ecf8e;color:#3ecf8e"';
+            else if (k === STCUR.picked) style = ' style="border-color:#e06c6c;color:#e06c6c"';
+          }
+          return '<button class="pr-back" type="button" data-st="opt:' + k + '"' + style + '>' + esc(o) + '</button>';
+        }).join("") + '</div>' +
+        (STCUR.picked >= 0
+          ? '<div class="pr-sub" style="margin-top:10px">' + (STCUR.picked === q.answer ? L("صح، تمام.", "Correct.") : L("الصح: ", "The answer is ") + esc(q.options[q.answer])) + '</div>' +
+            '<button class="btn btn-gold btn-block" type="button" data-st="next" style="margin-top:8px">' + L("كمّل", "Continue") + '</button>'
+          : "") +
+        '</div>';
+    } else {
+      storyMark(id);
+      html += '<div class="pr-card"><div class="pr-done">' + L("خلصت القصة والأسئلة، تمام.", "Story and questions done.") + '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + esc(story.moral_ar) + '</div>' +
+        '<div class="pr-btns" style="margin-top:12px"><button class="pr-back" type="button" data-st="again">' + L("جاوب تاني", "Try the questions again") + '</button>' +
+        '<button class="btn btn-quiz btn-block" type="button" data-pr="stories">' + L("قصص تانية", "More stories") + '</button></div></div>';
+    }
+    view.innerHTML = html;
+  }
+
   view.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target.closest("[data-pr]") : null;
     if (!el) return;
@@ -719,6 +818,9 @@
     if (a === "quests") { renderQuests(); window.scrollTo(0, 0); return; }
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
+    if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
+    if (a.indexOf("stl:") === 0) { renderStoryList(a.slice(4)); window.scrollTo(0, 0); return; }
+    if (a.indexOf("story:") === 0) { STCUR.qi = 0; STCUR.picked = -1; STCUR.open = {}; renderStory(a.slice(6)); window.scrollTo(0, 0); return; }
     if (a === "explang") {
       try { localStorage.setItem(EXKEY, EX_LANG === "ar" ? "en" : "ar"); } catch (e) {}
       location.reload();
@@ -842,7 +944,7 @@
 
 
   /* ---------- الظل (shadowing) بمقاطع صوت حقيقية ---------- */
-  var SHADOW = null, SIT = null, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
+  var SHADOW = null, SIT = null, STORY = null, STCUR = { id: null, qi: 0, picked: -1, open: {} }, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
   function shadowState() { if (!st.shadow || typeof st.shadow !== "object") st.shadow = {}; return st.shadow; }
   function sDone(id) { return !!shadowState()[id]; }
   function sMark(id) { var s = shadowState(); s[id] = 1; save(); }
@@ -932,7 +1034,7 @@
     var sit = SIT || [], list = SHADOW || [], done = 0, i;
     var all = sit.concat(list);
     for (i = 0; i < all.length; i++) if (sDone(all[i].id)) done++;
-    var html = top(L("الظل — اسمع وكرر", "Shadowing")) +
+    var html = top(L("اسمع وكرر", "Listen and repeat")) +
       '<div class="pr-sub" style="margin-bottom:10px">' + L("اسمع الجملة، كررها بصوت عالي، وسجّل نفسك وقارن.", "Listen, repeat out loud, then record yourself and compare.") + '</div>' +
       '<div class="pr-sub" style="margin-bottom:12px">' + L("خلصت ", "Done ") + frac(done, all.length) + '</div>';
     if (sit.length) {
@@ -968,6 +1070,16 @@
     if (a.indexOf("rec:") === 0) { recordClip(id); return; }
   });
 
+  view.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-st]") : null;
+    if (!el) return;
+    var a = el.getAttribute("data-st");
+    if (a.indexOf("gl:") === 0) { var k = +a.slice(3); STCUR.open[k] = STCUR.open[k] ? 0 : 1; renderStory(STCUR.id); return; }
+    if (a.indexOf("opt:") === 0) { STCUR.picked = +a.slice(4); renderStory(STCUR.id); return; }
+    if (a === "next") { STCUR.qi++; STCUR.picked = -1; renderStory(STCUR.id); return; }
+    if (a === "again") { STCUR.qi = 0; STCUR.picked = -1; renderStory(STCUR.id); return; }
+  });
+
   try {
     fetch("shadow.json").then(function (r) { return r.json(); }).then(function (j) {
       SHADOW = j;
@@ -977,6 +1089,12 @@
   try {
     fetch("situations.json").then(function (r) { return r.json(); }).then(function (j) {
       SIT = j;
+      try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    fetch("stories.json").then(function (r) { return r.json(); }).then(function (j) {
+      STORY = j;
       try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
