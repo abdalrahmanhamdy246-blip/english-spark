@@ -105,7 +105,7 @@
   "dur": 3.18,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h13",
@@ -114,7 +114,7 @@
   "dur": 2.58,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h14",
@@ -123,7 +123,7 @@
   "dur": 1.8,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h15",
@@ -132,7 +132,7 @@
   "dur": 2.85,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h16",
@@ -141,7 +141,7 @@
   "dur": 1.89,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h17",
@@ -150,7 +150,7 @@
   "dur": 2.61,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h18",
@@ -159,7 +159,7 @@
   "dur": 1.68,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h19",
@@ -168,7 +168,7 @@
   "dur": 1.17,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h20",
@@ -177,7 +177,7 @@
   "dur": 2.43,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  },
  {
   "id": "h21",
@@ -186,6 +186,6 @@
   "dur": 3.21,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/h0.b64"
+  "g": "b32/h1.b64"
  }
 ]
