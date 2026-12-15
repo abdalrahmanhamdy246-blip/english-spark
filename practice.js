@@ -1129,14 +1129,28 @@
       return true;
     } catch (e) { return false; }
   }
+  /* بنسأل سوبابيز الأول إذا المزوّد متفعل ولا لأ، عشان ما نرميش المستخدم على صفحة خطأ */
+  function providerOn(provider) {
+    return fetch(AUTHCFG.url + "/auth/v1/settings", { headers: { apikey: AUTHCFG.anon } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return !!(j && j.external && j.external[provider]); })
+      .catch(function () { return null; });
+  }
   function authStart(provider) {
     if (!authReady()) {
       try { toast(L("الحسابات لسه مش متظبطة. محتاجة مفاتيح Supabase الأول.", "Accounts are not set up yet.")); } catch (e) {}
       return;
     }
-    var redirect = location.origin + location.pathname;
-    location.href = AUTHCFG.url + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
-      "&redirect_to=" + encodeURIComponent(redirect);
+    var name = provider === "google" ? L("جوجل", "Google") : L("فيسبوك", "Facebook");
+    providerOn(provider).then(function (on) {
+      if (on === false) {
+        try { toast(L("الدخول ب" + name + " لسه مش متفعّل. استخدم الإيميل والباسورد دلوقتي.", "Signing in with " + name + " is not switched on yet. Use email and password for now.")); } catch (e) {}
+        return;
+      }
+      var redirect = location.origin + location.pathname;
+      location.href = AUTHCFG.url + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
+        "&redirect_to=" + encodeURIComponent(redirect);
+    });
   }
   function authUser() {
     if (!SESSION || !SESSION.at) return null;
