@@ -477,6 +477,7 @@
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
+      '<div class="pr-track" data-pr="board">🏆 ' + L("المتصدرين", "Leaderboard") + ': <b>' + (nickGet() ? esc(nickGet()) : L("اختار اسمك", "Pick your name")) + '</b> · ' + L("شوف ترتيبك", "See your rank") + '</div>' +
       '<div class="pr-track" data-pr="account">' + L("حسابك", "Account") + ": <b>" + (authReady() ? (authUser() ? esc(authUser().name || authUser().email || "") : L("مش مسجل", "Not signed in")) : L("لسه مش متظبط", "Not set up yet")) + '</b> · ' + L("نقطك ", "Points ") + pointsState().total + '</div>' +
       card("🗣️", L("اللهجات", "Accents"), L("نفس الجملة بأصوات من أمريكا وبريطانيا وأستراليا", "The same sentence in American, British and Australian voices"), (ACC ? L("سمعت ", "Heard ") + frac(accHeardCount(), ACC.clips.length) : "…"), "accents") +
       card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("مستحق النهاردة ", "Due today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
@@ -1004,6 +1005,7 @@
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
     if (a === "account") { renderAccount(); return; }
+    if (a === "board") { renderBoard(); window.scrollTo(0, 0); return; }
     if (a === "accents") { renderAccents(); window.scrollTo(0, 0); return; }
     if (a === "cards") { renderCardsHome(); return; }
     if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
@@ -1393,7 +1395,10 @@
           "Prefer": "resolution=merge-duplicates"
         },
         body: JSON.stringify([{ user_id: u.id, total: p.total, week_key: p.wk, week_total: p.week, updated_at: new Date().toISOString() }])
-      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }).then(function (r) {
+        if (r.ok) { try { boardPush(); } catch (e) {} }
+        return r.ok;
+      }).catch(function () { return false; });
     } catch (e) { return Promise.resolve(false); }
   }
   /* دخول/تسجيل بالإيميل والباسورد */
@@ -1451,6 +1456,74 @@
       }).catch(function () {});
     });
   }
+  /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
+  var NICKKEY = "qulha.board.nick", HIDEKEY = "qulha.board.hidden";
+  function nickGet() { try { return localStorage.getItem(NICKKEY) || ""; } catch (e) { return ""; } }
+  function nickSet(v) { try { if (v) localStorage.setItem(NICKKEY, v); else localStorage.removeItem(NICKKEY); } catch (e) {} }
+  function hideGet() { try { return localStorage.getItem(HIDEKEY) === "1"; } catch (e) { return false; } }
+  function hideSet(v) { try { if (v) localStorage.setItem(HIDEKEY, "1"); else localStorage.removeItem(HIDEKEY); } catch (e) {} }
+  function boardHeaders() { return { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }; }
+  function boardPush() {
+    var u = authUser(), nick = nickGet();
+    if (!authReady() || !u || !SESSION || !SESSION.at || !nick) return Promise.resolve(false);
+    var p = pointsState();
+    return fetch(AUTHCFG.url + "/rest/v1/board?on_conflict=user_id", {
+      method: "POST",
+      headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+      body: JSON.stringify([{ user_id: u.id, nick: nick, total: p.total, hidden: hideGet(), updated_at: new Date().toISOString() }])
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function boardFetch() {
+    var u = authUser();
+    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(null);
+    return fetch(AUTHCFG.url + "/rest/v1/board?select=user_id,nick,total,hidden&order=total.desc&limit=50", { headers: boardHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function renderBoard() {
+    var u = authUser(), p = pointsState();
+    var html = top(L("المتصدرين", "Leaderboard"));
+    if (!authReady() || !u) {
+      html += '<div class="pr-card"><div class="pr-name">' + L("محتاج حساب الأول", "You need an account first") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("اللوحة للأسماء المستعارة والنقط. سجّل دخولك وبعدها اختار اسم مستعار.", "The board shows nicknames and points. Sign in, then pick a nickname.") + '</div>' +
+        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="goacct">' + L("سجّل دخولك", "Sign in") + '</button></div></div>';
+      view.innerHTML = html; window.scrollTo(0, 0); return;
+    }
+    var nick = nickGet();
+    if (!nick) {
+      html += '<div class="pr-card"><div class="pr-name">' + L("اختار اسم مستعار", "Pick a nickname") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("ده اللي هيظهر للناس في اللوحة. إيميلك مش بيظهر لحد.", "This is what others see on the board. Your email is never shown.") + '</div>' +
+        '<input id="nickIn" type="text" maxlength="20" placeholder="' + L("مثال: عمر", "e.g. Omar") + '" style="width:100%;box-sizing:border-box;margin-top:10px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit" />' +
+        '<div id="nickErr" class="pr-sub" style="margin-top:8px;min-height:20px;color:#ff9d9d"></div>' +
+        '<div class="pr-btns"><button class="pr-back" type="button" data-au="nksave">' + L("احفظ الاسم", "Save") + '</button></div></div>';
+      view.innerHTML = html; window.scrollTo(0, 0); return;
+    }
+    html += '<div class="pr-card"><div class="pr-name">' + L("اسمك في اللوحة: ", "Your board name: ") + esc(nick) + '</div>' +
+      '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Your points: ") + p.total + '</div>' +
+      '<div class="pr-btns" style="margin-top:10px;flex-wrap:wrap">' +
+        '<button class="pr-back" type="button" data-au="nkchange">' + L("غيّر الاسم", "Change name") + '</button>' +
+        '<button class="pr-back" type="button" data-au="nkhide">' + (hideGet() ? L("مخفي · خليني أظهر", "Hidden · show me") : L("ظاهر · خليني أختفي", "Visible · hide me")) + '</button>' +
+      '</div></div>' +
+      '<div id="boardList"><div class="pr-card"><div class="pr-sub">' + L("بيحمّل…", "Loading…") + '</div></div></div>';
+    view.innerHTML = html; window.scrollTo(0, 0);
+    boardFetch().then(function (rows) {
+      var box = document.getElementById("boardList");
+      if (!box) return;
+      if (!rows) { box.innerHTML = '<div class="pr-card"><div class="pr-sub">' + L("اللوحة مش متاحة دلوقتي. جرّب تاني.", "The board is not available right now.") + '</div></div>'; return; }
+      if (!rows.length) { box.innerHTML = '<div class="pr-card"><div class="pr-sub">' + L("لسه محدش على اللوحة. كمّل نقطك وابقى الأول.", "Nobody is on the board yet. Keep scoring and be first.") + '</div></div>'; return; }
+      var mine = 0, rank = 0, list = "";
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i], isMe = (r.user_id === u.id);
+        if (isMe) { rank = i + 1; mine = 1; }
+        list += '<div class="pr-row" style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)">' +
+          '<div class="pr-ic" style="width:28px;text-align:center;font-weight:700">' + (i + 1) + '</div>' +
+          '<div style="flex:1;min-width:0"><div class="pr-name"' + (isMe ? ' style="color:#e3b64b"' : '') + '>' + esc(r.nick) + (isMe ? " · " + L("إنت", "you") : "") + '</div></div>' +
+          '<div class="pr-sub" style="font-weight:700">' + (r.total || 0) + '</div></div>';
+      }
+      box.innerHTML = '<div class="pr-card">' + list + '</div>' +
+        (mine ? '<div class="pr-sub" style="margin-top:8px">' + L("ترتيبك: ", "Your rank: ") + rank + '</div>' : '');
+    });
+  }
+
   function renderAccount() {
     var u = authUser(), p = pointsState();
     var html = top(L("حسابك", "Your account"));
@@ -1496,6 +1569,26 @@
     if (!el) return;
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
+    if (a === "goacct") { renderAccount(); return; }
+    if (a === "nksave" || a === "nkchange") {
+      if (a === "nkchange") { nickSet(""); renderBoard(); return; }
+      var inp = document.getElementById("nickIn"), er2 = document.getElementById("nickErr");
+      var nv = ((inp && inp.value) || "").replace(/^\s+|\s+$/g, "");
+      if (nv.length < 2) { if (er2) er2.textContent = L("الاسم لازم حرفين على الأقل", "At least two characters"); return; }
+      if (nv.indexOf("@") > -1) { if (er2) er2.textContent = L("متحطش إيميل أو @ في الاسم", "No @ or email in the name"); return; }
+      nickSet(nv);
+      boardPush().then(function (ok) {
+        if (!ok) {
+          nickSet("");
+          var er3 = document.getElementById("nickErr");
+          if (er3) er3.textContent = L("الاسم ده محجوز أو اللوحة مش متاحة. جرّب اسم تاني.", "That name is taken or the board is unavailable. Try another.");
+          return;
+        }
+        renderBoard();
+      });
+      return;
+    }
+    if (a === "nkhide") { hideSet(!hideGet()); boardPush(); renderBoard(); return; }
     if (a === "greet") {
       greetSetOff(!greetOff());
       renderAccount();
