@@ -309,7 +309,7 @@
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
-      card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), frac(knownCards(), deckSize()), "cards") +
+      card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("مستحق النهاردة ", "Due today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
       order.map(function (k) { return cards[k]; }).join("");
@@ -831,7 +831,7 @@
     if (a === "quests") { renderQuests(); window.scrollTo(0, 0); return; }
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
-    if (a === "cards") { startCards(); return; }
+    if (a === "cards") { renderCardsHome(); return; }
     if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
     if (a.indexOf("stl:") === 0) { renderStoryList(a.slice(4)); window.scrollTo(0, 0); return; }
     if (a.indexOf("story:") === 0) { STCUR.qi = 0; STCUR.picked = -1; STCUR.open = {}; renderStory(a.slice(6)); window.scrollTo(0, 0); return; }
@@ -1087,6 +1087,50 @@
   /* ---------- الكروت ---------- */
   var DECK = null, CARD = { queue: [], i: 0, flipped: false, known: 0, again: 0 };
   function cardState() { if (!st.cards || typeof st.cards !== "object") st.cards = {}; return st.cards; }
+  var DAY_MS = 86400000;
+  function dayKey(t) { var d = new Date(t || Date.now()); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function cardDueAt(id) {
+    var r = cardState()[id];
+    if (!r) return 0;                       /* كارت جديد: مستحق على طول */
+    if (typeof r.due === "number") return r.due;
+    return typeof r.t === "number" ? r.t : 0;  /* سجلات قديمة: مستحق دلوقتي */
+  }
+  function dueList() {
+    var d = buildDeck(), now = Date.now(), out = [];
+    for (var i = 0; i < d.length; i++) if (cardDueAt(d[i].id) <= now) out.push(d[i]);
+    return out;
+  }
+  function dueCount() { return dueList().length; }
+  function cardsToday() {
+    var c = st.cardsDay;
+    if (!c || c.d !== dayKey()) return 0;
+    return c.n || 0;
+  }
+  function bumpToday() {
+    var k = dayKey(), c = st.cardsDay;
+    if (!c || c.d !== k) c = st.cardsDay = { d: k, n: 0 };
+    c.n = (c.n || 0) + 1;
+    var s3 = st.cardsStreak;
+    if (!s3 || s3.d !== k) {
+      var y = dayKey(Date.now() - DAY_MS);
+      st.cardsStreak = { d: k, n: (s3 && s3.d === y ? (s3.n || 0) + 1 : 1) };
+    }
+  }
+  function schedule(id, known) {
+    var cs = cardState(), r = cs[id] || {};
+    var e = typeof r.e === "number" ? r.e : 2.5;
+    var reps = typeof r.n === "number" ? r.n : 0;
+    var now = Date.now();
+    if (known) {
+      reps += 1;
+      var iv = reps === 1 ? 1 : (reps === 2 ? 3 : Math.max(1, Math.round((r.i || 1) * e)));
+      e = Math.min(2.8, e + 0.1);
+      cs[id] = { k: 1, n: reps, e: e, i: iv, due: now + iv * DAY_MS, t: now };
+    } else {
+      e = Math.max(1.3, e - 0.2);
+      cs[id] = { k: 0, n: 0, e: e, i: 0, due: now + 10 * 60000, t: now };
+    }
+  }
   function buildDeck() {
     var ready = !!(STORY && SIT);
     if (DECK && ready) return DECK;
@@ -1118,17 +1162,39 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function startCards() {
-    var deck = buildDeck(), cs = cardState(), fresh = [], weak = [], rest = [], i;
-    for (i = 0; i < deck.length; i++) {
-      var c = deck[i], s2 = cs[c.id];
-      if (!s2) fresh.push(c);
-      else if (!s2.k) weak.push(c);
-      else rest.push(c);
+  function startCards(free) {
+    var q;
+    if (free) {
+      q = shufArr(buildDeck().slice()).slice(0, 12);
+    } else {
+      q = shufArr(dueList()).slice(0, 12);
     }
-    var q = shufArr(fresh).concat(shufArr(weak)).concat(shufArr(rest)).slice(0, 12);
-    CARD = { queue: q, i: 0, flipped: false, known: 0, again: 0 };
+    if (!q.length) { renderCardsHome(); return; }
+    CARD = { queue: q, i: 0, flipped: false, known: 0, again: 0, free: !!free };
     renderCard();
+    window.scrollTo(0, 0);
+  }
+  function renderCardsHome() {
+    var due = dueCount(), today = cardsToday(), st3 = st.cardsStreak || {}, streak = (st3.d === dayKey() ? (st3.n || 0) : 0);
+    var html = top(L("الكروت", "Flashcards")) +
+      '<div class="pr-card" style="text-align:center;padding:22px 16px">' +
+        '<div class="pr-name" style="font-size:17px">' + L("مستحق النهاردة", "Due today") + '</div>' +
+        '<div style="font-size:34px;font-weight:700;margin:6px 0">' + due + '</div>' +
+        '<div class="pr-sub">' + L("كارت جاهز للمراجعة", "cards ready for review") + '</div>' +
+        '<div class="pr-sub" style="margin-top:10px">' + L("راجعت النهاردة ", "Reviewed today ") + today + L(" كارت", " cards") +
+          (streak > 1 ? ' · 🔥 ' + streak + L(" يوم ورا بعض", " days in a row") : '') + '</div>' +
+      '</div>';
+    if (due > 0) {
+      html += '<button class="btn btn-gold btn-block" type="button" data-cd="start" style="margin-top:14px">' +
+        L("ابدأ الجلسة", "Start the session") + ' · ' + Math.min(due, 12) + '</button>';
+    } else {
+      html += '<div class="pr-card" style="text-align:center;padding:18px 14px">' +
+        '<div class="pr-done">' + L("مفيش كروت مستحقة النهاردة", "Nothing due today") + '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + L("كل حاجة متظبطة. الكروت اللي عرفتها رجعت في ميعادها، واللي لسه هتيجي تاني بكرة. تعال بكرة تكمل.", "Everything is scheduled. Come back tomorrow.") + '</div>' +
+      '</div>' +
+      '<button class="pr-back" type="button" data-cd="free" style="width:100%;margin-top:14px">' + L("راجع ١٢ كارت على أي حال", "Review 12 cards anyway") + '</button>';
+    }
+    view.innerHTML = html;
     window.scrollTo(0, 0);
   }
   function renderCard() {
@@ -1160,6 +1226,7 @@
         '<div class="pr-done">' + L("خلصت الجلسة", "Session done") + '</div>' +
         '<div style="margin-top:10px;font-size:16px">' + L("خلصت ", "Done ") + frac(n, n) + '</div>' +
         '<div class="pr-sub" style="margin-top:8px">' + L("عرفت ", "Knew ") + CARD.known + ' · ' + L("لسه ", "Not yet ") + CARD.again + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("راجعت النهاردة ", "Reviewed today ") + cardsToday() + L(" كارت", " cards") + ' · ' + L("مستحق باقي النهاردة ", "Still due today ") + dueCount() + '</div>' +
       '</div>' +
       '<div class="pr-btns" style="margin-top:14px">' +
         '<button class="btn btn-gold btn-block" type="button" data-cd="again">' + L("جلسة تانية", "Another session") + '</button>' +
@@ -1179,15 +1246,17 @@
     if (a === "flip") { CARD.flipped = true; renderCard(); return; }
     if (a === "k" || a === "n") {
       if (!c) return;
-      var cs = cardState(), prev = cs[c.id] || { n: 0 };
-      cs[c.id] = { k: a === "k" ? 1 : 0, n: (prev.n || 0) + 1, t: Date.now() };
+      schedule(c.id, a === "k");
+      bumpToday();
       save();
       if (a === "k") CARD.known++; else CARD.again++;
       CARD.i++; CARD.flipped = false;
       renderCard();
       return;
     }
-    if (a === "again") { startCards(); return; }
+    if (a === "start") { startCards(false); return; }
+    if (a === "free") { startCards(true); return; }
+    if (a === "again") { renderCardsHome(); return; }
     if (a === "hub") { renderHub(); window.scrollTo(0, 0); return; }
   });
 
