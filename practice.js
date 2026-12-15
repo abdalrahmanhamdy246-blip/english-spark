@@ -1490,8 +1490,9 @@
     var u = authUser();
     if (!authReady() || !u) return;
     var cached = ptsUidGet(), p = pointsState();
+    /* نقط حساب تاني على نفس الجهاز ما بتنتقلش */
     if (cached && cached !== u.id) p.pending = 0;
-    else if (!cached && !p.pending) p.pending = p.total || 0;
+    /* نقط الضيف محفوظة أصلاً في pending من award()، فمفيش داعي نضيفها تاني */
     syncPoints();
   }
   /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
