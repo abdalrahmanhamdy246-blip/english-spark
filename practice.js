@@ -207,6 +207,8 @@
     ".pr-opt.no{border-color:var(--red);background:var(--err-bg)}" +
     ".pr-why{font-size:13px;line-height:1.7;background:var(--ex-bg);border:1px solid var(--ex-line);color:var(--ex-ink);border-radius:12px;padding:10px 12px;margin:4px 0 12px}" +
     ".pr-btns{display:flex;gap:8px;flex-wrap:wrap}" +
+    ".ep-actions{flex-wrap:wrap}" +
+    ".ep-actions .btn{flex:1 1 46%}" +
     ".pr-chip{background:var(--surface);border:1.6px solid var(--line);border-radius:11px;padding:8px 11px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer;unicode-bidi:plaintext}" +
     ".pr-chip.used{opacity:.35}" +
     ".pr-slot{min-height:52px;background:var(--surface3);border:1.6px dashed var(--dash);border-radius:13px;padding:10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}" +
@@ -367,6 +369,9 @@
       s = (s * 9301 + 49297) % 233280;
       var j = s % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
     }
+    var same = a.length > 1;
+    for (var q = 0; q < a.length; q++) { if (a[q] !== arr[q]) { same = false; break; } }
+    if (same) { a.push(a.shift()); }
     return a;
   }
   function sbWords(i) { return SB[i].en.replace(/[.,!?']/g, "").split(" "); }
@@ -448,4 +453,51 @@
       sbCur.msg = ""; renderSB(); return;
     }
   });
+  /* ---------- مشغل يوتيوب جوه التطبيق (فيديوهات القناة بس) ---------- */
+  function ytId(url) {
+    var m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{6,})/);
+    return m ? m[1] : "";
+  }
+  var pl = document.createElement("div");
+  pl.id = "prPlayer";
+  pl.className = "hidden";
+  pl.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(6,14,24,.94);display:flex;align-items:center;justify-content:center;padding:12px";
+  document.body.appendChild(pl);
+  function closePlayer() { pl.classList.add("hidden"); pl.innerHTML = ""; }
+  function openPlayer(url, title) {
+    var id = ytId(url);
+    if (!id) return;
+    pl.classList.remove("hidden");
+    pl.innerHTML = '<div style="width:100%;max-width:720px">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#fff">' +
+      '<div style="font-size:13.5px;font-weight:700;line-height:1.4">' + esc(title || "") + '</div>' +
+      '<button type="button" class="pr-back" data-prpl="x" style="flex:0 0 auto">✕</button></div>' +
+      '<div style="position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden">' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0&modestbranding=1" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;border:0" ' +
+      'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' +
+      '<div style="margin-top:10px;text-align:center"><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" ' +
+      'style="color:#f6d98a;font-size:13px">' + L("افتح على يوتيوب", "Open on YouTube") + '</a></div></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-prpl]") : null;
+    if (t) { closePlayer(); return; }
+    var b = e.target.closest ? e.target.closest("[data-prplay]") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-prplay");
+    var url = ((window.YOUTUBE || {})[id] || "").trim();
+    var ep = (typeof epById === "function") ? epById(id) : null;
+    openPlayer(url, ep ? ep.title : "");
+  });
+  if (typeof epRow === "function") {
+    var _epRow = epRow;
+    epRow = function (ep) {
+      var html = _epRow(ep);
+      var url = ((window.YOUTUBE || {})[ep.id] || "").trim();
+      if (!url) return html;
+      return html.replace('<div class="ep-actions">',
+        '<div class="ep-actions"><button class="btn btn-yt" type="button" data-prplay="' + ep.id + '">' + L("شاهد هنا", "Play here") + '</button>');
+    };
+  }
+
 })();
