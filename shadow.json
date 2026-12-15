@@ -1,18 +1,191 @@
 [
  {
-  "id": "v07",
-  "text": "A green horn is someone who has no experience.",
-  "dur": 5.0,
+  "id": "h01",
+  "cat": "greet",
+  "text": "Oh hi Pete, how's it going?",
+  "dur": 2.52,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/g1.b64"
+  "g": "b32/h0.b64"
  },
  {
-  "id": "v08",
-  "text": "My signature dish is sweet potato rosemary dinner rolls.",
-  "dur": 5.2,
+  "id": "h02",
+  "cat": "greet",
+  "text": "How's it going with you?",
+  "dur": 1.77,
   "src": "voa",
   "accent": "american-slow",
-  "g": "b32/g1.b64"
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h03",
+  "cat": "directions",
+  "text": "Where is the gym?",
+  "dur": 1.47,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h04",
+  "cat": "directions",
+  "text": "The gym is across from the lounge.",
+  "dur": 3.18,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h05",
+  "cat": "directions",
+  "text": "It's next to the mailroom.",
+  "dur": 2.37,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h06",
+  "cat": "directions",
+  "text": "Across from the lounge, right? Thanks.",
+  "dur": 3.66,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h07",
+  "cat": "greet",
+  "text": "What is your name?",
+  "dur": 2.04,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h08",
+  "cat": "greet",
+  "text": "What country are you from?",
+  "dur": 2.01,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h09",
+  "cat": "work",
+  "text": "Do you have time for a couple of questions?",
+  "dur": 2.76,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h10",
+  "cat": "greet",
+  "text": "Are you from Washington D.C.?",
+  "dur": 2.31,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h11",
+  "cat": "work",
+  "text": "I speak Chinese and English.",
+  "dur": 2.04,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h12",
+  "cat": "shopping",
+  "text": "This green shirt is too large.",
+  "dur": 3.18,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h13",
+  "cat": "shopping",
+  "text": "Can you put on a jacket?",
+  "dur": 2.58,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h14",
+  "cat": "shopping",
+  "text": "A bunch of bananas.",
+  "dur": 1.8,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h15",
+  "cat": "shopping",
+  "text": "A box of pancake mix.",
+  "dur": 2.85,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h16",
+  "cat": "shopping",
+  "text": "A bag of coffee.",
+  "dur": 1.89,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h17",
+  "cat": "shopping",
+  "text": "Two loaves of bread.",
+  "dur": 2.61,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h18",
+  "cat": "work",
+  "text": "I can fix this.",
+  "dur": 1.68,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h19",
+  "cat": "work",
+  "text": "Do you trust me?",
+  "dur": 1.17,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h20",
+  "cat": "work",
+  "text": "I'm fixing my car.",
+  "dur": 2.43,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
+ },
+ {
+  "id": "h21",
+  "cat": "work",
+  "text": "Can you fix a car yourself?",
+  "dur": 3.21,
+  "src": "voa",
+  "accent": "american-slow",
+  "g": "b32/h0.b64"
  }
 ]
