@@ -260,6 +260,87 @@
     if (progTab) navEl.appendChild(progTab);
   }
 
+  /* ---------- زرار الحساب في الهيدر ---------- */
+  var ICON_USER = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg>';
+  function refreshAcctBtn() {
+    var b = document.getElementById("acctBtn");
+    if (!b) return;
+    var u = authUser();
+    b.innerHTML = ICON_USER + '<span style="font-size:11.5px;font-weight:700;margin-inline-start:4px">' + (u ? L("حسابي", "Me") : L("دخول", "Sign in")) + '</span>' +
+      '<span style="position:absolute;inset-inline-end:4px;top:3px;width:7px;height:7px;border-radius:50%;background:' + (u ? "#3ecf8e" : "#e3b64b") + '"></span>';
+    b.setAttribute("aria-label", u ? L("حسابك", "Your account") : L("تسجيل الدخول", "Sign in"));
+    b.title = b.getAttribute("aria-label");
+  }
+  function mountAcctBtn() {
+    var top = document.querySelector(".appbar-top");
+    if (!top || document.getElementById("acctBtn")) return;
+    var b = document.createElement("button");
+    b.id = "acctBtn";
+    b.type = "button";
+    b.className = "lang-btn";
+    b.setAttribute("style", "position:relative;display:inline-flex;align-items:center;padding:0 9px;height:30px");
+    b.addEventListener("click", function () {
+      try { showTab("practice"); renderAccount(); window.scrollTo(0, 0); } catch (e) {}
+    });
+    top.appendChild(b);
+    refreshAcctBtn();
+  }
+
+  /* ---------- صوت الترحيب: جملة قصيرة أول ما يفتح التطبيق ---------- */
+  /* ضيف هنا كل مقطع: { id: "g1", src: "media/greet-1.mp3" } */
+  window.QULHA_GREET = window.QULHA_GREET || { items: [] };
+  var GREET = window.QULHA_GREET;
+  function greetOff() { try { return localStorage.getItem("qulha.greet.off") === "1"; } catch (e) { return false; } }
+  function greetSetOff(v) { try { if (v) localStorage.setItem("qulha.greet.off", "1"); else localStorage.removeItem("qulha.greet.off"); } catch (e) {} }
+  function greetLast() { try { return localStorage.getItem("qulha.greet.last") || ""; } catch (e) { return ""; } }
+  function greetPick() {
+    var it = GREET.items || [];
+    if (!it.length) return null;
+    var last = greetLast(), pool = [];
+    for (var i = 0; i < it.length; i++) if (it[i].id !== last) pool.push(it[i]);
+    if (!pool.length) pool = it;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function greetPlay(item) {
+    try {
+      var a = new Audio();
+      a.preload = "none";
+      a.src = item.src;
+      var pr = a.play();
+      if (pr && pr.then) pr.then(function () { try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {} }).catch(function () {});
+      else { try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {} }
+    } catch (e) {}
+  }
+  function greetRemoveChip() { var c = document.getElementById("greetChip"); if (c && c.parentNode) c.parentNode.removeChild(c); }
+  function mountGreetChip() {
+    greetRemoveChip();
+    if (greetOff() || !(GREET.items || []).length) return;
+    var item = greetPick();
+    if (!item) return;
+    var chip = document.createElement("div");
+    chip.id = "greetChip";
+    chip.setAttribute("style", "position:fixed;inset-inline-start:12px;bottom:84px;z-index:60;display:flex;align-items:center;gap:4px;background:#1b2b47;color:#f4ecdc;border:1px solid rgba(227,182,75,.45);border-radius:999px;padding:5px 6px 5px 11px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 12.5px/1.2 inherit");
+    chip.innerHTML = '<button type="button" id="greetPlay" style="background:none;border:0;color:inherit;font:inherit;display:flex;align-items:center;gap:5px;padding:3px 2px;cursor:pointer">🎧 <span>' + L("جملة تشجيع", "A cheer for you") + '</span></button>' +
+      '<button type="button" id="greetOffBtn" aria-label="' + L("اقفل صوت الترحيب", "Turn off the greeting sound") + '" style="background:rgba(255,255,255,.1);border:0;color:inherit;border-radius:999px;width:21px;height:21px;font:600 11px/1 inherit;cursor:pointer">✕</button>';
+    document.body.appendChild(chip);
+    var lastPlay = 0;
+    function play() { lastPlay = Date.now(); greetPlay(item); }
+    document.getElementById("greetPlay").addEventListener("click", function () {
+      if (Date.now() - lastPlay > 700) play();
+    });
+    document.getElementById("greetOffBtn").addEventListener("click", function () {
+      greetSetOff(true);
+      greetRemoveChip();
+      try { toast(L("قفلنا صوت الترحيب. ترجّعه من «حسابك».", "Greeting sound off. Turn it back on in Your account.")); } catch (e) {}
+    });
+    /* المتصفح بيمنع الصوت من غير لمسة، فبنشغّله مع أول تفاعل */
+    var firstTouch = function () {
+      document.removeEventListener("pointerdown", firstTouch, true);
+      if (Date.now() - lastPlay > 700) play();
+    };
+    document.addEventListener("pointerdown", firstTouch, true);
+  }
+
   /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */
   /* ضيف هنا أي درس ليه فيديو: المفتاح = id الحلقة، والقيمة = مسار الملف + العنوان */
   var LESSON_VIDEO = {
@@ -1393,7 +1474,12 @@
         '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
         '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
     }
+    html += '<div class="pr-card"><div class="pr-name">' + L("صوت الترحيب", "Greeting sound") + '</div>' +
+      '<div class="pr-sub" style="margin-top:6px">' + L("جملة قصيرة بتطلع أول ما تفتح التطبيق، وبتبدّل كل مرة.", "A short clip when you open the app, and it changes each time.") + '</div>' +
+      '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="greet">' +
+        (greetOff() ? L("مقفول · شغّله", "Off · turn on") : L("مفتوح · اقفله", "On · turn off")) + '</button></div></div>';
     view.innerHTML = html;
+    try { refreshAcctBtn(); } catch (e) {}
     window.scrollTo(0, 0);
   }
   view.addEventListener("click", function (e) {
@@ -1401,6 +1487,12 @@
     if (!el) return;
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
+    if (a === "greet") {
+      greetSetOff(!greetOff());
+      renderAccount();
+      if (!greetOff()) mountGreetChip();
+      return;
+    }
     if (a === "in" || a === "up") {
       var em = document.getElementById("auEmail"), pw = document.getElementById("auPass"), er = document.getElementById("auErr");
       var email = ((em && em.value) || "").replace(/^\s+|\s+$/g, ""), pass = (pw && pw.value) || "";
@@ -1706,6 +1798,8 @@
   loadSession();
   readHashSession();
   if (authUser()) { pullPoints(); }
+  try { mountAcctBtn(); } catch (e) {}
+  try { mountGreetChip(); } catch (e) {}
   freezeTick();
   /* أول فتح: شاشة الهدف تظهر بعد ما يخلص ترحيب الاسم، مش فوقه */
   function firstRunTrack() {
