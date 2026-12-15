@@ -328,6 +328,16 @@
     el.insertAdjacentHTML("afterbegin", card);
     var node = el.querySelector("[data-acccard]");
     if (node) node.addEventListener("click", function () { try { renderAccount(); } catch (e) {} });
+    /* لغة الشرح قاعدة جنب الحساب في «تقدمي» */
+    if (!el.querySelector("[data-acclang]")) {
+      var langRow = '<div class="pr-track" data-acclang="1" style="margin-bottom:14px">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>';
+      if (node) node.insertAdjacentHTML("afterend", langRow); else el.insertAdjacentHTML("afterbegin", langRow);
+      var ln = el.querySelector("[data-acclang]");
+      if (ln) ln.addEventListener("click", function () {
+        try { localStorage.setItem(EXKEY, EX_LANG === "ar" ? "en" : "ar"); } catch (e) {}
+        location.reload();
+      });
+    }
     wireAvatars(el);
   }
   function mountAcctBtn() {
@@ -539,7 +549,6 @@
         '<div class="pr-sub">' + (qdone === QUESTS.length ? U("questsDone", "خلصت مهام النهاردة، والستريك محفوظ.") : U("questsSub", "٣ مهام صغيرة في دقيقتين.")) + '</div>' +
         '<div class="pr-sub">🧊 ' + U("freeze", "تجميد الستريك") + ": " + fz.n + " " + U("freezeShort", "متاح") + '</div></div>' +
         '<div class="pr-go">‹</div></div></div>' +
-      '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
       '<div class="pr-track" data-pr="board">🏆 ' + L("المتصدرين", "Leaderboard") + ': <b>' + (nickGet() ? esc(nickGet()) : L("اختار اسمك", "Pick your name")) + '</b> · ' + L("شوف ترتيبك", "See your rank") + '</div>' +
       card("🗣️", L("اللهجات", "Accents"), L("نفس الجملة بأصوات من أمريكا وبريطانيا وأستراليا", "The same sentence in American, British and Australian voices"), (ACC ? L("سمعت ", "Heard ") + frac(accHeardCount(), ACC.clips.length) : "…"), "accents") +
