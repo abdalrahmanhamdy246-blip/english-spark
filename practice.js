@@ -1494,6 +1494,73 @@
     else if (!cached && !p.pending) p.pending = p.total || 0;
     syncPoints();
   }
+  /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
+  /* الرتبة والشعلة */
+  var RANKS = [[900, "Pro"], [400, "Strong"], [150, "Confident"], [50, "Learner"], [0, "Beginner"]];
+  function rankOf(n) {
+    n = n || 0;
+    for (var i = 0; i < RANKS.length; i++) if (n >= RANKS[i][0]) return RANKS[i][1];
+    return "Beginner";
+  }
+  function arDigits(v) {
+    var m = { "0": "٠", "1": "١", "2": "٢", "3": "٣", "4": "٤", "5": "٥", "6": "٦", "7": "٧", "8": "٨", "9": "٩" };
+    return String(v).replace(/[0-9]/g, function (d) { return m[d]; });
+  }
+  function rankBadge(n) {
+    return '<span style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(227,182,75,.16);color:#e3b64b;margin-inline-start:6px">' + rankOf(n) + '</span>';
+  }
+  function flameTag(n) {
+    return n ? '<span style="font-size:11.5px;margin-inline-start:6px">🔥 ' + arDigits(n) + '</span>' : "";
+  }
+  function streakKey() { var u = authUser(); return "qulha.streak." + (u ? u.id : "guest"); }
+  function dayStamp(d) { d = d || new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function streakGet() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(streakKey()) || "null"); } catch (e) { raw = null; }
+    var today = dayStamp(), yst = dayStamp(new Date(Date.now() - 86400000));
+    if (!raw || !raw.last) raw = { last: today, n: 1 };
+    else if (raw.last === today) { /* نفس اليوم */ }
+    else if (raw.last === yst) raw = { last: today, n: (raw.n || 1) + 1 };
+    else raw = { last: today, n: 1 };
+    try { localStorage.setItem(streakKey(), JSON.stringify(raw)); } catch (e) {}
+    return raw.n || 1;
+  }
+  /* الاسم والمخفي مربوطين بالحساب نفسه، مش بالجهاز */
+  function bKey(kind) { var u = authUser(); return "qulha.board." + kind + "." + (u ? u.id : "anon"); }
+  function nickGet() { try { return localStorage.getItem(bKey("nick")) || ""; } catch (e) { return ""; } }
+  function nickSet(v) { try { if (v) localStorage.setItem(bKey("nick"), v); else localStorage.removeItem(bKey("nick")); } catch (e) {} }
+  function hideGet() { try { return localStorage.getItem(bKey("hidden")) === "1"; } catch (e) { return false; } }
+  function hideSet(v) { try { if (v) localStorage.setItem(bKey("hidden"), "1"); else localStorage.removeItem(bKey("hidden")); } catch (e) {} }
+  function boardHeaders() { return { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }; }
+  function boardPost(row) {
+    return fetch(AUTHCFG.url + "/rest/v1/board?on_conflict=user_id", {
+      method: "POST",
+      headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+      body: JSON.stringify([row])
+    });
+  }
+  function boardPush() {
+    var u = authUser(), nick = nickGet();
+    if (!authReady() || !u || !SESSION || !SESSION.at || !nick) return Promise.resolve(false);
+    var p = pointsState();
+    var row = { user_id: u.id, nick: nick, total: p.total, hidden: hideGet(), streak: streakGet(), updated_at: new Date().toISOString() };
+    return boardPost(row).then(function (r) {
+      if (r.ok) return true;
+      /* لو عمود الشعلة لسه ما اتضافش في قاعدة البيانات */
+      var row2 = { user_id: u.id, nick: nick, total: p.total, hidden: hideGet(), updated_at: new Date().toISOString() };
+      return boardPost(row2).then(function (r2) { return r2.ok; }).catch(function () { return false; });
+    }).catch(function () { return false; });
+  }
+  function boardFetch() {
+    var u = authUser();
+    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(null);
+    return fetch(AUTHCFG.url + "/rest/v1/board?select=user_id,nick,total,hidden,streak&order=total.desc&limit=50", { headers: boardHeaders() })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return fetch(AUTHCFG.url + "/rest/v1/board?select=user_id,nick,total,hidden&order=total.desc&limit=50", { headers: boardHeaders() })
+          .then(function (r2) { return r2.ok ? r2.json() : null; }).catch(function () { return null; });
+      }).catch(function () { return null; });
+  }
   function renderBoard() {
     var u = authUser(), p = pointsState();
     var html = top(L("المتصدرين", "Leaderboard"));
@@ -1530,9 +1597,9 @@
         var r = rows[i], isMe = (r.user_id === u.id);
         if (isMe) { rank = i + 1; mine = 1; }
         list += '<div class="pr-row" style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)">' +
-          '<div class="pr-ic" style="width:28px;text-align:center;font-weight:700">' + (i + 1) + '</div>' +
-          '<div style="flex:1;min-width:0"><div class="pr-name"' + (isMe ? ' style="color:#e3b64b"' : '') + '>' + esc(r.nick) + (isMe ? " · " + L("إنت", "you") : "") + '</div></div>' +
-          '<div class="pr-sub" style="font-weight:700">' + (r.total || 0) + '</div></div>';
+          '<div class="pr-ic" style="width:28px;text-align:center;font-weight:700">' + arDigits(i + 1) + '</div>' +
+          '<div style="flex:1;min-width:0"><div class="pr-name"' + (isMe ? ' style="color:#e3b64b"' : '') + '>' + esc(r.nick) + rankBadge(r.total) + flameTag(r.streak) + (isMe ? " · " + L("إنت", "you") : "") + '</div></div>' +
+          '<div class="pr-sub" style="font-weight:700">' + arDigits(r.total || 0) + '</div></div>';
       }
       box.innerHTML = '<div class="pr-card">' + list + '</div>' +
         (mine ? '<div class="pr-sub" style="margin-top:8px">' + L("ترتيبك: ", "Your rank: ") + rank + '</div>' : '');
@@ -1567,7 +1634,8 @@
         '</div></div>';
     } else {
       html += '<div class="pr-card"><div class="pr-name">' + esc(u.name || u.email || "") + '</div>' +
-        '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Points: ") + p.total + ' · ' + L("هذا الأسبوع: ", "This week: ") + p.week + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Points: ") + arDigits(p.total) + ' · ' + L("هذا الأسبوع: ", "This week: ") + arDigits(p.week) + '</div>' +
+      '<div class="pr-sub" style="margin-top:4px">' + rankBadge(p.total) + flameTag(streakGet()) + '</div>' +
         '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
         '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
     }
@@ -1915,6 +1983,7 @@
   loadSession();
   readHashSession();
   if (authUser()) { pullPoints(); }
+  try { streakGet(); } catch (e) {}
   try { mountAcctBtn(); } catch (e) {}
   try { mountGreetChip(); } catch (e) {}
   freezeTick();
