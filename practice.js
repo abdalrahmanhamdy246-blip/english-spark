@@ -314,6 +314,7 @@
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
+      card("🗣️", L("اللهجات", "Accents"), L("نفس الجملة بأصوات من أمريكا وبريطانيا وأستراليا", "The same sentence in American, British and Australian voices"), (ACC ? L("سمعت ", "Heard ") + frac(accHeardCount(), ACC.clips.length) : "…"), "accents") +
       card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("مستحق النهاردة ", "Due today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
@@ -838,6 +839,7 @@
     if (a === "quests") { renderQuests(); window.scrollTo(0, 0); return; }
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
+    if (a === "accents") { renderAccents(); window.scrollTo(0, 0); return; }
     if (a === "cards") { renderCardsHome(); return; }
     if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
     if (a.indexOf("stl:") === 0) { renderStoryList(a.slice(4)); window.scrollTo(0, 0); return; }
@@ -965,7 +967,7 @@
 
 
   /* ---------- الظل (shadowing) بمقاطع صوت حقيقية ---------- */
-  var SHADOW = null, SIT = null, STORY = null, STCUR = { id: null, qi: 0, picked: -1, open: {} }, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
+  var SHADOW = null, SIT = null, STORY = null, ACC = null, ACC_URLS = {}, STCUR = { id: null, qi: 0, picked: -1, open: {} }, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
   function shadowState() { if (!st.shadow || typeof st.shadow !== "object") st.shadow = {}; return st.shadow; }
   function sDone(id) { return !!shadowState()[id]; }
   function sMark(id) { var s = shadowState(); s[id] = 1; save(); }
@@ -1274,6 +1276,69 @@
     if (a === "hub") { renderHub(); window.scrollTo(0, 0); return; }
   });
 
+  /* ---------- اللهجات ---------- */
+  function accState() { if (!st.accents || typeof st.accents !== "object") st.accents = {}; return st.accents; }
+  function accHeardCount() {
+    var a = accState(), n = 0, list = (ACC && ACC.clips) || [];
+    for (var i = 0; i < list.length; i++) if (a[list[i].id]) n++;
+    return n;
+  }
+  function accPlay(id, rate) {
+    var list = (ACC && ACC.clips) || [], e = null, i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) e = list[i];
+    if (!e) return;
+    var a = accState(); a[id] = 1; save();
+    var go = function (url) {
+      if (!url) { try { toast(L("الصوت مش متاح دلوقتي", "Audio is not available")); } catch (er) {} return; }
+      var au = new Audio(url);
+      au.playbackRate = rate || 1;
+      var p = au.play();
+      if (p && p.catch) p.catch(function () { try { toast(L("دوس تاني عشان يشتغل الصوت", "Tap again to start the audio")); } catch (er) {} });
+      renderAccents();
+    };
+    if (ACC_URLS[id]) { go(ACC_URLS[id]); return; }
+    fetch(e.g).then(function (r) { return r.text(); }).then(function (txt) {
+      var lines = txt.split("\n"), hit = null;
+      for (var j = 0; j < lines.length; j++) {
+        var k = lines[j].indexOf(":");
+        if (k > 0 && lines[j].slice(0, k) === id) { hit = lines[j].slice(k + 1); break; }
+      }
+      if (!hit) { go(null); return; }
+      ACC_URLS[id] = b64ToUrl(hit);
+      go(ACC_URLS[id]);
+    }).catch(function () { go(null); });
+  }
+  function renderAccents() {
+    if (!ACC) { view.innerHTML = top(L("اللهجات", "Accents")) + '<div class="pr-sub">' + L("بيحمّل…", "Loading…") + '</div>'; return; }
+    var clips = ACC.clips || [], heard = accHeardCount();
+    var html = top(L("اللهجات", "Accents")) +
+      '<div class="pr-sub" style="margin-bottom:10px">' + L("نفس الجملة، أصوات من بلاد مختلفة. اسمع الفرق في نفس الكلمات.", "The same sentence in different accents. Listen for what changes.") + '</div>' +
+      '<div class="pr-sub" style="margin-bottom:12px">' + L("سمعت ", "Heard ") + frac(heard, clips.length) + '</div>' +
+      '<div class="pr-card"><div class="pr-en" dir="ltr" style="font-size:17px;font-weight:600;line-height:1.5">' + esc(ACC.sentence) + '</div></div>';
+    for (var i = 0; i < clips.length; i++) {
+      var c = clips[i];
+      html += '<div class="pr-card"><div class="pr-row" style="align-items:flex-start"><div style="flex:1;min-width:0">' +
+        '<div class="pr-name">' + esc(c.name) + ' · ' + esc(c.country) + (accState()[c.id] ? ' ✅' : '') + '</div>' +
+        '<div class="pr-sub">' + c.dur + L(" ثانية", " s") + ' · ' + L("صوت بشري", "Human voice") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + esc(c.note) + '</div>' +
+        '</div></div>' +
+        '<div class="pr-btns" style="margin-top:8px">' +
+          '<button class="pr-back" type="button" data-ac="play:' + c.id + '">▶ ' + L("اسمع", "Play") + '</button>' +
+          '<button class="pr-back" type="button" data-ac="slow:' + c.id + '">🐢 0.75</button>' +
+        '</div></div>';
+    }
+    html += '<div class="pr-card"><div class="pr-name">' + L("المصدر", "Credits") + '</div>' +
+      '<div class="pr-sub">' + esc(ACC.credit) + '</div></div>';
+    view.innerHTML = html;
+  }
+  view.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-ac]") : null;
+    if (!el) return;
+    var a = el.getAttribute("data-ac"), id = a.split(":")[1];
+    if (a.indexOf("play:") === 0) { accPlay(id); return; }
+    if (a.indexOf("slow:") === 0) { accPlay(id, 0.75); return; }
+  });
+
   view.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target.closest("[data-st]") : null;
     if (!el) return;
@@ -1293,6 +1358,12 @@
   try {
     fetch("situations.json").then(function (r) { return r.json(); }).then(function (j) {
       SIT = j; DECK = null;
+      try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    fetch("accents.json").then(function (r) { return r.json(); }).then(function (j) {
+      ACC = j;
       try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
