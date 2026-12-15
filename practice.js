@@ -453,9 +453,9 @@
   }
   /* الدرس اللي بقى ليه فيديو جوه التطبيق: نشيل منه شارة «الفيديو لسه» وزرار يوتيوب */
   try {
-    var _epRow = epRow;
+    var _epRowVid = epRow;
     epRow = function (ep) {
-      var h = _epRow(ep);
+      var h = _epRowVid(ep);
       if (LESSON_VIDEO[ep.id]) {
         h = h.replace('<span class="badge soon">الفيديو لسه</span>', "");
         h = h.replace(/<a class="btn btn-yt"[^>]*>[^<]*<\/a>/, "");
@@ -877,9 +877,9 @@
     openPlayer(url, ep ? ep.title : "");
   });
   if (typeof epRow === "function") {
-    var _epRow = epRow;
+    var _epRowPlay = epRow;
     epRow = function (ep) {
-      var html = _epRow(ep);
+      var html = _epRowPlay(ep);
       var YM2 = (typeof YOUTUBE !== "undefined") ? YOUTUBE : {};
       var url = (YM2[ep.id] || "").trim();
       if (!url) return html;
