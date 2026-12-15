@@ -260,6 +260,73 @@
     if (progTab) navEl.appendChild(progTab);
   }
 
+  /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */
+  /* ضيف هنا أي درس ليه فيديو: المفتاح = id الحلقة، والقيمة = مسار الملف + العنوان */
+  var LESSON_VIDEO = {
+    g5: { src: "media/g5-plural.mp4", title: "الدرس ٥: المفرد والجمع", sub: "الجرامر ببساطة · ٢٠ مقطع" }
+  };
+  function vidCard(epId) {
+    var v = LESSON_VIDEO[epId];
+    if (!v) return "";
+    return '<div class="card" data-vidcard="' + esc(epId) + '">' +
+      '<div class="series-title">' + esc(v.title) + '</div>' +
+      '<div class="series-sub">' + esc(v.sub) + '</div>' +
+      '<video data-vid="' + esc(epId) + '" controls playsinline preload="metadata" src="' + esc(v.src) + '" ' +
+        'style="width:100%;border-radius:14px;display:none;background:#000;margin-top:10px"></video>' +
+      '<div data-vidnote="' + esc(epId) + '" class="series-sub" style="margin-top:10px">' +
+        L("الفيديو بيتجهز دلوقتي. هيتشغّل هنا أول ما يخلص.", "The video is being prepared. It will play here when it is ready.") + '</div>' +
+      '<button class="btn btn-quiz" type="button" data-vstart="' + esc(epId) + '">' + L("ابدأ التمرين", "Start the quiz") + '</button>' +
+    '</div>';
+  }
+  function wireVideoCards(el) {
+    var vids = el.querySelectorAll("[data-vid]");
+    for (var i = 0; i < vids.length; i++) {
+      (function (v) {
+        var id = v.getAttribute("data-vid");
+        var note = el.querySelector('[data-vidnote="' + id + '"]');
+        v.addEventListener("loadedmetadata", function () {
+          if (v.videoWidth || v.duration) {
+            v.style.display = "block";
+            if (note) note.style.display = "none";
+          }
+        });
+        v.addEventListener("error", function () { v.style.display = "none"; if (note) note.style.display = ""; });
+      })(vids[i]);
+    }
+    var bts = el.querySelectorAll("[data-vstart]");
+    for (var j = 0; j < bts.length; j++) {
+      bts[j].addEventListener("click", function () {
+        var id = this.getAttribute("data-vstart");
+        try { if (typeof startQuiz === "function") startQuiz(id); } catch (e) {}
+      });
+    }
+  }
+  try {
+    var _rsv = renderSeriesView;
+    renderSeriesView = function (el) {
+      _rsv(el);
+      try {
+        var sid = (typeof seriesView !== "undefined") ? seriesView : null;
+        var eps = [];
+        if (sid && typeof SERIES !== "undefined") {
+          for (var i = 0; i < SERIES.length; i++) {
+            if (SERIES[i].id !== sid) continue;
+            for (var k = 0; k < SERIES[i].episodes.length; k++) {
+              if (LESSON_VIDEO[SERIES[i].episodes[k].id]) eps.push(SERIES[i].episodes[k].id);
+            }
+          }
+        }
+        if (!eps.length) return;
+        var first = el.querySelector(".card");
+        var html = "";
+        for (var n = 0; n < eps.length; n++) html += vidCard(eps[n]);
+        if (first) first.insertAdjacentHTML("beforebegin", html);
+        else el.insertAdjacentHTML("beforeend", html);
+        wireVideoCards(el);
+      } catch (e) {}
+    };
+  } catch (e) {}
+
   var _showTab = showTab;
   showTab = function (name) {
     if (name !== "practice") { _showTab(name); return; }

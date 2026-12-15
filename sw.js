@@ -1,7 +1,7 @@
 /* Qulha service worker: keeps the app shell available offline.
    Navigations go to the network first so a new deploy lands, and fall back
    to the cached shell when there is no connection. */
-const CACHE = "qulha-v30";
+const CACHE = "qulha-v31";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./practice.js", "./content.json", "./shadow.json", "./situations.json", "./stories.json", "./accents.json", "./b32/a0.b64", "./b32/h0.b64", "./b32/h1.b64", "./b32/s0.b64", "./b32/s1.b64", "./b32/g0.b64", "./b32/g1.b64", "./b32/g2.b64", "./b32/g3.b64"];
 
 self.addEventListener("install", function (e) {
@@ -27,6 +27,8 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* الفيديوهات ما تتخزنش في الكاش: حجمها كبير ومحتاجة range requests */
+  if (url.pathname.indexOf("/media/") > -1) return;
 
   if (req.mode === "navigate") {
     e.respondWith(
