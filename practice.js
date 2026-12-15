@@ -314,6 +314,7 @@
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
+      '<div class="pr-track" data-pr="account">' + L("حسابك", "Account") + ": <b>" + (authReady() ? (authUser() ? esc(authUser().name || authUser().email || "") : L("مش مسجل", "Not signed in")) : L("لسه مش متظبط", "Not set up yet")) + '</b> · ' + L("نقطك ", "Points ") + pointsState().total + '</div>' +
       card("🗣️", L("اللهجات", "Accents"), L("نفس الجملة بأصوات من أمريكا وبريطانيا وأستراليا", "The same sentence in American, British and Australian voices"), (ACC ? L("سمعت ", "Heard ") + frac(accHeardCount(), ACC.clips.length) : "…"), "accents") +
       card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("مستحق النهاردة ", "Due today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
@@ -839,6 +840,7 @@
     if (a === "quests") { renderQuests(); window.scrollTo(0, 0); return; }
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
+    if (a === "account") { renderAccount(); return; }
     if (a === "accents") { renderAccents(); window.scrollTo(0, 0); return; }
     if (a === "cards") { renderCardsHome(); return; }
     if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
@@ -1100,6 +1102,127 @@
     if (a.indexOf("rec:") === 0) { recordClip(id); return; }
   });
 
+  /* ---------- الحسابات والنقط (بتشتغل بس لما المفاتيح تتحط في auth-config.js) ---------- */
+  /* مكان المفاتيح: بيفضل فاضي في الريبو. المفتاح anon مخصص يبقى ظاهر في المتصفح،
+     والحماية بتحصل في قاعدة البيانات بالـ RLS. مفتاح service_role عمره ما يتحط هنا. */
+  window.QULHA_AUTH = window.QULHA_AUTH || { url: "", anon: "" };
+  var AUTHCFG = window.QULHA_AUTH;
+  var SESSION = null;
+  function authReady() { return !!(AUTHCFG && AUTHCFG.url && AUTHCFG.anon); }
+  function loadSession() {
+    try { SESSION = JSON.parse(localStorage.getItem("qulha.session") || "null"); } catch (e) { SESSION = null; }
+    return SESSION;
+  }
+  function saveSession(s) {
+    SESSION = s;
+    try { if (s) localStorage.setItem("qulha.session", JSON.stringify(s)); else localStorage.removeItem("qulha.session"); } catch (e) {}
+  }
+  function readHashSession() {
+    try {
+      var h = location.hash || "";
+      if (h.indexOf("access_token=") < 0) return false;
+      var q = {}, parts = h.replace(/^#/, "").split("&");
+      for (var i = 0; i < parts.length; i++) { var kv = parts[i].split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); }
+      if (!q.access_token) return false;
+      saveSession({ at: q.access_token, rt: q.refresh_token || "", exp: Date.now() + ((+q.expires_in || 3600) * 1000) });
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+  function authStart(provider) {
+    if (!authReady()) {
+      try { toast(L("الحسابات لسه مش متظبطة. محتاجة مفاتيح Supabase الأول.", "Accounts are not set up yet.")); } catch (e) {}
+      return;
+    }
+    var redirect = location.origin + location.pathname;
+    location.href = AUTHCFG.url + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
+      "&redirect_to=" + encodeURIComponent(redirect);
+  }
+  function authUser() {
+    if (!SESSION || !SESSION.at) return null;
+    try {
+      var p = SESSION.at.split(".")[1];
+      var b = p.replace(/-/g, "+").replace(/_/g, "/");
+      var j = JSON.parse(decodeURIComponent(escape(atob(b))));
+      return { id: j.sub, email: j.email || "", name: (j.user_metadata && (j.user_metadata.full_name || j.user_metadata.name)) || "" };
+    } catch (e) { return null; }
+  }
+  function authSignOut() {
+    saveSession(null);
+    try { toast(L("خرجت من الحساب. النقط اللي على الجهاز لسه موجودة.", "Signed out. Local points are kept.")); } catch (e) {}
+    renderHub();
+  }
+  /* النقط: بتتحسب على الجهاز دايمًا، وبتتزامن لو فيه حساب */
+  function weekKey() {
+    var d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = (t.getUTCDay() + 6) % 7;
+    t.setUTCDate(t.getUTCDate() - day + 3);
+    var first = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
+    var wk = 1 + Math.round(((t - first) / 86400000 - 3 + ((first.getUTCDay() + 6) % 7)) / 7);
+    return t.getUTCFullYear() + "-W" + (wk < 10 ? "0" + wk : wk);
+  }
+  function pointsState() {
+    if (!st.points || typeof st.points !== "object") st.points = { total: 0, wk: weekKey(), week: 0 };
+    if (st.points.wk !== weekKey()) { st.points.wk = weekKey(); st.points.week = 0; }
+    return st.points;
+  }
+  function award(n) {
+    var p = pointsState();
+    p.total = (p.total || 0) + n;
+    p.week = (p.week || 0) + n;
+    save();
+    syncPoints();
+  }
+  function syncPoints() {
+    var u = authUser();
+    if (!authReady() || !u) return;
+    var p = pointsState();
+    try {
+      fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
+        method: "POST",
+        headers: {
+          "apikey": AUTHCFG.anon,
+          "Authorization": "Bearer " + SESSION.at,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates"
+        },
+        body: JSON.stringify([{ user_id: u.id, total: p.total, week_key: p.wk, week_total: p.week, updated_at: new Date().toISOString() }])
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function renderAccount() {
+    var u = authUser(), p = pointsState();
+    var html = top(L("حسابك", "Your account"));
+    if (!authReady()) {
+      html += '<div class="pr-card"><div class="pr-name">' + L("الحسابات لسه مش متظبطة", "Accounts are not set up yet") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("التطبيق شغال عادي من غير حساب، ونقطك بتتحسب على جهازك. لما الحسابات تتظبط هتقدر تدخل بجوجل أو فيسبوك وتجمع نقطك.", "The app works without an account; points are kept on this device.") + '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + L("نقطك دلوقتي: ", "Your points now: ") + p.total + ' · ' + L("الأسبوع: ", "This week: ") + p.week + '</div></div>';
+    } else if (!u) {
+      html += '<div class="pr-card"><div class="pr-name">' + L("سجّل دخولك", "Sign in") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("من غير حساب التطبيق شغال. الحساب بيحفظ نقطك ويرجّعها على أي جهاز.", "Without an account the app still works. An account keeps your points across devices.") + '</div>' +
+        '<div class="pr-btns" style="margin-top:10px;flex-wrap:wrap">' +
+          '<button class="pr-back" type="button" data-au="google">Google</button>' +
+          '<button class="pr-back" type="button" data-au="facebook">Facebook</button>' +
+        '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + L("نقطك على الجهاز: ", "Points on this device: ") + p.total + '</div></div>';
+    } else {
+      html += '<div class="pr-card"><div class="pr-name">' + esc(u.name || u.email || "") + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Points: ") + p.total + ' · ' + L("هذا الأسبوع: ", "This week: ") + p.week + '</div>' +
+        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
+        '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
+    }
+    view.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+  view.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-au]") : null;
+    if (!el) return;
+    var a = el.getAttribute("data-au");
+    if (a === "google" || a === "facebook") { authStart(a); return; }
+    if (a === "sync") { syncPoints(); try { toast(L("اتزامن", "Synced")); } catch (er) {} return; }
+    if (a === "out") { authSignOut(); return; }
+  });
+
   /* ---------- الكروت ---------- */
   var DECK = null, CARD = { queue: [], i: 0, flipped: false, known: 0, again: 0 };
   function cardState() { if (!st.cards || typeof st.cards !== "object") st.cards = {}; return st.cards; }
@@ -1264,6 +1387,7 @@
       if (!c) return;
       schedule(c.id, a === "k");
       bumpToday();
+      award(a === "k" ? 2 : 1);
       save();
       if (a === "k") CARD.known++; else CARD.again++;
       CARD.i++; CARD.flipped = false;
@@ -1374,6 +1498,8 @@
     }).catch(function () {});
   } catch (e) {}
 
+  loadSession();
+  readHashSession();
   freezeTick();
   /* أول فتح: شاشة الهدف تظهر بعد ما يخلص ترحيب الاسم، مش فوقه */
   function firstRunTrack() {
