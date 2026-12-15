@@ -26,7 +26,15 @@
    "c_sb": "رتب الجملة",
    "s_sb": "كلمات مبعثرة… رتبها جملة صح",
    "c_mist": "أخطاء شائعة",
-   "s_mist": "أخطاء بيقع فيها المتكلم العربي وإزاي تتجنبها"
+   "s_mist": "أخطاء بيقع فيها المتكلم العربي وإزاي تتجنبها",
+   "t_travel": "مسافر قريب",
+   "t_work": "شغل ومقابلات",
+   "t_daily": "محادثة يومية",
+   "t_start": "تأسيس من الصفر",
+   "st_travel": "جمل المطار والمطعم والفندق الأول",
+   "st_work": "مواقف المقابلة والأخطاء اللي بتضيّع الفرصة",
+   "st_daily": "مواقف يومية وجمل تستخدمها على طول",
+   "st_start": "ترتيب الجمل والأخطاء الشائعة قبل المواقف"
   },
   "scenes": {
    "airport": {
@@ -283,7 +291,15 @@
    "c_sb": "Build the sentence",
    "s_sb": "Scrambled words — put them in the right order",
    "c_mist": "Common mistakes",
-   "s_mist": "Mistakes Arabic speakers make and how to avoid them"
+   "s_mist": "Mistakes Arabic speakers make and how to avoid them",
+   "t_travel": "Travelling soon",
+   "t_work": "Work and interviews",
+   "t_daily": "Everyday conversation",
+   "t_start": "Starting from zero",
+   "st_travel": "Airport, restaurant and hotel phrases first",
+   "st_work": "Interview scenes and the mistakes that cost the job",
+   "st_daily": "Everyday scenes and phrases you use all the time",
+   "st_start": "Sentence order and common mistakes before scenes"
   },
   "scenes": {
    "airport": {
