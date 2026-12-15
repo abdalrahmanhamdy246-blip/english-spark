@@ -1218,6 +1218,39 @@
       }).then(function (r) { return r.ok; }).catch(function () { return false; });
     } catch (e) { return Promise.resolve(false); }
   }
+  /* دخول/تسجيل بالإيميل والباسورد */
+  function authPassword(email, password, mode) {
+    var url = mode === "up" ? AUTHCFG.url + "/auth/v1/signup" : AUTHCFG.url + "/auth/v1/token?grant_type=password";
+    try {
+      return fetch(url, {
+        method: "POST",
+        headers: { "apikey": AUTHCFG.anon, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          j = j || {};
+          if (r.ok && j.access_token) {
+            saveSession({ at: j.access_token, rt: j.refresh_token || "", exp: Date.now() + ((j.expires_in || 3600) * 1000) });
+            return { ok: true, session: true };
+          }
+          if (r.ok && mode === "up") return { ok: true, session: false };
+          var code = ((j.error_code || "") + " " + (j.msg || j.message || j.error_description || j.error || "")).toLowerCase();
+          return { ok: false, code: code, status: r.status };
+        });
+      }).catch(function () { return { ok: false, code: "network", status: 0 }; });
+    } catch (e) { return Promise.resolve({ ok: false, code: "network", status: 0 }); }
+  }
+  function authMsg(code, status) {
+    var c = code || "";
+    if (c.indexOf("invalid_credentials") > -1 || c.indexOf("invalid login") > -1) return L("الإيميل أو الباسورد غلط", "Wrong email or password");
+    if (c.indexOf("weak_password") > -1 || c.indexOf("at least 6") > -1 || c.indexOf("password should") > -1) return L("الباسورد لازم ٦ حروف على الأقل", "Password must be at least 6 characters");
+    if (c.indexOf("already registered") > -1 || c.indexOf("user_already_exists") > -1 || c.indexOf("email_exists") > -1) return L("الإيميل ده معمول بيه حساب قبل كده. دوس «دخول».", "That email already has an account. Try signing in.");
+    if (c.indexOf("email not confirmed") > -1 || c.indexOf("email_not_confirmed") > -1) return L("لازم تأكد إيميلك الأول. بص على الرسالة اللي بعتناها واضغط اللينك، وبعدها سجّل دخول.", "Confirm your email first, then sign in.");
+    if (c.indexOf("unable to validate email") > -1 || c.indexOf("invalid format") > -1 || c.indexOf("email_address_invalid") > -1) return L("شكل الإيميل مش صح", "That email does not look right");
+    if (c.indexOf("network") > -1) return L("النت فصل أو السيرفر مش راضي يرد. جرّب تاني.", "Network problem. Try again.");
+    if (status === 429 || c.indexOf("rate limit") > -1 || c.indexOf("too many") > -1) return L("محاولات كتير. استنى دقيقة وجرّب تاني.", "Too many attempts. Wait a minute.");
+    return L("حصلت مشكلة. جرّب تاني.", "Something went wrong. Try again.");
+  }
   /* سحب النقط من الحساب عند الدخول، ودمجها مع نقط الجهاز من غير ما حد يخسر حاجة */
   function pullPoints() {
     var u = authUser();
@@ -1254,7 +1287,18 @@
           '<button class="pr-back" type="button" data-au="google">Google</button>' +
           '<button class="pr-back" type="button" data-au="facebook">Facebook</button>' +
         '</div>' +
-        '<div class="pr-sub" style="margin-top:8px">' + L("نقطك على الجهاز: ", "Points on this device: ") + p.total + '</div></div>';
+        '<div class="pr-sub" style="margin-top:8px">' + L("نقطك على الجهاز: ", "Points on this device: ") + p.total + '</div>' +
+        '<div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px">' +
+          '<div class="pr-sub">' + L("أو بالإيميل", "Or with email") + '</div>' +
+          '<input id="auEmail" type="email" inputmode="email" autocomplete="email" placeholder="' + L("الإيميل", "Email") + '" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit" />' +
+          '<input id="auPass" type="password" autocomplete="current-password" placeholder="' + L("الباسورد", "Password") + '" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit" />' +
+          '<div id="auErr" class="pr-sub" style="margin-top:8px;min-height:20px;color:#ff9d9d"></div>' +
+          '<div class="pr-btns" style="flex-wrap:wrap">' +
+            '<button class="pr-back" type="button" data-au="in">' + L("دخول", "Sign in") + '</button>' +
+            '<button class="pr-back" type="button" data-au="up">' + L("حساب جديد", "Create account") + '</button>' +
+          '</div>' +
+          '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ نقطك على أي جهاز.", "An account keeps your points on any device.") + '</div>' +
+        '</div></div>';
     } else {
       html += '<div class="pr-card"><div class="pr-name">' + esc(u.name || u.email || "") + '</div>' +
         '<div class="pr-sub" style="margin-top:6px">' + L("نقطك: ", "Points: ") + p.total + ' · ' + L("هذا الأسبوع: ", "This week: ") + p.week + '</div>' +
@@ -1269,6 +1313,24 @@
     if (!el) return;
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
+    if (a === "in" || a === "up") {
+      var em = document.getElementById("auEmail"), pw = document.getElementById("auPass"), er = document.getElementById("auErr");
+      var email = ((em && em.value) || "").replace(/^\s+|\s+$/g, ""), pass = (pw && pw.value) || "";
+      if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 0) { if (er) er.textContent = L("اكتب إيميل صح الأول", "Enter a valid email first"); return; }
+      if (pass.length < 6) { if (er) er.textContent = L("الباسورد لازم ٦ حروف على الأقل", "Password must be at least 6 characters"); return; }
+      if (er) er.textContent = L("ثانية واحدة…", "One sec…");
+      authPassword(email, pass, a).then(function (res) {
+        if (!res.ok) { if (er) er.textContent = authMsg(res.code, res.status); return; }
+        if (!res.session) {
+          if (er) er.textContent = L("اتعمل الحساب. بص على إيميلك واضغط اللينك اللي فيه، وبعدها ارجع سجّل دخول.", "Account created. Confirm your email, then come back and sign in.");
+          return;
+        }
+        try { toast(L("أهلاً بيك", "Welcome")); } catch (e2) {}
+        pullPoints();
+        try { renderAccount(); renderHub(); } catch (e2) {}
+      });
+      return;
+    }
     if (a === "sync") {
       syncPoints().then(function (ok) {
         try { toast(ok ? L("اتزامن", "Synced") : L("المزامنة ما اشتغلتش دلوقتي. نقطك محفوظة على جهازك.", "Could not sync right now. Your points are saved on this device.")); } catch (er) {}
