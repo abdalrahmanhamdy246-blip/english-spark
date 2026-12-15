@@ -1103,9 +1103,9 @@
   });
 
   /* ---------- الحسابات والنقط (بتشتغل بس لما المفاتيح تتحط في auth-config.js) ---------- */
-  /* مكان المفاتيح: بيفضل فاضي في الريبو. المفتاح anon مخصص يبقى ظاهر في المتصفح،
-     والحماية بتحصل في قاعدة البيانات بالـ RLS. مفتاح service_role عمره ما يتحط هنا. */
-  window.QULHA_AUTH = window.QULHA_AUTH || { url: "", anon: "" };
+  /* المفتاح ده عام (publishable) ومخصص يبقى ظاهر في المتصفح، والحماية بتحصل في قاعدة
+     البيانات بالـ RLS. مفتاح service_role أو أي سر عمره ما يتحط هنا. */
+  window.QULHA_AUTH = window.QULHA_AUTH || { url: "https://sgyslnskuletdnvzjoiu.supabase.co", anon: "sb_publishable_14CeBBNkZd6p9l-vsw_OTw_F_8T-8gh" };
   var AUTHCFG = window.QULHA_AUTH;
   var SESSION = null;
   function authReady() { return !!(AUTHCFG && AUTHCFG.url && AUTHCFG.anon); }
@@ -1148,6 +1148,11 @@
     } catch (e) { return null; }
   }
   function authSignOut() {
+    try {
+      if (SESSION && SESSION.at && authReady()) {
+        fetch(AUTHCFG.url + "/auth/v1/logout", { method: "POST", headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at } }).catch(function () {});
+      }
+    } catch (e) {}
     saveSession(null);
     try { toast(L("خرجت من الحساب. النقط اللي على الجهاز لسه موجودة.", "Signed out. Local points are kept.")); } catch (e) {}
     renderHub();
@@ -1173,9 +1178,32 @@
     save();
     syncPoints();
   }
+  function authRefresh() {
+    if (!authReady() || !SESSION || !SESSION.at) return Promise.resolve(false);
+    if (SESSION.exp && SESSION.exp - Date.now() > 120000) return Promise.resolve(true);
+    if (!SESSION.rt) return Promise.resolve(false);
+    return fetch(AUTHCFG.url + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { "apikey": AUTHCFG.anon, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: SESSION.rt })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.access_token) return false;
+      saveSession({ at: j.access_token, rt: j.refresh_token || SESSION.rt, exp: Date.now() + ((j.expires_in || 3600) * 1000) });
+      return true;
+    }).catch(function () { return false; });
+  }
   function syncPoints() {
     var u = authUser();
     if (!authReady() || !u) return;
+    if (SESSION.exp && SESSION.exp - Date.now() < 120000) {
+      authRefresh().then(function (ok) { if (ok) pushPoints(); });
+      return;
+    }
+    pushPoints();
+  }
+  function pushPoints() {
+    var u = authUser();
+    if (!u || !SESSION || !SESSION.at) return;
     var p = pointsState();
     try {
       fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
@@ -1189,6 +1217,28 @@
         body: JSON.stringify([{ user_id: u.id, total: p.total, week_key: p.wk, week_total: p.week, updated_at: new Date().toISOString() }])
       }).catch(function () {});
     } catch (e) {}
+  }
+  /* سحب النقط من الحساب عند الدخول، ودمجها مع نقط الجهاز من غير ما حد يخسر حاجة */
+  function pullPoints() {
+    var u = authUser();
+    if (!authReady() || !u) return;
+    authRefresh().then(function () {
+      if (!SESSION || !SESSION.at) return;
+      fetch(AUTHCFG.url + "/rest/v1/points?user_id=eq." + encodeURIComponent(u.id) + "&select=total,week_key,week_total", {
+        headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+        if (!rows || !rows.length) { pushPoints(); return; }
+        var p = pointsState(), s = rows[0];
+        p.total = Math.max(p.total || 0, s.total || 0);
+        if (s.week_key === p.wk) p.week = Math.max(p.week || 0, s.week_total || 0);
+        save();
+        pushPoints();
+        try {
+          renderHub();
+          if (view.querySelector("[data-au]")) renderAccount();
+        } catch (e) {}
+      }).catch(function () {});
+    });
   }
   function renderAccount() {
     var u = authUser(), p = pointsState();
@@ -1500,6 +1550,7 @@
 
   loadSession();
   readHashSession();
+  if (authUser()) { pullPoints(); }
   freezeTick();
   /* أول فتح: شاشة الهدف تظهر بعد ما يخلص ترحيب الاسم، مش فوقه */
   function firstRunTrack() {
