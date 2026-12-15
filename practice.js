@@ -267,6 +267,18 @@
   };
   tabBtn.addEventListener("click", function () { showTab("practice"); });
 
+  function mix(txt) {
+    if (!txt) return "";
+    var s2 = String(txt), out = "", last = 0, m;
+    var re = /[A-Za-z][A-Za-z0-9'’.,!?…:;\-\u2013\u2014 ]*[A-Za-z0-9.!?…]|[A-Za-z]/g;
+    while ((m = re.exec(s2))) {
+      out += esc(s2.slice(last, m.index));
+      out += '<span dir="ltr" style="unicode-bidi:isolate">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(s2.slice(last));
+    return out;
+  }
   function card(icon, name, sub, meta, action) {
     return '<div class="pr-card" data-pr="' + action + '"><div class="pr-row"><div class="pr-ic">' + icon + '</div>' +
       '<div style="flex:1;min-width:0"><div class="pr-name">' + esc(name) + '</div><div class="pr-sub">' + esc(sub) + '</div>' +
@@ -308,7 +320,7 @@
         return '<div class="pr-card"><div class="pr-name">' + g.icon + " " + esc(g.name) + '</div>' +
           g.items.map(function (it) {
             return '<div class="pr-line" style="margin:10px 0 0"><div class="pr-en" dir="ltr">' + esc(it[0]) + '</div>' +
-              '<div class="pr-ar">' + esc(it[1]) + '</div>' +
+              '<div class="pr-ar">' + mix(it[1]) + '</div>' +
               '<div class="pr-btns" style="margin-top:8px">' +
               '<button class="pr-back" type="button" data-pr="say:' + esc(it[0]) + '">🔊 ' + L("اسمع", "Listen") + '</button>' +
               '<button class="pr-back" type="button" data-pr="say0:' + esc(it[0]) + '">🐢 ' + L("بالراحة", "Slowly") + '</button>' +
@@ -323,7 +335,7 @@
       MIST.map(function (m) {
         return '<div class="pr-mist"><div class="pr-wrong" dir="ltr">' + esc(m[0]) + '</div>' +
           '<div class="pr-right" dir="ltr">' + esc(m[1]) + '</div>' +
-          '<div class="pr-why2">' + esc(m[2]) + '</div>' +
+          '<div class="pr-why2">' + mix(m[2]) + '</div>' +
           '<div class="pr-btns" style="margin-top:8px"><button class="pr-back" type="button" data-pr="say:' + esc(m[1]) + '">🔊 ' + L("اسمع الصح", "Hear the correct one") + '</button></div></div>';
       }).join("");
   }
@@ -354,13 +366,13 @@
     var after = "";
     if (rpCur.picked >= 0) {
       var o = rpOpt(i, rpCur.picked);
-      after = '<div class="pr-why">' + (o.ok ? "✅ " : "❌ ") + esc(o.why) + '</div>' +
+      after = '<div class="pr-why">' + (o.ok ? "✅ " : "❌ ") + mix(o.why) + '</div>' +
         '<button class="btn btn-gold btn-block" type="button" data-pr="next">' + L("كمّل", "Continue") + '</button>';
     }
     view.innerHTML = top(sc.name) +
       '<div class="pr-card">' +
         '<div class="pr-sub" style="margin-bottom:8px">' + frac(i + 1, sc.turns.length) + '</div>' +
-        '<div class="pr-line"><div class="pr-en" dir="ltr">' + esc(t.a) + '</div><div class="pr-ar">' + esc(t.aa) + '</div>' +
+        '<div class="pr-line"><div class="pr-en" dir="ltr">' + esc(t.a) + '</div><div class="pr-ar">' + mix(t.aa) + '</div>' +
           '<div class="pr-btns" style="margin-top:8px">' +
           '<button class="pr-back" type="button" data-pr="say:' + esc(t.a) + '">🔊 ' + L("اسمع", "Listen") + '</button>' +
           '<button class="pr-back" type="button" data-pr="say0:' + esc(t.a) + '">🐢 ' + L("بالراحة", "Slowly") + '</button></div></div>' +
@@ -423,7 +435,7 @@
     var fb = "";
     if (sbCur.ok) {
       st.sb = st.sb || {}; st.sb[sbCur.i] = 1; save();
-      fb = '<div class="pr-why">✅ ' + esc(it.en) + '</div>' +
+      fb = '<div class="pr-why">✅ ' + mix(it.en) + '</div>' +
         '<div class="pr-btns"><button class="btn btn-gold btn-block" type="button" data-pr="sbnext">' + L("الجملة اللي بعدها", "Next sentence") + '</button></div>';
     }
     view.innerHTML = top("رتب الجملة") +
@@ -434,7 +446,7 @@
         '<div class="pr-btns" style="margin-bottom:12px">' + rest + '</div>' +
         (sbCur.ok ? fb : '<div class="pr-btns"><button class="btn btn-gold btn-block" type="button" data-pr="sbcheck">' + L("تحقق", "Check") + '</button>' +
           '<button class="pr-back" type="button" data-pr="sbclear">' + L("امسح", "Clear") + '</button></div>') +
-        (sbCur.msg ? '<div class="pr-why" style="margin-top:10px">' + esc(sbCur.msg) + '</div>' : "") +
+        (sbCur.msg ? '<div class="pr-why" style="margin-top:10px">' + mix(sbCur.msg) + '</div>' : "") +
       '</div>';
   }
   function sbCheck() {
