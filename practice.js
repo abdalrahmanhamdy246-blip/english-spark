@@ -140,31 +140,31 @@
   );
 
   var SURV = [
-    { name: "طلب المساعدة", icon: "🆘", items: [
+    { name: "لو احتجت مساعدة", icon: "🆘", items: [
       ["Could you help me, please?", "ممكن تساعدني لو سمحت؟"],
       ["I'm lost.", "أنا تايه."],
       ["Could you say that again more slowly?", "ممكن تعيدها تاني بالراحة؟"],
       ["I don't understand.", "أنا مش فاهم."]
     ] },
-    { name: "الاعتذار", icon: "🙏", items: [
-      ["I'm sorry, that was my mistake.", "آسف، ده كان غلطي."],
+    { name: "لو غلطت", icon: "🙏", items: [
+      ["I'm sorry, that was my mistake.", "آسف، الغلط مني."],
       ["Excuse me, may I get past?", "عن إذنك، ممكن أعدي؟"],
       ["Sorry I'm late.", "آسف إني اتأخرت."],
       ["I didn't mean to.", "ماكانش قصدي."]
     ] },
-    { name: "السؤال عن السعر", icon: "💵", items: [
+    { name: "تسأل عن السعر", icon: "💵", items: [
       ["How much is this?", "ده بكام؟"],
       ["Is there a cheaper one?", "فيه حاجة أرخص؟"],
       ["Can I pay by card?", "أقدر أدفع بالكارت؟"],
       ["That's a bit too expensive for me.", "ده غالي عليّا شوية."]
     ] },
-    { name: "السؤال عن الوقت", icon: "⏰", items: [
+    { name: "تسأل عن الوقت", icon: "⏰", items: [
       ["What time does it open?", "بتفتح الساعة كام؟"],
       ["How long does it take?", "بتاخد وقت قد إيه؟"],
-      ["Is it far from here?", "بعيدة من هنا؟"],
+      ["Is it far from here?", "بعيد من هنا؟"],
       ["When is the next train?", "القطر اللي جاي إمتى؟"]
     ] },
-    { name: "عند الطبيب", icon: "🩺", items: [
+    { name: "عند الدكتور", icon: "🩺", items: [
       ["I have a headache.", "عندي صداع."],
       ["It hurts here.", "بيوجعني هنا."],
       ["I'm allergic to penicillin.", "عندي حساسية من البنسلين."],
