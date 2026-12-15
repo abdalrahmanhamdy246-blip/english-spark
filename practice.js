@@ -1631,8 +1631,10 @@
       html += '<div class="pr-card"><div class="pr-name">' + L("سجّل دخولك", "Sign in") + '</div>' +
         '<div class="pr-sub" style="margin-top:6px">' + L("من غير حساب التطبيق شغال. الحساب بيحفظ نقطك ويرجّعها على أي جهاز.", "Without an account the app still works. An account keeps your points across devices.") + '</div>' +
         '<div class="pr-btns" style="margin-top:10px;flex-wrap:wrap">' +
-          '<button class="pr-back" type="button" data-au="google">Google</button>' +
-          '<button class="pr-back" type="button" data-au="facebook">Facebook</button>' +
+          '<button class="pr-back" type="button" data-au="google" style="display:flex;align-items:center;gap:6px">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1a6 6 0 01-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 010-3.8V7.5H3.1a10 10 0 000 9z"/><path fill="#EA4335" d="M12 6a5.4 5.4 0 013.8 1.5l2.8-2.8A9.6 9.6 0 003.1 7.5l3.3 2.6A6 6 0 0112 6z"/></svg>' +
+            '<span>' + L("الدخول بجوجل", "Continue with Google") + '</span></button>' +
+          '<button class="pr-back" type="button" data-au="facebook">' + L("الدخول بفيسبوك", "Continue with Facebook") + '</button>' +
         '</div>' +
         '<div class="pr-sub" style="margin-top:8px">' + L("نقطك على الجهاز: ", "Points on this device: ") + p.total + '</div>' +
         '<div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px">' +
