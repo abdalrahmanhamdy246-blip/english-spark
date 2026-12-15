@@ -1619,7 +1619,7 @@
     if (!authReady() || !u) {
       html += '<div class="pr-card"><div class="pr-name">' + L("محتاج حساب الأول", "You need an account first") + '</div>' +
         '<div class="pr-sub" style="margin-top:6px">' + L("اللوحة للأسماء المستعارة والنقط. سجّل دخولك وبعدها اختار اسم مستعار.", "The board shows nicknames and points. Sign in, then pick a nickname.") + '</div>' +
-        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="goacct">' + L("سجّل دخولك", "Sign in") + '</button></div></div>';
+        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="backprog">' + L("روح لتبويب تقدمي وسجّل دخولك", "Go to the Progress tab to sign in") + '</button></div></div>';
       view.innerHTML = html; window.scrollTo(0, 0); return;
     }
     var nick = nickGet();
@@ -1660,7 +1660,13 @@
 
   function renderAccount() {
     var u = authUser(), p = pointsState();
-    var html = top(L("حسابك", "Your account"));
+    /* شاشة الحساب بتظهر تحت تبويب «تقدمي»، والرجوع بيرجّع له */
+    try {
+      var tabs = document.querySelectorAll(".tab");
+      for (var ti = 0; ti < tabs.length; ti++) tabs[ti].classList.toggle("active", tabs[ti].getAttribute("data-tab") === "progress");
+    } catch (e) {}
+    var html = '<div class="pr-top"><button class="pr-back" type="button" data-au="backprog">‹ ' + L("رجوع", "Back") + '</button>' +
+      '<div class="pr-h">' + L("حسابك", "Your account") + '</div></div>';
     if (authReady() && authUser()) {
       html += '<div class="pr-card" style="display:flex;align-items:center;gap:12px">' + avatarHtml(52) +
         '<div style="flex:1;min-width:0"><div class="pr-name" style="font-size:15px">' + esc(authUser().name || authUser().email || "") + '</div>' +
@@ -1713,6 +1719,7 @@
     var a = el.getAttribute("data-au");
     if (a === "google" || a === "facebook") { authStart(a); return; }
     if (a === "goacct") { renderAccount(); return; }
+    if (a === "backprog") { try { showTab("progress"); window.scrollTo(0, 0); } catch (e) {} return; }
     if (a === "nksave" || a === "nkchange") {
       if (a === "nkchange") { nickSet(""); renderBoard(); return; }
       var inp = document.getElementById("nickIn"), er2 = document.getElementById("nickErr");
