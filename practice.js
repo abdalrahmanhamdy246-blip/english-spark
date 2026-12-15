@@ -296,7 +296,7 @@
         '<div class="pr-sub">🧊 ' + U("freeze", "تجميد الستريك") + ": " + fz.n + " " + U("freezeShort", "متاح") + '</div></div>' +
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
-      card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone(), SHADOW.length) : "…"), "shadow") +
+      card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
       order.map(function (k) { return cards[k]; }).join("");
@@ -486,7 +486,7 @@
       for (var j = 0; j < mine.length; j++) if (s[mine[j].id]) d++;
       html += '<div class="pr-card" data-pr="stl:' + lv.id + '"><div class="pr-row"><div class="pr-ic">📖</div>' +
         '<div style="flex:1;min-width:0"><div class="pr-name">' + esc(lv.name_ar) + ' · ' + esc(lv.name_en) + '</div>' +
-        '<div class="pr-sub">' + esc(lv.desc_en) + '</div>' +
+        '<div class="pr-sub">' + esc(LANG === "ar" ? (lv.desc_ar || lv.desc_en) : lv.desc_en) + '</div>' +
         '<div class="pr-sub">' + frac(d, mine.length) + '</div></div><div class="pr-go">‹</div></div></div>';
     }
     view.innerHTML = html;
