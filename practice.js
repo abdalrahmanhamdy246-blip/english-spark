@@ -1088,7 +1088,8 @@
   var DECK = null, CARD = { queue: [], i: 0, flipped: false, known: 0, again: 0 };
   function cardState() { if (!st.cards || typeof st.cards !== "object") st.cards = {}; return st.cards; }
   function buildDeck() {
-    if (DECK) return DECK;
+    var ready = !!(STORY && SIT);
+    if (DECK && ready) return DECK;
     var out = [], i, j, g, stl;
     for (i = 0; i < SURV.length; i++) {
       for (j = 0; j < SURV[i].items.length; j++) {
@@ -1104,8 +1105,8 @@
     }
     var sit = SIT || [];
     for (i = 0; i < sit.length; i++) out.push({ id: "p-" + sit[i].id, en: sit[i].text, ar: sit[i].ar, clip: sit[i].id, tts: sit[i].text });
-    DECK = out;
-    return DECK;
+    if (ready) DECK = out;
+    return out;
   }
   function deckSize() { return (DECK ? DECK.length : ((SURV.length * 4) + 20 + 24)); }
   function knownCards() {
@@ -1208,13 +1209,13 @@
   } catch (e) {}
   try {
     fetch("situations.json").then(function (r) { return r.json(); }).then(function (j) {
-      SIT = j;
+      SIT = j; DECK = null;
       try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
   try {
     fetch("stories.json").then(function (r) { return r.json(); }).then(function (j) {
-      STORY = j;
+      STORY = j; DECK = null;
       try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
