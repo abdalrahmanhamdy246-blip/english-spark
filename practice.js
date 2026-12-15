@@ -1347,14 +1347,24 @@
     return t.getUTCFullYear() + "-W" + (wk < 10 ? "0" + wk : wk);
   }
   function pointsState() {
-    if (!st.points || typeof st.points !== "object") st.points = { total: 0, wk: weekKey(), week: 0 };
+    if (!st.points || typeof st.points !== "object") st.points = { total: 0, wk: weekKey(), week: 0, pending: 0 };
+    if (typeof st.points.pending !== "number") st.points.pending = 0;
     if (st.points.wk !== weekKey()) { st.points.wk = weekKey(); st.points.week = 0; }
     return st.points;
   }
+  function ptsUidGet() { try { return localStorage.getItem("qulha.points.uid") || ""; } catch (e) { return ""; } }
+  function ptsUidSet(v) { try { if (v) localStorage.setItem("qulha.points.uid", v); else localStorage.removeItem("qulha.points.uid"); } catch (e) {} }
+  function hdr(json) {
+    var h = { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at };
+    if (json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  /* النقط اللي بتتحسب هنا بتتسجل كـ pending لحد ما السيرفر يأكدها */
   function award(n) {
     var p = pointsState();
     p.total = (p.total || 0) + n;
     p.week = (p.week || 0) + n;
+    p.pending = (p.pending || 0) + n;
     save();
     syncPoints();
   }
@@ -1372,34 +1382,73 @@
       return true;
     }).catch(function () { return false; });
   }
-  function syncPoints() {
+  /* بترجع undefined لو القراءة فشلت (شبكة/صلاحيات)، وnull لو مفيش صف */
+  function ptsFetch() {
     var u = authUser();
-    if (!authReady() || !u) return Promise.resolve(false);
-    if (SESSION.exp && SESSION.exp - Date.now() < 120000) {
-      return authRefresh().then(function (ok) { return ok ? pushPoints() : false; });
-    }
-    return pushPoints();
+    if (!u || !SESSION || !SESSION.at) return Promise.resolve(undefined);
+    return fetch(AUTHCFG.url + "/rest/v1/points?user_id=eq." + encodeURIComponent(u.id) + "&select=total,week_key,week_total",
+      { headers: hdr(false) })
+      .then(function (r) { return r.ok ? r.json() : undefined; })
+      .then(function (rows) { if (rows === undefined) return undefined; return (rows && rows.length) ? rows[0] : null; })
+      .catch(function () { return undefined; });
   }
-  /* بيرجّع true بس لو السيرفر قبل الكتابة، عشان ما نقولش "اتزامن" وهو ما اتزامنش */
-  function pushPoints() {
+  /* السيرفر هو المصدر: بنضيف الـ pending فوق رقم السيرفر، وبعد ما يتأكد بنصفّرها.
+     الكتابة مشروطة بالرقم القديم، فلو حد تاني عدّل في نفس اللحظة بنعيد المحاولة. */
+  function syncPoints(tries) {
     var u = authUser();
-    if (!u || !SESSION || !SESSION.at) return Promise.resolve(false);
-    var p = pointsState();
-    try {
-      return fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
-        method: "POST",
-        headers: {
-          "apikey": AUTHCFG.anon,
-          "Authorization": "Bearer " + SESSION.at,
-          "Content-Type": "application/json",
-          "Prefer": "resolution=merge-duplicates"
-        },
-        body: JSON.stringify([{ user_id: u.id, total: p.total, week_key: p.wk, week_total: p.week, updated_at: new Date().toISOString() }])
-      }).then(function (r) {
-        if (r.ok) { try { boardPush(); } catch (e) {} }
-        return r.ok;
-      }).catch(function () { return false; });
-    } catch (e) { return Promise.resolve(false); }
+    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(false);
+    tries = tries || 0;
+    var refresh = (SESSION.exp && SESSION.exp - Date.now() < 120000) ? authRefresh() : Promise.resolve(true);
+    return refresh.then(function () {
+      if (!SESSION || !SESSION.at) return false;
+      var p = pointsState();
+      return ptsFetch().then(function (row) {
+        if (row === undefined) return false;
+        if (!p.pending) {
+          if (row) {
+            p.total = row.total || 0;
+            p.week = (row.week_key === p.wk) ? (row.week_total || 0) : 0;
+            save();
+          }
+          ptsUidSet(u.id);
+          try { if (document.querySelector('[data-pr=account]')) renderHub(); } catch (e) {}
+          return true;
+        }
+        var add = p.pending, wk = p.wk;
+        var base = row ? (row.total || 0) : 0;
+        var baseWeek = (row && row.week_key === wk) ? (row.week_total || 0) : 0;
+        var total = base + add, weekTotal = baseWeek + add;
+        var req;
+        if (!row) {
+          req = fetch(AUTHCFG.url + "/rest/v1/points?on_conflict=user_id", {
+            method: "POST",
+            headers: (function () { var h = hdr(true); h["Prefer"] = "resolution=merge-duplicates"; return h; })(),
+            body: JSON.stringify([{ user_id: u.id, total: total, week_key: wk, week_total: weekTotal, updated_at: new Date().toISOString() }])
+          });
+        } else {
+          req = fetch(AUTHCFG.url + "/rest/v1/points?user_id=eq." + encodeURIComponent(u.id) + "&total=eq." + base, {
+            method: "PATCH",
+            headers: (function () { var h = hdr(true); h["Prefer"] = "return=representation"; return h; })(),
+            body: JSON.stringify({ total: total, week_key: wk, week_total: weekTotal, updated_at: new Date().toISOString() })
+          });
+        }
+        return req.then(function (r) {
+          if (!r.ok) return (tries < 3) ? syncPoints(tries + 1) : false;
+          return r.json().catch(function () { return []; }).then(function (rows) {
+            if (row && (!rows || !rows.length)) return (tries < 3) ? syncPoints(tries + 1) : false;
+            p.pending = 0;
+            p.total = total;
+            p.week = weekTotal;
+            p.wk = wk;
+            save();
+            ptsUidSet(u.id);
+            try { boardPush(); } catch (e) {}
+            try { if (document.querySelector('[data-pr=account]')) renderHub(); } catch (e) {}
+            return true;
+          });
+        });
+      });
+    }).catch(function () { return false; });
   }
   /* دخول/تسجيل بالإيميل والباسورد */
   function authPassword(email, password, mode) {
@@ -1435,50 +1484,15 @@
     return L("حصلت مشكلة. جرّب تاني.", "Something went wrong. Try again.");
   }
   /* سحب النقط من الحساب عند الدخول، ودمجها مع نقط الجهاز من غير ما حد يخسر حاجة */
+  /* أول ما يدخل: نربط النقط بالحساب. نقط الضيف بتتحول لـ pending وتتضاف،
+     ونقط حساب تاني على نفس الجهاز بتترمي ونقرا اللي على السيرفر. */
   function pullPoints() {
     var u = authUser();
     if (!authReady() || !u) return;
-    authRefresh().then(function () {
-      if (!SESSION || !SESSION.at) return;
-      fetch(AUTHCFG.url + "/rest/v1/points?user_id=eq." + encodeURIComponent(u.id) + "&select=total,week_key,week_total", {
-        headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }
-      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
-        if (!rows || !rows.length) { pushPoints(); return; }
-        var p = pointsState(), s = rows[0];
-        p.total = Math.max(p.total || 0, s.total || 0);
-        if (s.week_key === p.wk) p.week = Math.max(p.week || 0, s.week_total || 0);
-        save();
-        pushPoints();
-        try {
-          renderHub();
-          if (view.querySelector("[data-au]")) renderAccount();
-        } catch (e) {}
-      }).catch(function () {});
-    });
-  }
-  /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
-  /* الاسم والمخفي مربوطين بالحساب نفسه، مش بالجهاز */
-  function bKey(kind) { var u = authUser(); return "qulha.board." + kind + "." + (u ? u.id : "anon"); }
-  function nickGet() { try { return localStorage.getItem(bKey("nick")) || ""; } catch (e) { return ""; } }
-  function nickSet(v) { try { if (v) localStorage.setItem(bKey("nick"), v); else localStorage.removeItem(bKey("nick")); } catch (e) {} }
-  function hideGet() { try { return localStorage.getItem(bKey("hidden")) === "1"; } catch (e) { return false; } }
-  function hideSet(v) { try { if (v) localStorage.setItem(bKey("hidden"), "1"); else localStorage.removeItem(bKey("hidden")); } catch (e) {} }
-  function boardHeaders() { return { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at }; }
-  function boardPush() {
-    var u = authUser(), nick = nickGet();
-    if (!authReady() || !u || !SESSION || !SESSION.at || !nick) return Promise.resolve(false);
-    var p = pointsState();
-    return fetch(AUTHCFG.url + "/rest/v1/board?on_conflict=user_id", {
-      method: "POST",
-      headers: { "apikey": AUTHCFG.anon, "Authorization": "Bearer " + SESSION.at, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
-      body: JSON.stringify([{ user_id: u.id, nick: nick, total: p.total, hidden: hideGet(), updated_at: new Date().toISOString() }])
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
-  }
-  function boardFetch() {
-    var u = authUser();
-    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(null);
-    return fetch(AUTHCFG.url + "/rest/v1/board?select=user_id,nick,total,hidden&order=total.desc&limit=50", { headers: boardHeaders() })
-      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var cached = ptsUidGet(), p = pointsState();
+    if (cached && cached !== u.id) p.pending = 0;
+    else if (!cached && !p.pending) p.pending = p.total || 0;
+    syncPoints();
   }
   function renderBoard() {
     var u = authUser(), p = pointsState();
