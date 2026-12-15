@@ -1,7 +1,7 @@
 /* Qulha service worker: keeps the app shell available offline.
    Navigations go to the network first so a new deploy lands, and fall back
    to the cached shell when there is no connection. */
-const CACHE = "qulha-v10";
+const CACHE = "qulha-v11";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./practice.js"];
 
 self.addEventListener("install", function (e) {
@@ -43,16 +43,17 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
+  /* Network first for the app's own files so a new deploy shows up straight
+     away; the cache is the offline fallback. */
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok && res.type === "basic") {
-          const copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-        }
-        return res;
-      }).catch(function () { return Response.error(); });
+    fetch(req).then(function (res) {
+      if (res && res.ok && res.type === "basic") {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || Response.error(); });
     })
   );
 });
