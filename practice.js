@@ -249,14 +249,10 @@
   tabBtn.className = "tab";
   tabBtn.type = "button";
   tabBtn.setAttribute("data-tab", "practice");
-  tabBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19V5\"/><path d=\"M4 19h16\"/><rect x=\"7\" y=\"12\" width=\"3\" height=\"5\" rx=\"1\"/><rect x=\"12\" y=\"8\" width=\"3\" height=\"9\" rx=\"1\"/><rect x=\"17\" y=\"5\" width=\"3\" height=\"12\" rx=\"1\"/></svg>" +
+  /* أيقونة «تحدي» = فقاعة كلام، و«تقدمي» سايبة أيقونتها الأصلية (الرسم البياني) */
+  tabBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 01-8.5 8.5H8l-4 3v-4.6A8.5 8.5 0 1121 11.5z\"/><path d=\"M8 11h8\"/><path d=\"M8 8h5\"/></svg>" +
     '<span class="tab-txt">' + L("تحدي", "Practice") + "</span>";
   if (navEl) navEl.appendChild(tabBtn);
-  /* تبديل أيقونات الشريط: تحدي = رسم بياني، تقدمي = فقاعة كلام */
-  try {
-    var pTabEl = document.querySelector('.tab[data-tab="progress"] svg');
-    if (pTabEl) pTabEl.outerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 01-8.5 8.5H8l-4 3v-4.6A8.5 8.5 0 1121 11.5z\"/><path d=\"M8 11h8\"/><path d=\"M8 8h5\"/></svg>";
-  } catch (e) {}
 
   var _showTab = showTab;
   showTab = function (name) {
