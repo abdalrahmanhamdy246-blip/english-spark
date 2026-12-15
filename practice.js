@@ -473,7 +473,7 @@
     return null;
   }
   function markGl(txt, gloss) {
-    var terms = gloss.map(function (g, i) { return { t: g.en, i: i, ar: g.ar }; });
+    var terms = gloss.map(function (g, i) { return { t: g.en, i: i, ar: g.ar, ex: g.ex || "" }; });
     terms.sort(function (a, b) { return b.t.length - a.t.length; });
     var parts = terms.map(function (x) { return x.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
     var re = new RegExp("(" + parts.join("|") + ")", "gi");
@@ -481,7 +481,9 @@
       for (var k = 0; k < terms.length; k++) {
         if (terms[k].t.toLowerCase() === m.toLowerCase()) {
           var out = '<span data-st="gl:' + terms[k].i + '" style="border-bottom:1px dashed currentColor;cursor:pointer">' + m + '</span>';
-          if (STCUR.open[terms[k].i]) out += ' <span dir="rtl" style="color:#8fb3d9;font-size:13px">(' + esc(terms[k].ar) + ')</span>';
+          if (STCUR.open[terms[k].i]) out += (EX_LANG === "en"
+            ? ' <span dir="ltr" style="color:#8fb3d9;font-size:13px">(' + esc(terms[k].ex || "") + ')</span>'
+            : ' <span dir="rtl" style="color:#8fb3d9;font-size:13px">(' + esc(terms[k].ar) + ')</span>');
           return out;
         }
       }
@@ -499,7 +501,7 @@
       for (var j = 0; j < mine.length; j++) if (s[mine[j].id]) d++;
       html += '<div class="pr-card" data-pr="stl:' + lv.id + '"><div class="pr-row"><div class="pr-ic">📖</div>' +
         '<div style="flex:1;min-width:0"><div class="pr-name">' + esc(lv.name_ar) + ' · ' + esc(lv.name_en) + '</div>' +
-        '<div class="pr-sub">' + esc(LANG === "ar" ? (lv.desc_ar || lv.desc_en) : lv.desc_en) + '</div>' +
+        '<div class="pr-sub">' + esc(EX_LANG === "en" ? lv.desc_en : (lv.desc_ar || lv.desc_en)) + '</div>' +
         '<div class="pr-sub">' + frac(d, mine.length) + '</div></div><div class="pr-go">‹</div></div></div>';
     }
     view.innerHTML = html;
@@ -526,7 +528,7 @@
     }
     html += '<div class="pr-name" style="margin:18px 0 6px">' + L("كلمات مشروحة", "Glossary") + '</div><div class="pr-card">' +
       story.glossary.map(function (g) {
-        return '<div class="pr-sub" style="margin:5px 0"><b dir="ltr">' + esc(g.en) + '</b> — ' + esc(g.ar) + '</div>';
+        return '<div class="pr-sub" style="margin:5px 0"><b dir="ltr">' + esc(g.en) + '</b> — ' + (EX_LANG === "en" ? esc(g.ex || "") : esc(g.ar)) + '</div>';
       }).join("") + '</div>';
     var qs = story.questions;
     if (STCUR.qi < qs.length) {
@@ -550,7 +552,7 @@
     } else {
       storyMark(id);
       html += '<div class="pr-card"><div class="pr-done">' + L("خلصت القصة والأسئلة، تمام.", "Story and questions done.") + '</div>' +
-        '<div class="pr-sub" style="margin-top:8px">' + esc(story.moral_ar) + '</div>' +
+        (EX_LANG === "en" ? '' : '<div class="pr-sub" style="margin-top:8px">' + esc(story.moral_ar) + '</div>') +
         '<div class="pr-btns" style="margin-top:12px"><button class="pr-back" type="button" data-st="again">' + L("جاوب تاني", "Try the questions again") + '</button>' +
         '<button class="btn btn-quiz btn-block" type="button" data-pr="stories">' + L("قصص تانية", "More stories") + '</button></div></div>';
     }
@@ -1028,12 +1030,19 @@
     });
   }
 
+  function exText(item) {
+    if (!item) return "";
+    if (EX_LANG === "en") return item.ex || "";
+    return item.ar || "";
+  }
   function srcTag(c) {
     return c.src === "tts" ? L("صوت مُولّد", "Generated voice") : L("صوت بشري", "Human voice");
   }
   function shCard(c) {
     return '<div class="pr-card"><div class="pr-en" dir="ltr">' + esc(c.text) + '</div>' +
-      (c.ar ? '<div class="pr-sub" dir="rtl" style="margin-top:2px">' + esc(c.ar) + '</div>' : '') +
+      (exText(c) ? (EX_LANG === "en"
+        ? '<div class="pr-sub" dir="ltr" style="margin-top:2px;text-align:left">' + esc(exText(c)) + '</div>'
+        : '<div class="pr-sub" dir="rtl" style="margin-top:2px">' + esc(exText(c)) + '</div>') : '') +
       '<div class="pr-sub">' + esc(c.accent === "american-slow" ? L("أمريكي — سرعة مدرّسة", "American, slowed") : c.accent) + ' · ' + c.dur + L(" ثانية", " s") + ' · ' + srcTag(c) + (sDone(c.id) ? ' · ✅' : '') + '</div>' +
       '<div class="pr-btns" style="margin-top:8px;flex-wrap:wrap">' +
         '<button class="pr-back" type="button" data-sh="play:' + c.id + '">▶ ' + L("عادي", "Normal") + '</button>' +
@@ -1137,18 +1146,18 @@
     var out = [], i, j, g, stl;
     for (i = 0; i < SURV.length; i++) {
       for (j = 0; j < SURV[i].items.length; j++) {
-        out.push({ id: "s" + i + "-" + j, en: SURV[i].items[j][0], ar: SURV[i].items[j][1], tts: SURV[i].items[j][0] });
+        out.push({ id: "s" + i + "-" + j, en: SURV[i].items[j][0], ar: SURV[i].items[j][1], ex: SURV[i].items[j][1], tts: SURV[i].items[j][0] });
       }
     }
     stl = (STORY && STORY.stories) || [];
     for (i = 0; i < stl.length; i++) {
       for (j = 0; j < stl[i].glossary.length; j++) {
         g = stl[i].glossary[j];
-        out.push({ id: "g-" + stl[i].id + "-" + j, en: g.en, ar: g.ar, tts: g.en });
+        out.push({ id: "g-" + stl[i].id + "-" + j, en: g.en, ar: g.ar, ex: g.ex || "", tts: g.en });
       }
     }
     var sit = SIT || [];
-    for (i = 0; i < sit.length; i++) out.push({ id: "p-" + sit[i].id, en: sit[i].text, ar: sit[i].ar, clip: sit[i].id, tts: sit[i].text });
+    for (i = 0; i < sit.length; i++) out.push({ id: "p-" + sit[i].id, en: sit[i].text, ar: sit[i].ar, ex: sit[i].ex || "", clip: sit[i].id, tts: sit[i].text });
     if (ready) DECK = out;
     return out;
   }
@@ -1208,7 +1217,7 @@
           '<button class="pr-back" type="button" data-cd="say">🔊 ' + L("اسمع", "Listen") + '</button>' +
         '</div>' +
         (CARD.flipped
-          ? '<div style="margin-top:18px;font-size:18px;line-height:1.6">' + mix(c.ar) + '</div>'
+          ? '<div dir="' + (EX_LANG === "en" ? "ltr" : "rtl") + '" style="margin-top:18px;font-size:18px;line-height:1.6;text-align:' + (EX_LANG === "en" ? "left" : "right") + '">' + (EX_LANG === "en" ? esc(c.ex || c.ar) : mix(c.ar)) + '</div>'
           : '<div class="pr-sub" style="margin-top:18px">' + L("افتكر المعنى الأول، وبعدين اقلب.", "Think of the meaning first, then flip.") + '</div>') +
       '</div>' +
       (CARD.flipped
