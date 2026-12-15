@@ -298,7 +298,7 @@
       sb: card("🧩", U("c_sb", "رتب الجملة"), U("s_sb", "كلمات مبعثرة… رتبها جملة صح"), L("خلصت ", "Done ") + frac(doneCount("sb"), SB.length), "sb"),
       mist: card("🎯", U("c_mist", "أخطاء شائعة"), U("s_mist", "أخطاء بيقع فيها المتكلم العربي وإزاي تتجنبها"), MIST.length + L(" خطأ", " mistakes"), "mist")
     };
-    var order = tr ? tr.order : ["rp", "surv", "sb", "mist"];
+    var order = tr ? tr.order : ["rp", "surv", "sb", "mist", "cards"];
     view.innerHTML =
       '<h2 class="section-title">' + U("hubTitle", "تحدي المحادثة") + '</h2>' +
       '<div class="pr-sub" style="margin-bottom:12px">' + U("hubSub", "مواقف حقيقية، جمل تنفعك في وقتها، وإصلاح أخطاء شائعة.") + '</div>' +
@@ -309,6 +309,7 @@
         '<div class="pr-go">‹</div></div></div>' +
       '<div class="pr-track" data-pr="explang">' + U("explang", "لغة الشرح") + ": <b>" + (EX_LANG === "ar" ? "عربي" : "English") + '</b> · ' + U("change", "غيّره") + '</div>' +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
+      card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), frac(knownCards(), deckSize()), "cards") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
       order.map(function (k) { return cards[k]; }).join("");
@@ -830,6 +831,7 @@
     if (a === "quests") { renderQuests(); window.scrollTo(0, 0); return; }
     if (a === "track") { showTrackPicker(); return; }
     if (a === "shadow") { renderShadow(); window.scrollTo(0, 0); return; }
+    if (a === "cards") { startCards(); return; }
     if (a === "stories") { renderStoryLevels(); window.scrollTo(0, 0); return; }
     if (a.indexOf("stl:") === 0) { renderStoryList(a.slice(4)); window.scrollTo(0, 0); return; }
     if (a.indexOf("story:") === 0) { STCUR.qi = 0; STCUR.picked = -1; STCUR.open = {}; renderStory(a.slice(6)); window.scrollTo(0, 0); return; }
@@ -1080,6 +1082,112 @@
     if (a.indexOf("slow:") === 0) { playClip(id, 0.75); return; }
     if (a.indexOf("gap:") === 0) { gapRepeat(id); return; }
     if (a.indexOf("rec:") === 0) { recordClip(id); return; }
+  });
+
+  /* ---------- الكروت ---------- */
+  var DECK = null, CARD = { queue: [], i: 0, flipped: false, known: 0, again: 0 };
+  function cardState() { if (!st.cards || typeof st.cards !== "object") st.cards = {}; return st.cards; }
+  function buildDeck() {
+    if (DECK) return DECK;
+    var out = [], i, j, g, stl;
+    for (i = 0; i < SURV.length; i++) {
+      for (j = 0; j < SURV[i].items.length; j++) {
+        out.push({ id: "s" + i + "-" + j, en: SURV[i].items[j][0], ar: SURV[i].items[j][1], tts: SURV[i].items[j][0] });
+      }
+    }
+    stl = (STORY && STORY.stories) || [];
+    for (i = 0; i < stl.length; i++) {
+      for (j = 0; j < stl[i].glossary.length; j++) {
+        g = stl[i].glossary[j];
+        out.push({ id: "g-" + stl[i].id + "-" + j, en: g.en, ar: g.ar, tts: g.en });
+      }
+    }
+    var sit = SIT || [];
+    for (i = 0; i < sit.length; i++) out.push({ id: "p-" + sit[i].id, en: sit[i].text, ar: sit[i].ar, clip: sit[i].id, tts: sit[i].text });
+    DECK = out;
+    return DECK;
+  }
+  function deckSize() { return (DECK ? DECK.length : ((SURV.length * 4) + 20 + 24)); }
+  function knownCards() {
+    var cs = cardState(), n = 0, d = buildDeck();
+    for (var i = 0; i < d.length; i++) if (cs[d[i].id] && cs[d[i].id].k) n++;
+    return n;
+  }
+  function shufArr(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function startCards() {
+    var deck = buildDeck(), cs = cardState(), fresh = [], weak = [], rest = [], i;
+    for (i = 0; i < deck.length; i++) {
+      var c = deck[i], s2 = cs[c.id];
+      if (!s2) fresh.push(c);
+      else if (!s2.k) weak.push(c);
+      else rest.push(c);
+    }
+    var q = shufArr(fresh).concat(shufArr(weak)).concat(shufArr(rest)).slice(0, 12);
+    CARD = { queue: q, i: 0, flipped: false, known: 0, again: 0 };
+    renderCard();
+    window.scrollTo(0, 0);
+  }
+  function renderCard() {
+    if (CARD.i >= CARD.queue.length) { renderCardsEnd(); return; }
+    var c = CARD.queue[CARD.i];
+    var html = top(L("الكروت", "Flashcards")) +
+      '<div class="pr-sub" style="margin-bottom:12px">' + L("خلصت ", "Done ") + frac(CARD.i, CARD.queue.length) + '</div>' +
+      '<div class="pr-card" style="text-align:center;padding:26px 16px">' +
+        '<div class="pr-en" dir="ltr" style="font-size:21px;font-weight:600;line-height:1.45">' + esc(c.en) + '</div>' +
+        '<div class="pr-btns" style="justify-content:center;margin-top:12px">' +
+          '<button class="pr-back" type="button" data-cd="say">🔊 ' + L("اسمع", "Listen") + '</button>' +
+        '</div>' +
+        (CARD.flipped
+          ? '<div style="margin-top:18px;font-size:18px;line-height:1.6">' + mix(c.ar) + '</div>'
+          : '<div class="pr-sub" style="margin-top:18px">' + L("افتكر المعنى الأول، وبعدين اقلب.", "Think of the meaning first, then flip.") + '</div>') +
+      '</div>' +
+      (CARD.flipped
+        ? '<div class="pr-btns" style="margin-top:14px">' +
+            '<button class="btn btn-gold btn-block" type="button" data-cd="k">' + L("عرفتها", "I knew it") + '</button>' +
+            '<button class="pr-back" type="button" data-cd="n" style="width:100%;margin-top:8px">' + L("لسه", "Not yet") + '</button>' +
+          '</div>'
+        : '<button class="btn btn-quiz btn-block" type="button" data-cd="flip" style="margin-top:14px">' + L("اقلب الكارت", "Flip the card") + '</button>');
+    view.innerHTML = html;
+  }
+  function renderCardsEnd() {
+    var n = CARD.queue.length;
+    view.innerHTML = top(L("الكروت", "Flashcards")) +
+      '<div class="pr-card" style="text-align:center;padding:24px 16px">' +
+        '<div class="pr-done">' + L("خلصت الجلسة", "Session done") + '</div>' +
+        '<div style="margin-top:10px;font-size:16px">' + L("خلصت ", "Done ") + frac(n, n) + '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + L("عرفت ", "Knew ") + CARD.known + ' · ' + L("لسه ", "Not yet ") + CARD.again + '</div>' +
+      '</div>' +
+      '<div class="pr-btns" style="margin-top:14px">' +
+        '<button class="btn btn-gold btn-block" type="button" data-cd="again">' + L("جلسة تانية", "Another session") + '</button>' +
+        '<button class="pr-back" type="button" data-cd="hub" style="width:100%;margin-top:8px">' + L("رجوع", "Back") + '</button>' +
+      '</div>';
+  }
+  view.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-cd]") : null;
+    if (!el) return;
+    var a = el.getAttribute("data-cd");
+    var c = CARD.queue[CARD.i];
+    if (a === "say") {
+      if (!c) return;
+      if (c.clip) playClip(c.clip, 1); else speakLang(c.tts || c.en, "en");
+      return;
+    }
+    if (a === "flip") { CARD.flipped = true; renderCard(); return; }
+    if (a === "k" || a === "n") {
+      if (!c) return;
+      var cs = cardState(), prev = cs[c.id] || { n: 0 };
+      cs[c.id] = { k: a === "k" ? 1 : 0, n: (prev.n || 0) + 1, t: Date.now() };
+      save();
+      if (a === "k") CARD.known++; else CARD.again++;
+      CARD.i++; CARD.flipped = false;
+      renderCard();
+      return;
+    }
+    if (a === "again") { startCards(); return; }
+    if (a === "hub") { renderHub(); window.scrollTo(0, 0); return; }
   });
 
   view.addEventListener("click", function (e) {
