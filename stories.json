@@ -41,27 +41,33 @@
    "glossary": [
     {
      "en": "manager",
-     "ar": "المدير"
+     "ar": "المدير",
+     "ex": "the person in charge of you at work"
     },
     {
      "en": "desk",
-     "ar": "مكتب"
+     "ar": "مكتب",
+     "ex": "the table you sit at to work"
     },
     {
      "en": "arrives early",
-     "ar": "يوصل بدري"
+     "ar": "يوصل بدري",
+     "ex": "gets there before the usual time"
     },
     {
      "en": "shows him",
-     "ar": "يوريه"
+     "ar": "يوريه",
+     "ex": "takes him to see it"
     },
     {
      "en": "tired",
-     "ar": "تعبان"
+     "ar": "تعبان",
+     "ex": "needing rest or sleep"
     },
     {
      "en": "laugh",
-     "ar": "يضحكوا"
+     "ar": "يضحكوا",
+     "ex": "make sounds because something is funny"
     }
    ],
    "questions": [
@@ -103,31 +109,38 @@
    "glossary": [
     {
      "en": "asleep",
-     "ar": "نايمة"
+     "ar": "نايمة",
+     "ex": "sleeping"
     },
     {
      "en": "in a hurry",
-     "ar": "مستعجلة"
+     "ar": "مستعجلة",
+     "ex": "moving fast because time is short"
     },
     {
      "en": "missed the last bus",
-     "ar": "فاتها آخر أتوبيس"
+     "ar": "فاتها آخر أتوبيس",
+     "ex": "the final bus left without her"
     },
     {
      "en": "stayed calm",
-     "ar": "فضلت هادية"
+     "ar": "فضلت هادية",
+     "ex": "did not panic"
     },
     {
      "en": "go straight to",
-     "ar": "روح على طول"
+     "ar": "روح على طول",
+     "ex": "go directly, with no stops"
     },
     {
      "en": "warm",
-     "ar": "دفيانة"
+     "ar": "دفيانة",
+     "ex": "not cold"
     },
     {
      "en": "next time",
-     "ar": "المرة الجاية"
+     "ar": "المرة الجاية",
+     "ex": "on a later day"
     }
    ],
    "questions": [
@@ -177,31 +190,38 @@
    "glossary": [
     {
      "en": "took over",
-     "ar": "مسك واستلم"
+     "ar": "مسك واستلم",
+     "ex": "started running it after someone else"
     },
     {
      "en": "stood behind the counter",
-     "ar": "وقف ورا الكاونتر"
+     "ar": "وقف ورا الكاونتر",
+     "ex": "worked serving customers"
     },
     {
      "en": "under one roof",
-     "ar": "في مكان واحد"
+     "ar": "في مكان واحد",
+     "ex": "all in one place"
     },
     {
      "en": "make ends meet",
-     "ar": "يغطي مصاريفه بالعافية"
+     "ar": "يغطي مصاريفه بالعافية",
+     "ex": "earn just enough to pay for what he needs"
     },
     {
      "en": "knocked on",
-     "ar": "خبط على"
+     "ar": "خبط على",
+     "ex": "hit the door with her hand"
     },
     {
      "en": "turned around",
-     "ar": "اتحسّنت حاله"
+     "ar": "اتحسّنت حاله",
+     "ex": "got better after being bad"
     },
     {
      "en": "delivered",
-     "ar": "وصّل للبيوت"
+     "ar": "وصّل للبيوت",
+     "ex": "took the goods to people's homes"
     }
    ],
    "questions": [
