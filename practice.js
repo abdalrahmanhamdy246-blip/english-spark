@@ -1325,6 +1325,7 @@
     saveSession(null);
     try { toast(L("خرجت من الحساب. النقط اللي على الجهاز لسه موجودة.", "Signed out. Local points are kept.")); } catch (e) {}
     renderHub();
+    try { refreshAcctBtn(); } catch (e) {}
   }
   /* النقط: بتتحسب على الجهاز دايمًا، وبتتزامن لو فيه حساب */
   function weekKey() {
