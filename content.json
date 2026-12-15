@@ -1,0 +1,516 @@
+{
+ "ar": {
+  "ui": {
+   "hubTitle": "تحدي المحادثة",
+   "hubSub": "مواقف حقيقية، جمل تنفعك في وقتها، وإصلاح أخطاء شائعة.",
+   "questsTitle": "مهام النهاردة",
+   "questsSub": "٣ مهام صغيرة في دقيقتين.",
+   "questsDone": "خلصت مهام النهاردة، والستريك محفوظ.",
+   "freeze": "تجميد الستريك",
+   "track": "مسارك",
+   "change": "غيّره",
+   "pickTrack": "اختار مسارك",
+   "missions": [
+    "جاوب ٣ أسئلة في أي موقف",
+    "رتّب جملتين",
+    "اسمع ٥ جمل"
+   ],
+   "freezeText": "لو فوّت يوم، واحد منهم بيغطيه والستريك بيكمل. بتكسب واحد كل ٧ أيام متصلة، وبحد أقصى ٢.",
+   "freezeShort": "متاح",
+   "doneTitle": "مهام النهاردة",
+   "doneSub": "خلّص التلاتة، وستريك النهاردة يتحفظ لوحده.",
+   "c_rp": "مواقف محادثة",
+   "s_rp": "تسمع الطرف التاني وتختار ردك الصح",
+   "c_surv": "جمل النجاة",
+   "s_surv": "جمل قصيرة تنقذك في أي موقف",
+   "c_sb": "رتب الجملة",
+   "s_sb": "كلمات مبعثرة… رتبها جملة صح",
+   "c_mist": "أخطاء شائعة",
+   "s_mist": "أخطاء بيقع فيها المتكلم العربي وإزاي تتجنبها"
+  },
+  "scenes": {
+   "airport": {
+    "name": "في المطار",
+    "sub": "Check-in والبوابة",
+    "turns": [
+     {
+      "aa": "صباح الخير. مسافر فين النهاردة؟",
+      "why": [
+       "بعد I'm flying to بنقول الوجهة على طول.",
+       "بعد I'm بنستخدم الفعل + ing: I'm flying.",
+       "مش إنجليزي طبيعي؛ قول I'm flying to London."
+      ]
+     },
+     {
+      "aa": "ممكن أشوف جواز السفر والحجز؟",
+      "why": [
+       "Here you are هي الجملة المعتادة وقت التسليم.",
+       "take it بتبان أوامر؛ here you are أأدب.",
+       "مش جملة كاملة؛ قول Here you are."
+      ]
+     },
+     {
+      "aa": "عندك شنط تسلمها؟",
+      "why": [
+       "suitcase مفرد، والعدد قبل الاسم: one suitcase.",
+       "luggage مالوش جمع بـ s؛ قول one suitcase.",
+       "baggage كلمة غير معدودة، مفيش baggages."
+      ]
+     },
+     {
+      "aa": "بوابتك B12. الصعود يبدأ الساعة ١٠:٣٠.",
+      "why": [
+       "How do I get to…؟ هي الطريقة الطبيعية للسؤال عن الطريق.",
+       "ترتيب الكلمات غلط؛ قول How do I get to…؟",
+       "ناقص فعل مساعد: What time does boarding start?"
+      ]
+     }
+    ]
+   },
+   "restaurant": {
+    "name": "في المطعم",
+    "sub": "طلب الأكل والحساب",
+    "turns": [
+     {
+      "aa": "مساء الخير. طاولة لكام فرد؟",
+      "why": [
+       "a table for + العدد هي الصيغة المعتادة.",
+       "جملة مكسّرة؛ قول A table for two.",
+       "ده معناه طاولة رقم ٢، مش لفردين."
+      ]
+     },
+     {
+      "aa": "جاهز تطلب؟",
+      "why": [
+       "I'll have… هي أسهل وأأدب طريقة للطلب.",
+       "صح نحوياً بس جافة؛ I'll have أنسب في المطعم.",
+       "give me بتبان أوامر؛ قول I'll have…"
+      ]
+     },
+     {
+      "aa": "تحب تشرب حاجة؟",
+      "why": [
+       "just + الطلب = «بس»، وبعدها please.",
+       "ده بيوصف حبك للمية، مش طلب.",
+       "ترتيب غلط؛ قول Just water, please."
+      ]
+     },
+     {
+      "aa": "ده الحساب. هتدفع إزاي؟",
+      "why": [
+       "by card هي الصيغة الثابتة للدفع بالكارت.",
+       "ترتيب الكلمات غلط؛ قول By card.",
+       "ناقص by: I'll pay by card."
+      ]
+     }
+    ]
+   },
+   "interview": {
+    "name": "مقابلة عمل",
+    "sub": "أسئلة شائعة وإجابات ذكية",
+    "turns": [
+     {
+      "aa": "احكيلي عن نفسك.",
+      "why": [
+       "شغلك + خبرتك في جملة واحدة قصيرة: ده المطلوب.",
+       "ناقص I have … experience، والفعل مش مظبوط.",
+       "Myself مش بداية جملة؛ قول I'm a translator…"
+      ]
+     },
+     {
+      "aa": "ليه عايز الشغلانة دي؟",
+      "why": [
+       "تربط رغبتك بقيمة الشركة — ده أقوى رد.",
+       "صح بس مش مناسب في مقابلة؛ اربطها بالتطور.",
+       "كلام ناقص من غير سبب واضح."
+      ]
+     },
+     {
+      "aa": "إيه أقوى حاجة فيك؟",
+      "why": [
+       "صفة + دليل سلوكي، مش كلام عام.",
+       "مبالغة من غير مثال بتضعف الرد.",
+       "very much مش طبيعية هنا؛ قول I work hard."
+      ]
+     },
+     {
+      "aa": "عندك أي أسئلة لينا؟",
+      "why": [
+       "سؤال ذكي يوريهم إنك بتفكر في الشغل نفسه.",
+       "بيتفهم كعدم اهتمام؛ جهّز سؤال واحد على الأقل.",
+       "ترتيب غلط وأسلوب مباشر بدري؛ الأفضل تسأل عن الراتب في الآخر وبأدب."
+      ]
+     }
+    ]
+   },
+   "directions": {
+    "name": "تسأل عن الطريق",
+    "sub": "من الشارع للعنوان",
+    "turns": [
+     {
+      "aa": "أيوه طبعاً. المحطة حوالي ١٠ دقايق مشي.",
+      "why": [
+       "which way should I go؟ سؤال مباشر ومؤدب.",
+       "بيبان استنكار؛ الأفضل تسأل عن الاتجاه.",
+       "ناقص do: How do I go?"
+      ]
+     },
+     {
+      "aa": "امشي على طول، وبعدين خد شمال عند الإشارة.",
+      "why": [
+       "بتعيد اللي فهمته — أسرع طريقة تتأكد.",
+       "don't + nothing = نفي مزدوج؛ قول I don't understand.",
+       "عكست الترتيب — هتتوه."
+      ]
+     },
+     {
+      "aa": "صح. هتشوفها جنب البنك.",
+      "why": [
+       "شكر كامل — أحسن من thanks وبس.",
+       "الصح Thank you أو Thanks، مش Thanks you.",
+       "قليل أدب بعد مساعدة؛ اشكره الأول."
+      ]
+     },
+     {
+      "aa": "ولا يهمك. يوم سعيد.",
+      "why": [
+       "You too هي الرد المعتاد على Have a good day.",
+       "تكرار زيادة؛ You too كفاية.",
+       "مش رد طبيعي؛ قول You too."
+      ]
+     }
+    ]
+   }
+  },
+  "surv": {
+   "groups": [
+    {
+     "name": "طلب المساعدة",
+     "meanings": [
+      "ممكن تساعدني لو سمحت؟",
+      "أنا تايه.",
+      "ممكن تعيدها تاني بالراحة؟",
+      "أنا مش فاهم."
+     ]
+    },
+    {
+     "name": "الاعتذار",
+     "meanings": [
+      "آسف، ده كان غلطي.",
+      "عن إذنك، ممكن أعدي؟",
+      "آسف إني اتأخرت.",
+      "ماكانش قصدي."
+     ]
+    },
+    {
+     "name": "السؤال عن السعر",
+     "meanings": [
+      "ده بكام؟",
+      "فيه حاجة أرخص؟",
+      "أقدر أدفع بالكارت؟",
+      "ده غالي عليّا شوية."
+     ]
+    },
+    {
+     "name": "السؤال عن الوقت",
+     "meanings": [
+      "بتفتح الساعة كام؟",
+      "بتاخد وقت قد إيه؟",
+      "بعيدة من هنا؟",
+      "القطر اللي جاي إمتى؟"
+     ]
+    },
+    {
+     "name": "عند الطبيب",
+     "meanings": [
+      "عندي صداع.",
+      "بيوجعني هنا.",
+      "عندي حساسية من البنسلين.",
+      "محتاج روشتة؟"
+     ]
+    }
+   ]
+  },
+  "sb": {
+   "cues": [
+    "أنا ساكن في القاهرة من ٣ سنين.",
+    "ممكن تقولي المحطة فين؟",
+    "أنا مش متعود على الأكل الحار.",
+    "بقالي ساعة مستني.",
+    "لازم أروح الشغل بدري بكرة.",
+    "هو مش هيعرف يوصل في الوقت.",
+    "لو سمحت، ممكن تفتح الشباك؟",
+    "أنا عايز أحجز أوضة لليلتين."
+   ]
+  },
+  "mist": {
+   "whys": [
+    "agree فعل، مش صفة — فمش بنحط am قبله.",
+    "discuss بياخد المفعول على طول، من غير about.",
+    "بنقول married to + الشخص، مش married with.",
+    "العمر بنقوله بـ be: I'm 25.",
+    "since مع المضارع التام، مش المضارع المستمر.",
+    "مع she/he/it بنقول doesn't.",
+    "to هنا حرف جر، فالفعل بعدها + ing.",
+    "explain بياخد to قبل الشخص: explain to me."
+   ]
+  }
+ },
+ "en": {
+  "ui": {
+   "hubTitle": "Practice",
+   "hubSub": "Real scenes, phrases you need, and fixes for common mistakes.",
+   "questsTitle": "Today",
+   "questsSub": "Three small missions, two minutes.",
+   "questsDone": "All done. Today counts for your streak.",
+   "freeze": "Streak freeze",
+   "track": "Your track",
+   "change": "Change",
+   "pickTrack": "Pick your track",
+   "missions": [
+    "Answer 3 questions in a scene",
+    "Build 2 sentences",
+    "Listen to 5 phrases"
+   ],
+   "freezeText": "If you miss a day, one covers it and your streak keeps going. You earn one every 7 straight days, up to 2.",
+   "freezeShort": "available",
+   "doneTitle": "Today's missions",
+   "doneSub": "Finish all three and today counts for your streak.",
+   "c_rp": "Conversation scenes",
+   "s_rp": "You hear the other person and pick the right reply",
+   "c_surv": "Survival phrases",
+   "s_surv": "Short phrases that save you in any situation",
+   "c_sb": "Build the sentence",
+   "s_sb": "Scrambled words — put them in the right order",
+   "c_mist": "Common mistakes",
+   "s_mist": "Mistakes Arabic speakers make and how to avoid them"
+  },
+  "scenes": {
+   "airport": {
+    "name": "At the airport",
+    "sub": "Check-in and the gate",
+    "turns": [
+     {
+      "aa": "He asks where you are flying to today.",
+      "why": [
+       "After I'm flying to, the destination comes straight away.",
+       "Use the -ing form after I'm: I'm flying.",
+       "Not natural English. Say I'm flying to London."
+      ]
+     },
+     {
+      "aa": "He asks to see your passport and your booking.",
+      "why": [
+       "Here you are is the normal phrase when you hand something over.",
+       "Take it sounds like an order. Here you are is polite.",
+       "Not a full sentence. Say Here you are."
+      ]
+     },
+     {
+      "aa": "He asks if you have bags to check in.",
+      "why": [
+       "Suitcase is countable, and the number comes before the noun.",
+       "Luggage has no plural with s. Say one suitcase.",
+       "Baggage is uncountable, so baggages does not exist."
+      ]
+     },
+     {
+      "aa": "He tells you the gate and when boarding starts.",
+      "why": [
+       "How do I get to…? is the natural way to ask for directions.",
+       "Word order is wrong. Say How do I get to gate B12?",
+       "The question needs a helper verb: What time does boarding start?"
+      ]
+     }
+    ]
+   },
+   "restaurant": {
+    "name": "At the restaurant",
+    "sub": "Ordering food and paying",
+    "turns": [
+     {
+      "aa": "The waiter greets you and asks how many people.",
+      "why": [
+       "A table for two, please is the standard way to ask.",
+       "Not English word order. Say A table for two, please.",
+       "Too direct. Say A table for two, please."
+      ]
+     },
+     {
+      "aa": "The waiter asks what you would like to eat.",
+      "why": [
+       "I'll have… is the normal way to order in a restaurant.",
+       "I want to eat… now sounds impatient. Say I'll have…",
+       "Give me… sounds like an order. Use I'll have…, please."
+      ]
+     },
+     {
+      "aa": "He asks what you would like to drink.",
+      "why": [
+       "Just water, please is short and polite.",
+       "He asked about now, not what you like in general.",
+       "Not English word order. Say Just water, please."
+      ]
+     },
+     {
+      "aa": "He asks how you would like to pay.",
+      "why": [
+       "By card, please is the usual answer.",
+       "Word order is wrong. Say By card, please.",
+       "I pay card is missing the preposition. Say I'll pay by card."
+      ]
+     }
+    ]
+   },
+   "interview": {
+    "name": "A job interview",
+    "sub": "Common questions and smart answers",
+    "turns": [
+     {
+      "aa": "The interviewer asks you to tell them about yourself.",
+      "why": [
+       "Your role, your years of experience — that is what they want first.",
+       "Missing words and wrong form. Say I'm a translator with three years of experience.",
+       "Myself translator is not a sentence. Start with I'm…"
+      ]
+     },
+     {
+      "aa": "They ask why you want this job.",
+      "why": [
+       "It connects your reason to the company, which is what they listen for.",
+       "Talking about money first is a bad signal in an interview.",
+       "That is not a reason. Say what you want to grow into."
+      ]
+     },
+     {
+      "aa": "They ask about your strengths.",
+      "why": [
+       "Two clear, believable strengths with a detail.",
+       "I am perfect sounds like bragging and gives no evidence.",
+       "Work hard very much is not natural. Say I stay calm under pressure."
+      ]
+     },
+     {
+      "aa": "They ask if you have any questions for them.",
+      "why": [
+       "Asking about success in the role shows you think about the job.",
+       "Saying you have no questions wastes a good moment.",
+       "Asking about pay this early sounds like the only thing you care about."
+      ]
+     }
+    ]
+   },
+   "directions": {
+    "name": "Asking for directions",
+    "sub": "From the street to the address",
+    "turns": [
+     {
+      "aa": "They say the station is about ten minutes on foot.",
+      "why": [
+       "Which way should I go? is a direct, polite follow-up.",
+       "Why? sounds like you doubt them.",
+       "Missing do: How do I go?"
+      ]
+     },
+     {
+      "aa": "They explain the route: straight, then left at the lights.",
+      "why": [
+       "Repeating the route back is the fastest way to be sure.",
+       "Don't with nothing is a double negative. Say I don't understand.",
+       "You swapped the order — that would send you the wrong way."
+      ]
+     },
+     {
+      "aa": "They have helped you find the way.",
+      "why": [
+       "Thank you so much for your help is warm and complete.",
+       "Thanks you is wrong. Say Thank you very much.",
+       "Ok bye skips the thanks after someone helped you."
+      ]
+     },
+     {
+      "aa": "They wish you a good day and you say goodbye.",
+      "why": [
+       "You too. Thanks again. is short and natural.",
+       "Same to you too also repeats the same idea three times.",
+       "Good day for you is not English. Say Have a good day."
+      ]
+     }
+    ]
+   }
+  },
+  "surv": {
+   "groups": [
+    {
+     "name": "Asking for help",
+     "meanings": [
+      "You need help from a stranger.",
+      "You don't know where you are.",
+      "You need the same words again, slower.",
+      "The words didn't reach you."
+     ]
+    },
+    {
+     "name": "Apologising",
+     "meanings": [
+      "You admit the mistake was yours.",
+      "You ask to pass through a crowd.",
+      "You arrive after the agreed time.",
+      "You did something by accident."
+     ]
+    },
+    {
+     "name": "Asking the price",
+     "meanings": [
+      "You want to know what it costs.",
+      "You ask for a lower price.",
+      "You ask if you can pay by card.",
+      "It costs more than you want to spend."
+     ]
+    },
+    {
+     "name": "Asking about time",
+     "meanings": [
+      "You ask when a place opens.",
+      "You ask how long something takes.",
+      "You ask if it is near.",
+      "You ask about the next train."
+     ]
+    },
+    {
+     "name": "At the doctor",
+     "meanings": [
+      "You say where it hurts.",
+      "You point to the painful spot.",
+      "You warn about a medicine allergy.",
+      "You ask if you need a prescription."
+     ]
+    }
+   ]
+  },
+  "sb": {
+   "cues": [
+    "Say that you have lived in Cairo for three years.",
+    "Ask politely where the station is.",
+    "Say that spicy food is still new to you.",
+    "Say that you have been waiting for an hour.",
+    "Say that you must be at work early tomorrow.",
+    "Say that he will not be able to come on time.",
+    "Ask someone politely to open the window.",
+    "Ask to book a room for two nights."
+   ]
+  },
+  "mist": {
+   "whys": [
+    "Agree is a verb, not an adjective, so it takes no am.",
+    "Discuss takes the object directly, with no about.",
+    "We say married to a person, not married with.",
+    "Age uses the verb be: I'm 25 years old.",
+    "Since needs the present perfect: I have lived here since 2020.",
+    "Third person singular takes doesn't.",
+    "Look forward to is followed by the -ing form.",
+    "Explain needs a person after it: explain this to me."
+   ]
+  }
+ }
+}
