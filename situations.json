@@ -8,7 +8,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطار"
+  "catAr": "في المطار",
+  "ex": "You tell the airline desk you have arrived and want your seat on that flight."
  },
  {
   "id": "x02",
@@ -19,7 +20,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطار"
+  "catAr": "في المطار",
+  "ex": "You check that you are standing at the right door for your flight."
  },
  {
   "id": "x03",
@@ -30,7 +32,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطار"
+  "catAr": "في المطار",
+  "ex": "You ask for a seat next to the window."
  },
  {
   "id": "x04",
@@ -41,7 +44,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الفندق"
+  "catAr": "في الفندق",
+  "ex": "You tell the hotel your booking is in that name."
  },
  {
   "id": "x05",
@@ -52,7 +56,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الفندق"
+  "catAr": "في الفندق",
+  "ex": "You ask when you must leave the room."
  },
  {
   "id": "x06",
@@ -63,7 +68,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الفندق"
+  "catAr": "في الفندق",
+  "ex": "You ask the hotel to hold your luggage after you leave."
  },
  {
   "id": "x07",
@@ -74,7 +80,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطعم"
+  "catAr": "في المطعم",
+  "ex": "You tell the restaurant how many people are with you."
  },
  {
   "id": "x08",
@@ -85,7 +92,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطعم"
+  "catAr": "في المطعم",
+  "ex": "You ask for the list of food and prices."
  },
  {
   "id": "x09",
@@ -96,7 +104,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في المطعم"
+  "catAr": "في المطعم",
+  "ex": "You ask to pay at the end of the meal."
  },
  {
   "id": "x10",
@@ -107,7 +116,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الشغل والانترفيو"
+  "catAr": "في الشغل والانترفيو",
+  "ex": "You say how long you have done that job."
  },
  {
   "id": "x11",
@@ -118,7 +128,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الشغل والانترفيو"
+  "catAr": "في الشغل والانترفيو",
+  "ex": "You ask the interviewer to explain the job."
  },
  {
   "id": "x12",
@@ -129,7 +140,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s0.b64",
-  "catAr": "في الشغل والانترفيو"
+  "catAr": "في الشغل والانترفيو",
+  "ex": "You say why you are calling, in one line."
  },
  {
   "id": "x13",
@@ -140,7 +152,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التسوق"
+  "catAr": "في التسوق",
+  "ex": "You ask the price of one item."
  },
  {
   "id": "x14",
@@ -151,7 +164,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التسوق"
+  "catAr": "في التسوق",
+  "ex": "You ask for the same item in a bigger size."
  },
  {
   "id": "x15",
@@ -162,7 +176,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التسوق"
+  "catAr": "في التسوق",
+  "ex": "You ask if the shop takes cards."
  },
  {
   "id": "x16",
@@ -173,7 +188,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الاتجاهات"
+  "catAr": "في الاتجاهات",
+  "ex": "You stop someone and ask the way."
  },
  {
   "id": "x17",
@@ -184,7 +200,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الاتجاهات"
+  "catAr": "في الاتجاهات",
+  "ex": "You ask if you can walk there or need a taxi."
  },
  {
   "id": "x18",
@@ -195,7 +212,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الاتجاهات"
+  "catAr": "في الاتجاهات",
+  "ex": "You tell someone the way: keep going, then turn."
  },
  {
   "id": "x19",
@@ -206,7 +224,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التليفون"
+  "catAr": "في التليفون",
+  "ex": "You did not hear or understand, and ask again."
  },
  {
   "id": "x20",
@@ -217,7 +236,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التليفون"
+  "catAr": "في التليفون",
+  "ex": "You ask to phone again later."
  },
  {
   "id": "x21",
@@ -228,7 +248,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في التليفون"
+  "catAr": "في التليفون",
+  "ex": "You say, politely, that you cannot come."
  },
  {
   "id": "x22",
@@ -239,7 +260,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الصحة"
+  "catAr": "في الصحة",
+  "ex": "You ask for a time to see the doctor."
  },
  {
   "id": "x23",
@@ -250,7 +272,8 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الصحة"
+  "catAr": "في الصحة",
+  "ex": "You say what is wrong and when it started."
  },
  {
   "id": "x24",
@@ -261,6 +284,7 @@
   "src": "tts",
   "accent": "american-slow",
   "g": "b32/s1.b64",
-  "catAr": "في الصحة"
+  "catAr": "في الصحة",
+  "ex": "You ask if you need a doctor's paper for the medicine."
  }
 ]
