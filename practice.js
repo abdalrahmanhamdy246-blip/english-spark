@@ -1996,7 +1996,11 @@
 
   loadSession();
   readHashSession();
-  if (authUser()) { pullPoints(); }
+  if (authUser()) {
+    pullPoints();
+    /* الشعلة بتتحدّث على السيرفر مرة كل فتحة، حتى لو مكسبش نقط */
+    try { if (nickGet()) boardPush(); } catch (e) {}
+  }
   try { streakGet(); } catch (e) {}
   try { mountAcctBtn(); } catch (e) {}
   try { mountGreetChip(); } catch (e) {}
