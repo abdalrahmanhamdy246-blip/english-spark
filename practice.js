@@ -322,6 +322,11 @@
         for (var n = 0; n < eps.length; n++) html += vidCard(eps[n]);
         if (first) first.insertAdjacentHTML("beforebegin", html);
         else el.insertAdjacentHTML("beforeend", html);
+        /* الدرس اللي بقى ليه فيديو جوه التطبيق مش محتاج زرار «شاهد هنا» بتاع يوتيوب */
+        for (var q = 0; q < eps.length; q++) {
+          var yb = el.querySelector('[data-prplay="' + eps[q] + '"]');
+          if (yb) yb.parentNode.removeChild(yb);
+        }
         wireVideoCards(el);
       } catch (e) {}
     };
