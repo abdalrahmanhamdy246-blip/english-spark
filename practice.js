@@ -842,7 +842,7 @@
 
 
   /* ---------- الظل (shadowing) بمقاطع صوت حقيقية ---------- */
-  var SHADOW = null, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
+  var SHADOW = null, SIT = null, SHADOW_URLS = {}, recFor = null, recUrl = null, recStream = null, recObj = null;
   function shadowState() { if (!st.shadow || typeof st.shadow !== "object") st.shadow = {}; return st.shadow; }
   function sDone(id) { return !!shadowState()[id]; }
   function sMark(id) { var s = shadowState(); s[id] = 1; save(); }
@@ -854,8 +854,8 @@
   }
   function clipUrl(id, cb) {
     if (SHADOW_URLS[id]) { cb(SHADOW_URLS[id]); return; }
-    var e = null;
-    for (var i = 0; i < (SHADOW || []).length; i++) if (SHADOW[i].id === id) e = SHADOW[i];
+    var e = null, pool = (SIT || []).concat(SHADOW || []);
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === id) e = pool[i];
     if (!e) { cb(null); return; }
     fetch(e.g).then(function (r) { return r.text(); }).then(function (txt) {
       var lines = txt.split("\n"), hit = null;
@@ -912,26 +912,50 @@
     });
   }
 
+  function srcTag(c) {
+    return c.src === "tts" ? L("صوت مُولّد", "Generated voice") : L("صوت بشري", "Human voice");
+  }
+  function shCard(c) {
+    return '<div class="pr-card"><div class="pr-en" dir="ltr">' + esc(c.text) + '</div>' +
+      (c.ar ? '<div class="pr-sub" dir="rtl" style="margin-top:2px">' + esc(c.ar) + '</div>' : '') +
+      '<div class="pr-sub">' + esc(c.accent === "american-slow" ? L("أمريكي — سرعة مدرّسة", "American, slowed") : c.accent) + ' · ' + c.dur + L(" ثانية", " s") + ' · ' + srcTag(c) + (sDone(c.id) ? ' · ✅' : '') + '</div>' +
+      '<div class="pr-btns" style="margin-top:8px;flex-wrap:wrap">' +
+        '<button class="pr-back" type="button" data-sh="play:' + c.id + '">▶ ' + L("عادي", "Normal") + '</button>' +
+        '<button class="pr-back" type="button" data-sh="slow:' + c.id + '">🐢 0.75</button>' +
+        '<button class="pr-back" type="button" data-sh="gap:' + c.id + '">🔁 ' + L("فاصل وكرر", "Gap") + '</button>' +
+        '<button class="pr-back" type="button" data-sh="rec:' + c.id + '">🎤 ' + L("سجّل", "Record") + '</button>' +
+      '</div>' +
+      (recFor === c.id && recUrl ? '<audio controls src="' + recUrl + '" style="width:100%;margin-top:8px"></audio>' : '') +
+      '</div>';
+  }
   function renderShadow() {
-    var list = SHADOW || [], done = 0, i;
-    for (i = 0; i < list.length; i++) if (sDone(list[i].id)) done++;
-    view.innerHTML = top(L("الظل — اسمع وكرر", "Shadowing")) +
+    var sit = SIT || [], list = SHADOW || [], done = 0, i;
+    var all = sit.concat(list);
+    for (i = 0; i < all.length; i++) if (sDone(all[i].id)) done++;
+    var html = top(L("الظل — اسمع وكرر", "Shadowing")) +
       '<div class="pr-sub" style="margin-bottom:10px">' + L("اسمع الجملة، كررها بصوت عالي، وسجّل نفسك وقارن.", "Listen, repeat out loud, then record yourself and compare.") + '</div>' +
-      '<div class="pr-sub" style="margin-bottom:12px">' + L("خلصت ", "Done ") + frac(done, list.length) + '</div>' +
-      list.map(function (c) {
-        return '<div class="pr-card"><div class="pr-en" dir="ltr">' + esc(c.text) + '</div>' +
-          '<div class="pr-sub">' + esc(c.accent === "american-slow" ? L("أمريكي — سرعة مدرّسة", "American, slowed") : c.accent) + ' · ' + c.dur + L(" ثانية", " s") + (sDone(c.id) ? ' · ✅' : '') + '</div>' +
-          '<div class="pr-btns" style="margin-top:8px;flex-wrap:wrap">' +
-            '<button class="pr-back" type="button" data-sh="play:' + c.id + '">▶ ' + L("عادي", "Normal") + '</button>' +
-            '<button class="pr-back" type="button" data-sh="slow:' + c.id + '">🐢 0.75</button>' +
-            '<button class="pr-back" type="button" data-sh="gap:' + c.id + '">🔁 ' + L("فاصل وكرر", "Gap") + '</button>' +
-            '<button class="pr-back" type="button" data-sh="rec:' + c.id + '">🎤 ' + L("سجّل", "Record") + '</button>' +
-          '</div>' +
-          (recFor === c.id && recUrl ? '<audio controls src="' + recUrl + '" style="width:100%;margin-top:8px"></audio>' : '') +
-          '</div>';
-      }).join("") +
-      '<div class="pr-card"><div class="pr-name">' + L("المصدر", "Credits") + '</div>' +
-      '<div class="pr-sub">الصوت: VOA Learning English (learningenglish.voanews.com) — ملك عام</div></div>';
+      '<div class="pr-sub" style="margin-bottom:12px">' + L("خلصت ", "Done ") + frac(done, all.length) + '</div>';
+    if (sit.length) {
+      html += '<div class="pr-name" style="margin:6px 0 4px">' + L("مواقف يومية", "Everyday situations") + '</div>' +
+        '<div class="pr-sub" style="margin-bottom:10px">' + L("جمل هتقولها بنفسك في المطار والفندق والشغل. الصوت مُولّد، فاستخدمه للجملة والإيقاع، مش للهجة.", "Sentences you will say yourself. The voice is generated: use it for the sentence and the rhythm, not for the accent.") + '</div>';
+      var lastCat = null;
+      for (i = 0; i < sit.length; i++) {
+        if (sit[i].cat !== lastCat) {
+          lastCat = sit[i].cat;
+          html += '<div class="pr-sub" style="margin:14px 0 6px;font-weight:600">' + esc(sit[i].catAr || sit[i].cat) + '</div>';
+        }
+        html += shCard(sit[i]);
+      }
+    }
+    if (list.length) {
+      html += '<div class="pr-name" style="margin:22px 0 4px">' + L("مقاطع حقيقية", "Real recordings") + '</div>' +
+        '<div class="pr-sub" style="margin-bottom:10px">' + L("صوت بشري من VOA Learning English — ده اللي يتقلد.", "Human recordings from VOA Learning English. This is the one to imitate.") + '</div>';
+      for (i = 0; i < list.length; i++) html += shCard(list[i]);
+    }
+    html += '<div class="pr-card"><div class="pr-name">' + L("المصدر", "Credits") + '</div>' +
+      '<div class="pr-sub">الصوت البشري: VOA Learning English (learningenglish.voanews.com) — ملك عام</div>' +
+      '<div class="pr-sub">الصوت المُولّد: مش ناطق أصلي، اتعمل للتطبيق.</div></div>';
+    view.innerHTML = html;
   }
 
   view.addEventListener("click", function (e) {
@@ -947,6 +971,12 @@
   try {
     fetch("shadow.json").then(function (r) { return r.json(); }).then(function (j) {
       SHADOW = j;
+      try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+  try {
+    fetch("situations.json").then(function (r) { return r.json(); }).then(function (j) {
+      SIT = j;
       try { if (!view.classList.contains("hidden") && !view.querySelector(".pr-card")) renderHub(); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
