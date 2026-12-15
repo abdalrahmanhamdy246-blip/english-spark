@@ -1,29 +1,5 @@
 [
  {
-  "id": "v01",
-  "text": "Other small plastic food containers, such as yogurt cups, are good for starting seeds.",
-  "dur": 6.8,
-  "src": "voa",
-  "accent": "american-slow",
-  "g": "b32/g0.b64"
- },
- {
-  "id": "v02",
-  "text": "The starter containers are only used for the first part of growing seedlings.",
-  "dur": 5.7,
-  "src": "voa",
-  "accent": "american-slow",
-  "g": "b32/g0.b64"
- },
- {
-  "id": "v03",
-  "text": "Go outside for early morning sunshine the first week of daylight saving time.",
-  "dur": 7.4,
-  "src": "voa",
-  "accent": "american-slow",
-  "g": "b32/g0.b64"
- },
- {
   "id": "v04",
   "text": "Telling someone they will be more independent if they take their blood pressure medication.",
   "dur": 6.7,
@@ -147,14 +123,6 @@
   "id": "v19",
   "text": "Deadly car crash numbers increase the first few days after the spring time change.",
   "dur": 7.9,
-  "src": "voa",
-  "accent": "american-slow",
-  "g": "b32/g3.b64"
- },
- {
-  "id": "v20",
-  "text": "The spacecraft are equipped with tools and instruments to help NASA learn about the moon's environment.",
-  "dur": 10.5,
   "src": "voa",
   "accent": "american-slow",
   "g": "b32/g3.b64"
