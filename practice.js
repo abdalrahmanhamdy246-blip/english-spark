@@ -390,6 +390,19 @@
       });
     }
   }
+  /* الدرس اللي بقى ليه فيديو جوه التطبيق: نشيل منه شارة «الفيديو لسه» وزرار يوتيوب */
+  try {
+    var _epRow = epRow;
+    epRow = function (ep) {
+      var h = _epRow(ep);
+      if (LESSON_VIDEO[ep.id]) {
+        h = h.replace('<span class="badge soon">الفيديو لسه</span>', "");
+        h = h.replace(/<a class="btn btn-yt"[^>]*>[^<]*<\/a>/, "");
+        h = h.replace(/<span class="btn btn-yt"[^>]*>[^<]*<\/span>/, "");
+      }
+      return h;
+    };
+  } catch (e) {}
   try {
     var _rsv = renderSeriesView;
     renderSeriesView = function (el) {
