@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "sentence": "The beasts of the field and forest had a lion as their king.",
+ "credit": "الصوت: متطوعو LibriVox (librivox.org) — ملك عام",
+ "clips": [
+  {
+   "id": "a01",
+   "country": "American",
+   "name": "Midwestern US",
+   "dur": 5.03,
+   "note": "أمريكاني (وسط أمريكا): الراء بتتنطق في آخر الكلمة — اسمع «forest» و«their».",
+   "g": "b32/a0.b64"
+  },
+  {
+   "id": "a02",
+   "country": "British",
+   "name": "RP (Public School)",
+   "dur": 4.28,
+   "note": "بريطاني رسمي (RP): الراء في آخر الكلمة مش بتتنطق خالص — قارن «forest» بالأمريكاني.",
+   "g": "b32/a0.b64"
+  },
+  {
+   "id": "a03",
+   "country": "Australian",
+   "name": "Australian",
+   "dur": 3.98,
+   "note": "أسترالي: الراء مش بتتنطق، والـ ee في «beasts» بتتمط أكتر، وآخر الجملة بيطلع لفوق شوية.",
+   "g": "b32/a0.b64"
+  },
+  {
+   "id": "a04",
+   "country": "British",
+   "name": "Mid-England",
+   "dur": 3.8,
+   "note": "وسط إنجلترا: الراء مش بتتنطق، والإيقاع أهدى والـ a مفتوحة أكتر.",
+   "g": "b32/a0.b64"
+  },
+  {
+   "id": "a05",
+   "country": "British",
+   "name": "Lancashire",
+   "dur": 3.89,
+   "note": "لانكشير (شمال إنجلترا): الراء بتتنطق، والـ u في «but» قريبة من «oo».",
+   "g": "b32/a0.b64"
+  }
+ ]
+}
