@@ -271,19 +271,57 @@
     b.setAttribute("aria-label", u ? L("حسابك", "Your account") : L("تسجيل الدخول", "Sign in"));
     b.title = b.getAttribute("aria-label");
   }
+  /* صورة الحساب: صورة جوجل لو موجودة، وإلا أول حرف من الاسم في دايرة */
+  function avatarHtml(size) {
+    size = size || 44;
+    var u = authUser();
+    var av = (u && u.avatar) ? String(u.avatar) : "";
+    var nm = u ? (u.name || u.email || "?") : "?";
+    var initial = (nm.trim().charAt(0) || "?").toUpperCase();
+    var cols = ["#3b5b8c", "#4a7a5f", "#8c6a3b", "#6b4a7a", "#7a4a4a", "#3b6b7a"];
+    var bg = cols[(initial.charCodeAt(0) || 0) % cols.length];
+    var fs = Math.round(size * 0.42);
+    var inner = av
+      ? '<img data-av="1" src="' + esc(av) + '" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block">' +
+        '<span data-avfb="1" style="display:none;font:700 ' + fs + 'px/1 inherit">' + esc(initial) + '</span>'
+      : '<span style="font:700 ' + fs + 'px/1 inherit">' + esc(initial) + '</span>';
+    return '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + bg +
+      ';display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;flex:0 0 auto">' + inner + '</div>';
+  }
+  function wireAvatars(root) {
+    var imgs = (root || document).querySelectorAll("img[data-av]");
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].addEventListener("error", function () {
+        this.style.display = "none";
+        var fb = this.parentNode.querySelector("[data-avfb]");
+        if (fb) fb.style.display = "block";
+      });
+    }
+  }
+  /* مدخل الحساب بقى في تبويب «تقدمي» بدل الهيدر */
+  function injectProgressAccount() {
+    var el = document.getElementById("view-progress");
+    if (!el || el.querySelector("[data-acccard]")) return;
+    var u = authUser(), p = pointsState();
+    var name = u ? (u.name || u.email || L("حسابي", "My account")) : L("حسابك", "Your account");
+    var sub = u
+      ? rankBadge(p.total) + flameTag(streakGet())
+      : '<span style="font-size:12px">' + L("سجّل دخولك عشان نقطك تمشي معاك على أي جهاز", "Sign in so your points follow you across devices") + '</span>';
+    var card = '<div class="card" data-acccard="1" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' +
+      avatarHtml(46) +
+      '<div style="flex:1;min-width:0"><div class="pr-name" style="font-size:15px">' + esc(name) + '</div>' +
+      '<div class="pr-sub" style="margin-top:3px">' + sub + '</div></div>' +
+      '<div class="pr-go">‹</div></div>';
+    el.insertAdjacentHTML("afterbegin", card);
+    var node = el.querySelector("[data-acccard]");
+    if (node) node.addEventListener("click", function () { try { showTab("practice"); renderAccount(); window.scrollTo(0, 0); } catch (e) {} });
+    wireAvatars(el);
+  }
   function mountAcctBtn() {
-    var top = document.querySelector(".appbar-top");
-    if (!top || document.getElementById("acctBtn")) return;
-    var b = document.createElement("button");
-    b.id = "acctBtn";
-    b.type = "button";
-    b.className = "lang-btn";
-    b.setAttribute("style", "position:relative;display:inline-flex;align-items:center;padding:0 9px;height:30px");
-    b.addEventListener("click", function () {
-      try { showTab("practice"); renderAccount(); window.scrollTo(0, 0); } catch (e) {}
-    });
-    top.appendChild(b);
-    refreshAcctBtn();
+    try {
+      var _rp = renderProgress;
+      renderProgress = function () { _rp(); try { injectProgressAccount(); } catch (e) {} };
+    } catch (e) {}
   }
 
   /* ---------- صوت الترحيب: جملة قصيرة أول ما يفتح التطبيق ---------- */
@@ -1336,7 +1374,8 @@
       var p = SESSION.at.split(".")[1];
       var b = p.replace(/-/g, "+").replace(/_/g, "/");
       var j = JSON.parse(decodeURIComponent(escape(atob(b))));
-      return { id: j.sub, email: j.email || "", name: (j.user_metadata && (j.user_metadata.full_name || j.user_metadata.name)) || "" };
+      var md = j.user_metadata || {};
+      return { id: j.sub, email: j.email || "", name: (md.full_name || md.name) || "", avatar: (md.avatar_url || md.picture) || "" };
     } catch (e) { return null; }
   }
   function authSignOut() {
@@ -1623,6 +1662,11 @@
   function renderAccount() {
     var u = authUser(), p = pointsState();
     var html = top(L("حسابك", "Your account"));
+    if (authReady() && authUser()) {
+      html += '<div class="pr-card" style="display:flex;align-items:center;gap:12px">' + avatarHtml(52) +
+        '<div style="flex:1;min-width:0"><div class="pr-name" style="font-size:15px">' + esc(authUser().name || authUser().email || "") + '</div>' +
+        '<div class="pr-sub" style="margin-top:3px">' + rankBadge(pointsState().total) + flameTag(streakGet()) + '</div></div></div>';
+    }
     if (!authReady()) {
       html += '<div class="pr-card"><div class="pr-name">' + L("الحسابات لسه مش متظبطة", "Accounts are not set up yet") + '</div>' +
         '<div class="pr-sub" style="margin-top:6px">' + L("التطبيق شغال عادي من غير حساب، ونقطك بتتحسب على جهازك. لما الحسابات تتظبط هتقدر تدخل بجوجل أو فيسبوك وتجمع نقطك.", "The app works without an account; points are kept on this device.") + '</div>' +
@@ -1660,6 +1704,7 @@
       '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="greet">' +
         (greetOff() ? L("مقفول · شغّله", "Off · turn on") : L("مفتوح · اقفله", "On · turn off")) + '</button></div></div>';
     view.innerHTML = html;
+    try { wireAvatars(view); } catch (e) {}
     try { refreshAcctBtn(); } catch (e) {}
     window.scrollTo(0, 0);
   }
