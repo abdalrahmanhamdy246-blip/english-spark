@@ -414,7 +414,7 @@
   /* ضيف هنا أي درس ليه فيديو: المفتاح = id الحلقة، والقيمة = مسار الملف + العنوان */
   var LESSON_VIDEO = {
     g5: { src: "media/g5-plural.mp4", title: "الدرس ٥: المفرد والجمع", sub: "الجرامر ببساطة · ٢٠ مقطع" },
-    p7: { src: "media/clothes-ep7.mp4", title: "حلقة ٧: في محل الملابس", sub: "إنجليزي ينفعك في موقف · size / fitting room / exchange" }
+    p7: { src: "clothes-ep7.mp4", title: "حلقة ٧: في محل الملابس", sub: "إنجليزي ينفعك في موقف · size / fitting room / exchange" }
   };
   function vidCard(epId) {
     var v = LESSON_VIDEO[epId];
