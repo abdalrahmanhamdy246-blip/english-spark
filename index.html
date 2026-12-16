@@ -3196,6 +3196,33 @@ function init() {
   if (!nameNow()) showOnboard();
 }
 init();
+
+/* Qulha: practical ep7 - في محل الملابس */ (function(){
+  var s=SERIES.filter(function(x){return x.id==="practical";})[0];
+  if(!s) return;
+  if(s.episodes.filter(function(e){return e.id==="p7";}).length) return;
+  var ep={id:"p7",tag:"حلقة ٧",title:"في محل الملابس",sub:"size / fitting room / exchange"};
+  s.episodes.push(ep);
+  ALL_EPS.push({id:"p7",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"practical",seriesName:s.name});
+  YOUTUBE.p7="";
+  VOCAB.push(
+    ["size","المقاس","Do you have this shirt in a medium size?","عندك القميص ده مقاس ميديم؟"],
+    ["fitting room","غرفة القياس","The fitting room is over there.","غرفة القياس هناك."],
+    ["try on","يجرّب اللبس","Can I try it on?","أقدر أقياسه؟"],
+    ["exchange","يستبدل","You can exchange it within fourteen days.","تقدر تستبدله في خلال ١٤ يوم."]
+  );
+})();
+QUESTIONS.p7=[
+["إزاي تطلب من البائع قميص بمقاس معين؟",["Excuse me, do you have this shirt in a medium?","Excuse me, this shirt is a medium?","Excuse me, where is the medium shirt go?","Excuse me, do you have medium this shirt?"],0,"الصيغة: Do you have this + الحاجة + in a + المقاس؟"],
+["البائع قال «Let me check» — معناها إيه؟",["لحظة أشوف","خد القميص","مش موجود","ادفع الأول"],0,"Let me check = خليني أشوف وأتأكد."],
+["إزاي تسأل «أقدر أقياسه؟»",["Can I try it on?","Can I try on it?","Can I wear it on?","Can I fit it?"],0,"try on بينفصل: try it on، والضمير في النص."],
+["البائع قال «The fitting room is over there» — رايح فين؟",["غرفة القياس","الكاشير","المخزن","الباب"],0,"fitting room = غرفة القياس."],
+["الهدوم ضيّقة شوية، تقول إيه؟",["It is a bit tight. Do you have a large?","It is a bit big. Do you have a small?","It is very nice. I will take it.","It is a bit tight. How old is it?"],0,"tight = ضيّق، ولو عايز أكبر تطلب large."],
+["«It fits well» معناها إيه؟",["مقاسه حلو وجاي على الجسم","مقاسه كبير","لونه حلو","سعره غالي"],0,"fit = يطلع على المقاس."],
+["«You can exchange it within fourteen days» معناها إيه؟",["تقدر تستبدله في خلال ١٤ يوم","تقدر ترجّعه بعد ١٤ يوم بس","تقدر تدفع بعد ١٤ يوم","تقدر تحجزه ١٤ يوم"],0,"exchange = استبدال، وwithin = في خلال."],
+["إيه معنى size؟",["المقاس","السعر","اللون","النوع"],0,"size = المقاس: small, medium, large."]
+];
+renderLessons();
 </script>
 <script>
 (function () {
