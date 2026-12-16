@@ -1708,18 +1708,27 @@ function renderLessons() {
    المفتاح ده مفتاح عام مقفول على دومين الموقع وعلى YouTube Data API بس.
    لو حصل أي مشكلة (مفتاح ناقص، كوتا، شبكة) القسم بيختفي بهدوء والتطبيق بيكمل عادي.
    ============================================================ */
+/* سلاسل الإنجليزي بس: الجرامر ببساطة، بوني وليو، ينفعك في موقف، ليلى وعمر، وشرح الجرامر القديم.
+   أي حلقة مش إنجليزي (زي «معلومة تفرق» أو الدين) مش بتظهر في التطبيق. */
 const YT_CFG = {
   key: "AIzaSyDDmm-Cm4qDtlN4bfa56fDFC_3YFXnMGOg",
-  playlist: "UUdhivp8gODQYHvdn0ufK2rA",
   channel: "UCdhivp8gODQYHvdn0ufK2rA",
+  playlists: [
+    "PLD0z82HzITck",   /* الجرامر ببساطة */
+    "PLHvwNNrinQAc",   /* تأسيس إنجليزي مع بوني وليو */
+    "PLCy2itCr1e1E",   /* إنجليزي ينفعك في موقف */
+    "PLeNs87ueVB2s",   /* مغامرات ليلى وعمر */
+    "PLQ5yqlgLOaXc"    /* شرح قواعد إنجليزي */
+  ],
   max: 8,
-  ttl: 3600000
+  ttl: 3600000,
+  v: 2
 };
 let ytBusy = false;
 
 function ytCache() {
   const y = (store && store.yt && typeof store.yt === "object") ? store.yt : {};
-  return { at: +y.at || 0, items: Array.isArray(y.items) ? y.items : [] };
+  return { at: +y.at || 0, v: +y.v || 0, items: Array.isArray(y.items) ? y.items : [] };
 }
 function ytIsNew(p) {
   const t = Date.parse(p);
@@ -1759,27 +1768,41 @@ function ytSectionHtml() {
 function ytMaybeRefresh() {
   if (ytBusy || !YT_CFG.key) return;
   const c = ytCache();
-  if (c.at && (Date.now() - c.at) < YT_CFG.ttl) return;
+  if (c.at && c.v === YT_CFG.v && (Date.now() - c.at) < YT_CFG.ttl) return;
   ytBusy = true;
-  const url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=" + YT_CFG.max +
-    "&playlistId=" + YT_CFG.playlist + "&key=" + encodeURIComponent(YT_CFG.key);
-  fetch(url, { cache: "no-store" }).then(function (r) {
-    if (!r.ok) throw new Error("http " + r.status);
-    return r.json();
-  }).then(function (j) {
-    const items = ((j && j.items) || []).map(function (it) {
-      const sn = (it && it.snippet) || {};
-      const v = (sn.resourceId && sn.resourceId.videoId) || "";
-      return { v: v, t: sn.title || "", p: sn.publishedAt || "" };
-    }).filter(function (x) { return x.v; });
-    if (!items.length) throw new Error("empty");
-    store.yt = { at: Date.now(), items: items };
+  const jobs = YT_CFG.playlists.map(function (pid) {
+    const url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=" + YT_CFG.max +
+      "&playlistId=" + pid + "&key=" + encodeURIComponent(YT_CFG.key);
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (j) {
+      return ((j && j.items) || []).map(function (it) {
+        const sn = (it && it.snippet) || {};
+        const v = (sn.resourceId && sn.resourceId.videoId) || "";
+        return { v: v, t: sn.title || "", p: sn.publishedAt || "" };
+      }).filter(function (x) { return x.v; });
+    }).catch(function () { return []; });
+  });
+  Promise.all(jobs).then(function (lists) {
+    const seen = {}, items = [];
+    lists.forEach(function (list) {
+      list.forEach(function (x) {
+        if (seen[x.v]) return;
+        seen[x.v] = 1;
+        items.push(x);
+      });
+    });
+    items.sort(function (a, b) { return (Date.parse(b.p) || 0) - (Date.parse(a.p) || 0); });
+    const top = items.slice(0, YT_CFG.max);
+    if (!top.length) throw new Error("empty");
+    store.yt = { at: Date.now(), v: YT_CFG.v, items: top };
     writeStore();
     ytBusy = false;
     renderLessons();
   }).catch(function () {
     const old = ytCache();
-    store.yt = { at: Date.now(), items: old.items };
+    store.yt = { at: Date.now(), v: YT_CFG.v, items: old.items };
     try { writeStore(); } catch (e) {}
     ytBusy = false;
     if (!old.items.length) {
