@@ -3223,6 +3223,35 @@ QUESTIONS.p7=[
 ["إيه معنى size؟",["المقاس","السعر","اللون","النوع"],0,"size = المقاس: small, medium, large."]
 ];
 renderLessons();
+
+/* Qulha: kids ep8 - عيلة ap */ (function(){
+  var s=SERIES.filter(function(x){return x.id==="kids";})[0];
+  if(!s) return;
+  if(s.episodes.filter(function(e){return e.id==="kAp";}).length) return;
+  var ep={id:"kAp",tag:"حلقة ٨",title:"عيلة ap",sub:"kuh · ah · puh — cap, map, tap, nap"};
+  s.episodes.push(ep);
+  ALL_EPS.push({id:"kAp",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"kids",seriesName:s.name});
+  YOUTUBE.kAp="";
+  VOCAB.push(
+    ["cap","كاب","This is a cap.","دي كاب."],
+    ["map","خريطة","Look at the map.","بص على الخريطة."],
+    ["tap","حنفية","Turn off the tap.","اقفل الحنفية."],
+    ["nap","قيلولة","The baby takes a nap.","البيبي بياخد قيلولة."]
+  );
+})();
+QUESTIONS.kAp=[
+["إيه الحرفين اللي ثابتين في كل كلمات الحلقة؟",["ap","pa","ca","na"],0,"كل الكلمات بتخلص بـ ap: cap, map, tap, nap."],
+["في عيلة ap، إيه اللي بيتغير من كلمة لكلمة؟",["أول حرف","آخر حرف","الحرف اللي في النص","مفيش حاجة"],0,"اللي بيتغير أول حرف، وap بتفضل زي ما هي."],
+["إيه اسم الحرف اللي بيبدأ بيه cap؟",["A","P","C","M"],0,"كلمة cap فيها حرف A، وبنقول اسمه «إيه»."],
+["kuh + ah + puh = ؟",["cap","map","tap","nap"],0,"c + a + p = cap."],
+["mmm + ah + puh = ؟",["map","cap","nap","tap"],0,"m + a + p = map."],
+["cap معناها إيه؟",["كاب","خريطة","حنفية","قيلولة"],0,"cap = كاب (طاقية)."],
+["map معناها إيه؟",["خريطة","كاب","حنفية","قيلولة"],0,"map = خريطة."],
+["tap معناها إيه؟",["حنفية","خريطة","كاب","قيلولة"],0,"tap = حنفية."],
+["nap معناها إيه؟",["قيلولة","كاب","خريطة","حنفية"],0,"nap = قيلولة، نومة قصيرة."],
+["اسمع الكلمة واختار الكلمة اللي سمعتها",["map","cap","tap","nap"],0,"اللي سمعتها map.","map"]
+];
+renderLessons();
 </script>
 <script>
 (function () {
