@@ -3312,5 +3312,22 @@ QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟
   document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-sfx]"):null;if(!t)return;on=t.getAttribute("data-sfx")==="1";try{localStorage.setItem("qulha.sfx",on?"1":"0");}catch(err){}if(on)play("ok");renderProgress();});
   renderProgress();
 })();</script>
-<script src="practice.js"></script></body>
+<script src="practice.js"></script>
+<script>
+/* Qulha: ترتيب حلقات الأطفال بالترتيب الصح مهما اتحطت إزاي */
+(function () {
+  try {
+    var s = SERIES.filter(function (x) { return x.id === "kids"; })[0];
+    if (!s) return;
+    var order = ["kHello","k1","k2","k3","kBlend","kAt","kAn","kAp"];
+    s.episodes.sort(function (a, b) {
+      var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      if (ia < 0) ia = 999; if (ib < 0) ib = 999;
+      return ia - ib;
+    });
+    if (typeof renderLessons === "function") renderLessons();
+  } catch (e) {}
+})();
+</script>
+</body>
   </html>
