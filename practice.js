@@ -1388,6 +1388,7 @@
     SESSION = s;
     try { if (s) localStorage.setItem("qulha.session", JSON.stringify(s)); else localStorage.removeItem("qulha.session"); } catch (e) {}
   }
+  var RECOVER = false;
   function readHashSession() {
     try {
       var h = location.hash || "";
@@ -1395,6 +1396,7 @@
       var q = {}, parts = h.replace(/^#/, "").split("&");
       for (var i = 0; i < parts.length; i++) { var kv = parts[i].split("="); q[kv[0]] = decodeURIComponent(kv[1] || ""); }
       if (!q.access_token) return false;
+      if (q.type === "recovery") RECOVER = true;
       saveSession({ at: q.access_token, rt: q.refresh_token || "", exp: Date.now() + ((+q.expires_in || 3600) * 1000) });
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
       return true;
@@ -1862,6 +1864,19 @@
     });
   }
 
+  /* شاشة الباسورد الجديد: بتيجي من لينك الاستعادة اللي في الإيميل */
+  var PASS_IN = 'style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit"';
+  function renderReset() {
+    var html = '<div class="pr-top"><div class="pr-h">' + L("\u0628\u0627\u0633\u0648\u0631\u062f \u062c\u062f\u064a\u062f", "New password") + '</div></div>' +
+      '<div class="pr-card"><div class="pr-sub">' + L("\u0627\u062e\u062a\u0627\u0631 \u0628\u0627\u0633\u0648\u0631\u062f \u062c\u062f\u064a\u062f \u0644\u062d\u0633\u0627\u0628\u0643\u060c \u0666 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.", "Pick a new password for your account, at least 6 characters.") + '</div>' +
+      '<input id="np1" type="password" autocomplete="new-password" placeholder="' + L("\u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f \u0627\u0644\u062c\u062f\u064a\u062f", "New password") + '" ' + PASS_IN + ' />' +
+      '<input id="np2" type="password" autocomplete="new-password" placeholder="' + L("\u062a\u0627\u0646\u064a \u0645\u0631\u0629", "Repeat it") + '" ' + PASS_IN + ' />' +
+      '<div id="npErr" class="pr-sub" style="margin-top:8px;min-height:20px;color:#ff9d9d"></div>' +
+      '<div class="pr-btns"><button class="pr-back" type="button" data-au="setpass">' + L("\u0627\u062d\u0641\u0638 \u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f", "Save password") + '</button></div></div>';
+    accView.innerHTML = html;
+    try { showAccView(); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
   function renderAccount() {
     var u = authUser(), p = pointsState();
     /* شاشة الحساب بتظهر تحت تبويب «تقدمي»، والرجوع بيرجّع له */
@@ -1894,6 +1909,7 @@
             '<button class="pr-back" type="button" data-au="in">' + L("دخول", "Sign in") + '</button>' +
             '<button class="pr-back" type="button" data-au="up">' + L("حساب جديد", "Create account") + '</button>' +
           '</div>' +
+          '<div class="pr-btns" style="margin-top:8px"><button class="pr-back" type="button" data-au="forgot">' + L("نسيت كلمة السر؟", "Forgot password?") + '</button></div>' +
           '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ تقدمك على أي جهاز.", "An account keeps your progress on any device.") + '</div>' +
         '</div></div>';
     } else {
@@ -1959,6 +1975,38 @@
       greetSetOff(!greetOff());
       renderAccount();
       if (!greetOff()) mountGreetChip();
+      return;
+    }
+    if (a === "forgot") {
+      var em2 = document.getElementById("auEmail"), er5 = document.getElementById("auErr");
+      var email2 = ((em2 && em2.value) || "").replace(/^\s+|\s+$/g, "");
+      if (!email2 || email2.indexOf("@") < 1) { if (er5) er5.textContent = L("\u0627\u0643\u062a\u0628 \u0625\u064a\u0645\u064a\u0644\u0643 \u0641\u0648\u0642 \u0627\u0644\u0623\u0648\u0644", "Type your email above first"); return; }
+      if (er5) er5.textContent = L("\u0628\u0646\u0628\u0639\u062a\u2026", "Sending\u2026");
+      fetch(AUTHCFG.url + "/auth/v1/recover", { method: "POST", headers: { "apikey": AUTHCFG.anon, "Content-Type": "application/json" }, body: JSON.stringify({ email: email2 }) })
+        .then(function (r) { return r.ok; })
+        .then(function (ok) {
+          if (!er5) return;
+          er5.textContent = ok
+            ? L("\u0628\u0639\u062a\u0646\u0627 \u0631\u0633\u0627\u0644\u0629 \u0639\u0644\u0649 " + email2 + ". \u0627\u0641\u062a\u062d \u0627\u0644\u0644\u064a\u0646\u0643 \u0627\u0644\u0644\u064a \u0641\u064a\u0647\u0627 \u0648\u0627\u062e\u062a\u0627\u0631 \u0628\u0627\u0633\u0648\u0631\u062f \u062c\u062f\u064a\u062f. \u0644\u0648 \u0645\u0634 \u0644\u0627\u0642\u064a\u0647\u0627 \u0628\u0635 \u0641\u064a \u0627\u0644\u0633\u0628\u0627\u0645.", "We sent a message to " + email2 + ". Open the link in it and pick a new password. Check spam too.")
+            : L("\u0645\u0634 \u0642\u0627\u062f\u0631\u064a\u0646 \u0646\u0628\u0639\u062a \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.", "Could not send right now. Try again in a bit.");
+        }).catch(function () { if (er5) er5.textContent = L("\u0627\u0644\u0646\u062a \u0641\u0635\u0644. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.", "Network problem. Try again."); });
+      return;
+    }
+    if (a === "setpass") {
+      var p1 = document.getElementById("np1"), p2 = document.getElementById("np2"), er4 = document.getElementById("npErr");
+      var v1 = (p1 && p1.value) || "", v2 = (p2 && p2.value) || "";
+      if (v1.length < 6) { if (er4) er4.textContent = L("\u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f \u0644\u0627\u0632\u0645 \u0666 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644", "At least 6 characters"); return; }
+      if (v1 !== v2) { if (er4) er4.textContent = L("\u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f\u064a\u0646 \u0645\u0634 \u0632\u064a \u0628\u0639\u0636", "The passwords do not match"); return; }
+      if (er4) er4.textContent = L("\u062b\u0627\u0646\u064a\u0629 \u0648\u0627\u062d\u062f\u0629\u2026", "One sec\u2026");
+      fetch(AUTHCFG.url + "/auth/v1/user", { method: "PUT", headers: hdr(true), body: JSON.stringify({ password: v1 }) })
+        .then(function (r) { return r.ok; })
+        .then(function (ok) {
+          if (!ok) { if (er4) er4.textContent = L("\u0627\u0644\u0644\u064a\u0646\u0643 \u062f\u0647 \u0627\u0646\u062a\u0647\u062a \u0635\u0644\u0627\u062d\u064a\u062a\u0647. \u0627\u0637\u0644\u0628 \u0644\u064a\u0646\u0643 \u062c\u062f\u064a\u062f \u0645\u0646 \u0634\u0627\u0634\u0629 \u0627\u0644\u062f\u062e\u0648\u0644.", "This link has expired. Request a new one from the sign-in screen."); return; }
+          saveSession(null);
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+          try { toast(L("\u0627\u062a\u063a\u064a\u0631\u062a \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631. \u0627\u062f\u062e\u0644 \u0628\u064a\u0647\u0627 \u062f\u0644\u0648\u0642\u062a\u064a.", "Password changed. Sign in with it now.")); } catch (e) {}
+          renderAccount();
+        }).catch(function () { if (er4) er4.textContent = L("\u0627\u0644\u0646\u062a \u0641\u0635\u0644. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.", "Network problem. Try again."); });
       return;
     }
     if (a === "in" || a === "up") {
@@ -2273,6 +2321,7 @@
 
   loadSession();
   readHashSession();
+  if (RECOVER) { try { renderReset(); } catch (e) {} }
   if (authUser()) {
     pullPoints();
     /* التقدم اللي على الحساب بينزل هنا أول ما التطبيق يفتح */
