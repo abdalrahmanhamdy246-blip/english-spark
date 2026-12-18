@@ -338,7 +338,39 @@
         location.reload();
       });
     }
+    /* اقتراح أو شكوى + مشاركة التطبيق */
+    if (!el.querySelector("[data-accmore]")) {
+      var moreRow = '<div class="pr-track" data-accfb="1" style="margin-bottom:14px">✉️ ' + L("اقتراح أو شكوى", "Suggestion or complaint") + '</div>' +
+        '<div class="pr-track" data-accsh="1" style="margin-bottom:14px">📤 ' + L("شارك التطبيق", "Share the app") + ' · ' + L("شارك ولك الأجر", "Share it and earn reward") + '</div>';
+      var anchor = el.querySelector("[data-acclang]") || node;
+      if (anchor) anchor.insertAdjacentHTML("afterend", '<div data-accmore="1">' + moreRow + '</div>');
+      else el.insertAdjacentHTML("afterbegin", '<div data-accmore="1">' + moreRow + '</div>');
+      var fbRow = el.querySelector("[data-accfb]");
+      if (fbRow) fbRow.addEventListener("click", function () {
+        try { window.open(FORM_URL, "_blank", "noopener"); } catch (e) {}
+      });
+      var shRow = el.querySelector("[data-accsh]");
+      if (shRow) shRow.addEventListener("click", function () { shareApp(); });
+    }
     wireAvatars(el);
+  }
+  /* نموذج الاقتراحات على حساب المستخدم — مفيش إيميل شخصي جوّه التطبيق */
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScP-eFoDGuQ0FSuz5aG5pAvAGOXMTdR--IvMsDLUdQVd35PsA/viewform";
+  var APP_URL = "https://abdalrahmanhamdy246-blip.github.io/english-spark/";
+  function shareApp() {
+    var txt = L("قولها — تطبيق إنجليزي بدروس وتمارين. شارك ولك الأجر.", "Qulha — English lessons and practice. Share it and earn reward.");
+    if (navigator.share) {
+      try { navigator.share({ title: "قولها — Qulha", text: txt, url: APP_URL }).catch(function () {}); return; } catch (e) {}
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(APP_URL).then(function () {
+          try { toast(L("اتنسخ لينك التطبيق، ابعته لأي حد", "App link copied. Send it to anyone.")); } catch (e) {}
+        }).catch(function () { try { prompt(L("لينك التطبيق", "App link"), APP_URL); } catch (e) {} });
+        return;
+      }
+    } catch (e) {}
+    try { prompt(L("لينك التطبيق", "App link"), APP_URL); } catch (e) {}
   }
   function mountAcctBtn() {
     try {
