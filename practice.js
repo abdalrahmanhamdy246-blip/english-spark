@@ -1742,6 +1742,10 @@
       var changed = otherPerson || before !== (JSON.stringify(v1m) + JSON.stringify(prm));
       if (changed) applyMerged(v1m, prm);
       stateUidSet(u.id);
+      if (changed) {
+        try { if (typeof refreshHeader === "function") refreshHeader(); } catch (e) {}
+        try { if (typeof renderProgress === "function") renderProgress(); } catch (e) {}
+      }
       return statePush().then(function () { return changed; });
     }).catch(function () { return false; });
   }
