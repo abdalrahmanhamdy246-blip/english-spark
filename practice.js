@@ -232,7 +232,7 @@
 
   /* ---------- الحالة ---------- */
   var st = pstate();
-  function save() { psave(st); }
+  function save() { psave(st); try { schedulePush(); } catch (e) {} }
   function doneCount(kind) { var o = st[kind] || {}, n = 0; for (var k in o) if (o[k]) n++; return n; }
   function frac(a, b) { return a + L(" من ", " of ") + b; }
 
@@ -319,7 +319,7 @@
     var name = u ? (u.name || u.email || L("حسابي", "My account")) : L("حسابك", "Your account");
     var sub = u
       ? rankBadge(p.total) + flameTag(streakGet())
-      : '<span style="font-size:12px">' + L("سجّل دخولك عشان نقطك تمشي معاك على أي جهاز", "Sign in so your points follow you across devices") + '</span>';
+      : '<span style="font-size:12px">' + L("سجّل دخولك عشان تقدمك يمشي معاك على أي جهاز", "Sign in so your progress follows you across devices") + '</span>';
     var card = '<div class="card" data-acccard="1" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' +
       avatarHtml(46) +
       '<div style="flex:1;min-width:0"><div class="pr-name" style="font-size:15px">' + esc(name) + '</div>' +
@@ -1570,6 +1570,150 @@
     /* نقط الضيف محفوظة أصلاً في pending من award()، فمفيش داعي نضيفها تاني */
     syncPoints();
   }
+  /* ---------- التقدم كله معاك على أي جهاز ---------- */
+  /* النقط ليها جدولها لوحده. ده بيزامن باقي التقدم: الحلقات وأفضل النتايج والكلمات
+     والسلسلة والتحدي. الدمج بياخد أحسن اللي على الجهاز وأحسن اللي على الحساب،
+     فمفيش حاجة بتضيع لما تدخل من جهاز تاني. */
+  var SV1 = "qulha.v1", SPR = "qulha.practice";
+  var pushT = null, pushBusy = false, pushAgain = false;
+  function rd(k) {
+    try { var v = JSON.parse(localStorage.getItem(k) || "null"); return (v && typeof v === "object") ? v : null; }
+    catch (e) { return null; }
+  }
+  function isArr(v) { return Object.prototype.toString.call(v) === "[object Array]"; }
+  function isObj(v) { return Object.prototype.toString.call(v) === "[object Object]"; }
+  function arrKey(x) { return (x && typeof x === "object") ? (x.w || x.v || JSON.stringify(x)) : String(x); }
+  function mwords(srv, loc) {
+    var map = {}, order = [], i, k;
+    for (i = 0; i < srv.length; i++) { k = arrKey(srv[i]); if (!map.hasOwnProperty(k)) { map[k] = srv[i]; order.push(k); } }
+    for (i = 0; i < loc.length; i++) {
+      k = arrKey(loc[i]);
+      if (!map.hasOwnProperty(k)) { map[k] = loc[i]; order.push(k); continue; }
+      var m = mval(map[k], loc[i]);
+      if (isObj(m)) {
+        if (!m.note && map[k] && map[k].note) m.note = map[k].note;
+        if (!m.at && map[k] && map[k].at) m.at = map[k].at;
+        if (!m.p && map[k] && map[k].p) m.p = map[k].p;
+        if (!m.t && map[k] && map[k].t) m.t = map[k].t;
+      }
+      map[k] = m;
+    }
+    var out = [];
+    for (i = 0; i < order.length; i++) out.push(map[order[i]]);
+    return out;
+  }
+  /* أرقام = الأكبر، صح/غلط = أو، كلمات = أحدث خطوة، كائنات = حقل حقل. والجهاز بيكسب في النصوص */
+  function mval(srv, loc) {
+    if (srv === undefined || srv === null) return loc;
+    if (loc === undefined || loc === null) return srv;
+    if (isArr(srv) && isArr(loc)) return mwords(srv, loc);
+    if (isObj(srv) && isObj(loc)) {
+      var out = {}, k;
+      for (k in srv) if (srv.hasOwnProperty(k)) out[k] = loc.hasOwnProperty(k) ? mval(srv[k], loc[k]) : srv[k];
+      for (k in loc) if (loc.hasOwnProperty(k) && !out.hasOwnProperty(k)) out[k] = loc[k];
+      return out;
+    }
+    if (typeof srv === "number" && typeof loc === "number") return Math.max(srv, loc);
+    if (typeof srv === "boolean" || typeof loc === "boolean") return !!(srv || loc);
+    return loc;
+  }
+  function mergeV1(srv, loc) {
+    srv = srv || {}; loc = loc || {};
+    var out = {}, k;
+    for (k in loc) if (loc.hasOwnProperty(k)) out[k] = loc[k];
+    out.best = mval(srv.best || {}, loc.best || {});
+    out.words = mwords(srv.words || [], loc.words || []);
+    out.quick = mval(srv.quick || {}, loc.quick || {});
+    var ss = srv.streak || {}, ls = loc.streak || {};
+    out.streak = {
+      cur: Math.max(+ss.cur || 0, +ls.cur || 0),
+      best: Math.max(+ss.best || 0, +ls.best || 0),
+      last: ((ls.last || "") >= (ss.last || "")) ? (ls.last || ss.last || "") : (ss.last || "")
+    };
+    var s0 = srv.today || {}, l0 = loc.today || {};
+    if (s0.date && l0.date && s0.date === l0.date) {
+      out.today = { date: l0.date, minutes: Math.max(+s0.minutes || 0, +l0.minutes || 0), eps: Math.max(+s0.eps || 0, +l0.eps || 0), words: Math.max(+s0.words || 0, +l0.words || 0) };
+    } else out.today = l0.date ? l0 : s0;
+    var sy = srv.yt || {}, ly = loc.yt || {};
+    out.yt = { at: Math.max(+sy.at || 0, +ly.at || 0), items: mwords(sy.items || [], ly.items || []) };
+    if (!out.certName && srv.certName) out.certName = srv.certName;
+    if (!out.name && srv.name) out.name = srv.name;
+    if (!out.goal || !out.goal.type) out.goal = srv.goal || out.goal;
+    return out;
+  }
+  /* النقط مستثناها: ليها جدولها وطريقتها في الجمع */
+  function mergePr(srv, loc) {
+    srv = srv || {}; loc = loc || {};
+    var out = {}, k;
+    for (k in srv) if (srv.hasOwnProperty(k) && k !== "points") out[k] = srv[k];
+    for (k in loc) if (loc.hasOwnProperty(k)) {
+      if (k === "points") out[k] = loc[k];
+      else out[k] = out.hasOwnProperty(k) ? mval(out[k], loc[k]) : loc[k];
+    }
+    return out;
+  }
+  function applyMerged(v1, pr) {
+    try { localStorage.setItem(SV1, JSON.stringify(v1)); } catch (e) {}
+    try { localStorage.setItem(SPR, JSON.stringify(pr)); } catch (e) {}
+    /* نفس الحاجات في الذاكرة كمان، عشان الشاشات تتحدّث من غير ريفريش */
+    try { if (typeof store === "object" && store) { for (var a in v1) if (v1.hasOwnProperty(a)) store[a] = v1[a]; } } catch (e) {}
+    try { for (var b in pr) if (pr.hasOwnProperty(b)) st[b] = pr[b]; } catch (e) {}
+  }
+  function stateFetch() {
+    var u = authUser();
+    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(undefined);
+    return fetch(AUTHCFG.url + "/rest/v1/state?user_id=eq." + encodeURIComponent(u.id) + "&select=data", { headers: hdr(false) })
+      .then(function (r) { return r.ok ? r.json() : undefined; })
+      .then(function (rows) { if (rows === undefined) return undefined; return (rows && rows.length && rows[0].data) ? rows[0].data : null; })
+      .catch(function () { return undefined; });
+  }
+  function statePush() {
+    var u = authUser();
+    if (!authReady() || !u || !SESSION || !SESSION.at) return Promise.resolve(false);
+    if (pushBusy) { pushAgain = true; return Promise.resolve(false); }
+    pushBusy = true;
+    var v1 = rd(SV1) || {}, pr = rd(SPR) || {};
+    try { delete pr.points; } catch (e) {}
+    var now = new Date().toISOString();
+    return fetch(AUTHCFG.url + "/rest/v1/state?on_conflict=user_id", {
+      method: "POST",
+      headers: (function () { var h = hdr(true); h["Prefer"] = "resolution=merge-duplicates"; return h; })(),
+      body: JSON.stringify([{ user_id: u.id, data: { v1: v1, pr: pr }, updated_at: now, last_seen: now }])
+    }).then(function (r) {
+      pushBusy = false;
+      if (r.ok) stateUidSet(u.id);
+      if (pushAgain) { pushAgain = false; return statePush(); }
+      return r.ok;
+    }).catch(function () { pushBusy = false; return false; });
+  }
+  function schedulePush() {
+    if (!authReady() || !authUser()) return;
+    if (pushT) clearTimeout(pushT);
+    pushT = setTimeout(function () { pushT = null; statePush(); }, 2500);
+  }
+  var SUID = "qulha.state.uid";
+  function stateUidGet() { try { return localStorage.getItem(SUID) || ""; } catch (e) { return ""; } }
+  function stateUidSet(v) { try { if (v) localStorage.setItem(SUID, v); else localStorage.removeItem(SUID); } catch (e) {} }
+  function pullState() {
+    var u = authUser();
+    if (!authReady() || !u) return Promise.resolve(false);
+    var prev = stateUidGet();
+    /* لو الجهاز ده كان عليه حساب تاني، تقدمه ما بينفعش يتحسب لحسابك */
+    var otherPerson = !!(prev && prev !== u.id);
+    return stateFetch().then(function (srv) {
+      if (srv === undefined) return false;   /* الشبكة فصلت: ما نلمسش حاجة على الجهاز */
+      var v1l = otherPerson ? {} : (rd(SV1) || {}), prl = otherPerson ? {} : (rd(SPR) || {});
+      var v1m = mergeV1(srv ? srv.v1 : null, v1l), prm = mergePr(srv ? srv.pr : null, prl);
+      /* نقط الشخص اللي كان على الجهاز ما بتنتقلش لحسابك؛ سيرفر النقط هو اللي بيحددها */
+      if (otherPerson) prm.points = { total: 0, wk: weekKey(), week: 0, pending: 0 };
+      var before = JSON.stringify(rd(SV1) || {}) + JSON.stringify(rd(SPR) || {});
+      var changed = otherPerson || before !== (JSON.stringify(v1m) + JSON.stringify(prm));
+      if (changed) applyMerged(v1m, prm);
+      stateUidSet(u.id);
+      return statePush().then(function () { return changed; });
+    }).catch(function () { return false; });
+  }
+
   /* ---------- لوحة المتصدرين (أسماء مستعارة ونقط بس) ---------- */
   /* الرتبة والشعلة */
   var RANKS = [[900, "Pro"], [400, "Strong"], [150, "Confident"], [50, "Learner"], [0, "Beginner"]];
@@ -1702,16 +1846,11 @@
         '<div class="pr-sub" style="margin-top:8px">' + L("نقطك دلوقتي: ", "Your points now: ") + p.total + ' · ' + L("الأسبوع: ", "This week: ") + p.week + '</div></div>';
     } else if (!u) {
       html += '<div class="pr-card"><div class="pr-name">' + L("سجّل دخولك", "Sign in") + '</div>' +
-        '<div class="pr-sub" style="margin-top:6px">' + L("من غير حساب التطبيق شغال. الحساب بيحفظ نقطك ويرجّعها على أي جهاز.", "Without an account the app still works. An account keeps your points across devices.") + '</div>' +
-        '<div class="pr-btns" style="margin-top:10px;flex-wrap:wrap">' +
-          '<button class="pr-back" type="button" data-au="google" style="display:flex;align-items:center;gap:6px">' +
-            '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1a6 6 0 01-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 010-3.8V7.5H3.1a10 10 0 000 9z"/><path fill="#EA4335" d="M12 6a5.4 5.4 0 013.8 1.5l2.8-2.8A9.6 9.6 0 003.1 7.5l3.3 2.6A6 6 0 0112 6z"/></svg>' +
-            '<span>' + L("الدخول بجوجل", "Continue with Google") + '</span></button>' +
-          '<button class="pr-back" type="button" data-au="facebook">' + L("الدخول بفيسبوك", "Continue with Facebook") + '</button>' +
-        '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("من غير حساب التطبيق شغال عادي وتقدمك بيتحفظ على الجهاز. الحساب بيخلي تقدمك يمشي معاك على أي جهاز، ولو غيّرت تليفونك تلقاه زي ما هو.", "Without an account the app works and your progress stays on this device. An account keeps your progress with you on any device.") + '</div>' +
+        '<div class="pr-sub" style="margin-top:8px">' + L("تقدمك اللي على الجهاز هيتضاف لحسابك أول ما تدخل، مش هيضيع.", "The progress already on this device is added to your account when you sign in. Nothing is lost.") + '</div>' +
         '<div class="pr-sub" style="margin-top:8px">' + L("نقطك على الجهاز: ", "Points on this device: ") + p.total + '</div>' +
         '<div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px">' +
-          '<div class="pr-sub">' + L("أو بالإيميل", "Or with email") + '</div>' +
+          '<div class="pr-sub">' + L("بالإيميل والباسورد", "With email and password") + '</div>' +
           '<input id="auEmail" type="email" inputmode="email" autocomplete="email" placeholder="' + L("الإيميل", "Email") + '" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit" />' +
           '<input id="auPass" type="password" autocomplete="current-password" placeholder="' + L("الباسورد", "Password") + '" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit" />' +
           '<div id="auErr" class="pr-sub" style="margin-top:8px;min-height:20px;color:#ff9d9d"></div>' +
@@ -1719,11 +1858,12 @@
             '<button class="pr-back" type="button" data-au="in">' + L("دخول", "Sign in") + '</button>' +
             '<button class="pr-back" type="button" data-au="up">' + L("حساب جديد", "Create account") + '</button>' +
           '</div>' +
-          '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ نقطك على أي جهاز.", "An account keeps your points on any device.") + '</div>' +
+          '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ تقدمك على أي جهاز.", "An account keeps your progress on any device.") + '</div>' +
         '</div></div>';
     } else {
       html += '<div class="pr-card">' +
         '<div class="pr-sub" style="margin-top:0">' + L("نقطك: ", "Points: ") + arDigits(p.total) + ' · ' + L("هذا الأسبوع: ", "This week: ") + arDigits(p.week) + '</div>' +
+        '<div class="pr-sub" style="margin-top:6px">' + L("تقدمك كله محفوظ على حسابك: الحلقات، أفضل النتايج، الكلمات، والسلسلة. بيفتح معاك على أي جهاز.", "All your progress is saved on your account: episodes, best scores, words and streak. It follows you to any device.") + '</div>' +
         '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
         '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
     }
@@ -1784,13 +1924,19 @@
         }
         try { toast(L("أهلاً بيك", "Welcome")); } catch (e2) {}
         pullPoints();
+        /* تقدم الجهاز بينضم لتقدم الحساب، واللي على الحساب بيرجع للجهاز */
+        pullState().then(function (changed) {
+          try { if (changed) toast(L("تقدمك رجع من حسابك", "Your progress came back from your account")); } catch (e3) {}
+          try { renderAccount(); renderHub(); } catch (e3) {}
+        });
         try { renderAccount(); renderHub(); } catch (e2) {}
       });
       return;
     }
     if (a === "sync") {
-      syncPoints().then(function (ok) {
-        try { toast(ok ? L("اتزامن", "Synced") : L("المزامنة ما اشتغلتش دلوقتي. نقطك محفوظة على جهازك.", "Could not sync right now. Your points are saved on this device.")); } catch (er) {}
+      syncPoints().then(function () { return pullState(); }).then(function () {
+        try { toast(L("اتزامن", "Synced")); } catch (er) {}
+        try { renderAccount(); renderHub(); } catch (er) {}
       });
       return;
     }
@@ -2078,9 +2224,23 @@
   readHashSession();
   if (authUser()) {
     pullPoints();
+    /* التقدم اللي على الحساب بينزل هنا أول ما التطبيق يفتح */
+    pullState().then(function (changed) {
+      if (!changed) return;
+      try { renderHub(); } catch (e) {}
+      try { if (document.querySelector('[data-pr=account]')) renderHub(); } catch (e) {}
+    });
     /* الشعلة بتتحدّث على السيرفر مرة كل فتحة، حتى لو مكسبش نقط */
     try { if (nickGet()) boardPush(); } catch (e) {}
   }
+  /* أي حفظ على الجهاز وهو داخل بحساب بيترفع لوحده بعد ثانيتين */
+  try {
+    if (typeof window.writeStore === "function" && !window.__qulhaWS) {
+      window.__qulhaWS = 1;
+      var _ws0 = window.writeStore;
+      window.writeStore = function () { var r = _ws0.apply(this, arguments); try { schedulePush(); } catch (e) {} return r; };
+    }
+  } catch (e) {}
   try { streakGet(); } catch (e) {}
   try { mountAcctBtn(); } catch (e) {}
   try { mountGreetChip(); } catch (e) {}
