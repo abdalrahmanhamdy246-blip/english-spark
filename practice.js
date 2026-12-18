@@ -1896,18 +1896,33 @@
       html += '<div class="pr-card">' +
         '<div class="pr-sub" style="margin-top:0">' + L("نقطك: ", "Points: ") + arDigits(p.total) + ' · ' + L("هذا الأسبوع: ", "This week: ") + arDigits(p.week) + '</div>' +
         '<div class="pr-sub" style="margin-top:6px">' + L("تقدمك كله محفوظ على حسابك: الحلقات، أفضل النتايج، الكلمات، والسلسلة. بيفتح معاك على أي جهاز.", "All your progress is saved on your account: episodes, best scores, words and streak. It follows you to any device.") + '</div>' +
-        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن نقطك", "Sync points") + '</button>' +
-        '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div></div>';
+        '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="sync">' + L("زامن تقدمك", "Sync progress") + '</button>' +
+        '<button class="pr-back" type="button" data-au="out">' + L("خروج", "Sign out") + '</button></div>' +
+        '<div id="auStats" class="pr-sub" style="margin-top:8px"></div></div>';
     }
     html += '<div class="pr-card"><div class="pr-name">' + L("صوت الترحيب", "Greeting sound") + '</div>' +
       '<div class="pr-sub" style="margin-top:6px">' + L("جملة قصيرة بتطلع أول ما تفتح التطبيق، وبتبدّل كل مرة.", "A short clip when you open the app, and it changes each time.") + '</div>' +
       '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="greet">' +
         (greetOff() ? L("مقفول · شغّله", "Off · turn on") : L("مفتوح · اقفله", "On · turn off")) + '</button></div></div>';
     accView.innerHTML = html;
+    try { loadAdminStats(); } catch (e) {}
     try { showAccView(); } catch (e) {}
     try { wireAvatars(accView); } catch (e) {}
     try { refreshAcctBtn(); } catch (e) {}
     window.scrollTo(0, 0);
+  }
+  /* أرقامك انت بس: عدد الحسابات واللي بيدخلوا فعلًا. السيرفر بيرفض يرجّعها لأي حد تاني */
+  function loadAdminStats() {
+    var box = document.getElementById("auStats");
+    if (!box || !authReady() || !SESSION || !SESSION.at) return;
+    fetch(AUTHCFG.url + "/rest/v1/rpc/qulha_stats", { method: "POST", headers: hdr(true), body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j !== "object" || typeof j.accounts !== "number") { box.textContent = ""; return; }
+        box.textContent = L(
+          "الحسابات: " + arDigits(j.accounts) + " · دخلوا آخر أسبوع: " + arDigits(j.active7) + " · استخدموا التطبيق: " + arDigits(j.used7),
+          "Accounts: " + j.accounts + " · active last week: " + j.active7 + " · used the app: " + j.used7);
+      }).catch(function () {});
   }
   var auClick = function (e) {
     var el = e.target.closest ? e.target.closest("[data-au]") : null;
