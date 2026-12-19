@@ -82,7 +82,7 @@
   {
    "id": "u1",
    "n": 1,
-   "title": "أعرف نفسي",
+   "title": "التحيات",
    "goal": "في آخر الوحدة تقدر تعرّف نفسك بثلاث جمل: اسمك، إنت منين، وبتشتغل إيه.",
    "vocab": [
     [
@@ -295,7 +295,33 @@
      "قلت I am from…",
      "قلت I am a student / I work in…"
     ]
-   }
+   },
+   "practice": [
+    [
+     "Hello! I'm Omar.",
+     "أهلاً! أنا عمر."
+    ],
+    [
+     "My name is Sara.",
+     "اسمي سارة."
+    ],
+    [
+     "Nice to meet you.",
+     "فرصة سعيدة."
+    ],
+    [
+     "How are you?",
+     "إزيك؟"
+    ],
+    [
+     "I'm fine, thank you.",
+     "أنا كويس، شكراً."
+    ],
+    [
+     "I'm from Egypt.",
+     "أنا من مصر."
+    ]
+   ]
   },
   {
    "id": "u4",
@@ -521,12 +547,38 @@
      "استخدمت I like / I enjoy + فعل + ing",
      "قولت جنسيتك"
     ]
-   }
+   },
+   "practice": [
+    [
+     "I'm twenty-five years old.",
+     "عندي خمسة وعشرين سنة."
+    ],
+    [
+     "I live in Assiut.",
+     "ساكن في أسيوط."
+    ],
+    [
+     "I'm a teacher.",
+     "أنا مدرس."
+    ],
+    [
+     "I'm married.",
+     "أنا متجوز."
+    ],
+    [
+     "I like playing football.",
+     "بحب ألعب كورة."
+    ],
+    [
+     "I don't like getting up early.",
+     "مش بحب أصحى بدري."
+    ]
+   ]
   },
   {
    "id": "u2",
    "n": 3,
-   "title": "عيلتي",
+   "title": "العائلة",
    "goal": "في آخر الوحدة تقدر تتكلم عن عيلتك: مين فيهم، وبتشتغل إيه، ومين متجوز.",
    "vocab": [
     [
@@ -739,7 +791,33 @@
      "قلت I have… ",
      "قلت شغل كل واحد فيهم"
     ]
-   }
+   },
+   "practice": [
+    [
+     "I have two brothers.",
+     "عندي أخين."
+    ],
+    [
+     "This is my sister.",
+     "دي أختي."
+    ],
+    [
+     "My father works in a school.",
+     "أبويا بيشتغل في مدرسة."
+    ],
+    [
+     "Her name is Mona.",
+     "اسمها منى."
+    ],
+    [
+     "My family is small.",
+     "عيلتي صغيرة."
+    ],
+    [
+     "My brother is married.",
+     "أخويا متجوز."
+    ]
+   ]
   },
   {
    "id": "u5",
@@ -964,12 +1042,38 @@
      "استخدمت turn left أو turn right",
      "قولت Go straight"
     ]
-   }
+   },
+   "practice": [
+    [
+     "Is there a pharmacy near here?",
+     "فيه صيدلية قريبة من هنا؟"
+    ],
+    [
+     "Yes, there is a bank on this street.",
+     "أيوه، فيه بنك في الشارع ده."
+    ],
+    [
+     "Go straight and turn left.",
+     "امشي على طول وخد شمال."
+    ],
+    [
+     "The bank is next to the mosque.",
+     "البنك جنب الجامع."
+    ],
+    [
+     "It's opposite the café.",
+     "ده قصاد الكافيه."
+    ],
+    [
+     "How can I get to the market?",
+     "أوصل للسوق إزاي؟"
+    ]
+   ]
   },
   {
    "id": "u3",
    "n": 5,
-   "title": "يومي",
+   "title": "الروتين اليومي",
    "goal": "في آخر الوحدة تقدر تحكي يومك من الصبح للمسا، وتقول بتعمل إيه كل يوم.",
    "vocab": [
     [
@@ -1242,7 +1346,33 @@
      "قلت I work / I study…",
      "قلت I sleep at…"
     ]
-   }
+   },
+   "practice": [
+    [
+     "I wake up at seven.",
+     "بصحى الساعة سبعة."
+    ],
+    [
+     "I have breakfast at home.",
+     "بفطر في البيت."
+    ],
+    [
+     "I go to work by bus.",
+     "بروح الشغل بالأتوبيس."
+    ],
+    [
+     "I usually study in the evening.",
+     "عادةً بذاكر بالليل."
+    ],
+    [
+     "Yesterday I went to the market.",
+     "امبارح رحت السوق."
+    ],
+    [
+     "I was at home last night.",
+     "كنت في البيت امبارح بالليل."
+    ]
+   ]
   },
   {
    "id": "u6",
@@ -1508,7 +1638,33 @@
      "استخدمت I'll take",
      "استخدمت I'm going to لخطة"
     ]
-   }
+   },
+   "practice": [
+    [
+     "How much is this bag?",
+     "الشنطة دي بكام؟"
+    ],
+    [
+     "That's too expensive.",
+     "ده غالي أوي."
+    ],
+    [
+     "Do you have a bigger size?",
+     "عندك مقاس أكبر؟"
+    ],
+    [
+     "I'll take it, please.",
+     "هاخدها لو سمحت."
+    ],
+    [
+     "Can I have the menu, please?",
+     "ممكن المنيو لو سمحت؟"
+    ],
+    [
+     "I'm going to buy a phone next week.",
+     "هشتري تليفون الأسبوع الجاي."
+    ]
+   ]
   }
  ],
  "reviews": [

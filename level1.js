@@ -156,7 +156,7 @@
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
 
-      html += '<h2 class="section-title">كلمات الحلقة</h2>';
+      html += '<h2 class="section-title">كلمات جديدة</h2>';
       u.vocab.forEach(function (v) {
         html += '<div class="card ph-item" style="margin-bottom:10px">' +
           '<div class="ph-head"><span class="word-latin" dir="ltr">' + esc(v[0]) + "</span>" +
@@ -180,7 +180,7 @@
           }).join("") + "</div></div>";
       });
 
-      html += '<h2 class="section-title">استماع</h2>';
+      html += '<h2 class="section-title">تدريب سمعي</h2>';
       u.listen.forEach(function (l, i) {
         html += '<div class="card" style="margin-bottom:10px">' +
           '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(l.say) + '">اسمع الجملة</button>' +
@@ -188,6 +188,15 @@
           '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
           l.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-l="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
           '</div><div class="pr-sub" data-l1-lfb="' + i + '" style="margin-top:8px"></div></div>';
+      });
+
+      html += '<h2 class="section-title">جمل للممارسة الفورية</h2>' +
+        '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">اسمع الجملة، وبعدين قولها بصوت عالي باسمك ومعلوماتك.</div>';
+      (u.practice || []).forEach(function (sn) {
+        html += '<div class="card" style="margin-bottom:10px">' +
+          '<div class="pr-en" dir="ltr" style="text-align:left">' + esc(sn[0]) + "</div>" +
+          '<div class="pr-ar" style="margin-top:6px">' + esc(sn[1]) + "</div>" +
+          '<button class="btn btn-gold btn-sm" type="button" style="margin-top:8px" data-l1-say="' + esc(sn[0]) + '">اسمع</button></div>';
       });
 
       html += '<h2 class="section-title">قراءة</h2><div class="card">' +
@@ -201,7 +210,7 @@
           '</div><div class="pr-sub" data-l1-rfb="' + i + '" style="margin-top:8px"></div></div>';
       });
 
-      html += '<h2 class="section-title">تمارين</h2><div class="card">' +
+      html += '<h2 class="section-title">تمرين</h2><div class="card">' +
         u.exercises.map(function (q, i) {
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
             '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
