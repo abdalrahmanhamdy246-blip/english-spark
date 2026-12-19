@@ -1,4 +1,4 @@
-/* Qulha — المستوى الأول (A1): 4 مراحل، 6 حلقات، 4 مراجعات صوتية.
+/* Qulha — المستوى الأول (A1): 10 خطوات، كل حلقة ومراجعة لوحدها.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level1.json?v=" + (window.__QV || "76"), KEY = "qulha.a1";
@@ -66,29 +66,52 @@
     return { done: done, total: st.items.length };
   }
 
-  /* ---------- level screen: the four stages ---------- */
+  /* ---------- level screen: one step per lesson and per review ---------- */
+  function stepList(D) {
+    var out = [];
+    D.stages.forEach(function (st) { st.items.forEach(function (it) { out.push(it); }); });
+    return out;
+  }
   function list() {
     return load().then(function (D) {
       var p = prog(), el = view();
+      var steps = stepList(D);
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(D.level.sub) + "</div>";
-      D.stages.forEach(function (st, i) {
-        var c = stageCount(D, st, p);
-        var prev = i > 0 ? D.stages[i - 1] : null;
-        var locked = prev && !stageDone(D, prev, p);
-        var full = c.done === c.total;
-        html += '<div class="card series-tile" data-l1-stage="' + esc(st.id) + '" style="margin-bottom:12px' + (full ? ";border-color:var(--gold)" : "") + '">' +
-          '<div class="series-head"><div class="series-icon">' + (full ? "✅" : (locked ? "🔒" : st.n)) + "</div>" +
-          '<div style="flex:1;min-width:0"><div class="series-title">' + esc(st.title) + "</div>" +
-          '<div class="series-sub">' + esc(st.sub) + "</div>" +
-          '<div class="series-sub" style="margin-top:4px;opacity:.85">' + c.done + " من " + c.total + (locked ? " · المرحلة اللي قبلها لسه" : "") + "</div></div>" +
-          '<div class="tile-arrow">‹</div></div></div>';
+      var blocked = false;
+      steps.forEach(function (it, i) {
+        var done = p[it.id] && p[it.id].done;
+        var locked = blocked;
+        if (!done) blocked = true;
+        var title = "", sub = "", kind = "unit";
+        if (it.type === "lesson") {
+          var u = unitById(D, it.id);
+          if (!u) return;
+          title = u.title; sub = u.goal || "";
+        } else {
+          var r = reviewById(D, it.id);
+          if (!r) return;
+          kind = "rev"; title = r.title;
+          var n = (r.vocab && r.vocab.length) ? r.vocab.length + " كلمات" : ((r.phrases && r.phrases.length) ? r.phrases.length + " جمل" : "");
+          sub = r.sub + (n ? " · " + n : "") + " و" + (r.q || []).length + " أسئلة";
+        }
+        var icon = done ? "\u2705" : (locked ? "\ud83d\udd12" : String(i + 1));
+        html += '<div class="card series-tile" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '" style="margin-bottom:12px' + (done ? ";border-color:var(--gold)" : "") + '">' +
+          '<div class="series-head"><div class="series-icon">' + icon + "</div>" +
+          '<div style="flex:1;min-width:0"><div class="series-title">' + esc(title) + "</div>" +
+          '<div class="series-sub">' + esc(sub) + "</div>" +
+          (done && it.type === "lesson" ? '<div class="series-sub" style="margin-top:4px;opacity:.85">\u062e\u0644\u0635\u062a \u00b7 \u0627\u062e\u062a\u0628\u0627\u0631\u0647\u0627 ' + ((p[it.id] && p[it.id].score) || 0) + " \u0645\u0646 " + ((p[it.id] && p[it.id].of) || ((unitById(D, it.id) || {}).quiz || []).length) + "</div>" : "") +
+          "</div>" +
+          '<div class="tile-arrow">\u2039</div></div></div>';
       });
-      html += '<div class="hintline">كل مرحلة: حلقات + مراجعة صوتية في آخرها. المراجعة نطق واستماع، مش قواعد.</div>';
+      html += '<div class="hintline">\u0643\u0644 \u062e\u0637\u0648\u0629 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647\u0627. \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0646\u0637\u0642 \u0648\u0627\u0633\u062a\u0645\u0627\u0639\u060c \u0645\u0634 \u0642\u0648\u0627\u0639\u062f.</div>';
       el.innerHTML = html;
       show(el);
-      el.querySelectorAll("[data-l1-stage]").forEach(function (b) {
-        b.addEventListener("click", function () { stage(b.getAttribute("data-l1-stage")); });
+      el.querySelectorAll("[data-l1-unit]").forEach(function (b) {
+        b.addEventListener("click", function () { ANSW = {}; unit(b.getAttribute("data-l1-unit")); });
+      });
+      el.querySelectorAll("[data-l1-rev]").forEach(function (b) {
+        b.addEventListener("click", function () { ANSW = {}; review(b.getAttribute("data-l1-rev")); });
       });
       var back = el.querySelector("[data-l1-back]");
       if (back) back.addEventListener("click", function () { try { showTab("lessons"); } catch (e) {} });
@@ -344,13 +367,7 @@
     });
   }
 
-  function backToStage(id) {
-    load().then(function (D) {
-      var sid = null;
-      D.stages.forEach(function (s) { s.items.forEach(function (it) { if (it.id === id) sid = s.id; }); });
-      if (sid) stage(sid); else list();
-    });
-  }
+  function backToStage(id) { return list(); }
 
   /* ---------- one audio review ---------- */
   function review(id) {
