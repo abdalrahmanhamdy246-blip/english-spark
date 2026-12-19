@@ -1398,7 +1398,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "106";
+window.__QV = "107";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2466,7 +2466,7 @@ function loadLevel4Script() {
   if (window.__level4Loading) return window.__level4Loading;
   window.__level4Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level4.js?v=" + (window.__QV || "106");
+    sc.src = "level4.js?v=" + (window.__QV || "107");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level4Loading = null; rej(new Error("level4.js")); };
     document.head.appendChild(sc);
