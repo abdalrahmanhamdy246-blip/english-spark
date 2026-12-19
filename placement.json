@@ -3,17 +3,18 @@
   "title": "اختبار تحديد المستوى",
   "sub": "5 أجزاء في حوالي 20 دقيقة. الغرض إننا نعرف تبدأ من أنهي مستوى، مش إننا نمتحنك.",
   "lines": [
-   "الجزء 1: 30 سؤال قواعد وكلمات، بيصعب ويسهل حسب إجاباتك.",
+   "الجزء 1: 20 سؤال قواعد وكلمات، 4 من كل مستوى (A1 لحد C1)، بيتسحبوا عشوائي من بنك أسئلة كبير.",
    "الجزء 2: 3 مقاطع استماع قصيرة، كل مقطع بيتسمع مرة واحدة (وفيه تكرار واحد).",
    "الجزء 3: نص قراءة قصير وعليه 4 أسئلة.",
    "الجزء 4: 20 كلمة، اختار معناها الصح — بيدي تقدير تقريبي لحجم كلماتك.",
    "الجزء 5 (اختياري): تسجيل كلام 20–30 ثانية + سطرين كتابة.",
+   "كل مرة تفتح الاختبار بتجيلك أسئلة وترتيب مختلف، ومفيش إجابة صح في مكان ثابت.",
    "كل حاجة بتشتغل من غير نت بعد ما التطبيق يفتح مرة واحدة. مفيش حاجة بتتبعت لأي سيرفر."
   ],
   "start": "ابدأ الاختبار"
  },
  "grammar": {
-  "count": 30,
+  "count": 20,
   "start": 3.0,
   "items": [
    {
@@ -26,7 +27,8 @@
      "be"
     ],
     "ans": 1,
-    "why": "مع I بنستخدم am."
+    "why": "مع I بنستخدم am.",
+    "id": "g01"
    },
    {
     "d": 1,
@@ -38,7 +40,8 @@
      "are"
     ],
     "ans": 2,
-    "why": "مع he / she / it بنستخدم has."
+    "why": "مع he / she / it بنستخدم has.",
+    "id": "g02"
    },
    {
     "d": 1,
@@ -50,7 +53,8 @@
      "am"
     ],
     "ans": 0,
-    "why": "السؤال بـ be بيبدأ بالفعل: Where are you from?"
+    "why": "السؤال بـ be بيبدأ بالفعل: Where are you from?",
+    "id": "g03"
    },
    {
     "d": 1,
@@ -62,7 +66,8 @@
      "Her"
     ],
     "ans": 3,
-    "why": "sister = she، والملكية her."
+    "why": "sister = she، والملكية her.",
+    "id": "g04"
    },
    {
     "d": 1,
@@ -74,7 +79,8 @@
      "mine"
     ],
     "ans": 1,
-    "why": "قبل الاسم بنستخدم my."
+    "why": "قبل الاسم بنستخدم my.",
+    "id": "g05"
    },
    {
     "d": 1,
@@ -86,7 +92,8 @@
      "be"
     ],
     "ans": 1,
-    "why": "مع she بنستخدم is."
+    "why": "مع she بنستخدم is.",
+    "id": "g06"
    },
    {
     "d": 1,
@@ -98,7 +105,8 @@
      "gone"
     ],
     "ans": 1,
-    "why": "مع he بنضيف es: goes."
+    "why": "مع he بنضيف es: goes.",
+    "id": "g07"
    },
    {
     "d": 1,
@@ -110,7 +118,8 @@
      "a sister"
     ],
     "ans": 1,
-    "why": "الجمع بنضيف s: sisters."
+    "why": "الجمع بنضيف s: sisters.",
+    "id": "g08"
    },
    {
     "d": 1,
@@ -122,7 +131,8 @@
      "Where"
     ],
     "ans": 0,
-    "why": "بنقول How old are you?"
+    "why": "بنقول How old are you?",
+    "id": "g09"
    },
    {
     "d": 1,
@@ -134,7 +144,8 @@
      "some"
     ],
     "ans": 1,
-    "why": "قبل الصوت المتحرك بنستخدم an."
+    "why": "قبل الصوت المتحرك بنستخدم an.",
+    "id": "g10"
    },
    {
     "d": 2,
@@ -146,7 +157,8 @@
      "going"
     ],
     "ans": 1,
-    "why": "yesterday = ماضي، والفعل التاني go ← went."
+    "why": "yesterday = ماضي، والفعل التاني go ← went.",
+    "id": "g11"
    },
    {
     "d": 2,
@@ -158,7 +170,8 @@
      "more tall"
     ],
     "ans": 2,
-    "why": "مقارنة بين اتنين: tall ← taller."
+    "why": "مقارنة بين اتنين: tall ← taller.",
+    "id": "g12"
    },
    {
     "d": 2,
@@ -170,7 +183,8 @@
      "eaten"
     ],
     "ans": 3,
-    "why": "بعد have / has بنستخدم التصريف التالت: eaten."
+    "why": "بعد have / has بنستخدم التصريف التالت: eaten.",
+    "id": "g13"
    },
    {
     "d": 2,
@@ -182,7 +196,8 @@
      "would stay"
     ],
     "ans": 1,
-    "why": "الشرط الأول: If + مضارع، والنتيجة will + فعل."
+    "why": "الشرط الأول: If + مضارع، والنتيجة will + فعل.",
+    "id": "g14"
    },
    {
     "d": 2,
@@ -194,7 +209,8 @@
      "for"
     ],
     "ans": 1,
-    "why": "بنقول good at + حاجة."
+    "why": "بنقول good at + حاجة.",
+    "id": "g15"
    },
    {
     "d": 2,
@@ -206,7 +222,8 @@
      "for"
     ],
     "ans": 0,
-    "why": "going to + مكان."
+    "why": "going to + مكان.",
+    "id": "g16"
    },
    {
     "d": 2,
@@ -218,7 +235,8 @@
      "ever"
     ],
     "ans": 1,
-    "why": "already مع الإثبات في المضارع التام."
+    "why": "already مع الإثبات في المضارع التام.",
+    "id": "g17"
    },
    {
     "d": 2,
@@ -230,7 +248,8 @@
      "are"
     ],
     "ans": 1,
-    "why": "السؤال عن الماضي بـ did."
+    "why": "السؤال عن الماضي بـ did.",
+    "id": "g18"
    },
    {
     "d": 2,
@@ -242,7 +261,8 @@
      "more good"
     ],
     "ans": 2,
-    "why": "التفضيل بين كتير: the best."
+    "why": "التفضيل بين كتير: the best.",
+    "id": "g19"
    },
    {
     "d": 2,
@@ -254,7 +274,8 @@
      "are"
     ],
     "ans": 2,
-    "why": "المضارع التام: How long have you lived ...?"
+    "why": "المضارع التام: How long have you lived ...?",
+    "id": "g20"
    },
    {
     "d": 3,
@@ -266,7 +287,8 @@
      "during"
     ],
     "ans": 2,
-    "why": "since مع نقطة بداية في الزمن، for مع مدة."
+    "why": "since مع نقطة بداية في الزمن، for مع مدة.",
+    "id": "g21"
    },
    {
     "d": 3,
@@ -278,7 +300,8 @@
      "has written"
     ],
     "ans": 1,
-    "why": "المبني للمجهول في الماضي: was + التصريف التالت."
+    "why": "المبني للمجهول في الماضي: was + التصريف التالت.",
+    "id": "g22"
    },
    {
     "d": 3,
@@ -290,7 +313,8 @@
      "seeing"
     ],
     "ans": 3,
-    "why": "بعد looking forward to بييجي الفعل + ing."
+    "why": "بعد looking forward to بييجي الفعل + ing.",
+    "id": "g23"
    },
    {
     "d": 3,
@@ -302,7 +326,8 @@
      "will be"
     ],
     "ans": 1,
-    "why": "كلام غير مباشر في الماضي: is بترجع was."
+    "why": "كلام غير مباشر في الماضي: is بترجع was.",
+    "id": "g24"
    },
    {
     "d": 3,
@@ -314,7 +339,8 @@
      "would have"
     ],
     "ans": 1,
-    "why": "الشرط التاني: If + ماضي بسيط، والنتيجة would + فعل."
+    "why": "الشرط التاني: If + ماضي بسيط، والنتيجة would + فعل.",
+    "id": "g25"
    },
    {
     "d": 3,
@@ -326,7 +352,8 @@
      "am having"
     ],
     "ans": 1,
-    "why": "بعد I wish بنستخدم الماضي للتعبير عن حاجة مش موجودة."
+    "why": "بعد I wish بنستخدم الماضي للتعبير عن حاجة مش موجودة.",
+    "id": "g26"
    },
    {
     "d": 3,
@@ -338,7 +365,8 @@
      "where"
     ],
     "ans": 1,
-    "why": "للشخص بنستخدم who."
+    "why": "للشخص بنستخدم who.",
+    "id": "g27"
    },
    {
     "d": 3,
@@ -350,7 +378,8 @@
      "starts"
     ],
     "ans": 1,
-    "why": "حاجة حصلت قبل حاجة تانية في الماضي: had + التصريف التالت."
+    "why": "حاجة حصلت قبل حاجة تانية في الماضي: had + التصريف التالت.",
+    "id": "g28"
    },
    {
     "d": 3,
@@ -362,7 +391,8 @@
      "for"
     ],
     "ans": 1,
-    "why": "بنقول interested in."
+    "why": "بنقول interested in.",
+    "id": "g29"
    },
    {
     "d": 3,
@@ -374,7 +404,8 @@
      "stayed"
     ],
     "ans": 0,
-    "why": "بعد would rather بييجي الفعل من غير to."
+    "why": "بعد would rather بييجي الفعل من غير to.",
+    "id": "g30"
    },
    {
     "d": 4,
@@ -386,7 +417,8 @@
      "will leave"
     ],
     "ans": 2,
-    "why": "شرط تالت: had + التصريف التالت، والنتيجة would have + التصريف التالت."
+    "why": "شرط تالت: had + التصريف التالت، والنتيجة would have + التصريف التالت.",
+    "id": "g31"
    },
    {
     "d": 4,
@@ -398,7 +430,8 @@
      "Even"
     ],
     "ans": 1,
-    "why": "Despite + اسم (the delay). Although محتاجة جملة كاملة بعدها."
+    "why": "Despite + اسم (the delay). Although محتاجة جملة كاملة بعدها.",
+    "id": "g32"
    },
    {
     "d": 4,
@@ -410,7 +443,8 @@
      "was he"
     ],
     "ans": 3,
-    "why": "بعد Not only في أول الجملة بيتقلب الترتيب: was he."
+    "why": "بعد Not only في أول الجملة بيتقلب الترتيب: was he.",
+    "id": "g33"
    },
    {
     "d": 4,
@@ -422,7 +456,8 @@
      "that"
     ],
     "ans": 1,
-    "why": "الملكية في الوصل: whose."
+    "why": "الملكية في الوصل: whose.",
+    "id": "g34"
    },
    {
     "d": 4,
@@ -434,7 +469,8 @@
      "would study"
     ],
     "ans": 1,
-    "why": "الشرط التالت: if + had + التصريف التالت."
+    "why": "الشرط التالت: if + had + التصريف التالت.",
+    "id": "g35"
    },
    {
     "d": 4,
@@ -446,7 +482,8 @@
      "leaving"
     ],
     "ans": 1,
-    "why": "بعد It's high time بنستخدم الماضي."
+    "why": "بعد It's high time بنستخدم الماضي.",
+    "id": "g36"
    },
    {
     "d": 4,
@@ -458,7 +495,8 @@
      "down"
     ],
     "ans": 0,
-    "why": "put off = يأجل."
+    "why": "put off = يأجل.",
+    "id": "g37"
    },
    {
     "d": 4,
@@ -470,7 +508,8 @@
      "be getting"
     ],
     "ans": 1,
-    "why": "بعد used to (بمعنى متعود) بييجي الفعل + ing."
+    "why": "بعد used to (بمعنى متعود) بييجي الفعل + ing.",
+    "id": "g38"
    },
    {
     "d": 4,
@@ -482,7 +521,8 @@
      "broke"
     ],
     "ans": 1,
-    "why": "بعد deny بييجي الفعل + ing."
+    "why": "بعد deny بييجي الفعل + ing.",
+    "id": "g39"
    },
    {
     "d": 4,
@@ -494,7 +534,8 @@
      "knew he"
     ],
     "ans": 1,
-    "why": "بعد Little في أول الجملة بيتقلب الترتيب."
+    "why": "بعد Little في أول الجملة بيتقلب الترتيب.",
+    "id": "g40"
    },
    {
     "d": 5,
@@ -506,7 +547,8 @@
      "will miss"
     ],
     "ans": 1,
-    "why": "شرط تالت منفي: would have + التصريف التالت."
+    "why": "شرط تالت منفي: would have + التصريف التالت.",
+    "id": "g41"
    },
    {
     "d": 5,
@@ -518,7 +560,8 @@
      "learned we"
     ],
     "ans": 0,
-    "why": "بعد Not until في أول الجملة بيتقلب الترتيب."
+    "why": "بعد Not until في أول الجملة بيتقلب الترتيب.",
+    "id": "g42"
    },
    {
     "d": 5,
@@ -530,7 +573,8 @@
      "have known"
     ],
     "ans": 1,
-    "why": "الفعل بيتبع one (مفرد) مش students."
+    "why": "الفعل بيتبع one (مفرد) مش students.",
+    "id": "g43"
    },
    {
     "d": 5,
@@ -542,7 +586,8 @@
      "published"
     ],
     "ans": 1,
-    "why": "الحدث خلص قبل الكلام: to have been + التصريف التالت."
+    "why": "الحدث خلص قبل الكلام: to have been + التصريف التالت.",
+    "id": "g44"
    },
    {
     "d": 5,
@@ -554,7 +599,8 @@
      "has been"
     ],
     "ans": 1,
-    "why": "as though + were للحالة غير الحقيقية."
+    "why": "as though + were للحالة غير الحقيقية.",
+    "id": "g45"
    },
    {
     "d": 5,
@@ -566,9 +612,713 @@
      "I sat down"
     ],
     "ans": 0,
-    "why": "بعد No sooner بيتقلب الترتيب مع had."
+    "why": "بعد No sooner بيتقلب الترتيب مع had.",
+    "id": "g46"
+   },
+   {
+    "id": "n101",
+    "d": 1,
+    "q": "I have two ___.",
+    "opts": [
+     "childs",
+     "children",
+     "childes",
+     "childrens"
+    ],
+    "ans": 1,
+    "why": "جمع child هو children، مش بزيادة s."
+   },
+   {
+    "id": "n102",
+    "d": 1,
+    "q": "This is my sister. ___ name is Mona.",
+    "opts": [
+     "His",
+     "Her",
+     "She",
+     "Their"
+    ],
+    "ans": 1,
+    "why": "sister بنت، فالضمير Her."
+   },
+   {
+    "id": "n103",
+    "d": 1,
+    "q": "He ___ to work by bus every day.",
+    "opts": [
+     "go",
+     "goes",
+     "going",
+     "went"
+    ],
+    "ans": 1,
+    "why": "مع he / she / it بنزيد s على الفعل في المضارع البسيط."
+   },
+   {
+    "id": "n104",
+    "d": 1,
+    "q": "___ you speak English?",
+    "opts": [
+     "Do",
+     "Are",
+     "Is",
+     "Does"
+    ],
+    "ans": 0,
+    "why": "مع you بنستخدم Do في السؤال."
+   },
+   {
+    "id": "n105",
+    "d": 1,
+    "q": "We don't have ___ milk.",
+    "opts": [
+     "some",
+     "any",
+     "a",
+     "many"
+    ],
+    "ans": 1,
+    "why": "في النفي بنستخدم any."
+   },
+   {
+    "id": "n106",
+    "d": 1,
+    "q": "The cat is ___ the box.",
+    "opts": [
+     "in",
+     "at",
+     "of",
+     "to"
+    ],
+    "ans": 0,
+    "why": "in = جوه."
+   },
+   {
+    "id": "n107",
+    "d": 1,
+    "q": "___ is your birthday?",
+    "opts": [
+     "When",
+     "Who",
+     "Which",
+     "Whose"
+    ],
+    "ans": 0,
+    "why": "السؤال عن الوقت بيبدأ بـ When."
+   },
+   {
+    "id": "n108",
+    "d": 1,
+    "q": "She can ___ very fast.",
+    "opts": [
+     "run",
+     "runs",
+     "running",
+     "ran"
+    ],
+    "ans": 0,
+    "why": "بعد can الفعل بيجي بدون إضافات."
+   },
+   {
+    "id": "n109",
+    "d": 1,
+    "q": "Open ___ door, please.",
+    "opts": [
+     "a",
+     "an",
+     "the",
+     "some"
+    ],
+    "ans": 2,
+    "why": "بنتكلم عن باب معروف، فبنستخدم the."
+   },
+   {
+    "id": "n110",
+    "d": 1,
+    "q": "There ___ a book on the table.",
+    "opts": [
+     "is",
+     "are",
+     "be",
+     "am"
+    ],
+    "ans": 0,
+    "why": "There is للمفرد، و There are للجمع."
+   },
+   {
+    "id": "n111",
+    "d": 2,
+    "q": "Yesterday I ___ to the market.",
+    "opts": [
+     "go",
+     "went",
+     "gone",
+     "going"
+    ],
+    "ans": 1,
+    "why": "Yesterday → ماضي بسيط: went."
+   },
+   {
+    "id": "n112",
+    "d": 2,
+    "q": "She's ___ than her brother.",
+    "opts": [
+     "tall",
+     "taller",
+     "tallest",
+     "more tall"
+    ],
+    "ans": 1,
+    "why": "المقارنة بين اتنين: taller."
+   },
+   {
+    "id": "n113",
+    "d": 2,
+    "q": "We ___ TV when the phone rang.",
+    "opts": [
+     "watched",
+     "were watching",
+     "watch",
+     "have watched"
+    ],
+    "ans": 1,
+    "why": "حدث كان شغال وقطعه حدث تاني: were watching."
+   },
+   {
+    "id": "n114",
+    "d": 2,
+    "q": "Have you ___ been to Alexandria?",
+    "opts": [
+     "ever",
+     "never",
+     "yet",
+     "already"
+    ],
+    "ans": 0,
+    "why": "في السؤال بنقول Have you ever…"
+   },
+   {
+    "id": "n115",
+    "d": 2,
+    "q": "How ___ sugar do you want?",
+    "opts": [
+     "many",
+     "much",
+     "a lot",
+     "few"
+    ],
+    "ans": 1,
+    "why": "sugar مش بتتعد، فبنستخدم much."
+   },
+   {
+    "id": "n116",
+    "d": 2,
+    "q": "I'm going ___ visit my uncle tomorrow.",
+    "opts": [
+     "to",
+     "for",
+     "at",
+     "of"
+    ],
+    "ans": 0,
+    "why": "be going to + فعل = نية مستقبلية."
+   },
+   {
+    "id": "n117",
+    "d": 2,
+    "q": "It's the ___ film I've ever seen.",
+    "opts": [
+     "bad",
+     "worse",
+     "worst",
+     "baddest"
+    ],
+    "ans": 2,
+    "why": "التفضيل بين كتير: the worst."
+   },
+   {
+    "id": "n118",
+    "d": 2,
+    "q": "He arrived ___ 8 o'clock ___ Monday.",
+    "opts": [
+     "at / on",
+     "on / at",
+     "in / on",
+     "at / in"
+    ],
+    "ans": 0,
+    "why": "at للساعة و on لليوم."
+   },
+   {
+    "id": "n119",
+    "d": 2,
+    "q": "She ___ her homework yet.",
+    "opts": [
+     "didn't finish",
+     "hasn't finished",
+     "doesn't finish",
+     "isn't finishing"
+    ],
+    "ans": 1,
+    "why": "yet مع المضارع التام المنفي: hasn't finished."
+   },
+   {
+    "id": "n120",
+    "d": 2,
+    "q": "I went to the shop ___ some bread.",
+    "opts": [
+     "for buy",
+     "to buy",
+     "buying",
+     "buy"
+    ],
+    "ans": 1,
+    "why": "الهدف: to + الفعل."
+   },
+   {
+    "id": "n121",
+    "d": 3,
+    "q": "If it ___ tomorrow, we'll stay at home.",
+    "opts": [
+     "rains",
+     "will rain",
+     "rained",
+     "is raining"
+    ],
+    "ans": 0,
+    "why": "الشرط الأول: مضارع بعد if ومستقبل في الجزء التاني."
+   },
+   {
+    "id": "n122",
+    "d": 3,
+    "q": "The letter ___ yesterday.",
+    "opts": [
+     "sent",
+     "was sent",
+     "is sent",
+     "has sent"
+    ],
+    "ans": 1,
+    "why": "المبني للمجهول في الماضي: was + التصريف التالت."
+   },
+   {
+    "id": "n123",
+    "d": 3,
+    "q": "She's the woman ___ car was stolen.",
+    "opts": [
+     "who",
+     "which",
+     "whose",
+     "that"
+    ],
+    "ans": 2,
+    "why": "الملكية: whose."
+   },
+   {
+    "id": "n124",
+    "d": 3,
+    "q": "I ___ live in Cairo when I was a child.",
+    "opts": [
+     "used to",
+     "use to",
+     "am used to",
+     "was used to"
+    ],
+    "ans": 0,
+    "why": "عادة في الماضي: used to + الفعل."
+   },
+   {
+    "id": "n125",
+    "d": 3,
+    "q": "He suggested ___ a taxi.",
+    "opts": [
+     "take",
+     "to take",
+     "taking",
+     "took"
+    ],
+    "ans": 2,
+    "why": "بعد suggest بنستخدم الفعل + ing."
+   },
+   {
+    "id": "n126",
+    "d": 3,
+    "q": "It was ___ a good film that we watched it twice.",
+    "opts": [
+     "so",
+     "such",
+     "very",
+     "too"
+    ],
+    "ans": 1,
+    "why": "such + اسم موصوف، so + صفة لوحدها."
+   },
+   {
+    "id": "n127",
+    "d": 3,
+    "q": "___ the rain, we went out.",
+    "opts": [
+     "Although",
+     "Despite",
+     "However",
+     "Because"
+    ],
+    "ans": 1,
+    "why": "قبل الاسم بنستخدم Despite."
+   },
+   {
+    "id": "n128",
+    "d": 3,
+    "q": "She said she ___ tired.",
+    "opts": [
+     "is",
+     "was",
+     "be",
+     "has been"
+    ],
+    "ans": 1,
+    "why": "كلام منقول في الماضي: بنرجع الزمن خطوة."
+   },
+   {
+    "id": "n129",
+    "d": 3,
+    "q": "I've lived here ___ 2019.",
+    "opts": [
+     "since",
+     "for",
+     "from",
+     "ago"
+    ],
+    "ans": 0,
+    "why": "since مع نقطة بداية في الزمن."
+   },
+   {
+    "id": "n130",
+    "d": 3,
+    "q": "You ___ smoke here. It's forbidden.",
+    "opts": [
+     "mustn't",
+     "don't have to",
+     "shouldn't have",
+     "needn't"
+    ],
+    "ans": 0,
+    "why": "منع قاطع: mustn't."
+   },
+   {
+    "id": "n131",
+    "d": 4,
+    "q": "If I ___ known, I would have told you.",
+    "opts": [
+     "have",
+     "had",
+     "would have",
+     "has"
+    ],
+    "ans": 1,
+    "why": "الشرط التالت: had + التصريف التالت بعد if."
+   },
+   {
+    "id": "n132",
+    "d": 4,
+    "q": "By next June, she ___ here for ten years.",
+    "opts": [
+     "will work",
+     "will have worked",
+     "will be working",
+     "works"
+    ],
+    "ans": 1,
+    "why": "حدث هيخلص قبل وقت في المستقبل: will have + التصريف التالت."
+   },
+   {
+    "id": "n133",
+    "d": 4,
+    "q": "I wish I ___ more time yesterday.",
+    "opts": [
+     "have",
+     "had",
+     "had had",
+     "would have"
+    ],
+    "ans": 2,
+    "why": "الندم على الماضي: wish + had had."
+   },
+   {
+    "id": "n134",
+    "d": 4,
+    "q": "The report needs ___ by Friday.",
+    "opts": [
+     "finishing",
+     "to finishing",
+     "finish",
+     "finished"
+    ],
+    "ans": 0,
+    "why": "need + ing معنى إن الحاجة محتاجة تتعمل."
+   },
+   {
+    "id": "n135",
+    "d": 4,
+    "q": "She asked me where I ___ from.",
+    "opts": [
+     "come",
+     "came",
+     "coming",
+     "do come"
+    ],
+    "ans": 1,
+    "why": "سؤال منقول: بنرجع الزمن خطوة."
+   },
+   {
+    "id": "n136",
+    "d": 4,
+    "q": "___ having studied hard, he failed.",
+    "opts": [
+     "Despite",
+     "Although",
+     "However",
+     "Even"
+    ],
+    "ans": 0,
+    "why": "قبل ing بنستخدم Despite."
+   },
+   {
+    "id": "n137",
+    "d": 4,
+    "q": "He's used to ___ up early.",
+    "opts": [
+     "get",
+     "getting",
+     "got",
+     "gets"
+    ],
+    "ans": 1,
+    "why": "be used to + ing = متعوّد على."
+   },
+   {
+    "id": "n138",
+    "d": 4,
+    "q": "The manager insisted that the meeting ___ postponed.",
+    "opts": [
+     "is",
+     "be",
+     "was being",
+     "will be"
+    ],
+    "ans": 1,
+    "why": "بعد insist that بنستخدم be بدون تصريف."
+   },
+   {
+    "id": "n139",
+    "d": 4,
+    "q": "Not only ___ late, but he also forgot the file.",
+    "opts": [
+     "he was",
+     "was he",
+     "he is",
+     "is he"
+    ],
+    "ans": 1,
+    "why": "بعد Not only في أول الجملة بيتقلب الترتيب."
+   },
+   {
+    "id": "n140",
+    "d": 4,
+    "q": "This is the restaurant ___ we first met.",
+    "opts": [
+     "which",
+     "where",
+     "that",
+     "when"
+    ],
+    "ans": 1,
+    "why": "بنتكلم عن مكان: where."
+   },
+   {
+    "id": "n141",
+    "d": 5,
+    "q": "Hardly ___ the room when the lights went out.",
+    "opts": [
+     "had he entered",
+     "he had entered",
+     "did he entered",
+     "he entered"
+    ],
+    "ans": 0,
+    "why": "بعد Hardly بيتقلب الترتيب مع had."
+   },
+   {
+    "id": "n142",
+    "d": 5,
+    "q": "Were it not for your help, I ___ finished on time.",
+    "opts": [
+     "wouldn't have",
+     "won't have",
+     "hadn't",
+     "didn't"
+    ],
+    "ans": 0,
+    "why": "شرط تالت بقلب الترتيب: were it not for… would have."
+   },
+   {
+    "id": "n143",
+    "d": 5,
+    "q": "The proposal, ___ was expected, was rejected.",
+    "opts": [
+     "as",
+     "which",
+     "that",
+     "what"
+    ],
+    "ans": 0,
+    "why": "as was expected تعبير ثابت بمعنى زي ما كان متوقع."
+   },
+   {
+    "id": "n144",
+    "d": 5,
+    "q": "He denied ___ anything about the deal.",
+    "opts": [
+     "to know",
+     "knowing",
+     "know",
+     "known"
+    ],
+    "ans": 1,
+    "why": "بعد deny بنستخدم الفعل + ing."
+   },
+   {
+    "id": "n145",
+    "d": 5,
+    "q": "She is by far ___ candidate we have interviewed.",
+    "opts": [
+     "the stronger",
+     "the strongest",
+     "strongest",
+     "more strong"
+    ],
+    "ans": 1,
+    "why": "by far بتقوّي التفضيل: the strongest."
+   },
+   {
+    "id": "n146",
+    "d": 5,
+    "q": "Only after the meeting ___ the mistake.",
+    "opts": [
+     "we realised",
+     "did we realise",
+     "we did realise",
+     "realised we"
+    ],
+    "ans": 1,
+    "why": "بعد Only after في أول الجملة بيتقلب الترتيب."
+   },
+   {
+    "id": "n147",
+    "d": 5,
+    "q": "The results, ___ published, showed a clear trend.",
+    "opts": [
+     "once",
+     "once they",
+     "when",
+     "as"
+    ],
+    "ans": 0,
+    "why": "once published = بمجرد ما اتنشرت."
+   },
+   {
+    "id": "n148",
+    "d": 5,
+    "q": "It is essential that every applicant ___ the form in person.",
+    "opts": [
+     "submits",
+     "submit",
+     "submitted",
+     "is submitting"
+    ],
+    "ans": 1,
+    "why": "بعد it is essential that بنستخدم الفعل بدون تصريف."
+   },
+   {
+    "id": "n149",
+    "d": 5,
+    "q": "Under no circumstances ___ leave the building.",
+    "opts": [
+     "should visitors",
+     "visitors should",
+     "visitors must",
+     "do visitors"
+    ],
+    "ans": 0,
+    "why": "بعد Under no circumstances بيتقلب الترتيب."
+   },
+   {
+    "id": "n150",
+    "d": 5,
+    "q": "No sooner had the plane taken off ___ the engine failed.",
+    "opts": [
+     "than",
+     "when",
+     "then",
+     "that"
+    ],
+    "ans": 0,
+    "why": "no sooner… than تعبير ثابت."
+   },
+   {
+    "id": "n151",
+    "d": 5,
+    "q": "She talks ___ she knew everything about it.",
+    "opts": [
+     "as if",
+     "like",
+     "as",
+     "though"
+    ],
+    "ans": 0,
+    "why": "as if + ماضي للافتراض غير الحقيقي."
+   },
+   {
+    "id": "n152",
+    "d": 5,
+    "q": "The data, ___ from three studies, suggest a link.",
+    "opts": [
+     "drawn",
+     "drawing",
+     "draw",
+     "being drawn"
+    ],
+    "ans": 0,
+    "why": "اسم + التصريف التالت = جملة مختصرة للمجهول."
+   },
+   {
+    "id": "n153",
+    "d": 5,
+    "q": "I'd rather you ___ tell anyone about this.",
+    "opts": [
+     "don't",
+     "didn't",
+     "won't",
+     "not"
+    ],
+    "ans": 1,
+    "why": "I'd rather you + ماضي بسيط."
+   },
+   {
+    "id": "n154",
+    "d": 5,
+    "q": "Such ___ the demand that tickets sold out in minutes.",
+    "opts": [
+     "was",
+     "it was",
+     "were",
+     "has been"
+    ],
+    "ans": 0,
+    "why": "Such was… = كانت الدرجة دي من الطلب."
    }
-  ]
+  ],
+  "perLevel": 4
  },
  "listening": {
   "note": "كل مقطع بيتسمع مرة واحدة، وفيه تكرار واحد بس لو حبيت.",
@@ -618,49 +1368,148 @@
   ]
  },
  "reading": {
-  "title": "Layla's new job",
-  "text": "Layla started a new job last month. She works in a small office near the station, and she goes there by metro because the traffic in the morning is terrible. Her day starts at nine, but she usually arrives twenty minutes early to make coffee and read her emails. The job is harder than her old one, but she likes the people. On Fridays the office closes at two, so she meets her sister for lunch. Next month she is going to start an English course after work, because she wants to talk to the new clients from London.",
-  "ar": "ليلى بدأت شغل جديد الشهر اللي فات. بتشتغل في مكتب صغير جنب المحطة، وبتروح بالمترو عشان الزحمة الصبح وحشة. يومها بيبدأ تسعة، بس عادةً بتوصل بدري عشرين دقيقة تعمل قهوة وتقرا إيميلاتها. الشغل أصعب من شغلها القديم، بس هي بتحب الناس. يوم الجمعة المكتب بيقفل الساعة اتنين، فبتتقابل مع أختها على الغدا. الشهر الجاي هتبدأ كورس إنجليزي بعد الشغل، عشان عايزة تتكلم مع العملاء الجداد اللي من لندن.",
-  "q": [
+  "note": "",
+  "passages": [
    {
-    "q": "ليه بتروح الشغل بالمترو؟",
-    "opts": [
-     "عشان الزحمة الصبح وحشة",
-     "عشان المحطة قريبة",
-     "عشان مفيش أتوبيس"
-    ],
-    "ans": 0,
-    "why": "النص بيقول: the traffic in the morning is terrible."
+    "id": "r1",
+    "title": "Layla's new job",
+    "text": "Layla started a new job last month. She works in a small office near the station, and she goes there by metro because the traffic in the morning is terrible. Her day starts at nine, but she usually arrives twenty minutes early to make coffee and read her emails. The job is harder than her old one, but she likes the people. On Fridays the office closes at two, so she meets her sister for lunch. Next month she is going to start an English course after work, because she wants to talk to the new clients from London.",
+    "q": [
+     {
+      "q": "ليه بتروح الشغل بالمترو؟",
+      "opts": [
+       "عشان الزحمة الصبح وحشة",
+       "عشان المحطة قريبة",
+       "عشان مفيش أتوبيس"
+      ],
+      "ans": 0,
+      "why": "النص بيقول: the traffic in the morning is terrible."
+     },
+     {
+      "q": "بتوصل الشغل قبل الميعاد بكام دقيقة؟",
+      "opts": [
+       "عشرين دقيقة",
+       "عشر دقايق",
+       "نص ساعة"
+      ],
+      "ans": 0,
+      "why": "النص بيقول: she usually arrives twenty minutes early."
+     },
+     {
+      "q": "بتعمل إيه يوم الجمعة بعد الشغل؟",
+      "opts": [
+       "بتتغدى مع أختها",
+       "بتروح الكورس",
+       "بتقعد في المكتب"
+      ],
+      "ans": 0,
+      "why": "النص بيقول: she meets her sister for lunch."
+     },
+     {
+      "q": "ليه هتبدأ كورس إنجليزي؟",
+      "opts": [
+       "عشان تتكلم مع العملاء الجداد",
+       "عشان تسافر لندن",
+       "عشان الشغل صعب"
+      ],
+      "ans": 0,
+      "why": "النص بيقول: because she wants to talk to the new clients from London."
+     }
+    ]
    },
    {
-    "q": "بتوصل الشغل قبل الميعاد بكام دقيقة؟",
-    "opts": [
-     "عشرين دقيقة",
-     "عشر دقايق",
-     "نص ساعة"
-    ],
-    "ans": 0,
-    "why": "النص بيقول: she usually arrives twenty minutes early."
+    "id": "r2",
+    "title": "The night bus",
+    "text": "Karim works the late shift at a bakery in Alexandria. He finishes at midnight, when the last metro has already gone, so he takes the night bus home. The bus is never on time, and in winter the windows are so cold that people write on them with their fingers. Karim does not mind. He says the night bus is the only place where nobody asks him anything, and he uses the twenty minutes to listen to English podcasts. Last month a passenger left a notebook on the seat beside him. Karim found an address inside and took it back the next morning. The owner, an old teacher, gave him a dictionary as a thank-you. Karim now reads one page of it every night on the bus.",
+    "q": [
+     {
+      "q": "إمتى كريم بيخلص شغله؟",
+      "opts": [
+       "الساعة 12 بالليل",
+       "الساعة 10 بالليل",
+       "الصبح بدري",
+       "الساعة 2 بالليل"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "ليه بيرجع بالباص؟",
+      "opts": [
+       "عشان المترو بيبقى وقف",
+       "عشان الباص أسرع",
+       "عشان الباص أرخص",
+       "عشان بيحب السواق"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "إيه اللي لاقاه على الكرسي؟",
+      "opts": [
+       "قاموس",
+       "شنطة",
+       "موبايل",
+       "نوته (كشكول)"
+      ],
+      "ans": 3
+     },
+     {
+      "q": "عمل إيه بالنوته؟",
+      "opts": [
+       "رجّعه لصاحبه",
+       "سيبه مكانه",
+       "خده لنفسه",
+       "سلّمه للشرطة"
+      ],
+      "ans": 0
+     }
+    ]
    },
    {
-    "q": "بتعمل إيه يوم الجمعة بعد الشغل؟",
-    "opts": [
-     "بتتغدى مع أختها",
-     "بتروح الكورس",
-     "بتقعد في المكتب"
-    ],
-    "ans": 0,
-    "why": "النص بيقول: she meets her sister for lunch."
-   },
-   {
-    "q": "ليه هتبدأ كورس إنجليزي؟",
-    "opts": [
-     "عشان تتكلم مع العملاء الجداد",
-     "عشان تسافر لندن",
-     "عشان الشغل صعب"
-    ],
-    "ans": 0,
-    "why": "النص بيقول: because she wants to talk to the new clients from London."
+    "id": "r3",
+    "title": "Working from a small town",
+    "text": "When Nour told her friends she was moving back to her home town to work remotely, most of them thought she would be back in the city within a year. Two years later she is still there. The internet is slower, and the nearest co-working space is an hour away, but her rent is a quarter of what it was and she walks to her parents' house for lunch. The hardest part, she says, is not the isolation but the way people around her treat the work itself. In the city nobody asked why she was at her laptop at ten in the evening. Here, her uncle still believes she is 'between jobs'. Nour has stopped explaining. She simply closes the door, puts on her headphones, and starts the day with the two hours when nobody in the city is awake to interrupt her.",
+    "q": [
+     {
+      "q": "أصحاب نور افتكروا إنها هتعمل إيه؟",
+      "opts": [
+       "هترجع المدينة خلال سنة",
+       "هتسيب الشغل",
+       "هتجوز",
+       "هتفتح شركة"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "إيه أصعب حاجة عندها؟",
+      "opts": [
+       "الإنترنت البطيء",
+       "بُعد المسافة",
+       "نظرة الناس للشغل نفسه",
+       "الفلوس"
+      ],
+      "ans": 2
+     },
+     {
+      "q": "ليه بتصحى بدري؟",
+      "opts": [
+       "عشان محدش بيقاطعها",
+       "عشان الجو أحسن",
+       "عشان الشغل بيبدأ بدري",
+       "عشان تتمشى"
+      ],
+      "ans": 0
+     },
+     {
+      "q": "عملت إيه مع كلام عمها؟",
+      "opts": [
+       "بطّلت تشرح",
+       "اتخانقت معاه",
+       "سافررت",
+       "غيّرت شغلها"
+      ],
+      "ans": 0
+     }
+    ]
    }
   ]
  },
@@ -915,9 +1764,230 @@
      "قرض"
     ],
     "ans": 1
+   },
+   {
+    "w": "purpose",
+    "band": "b1k",
+    "opts": [
+     "هدف",
+     "سطح",
+     "حدود",
+     "خطر"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "arrive",
+    "band": "b1k",
+    "opts": [
+     "يوصل",
+     "يستقيل",
+     "يقيس",
+     "يدور"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "borrow",
+    "band": "b1k",
+    "opts": [
+     "يستلف",
+     "يبيع",
+     "يخفي",
+     "يكسر"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "cheap",
+    "band": "b1k",
+    "opts": [
+     "رخيص",
+     "غالي",
+     "سريع",
+     "قديم"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "neighbour",
+    "band": "b1k",
+    "opts": [
+     "جار",
+     "غريب",
+     "تاجر",
+     "سواق"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "income",
+    "band": "b2k",
+    "opts": [
+     "دخل",
+     "ضريبة",
+     "عقد",
+     "طلب"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "reduce",
+    "band": "b2k",
+    "opts": [
+     "يقلل",
+     "يزود",
+     "ينسى",
+     "يوافق"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "decide",
+    "band": "b2k",
+    "opts": [
+     "يقرر",
+     "يترجم",
+     "يقارن",
+     "يوقف"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "afford",
+    "band": "b2k",
+    "opts": [
+     "يقدر ماليًا",
+     "يبيع",
+     "يستعجل",
+     "يخبّي"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "advice",
+    "band": "b2k",
+    "opts": [
+     "نصيحة",
+     "رفض",
+     "إعلان",
+     "حساب"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "although",
+    "band": "b3k",
+    "opts": [
+     "مع إن",
+     "عشان",
+     "بعدين",
+     "فجأة"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "estimate",
+    "band": "b3k",
+    "opts": [
+     "يقدّر",
+     "يوزّع",
+     "يقارن",
+     "يسحب"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "relevant",
+    "band": "b3k",
+    "opts": [
+     "متعلق بالموضوع",
+     "قديم",
+     "رسمي",
+     "متأخر"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "commit",
+    "band": "b3k",
+    "opts": [
+     "يلتزم",
+     "يقطع",
+     "ينام",
+     "يرفض"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "approach",
+    "band": "b3k",
+    "opts": [
+     "منهج وطريقة",
+     "خطأ",
+     "عقوبة",
+     "سعر"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "ambiguous",
+    "band": "b5k",
+    "opts": [
+     "مبهم",
+     "واضح",
+     "مقنع",
+     "مستعجل"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "reluctant",
+    "band": "b5k",
+    "opts": [
+     "متردد",
+     "متأكد",
+     "متعاون",
+     "غاضب"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "mitigate",
+    "band": "b5k",
+    "opts": [
+     "يخفف",
+     "يشدد",
+     "ينكر",
+     "يعلن"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "plausible",
+    "band": "b5k",
+    "opts": [
+     "معقول ومقنع",
+     "مستحيل",
+     "رسمي",
+     "قديم"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "consequently",
+    "band": "b5k",
+    "opts": [
+     "ونتيجة لكده",
+     "فجأة",
+     "بصراحة",
+     "تقريبًا"
+    ],
+    "ans": 0
    }
   ],
-  "note": "ده بيقيس الكلمات اللي بتعرف معناها لما تشوفها. مش بيقيس الكلام ولا الكتابة."
+  "note": "ده بيقيس الكلمات اللي بتعرف معناها لما تشوفها. مش بيقيس الكلام ولا الكتابة.",
+  "count": 20
  },
  "speaking": {
   "title": "مهمة الكلام (اختياري)",

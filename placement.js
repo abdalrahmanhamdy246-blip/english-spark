@@ -1,10 +1,11 @@
 /* Qulha — اختبار تحديد المستوى (5 أجزاء). Data: placement.json (lazy, cached by the SW).
-   Parts: 1 adaptive grammar/vocab (30) · 2 listening (3 clips) · 3 reading (4 q) ·
-   4 vocabulary size estimate (20) · 5 optional speaking + writing. */
+   Parts: 1 grammar/vocab (20, drawn from a per-level bank A1..C1) · 2 listening (3 clips) ·
+   3 reading (one passage) · 4 vocabulary size estimate (20) · 5 optional speaking + writing.
+   Every run draws different questions, shuffles question order and answer positions. */
 (function () {
-  var DATA = null, LOADING = null, SRC = "placement.json?v=" + (window.__QV || "75"), KEY = "qulha.placement", WKEY = "qulha.placement.writing";
+  var DATA = null, LOADING = null, SRC = "placement.json?v=" + (window.__QV || "75");
+  var KEY = "qulha.placement", WKEY = "qulha.placement.writing", SKEY = "qulha.placement.seen";
   var S = null; /* session state */
-  var CUR = 0, PICKS = [];
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() {
@@ -16,6 +17,14 @@
   }
   function saved() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function saveRes(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function seenIds() { try { return JSON.parse(localStorage.getItem(SKEY) || "[]") || []; } catch (e) { return []; } }
+  function addSeen(ids) {
+    try {
+      var all = seenIds().concat(ids);
+      if (all.length > 90) all = all.slice(all.length - 90);
+      localStorage.setItem(SKEY, JSON.stringify(all));
+    } catch (e) {}
+  }
   function view() {
     var el = document.getElementById("view-placement");
     if (!el) {
@@ -54,36 +63,67 @@
     });
   }
 
+  /* ---------- randomness ---------- */
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /* copy of an item with its options shuffled and the answer index remapped */
+  function mix(it) {
+    var order = shuffle(it.opts.map(function (_, k) { return k; }));
+    var o = {};
+    for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k)) o[k] = it[k];
+    o.opts = order.map(function (k) { return it.opts[k]; });
+    o.ans = order.indexOf(it.ans);
+    return o;
+  }
+  function drawGrammar(D) {
+    var per = D.grammar.perLevel || 4, seen = seenIds(), out = [];
+    for (var lv = 1; lv <= 5; lv++) {
+      var pool = D.grammar.items.filter(function (it) { return it.d === lv; });
+      var fresh = shuffle(pool.filter(function (it) { return seen.indexOf(it.id) < 0; }));
+      var pick = fresh.slice(0, per);
+      if (pick.length < per) {
+        var used = pick.map(function (x) { return x.id; });
+        var rest = shuffle(pool.filter(function (it) { return used.indexOf(it.id) < 0; }));
+        pick = pick.concat(rest.slice(0, per - pick.length));
+      }
+      out = out.concat(pick);
+    }
+    var drawn = shuffle(out).map(mix);
+    addSeen(drawn.map(function (it) { return it.id; }));
+    return drawn;
+  }
+  function drawVocab(D) {
+    var bank = D.vocab.items, want = D.vocab.count || 20, bands = {};
+    bank.forEach(function (it) { (bands[it.band] = bands[it.band] || []).push(it); });
+    var keys = Object.keys(bands), per = Math.ceil(want / keys.length), out = [];
+    keys.forEach(function (k) { out = out.concat(shuffle(bands[k]).slice(0, per)); });
+    return shuffle(out).slice(0, want).map(mix);
+  }
+
   /* ---------- session ---------- */
   function reset(D) {
+    var clips = shuffle(D.listening.clips).slice(0, 3).map(mix);
+    var passages = D.reading.passages || [];
+    var pas = passages.length ? passages[rnd(passages.length)] : { title: "", text: "", q: [] };
     S = {
-      gi: 0, cur: 3, gseen: [], ghist: [], gright: 0,
-      li: 0, lright: 0, lans: [],
-      read: [], rright: 0,
-      vi: 0, vright: 0, vans: [],
+      gitems: drawGrammar(D), gi: 0, ghist: [], gright: 0,
+      lclips: clips, li: 0, lright: 0, lans: [],
+      passage: pas, read: [], rright: 0,
+      vitems: drawVocab(D), vi: 0, vright: 0, vans: [],
       speakBlob: null, speakUrl: null, wrote: "",
       startedAt: Date.now()
     };
-    CUR = 0; PICKS = [];
   }
 
-  /* ---------- part 1: adaptive ---------- */
-  function pickItem(D) {
-    var items = D.grammar.items, best = -1, bd = 99;
-    for (var j = 0; j < items.length; j++) {
-      if (S.gseen.indexOf(j) > -1) continue;
-      var d = Math.abs(items[j].d - S.cur);
-      if (d < bd) { bd = d; best = j; }
-    }
-    return best;
-  }
+  /* ---------- part 1: grammar / vocabulary ---------- */
   function grammar() {
-    var D = DATA, el = view(), items = D.grammar.items, total = D.grammar.count;
+    var D = DATA, el = view(), items = S.gitems, total = items.length;
     if (S.gi >= total) return listenStart();
-    var j = pickItem(D);
-    if (j < 0) return listenStart();
-    S.gcur = j;
-    var it = items[j];
+    var it = items[S.gi];
     var pct = Math.round((S.gi / total) * 100);
     el.innerHTML = top(D.intro.title, "الجزء 1 من 5 · قواعد وكلمات") +
       bar(pct, "سؤال " + (S.gi + 1) + " من " + total, pct + "%") +
@@ -98,23 +138,25 @@
     el.querySelectorAll("[data-pl-opt]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = +b.getAttribute("data-pl-opt"), ok = k === it.ans;
-        S.gseen.push(j);
         S.ghist.push({ d: it.d, ok: ok });
         if (ok) S.gright++;
         S.gi++;
-        S.cur = Math.max(1, Math.min(5, S.cur + (ok ? 1 : -1)));
         grammar();
       });
     });
   }
-  function grammarLevel() {
+  function levelRows() {
     var by = { 1: [], 2: [], 3: [], 4: [], 5: [] };
     S.ghist.forEach(function (h) { by[h.d].push(h.ok ? 1 : 0); });
-    var est = 1;
+    return by;
+  }
+  function grammarLevel() {
+    var by = levelRows(), est = 1;
     for (var lv = 1; lv <= 5; lv++) {
       var v = by[lv];
-      if (v.length >= 2 && (v.reduce(function (a, b) { return a + b; }, 0) / v.length) >= 0.5) est = lv;
-      else if (v.length >= 2) break;
+      if (!v.length) break;
+      var acc = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+      if (acc >= 0.5) est = lv; else break;
     }
     return est;
   }
@@ -133,9 +175,9 @@
     el.querySelector('[data-pl-lstart]').addEventListener("click", function () { S.li = 0; listenItem(); });
   }
   function listenItem() {
-    var D = DATA, el = view(), clips = D.listening.clips;
+    var D = DATA, el = view(), clips = S.lclips;
     if (S.li >= clips.length) return readStart();
-    var c = clips[S.li], plays = 0, audio = null, usingTts = false;
+    var c = clips[S.li], plays = 0, audio = null;
     el.innerHTML = top(D.intro.title, "الجزء 2 من 5 · استماع") +
       bar(Math.round((S.li / clips.length) * 100), "مقطع " + (S.li + 1) + " من " + clips.length, "") +
       '<div class="card" style="margin-top:14px">' +
@@ -162,7 +204,7 @@
     function startAudio() {
       audio = new Audio(c.file || ("audio/" + c.id + ".mp3"));
       audio.preload = "auto";
-      audio.onerror = function () { audio = null; usingTts = true; };
+      audio.onerror = function () { audio = null; };
       audio.load();
     }
     startAudio();
@@ -188,11 +230,13 @@
 
   /* ---------- part 3: reading ---------- */
   function readStart() {
-    var D = DATA, el = view(), r = D.reading;
+    var D = DATA, el = view(), r = S.passage;
+    var qs = shuffle(r.q || []).map(mix);
+    S.rqs = qs;
     el.innerHTML = top(D.intro.title, "الجزء 3 من 5 · قراءة") +
       '<div class="card"><div class="pr-name" dir="ltr" style="text-align:left">' + esc(r.title) + "</div>" +
       '<div class="pr-en" dir="ltr" style="text-align:left;line-height:1.9;margin-top:8px">' + esc(r.text) + "</div></div>" +
-      r.q.map(function (q, i) {
+      qs.map(function (q, i) {
         return '<div class="card" style="margin-top:10px"><div class="pr-sub">' + (i + 1) + ". " + esc(q.q) + "</div>" +
           '<div class="pr-btns" style="flex-direction:column;gap:8px;margin-top:8px">' +
           q.opts.map(function (o, k) { return '<button class="pr-back" type="button" style="text-align:right;width:100%" data-pl-r="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
@@ -204,7 +248,7 @@
     el.querySelectorAll("[data-pl-r]").forEach(function (b) {
       b.addEventListener("click", function () {
         var p = b.getAttribute("data-pl-r").split(":"), i = +p[0], k = +p[1];
-        S.read[i] = k === r.q[i].ans;
+        S.read[i] = k === qs[i].ans;
         el.querySelectorAll('[data-pl-r^="' + i + ':"]').forEach(function (x) { x.style.opacity = ".6"; });
         b.style.opacity = "1"; b.style.borderColor = "var(--gold)";
       });
@@ -218,7 +262,7 @@
 
   /* ---------- part 4: vocabulary size ---------- */
   function vocabItem() {
-    var D = DATA, el = view(), items = D.vocab.items;
+    var D = DATA, el = view(), items = S.vitems;
     if (S.vi >= items.length) return optional();
     var it = items[S.vi];
     var pct = Math.round((S.vi / items.length) * 100);
@@ -270,9 +314,9 @@
   }
   function optional() {
     var D = DATA, el = view(), sp = D.speaking, wr = D.writing;
-    var saved = "";
-    try { saved = localStorage.getItem(WKEY) || ""; } catch (e) {}
-    S.wrote = saved;
+    var savedText = "";
+    try { savedText = localStorage.getItem(WKEY) || ""; } catch (e) {}
+    S.wrote = savedText;
     el.innerHTML = top(D.intro.title, "الجزء 5 من 5 · اختياري") +
       '<div class="card" style="border:1px solid var(--line)">' +
         '<div class="pr-name">' + esc(sp.title) + "</div>" +
@@ -288,7 +332,7 @@
       '<div class="card" style="margin-top:12px">' +
         '<div class="pr-name">' + esc(wr.title) + "</div>" +
         '<div class="pr-sub" style="margin-top:8px">' + esc(wr.prompt) + "</div>" +
-        '<textarea data-pl-write="1" rows="3" dir="ltr" style="width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:15px" placeholder="Two lines in English...">' + esc(saved) + "</textarea>" +
+        '<textarea data-pl-write="1" rows="3" dir="ltr" style="width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:15px" placeholder="Two lines in English...">' + esc(savedText) + "</textarea>" +
         '<div class="pr-sub" style="margin-top:8px">' + esc(wr.note) + "</div>" +
       "</div>" +
       '<button class="btn btn-gold btn-block" type="button" data-pl-finish="1" style="margin-top:14px">شوف النتيجة</button>' +
@@ -341,23 +385,28 @@
   /* ---------- result ---------- */
   function result() {
     var D = DATA, el = view();
-    var lv = grammarLevel(), key = LNAME[lv], L = D.levels[key] || {};
+    var lv = grammarLevel(), key = LNAME[lv], LV = D.levels[key] || {};
     var ve = vocabEstimate(D);
-    var lTotal = D.listening.clips.length, rTotal = D.reading.q.length;
+    var lTotal = S.lclips.length, rTotal = (S.rqs || []).length;
     var wrote = (S.wrote || "").trim().length > 0;
-    saveRes({ level: key, right: S.gright, listening: S.lright + "/" + lTotal, reading: S.rright + "/" + rTotal, vocab: [ve.lo, ve.hi], at: Date.now() });
+    saveRes({ level: key, right: S.gright, of: S.gitems.length, listening: S.lright + "/" + lTotal, reading: S.rright + "/" + rTotal, vocab: [ve.lo, ve.hi], at: Date.now() });
+    var by = levelRows();
 
     var html = top(D.intro.title) +
       '<div class="card" style="text-align:center;border:2px solid var(--gold)">' +
         '<div class="pr-sub">مستوى البداية المقترح</div>' +
-        '<div class="pr-name" style="font-size:26px;margin:6px 0">' + esc(L.name || key) + "</div>" +
-        '<div class="pr-sub" style="margin-top:4px">من ' + D.grammar.count + " سؤال، جاوبت " + S.gright + " صح</div>" +
+        '<div class="pr-name" style="font-size:26px;margin:6px 0">' + esc(LV.name || key) + "</div>" +
+        '<div class="pr-sub" style="margin-top:4px">من ' + S.gitems.length + " سؤال، جاوبت " + S.gright + " صح</div>" +
       "</div>" +
-      '<div class="card" style="margin-top:12px"><div class="pr-sub" style="line-height:1.9">' + esc(L.line || "") + "</div></div>" +
+      '<div class="card" style="margin-top:12px"><div class="pr-sub" style="line-height:1.9">' + esc(LV.line || "") + "</div></div>" +
 
       '<h2 class="section-title" style="margin-top:16px">إيه اللي اتقاس</h2>' +
       '<div class="card">' +
-        row("القواعد والكلمات", S.gright + " من " + D.grammar.count, "ده اللي بيحدد مستوى البداية") +
+        row("القواعد والكلمات", S.gright + " من " + S.gitems.length, "ده اللي بيحدد مستوى البداية") +
+        [1, 2, 3, 4, 5].map(function (n) {
+          var v = by[n] || [];
+          return row(LNAME[n], v.filter(Boolean).length + " من " + v.length, "أسئلة المستوى " + LNAME[n]);
+        }).join("") +
         row("الاستماع", S.lright + " من " + lTotal, "مش داخل في حساب المستوى") +
         row("القراءة", S.rright + " من " + rTotal, "مش داخل في حساب المستوى") +
       "</div>" +
@@ -384,8 +433,7 @@
 
       '<div class="hintline" style="margin-top:14px;line-height:1.9">ده مش شهادة ولا امتحان رسمي. ده تقدير من إجاباتك عشان تعرف تبدأ منين، وفيه هامش خطأ. لو حاسس إنه أقل منك، ابدأ بالمستوى اللي بعده وجرب.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-pl-go="1" style="margin-top:14px">ابدأ من المستوى الأول</button>' +
-      (key !== "A1" ? '<div class="hintline" style="margin-top:10px">المستوى الأول هو المتاح دلوقتي. المستويات التانية لسه بنبنيها، وهتلاقيها هنا أول ما تخلص.</div>' : "") +
-      '<button class="btn btn-ghost btn-block" type="button" data-pl-again="1" style="margin-top:10px">أعد الاختبار</button>';
+      '<button class="btn btn-ghost btn-block" type="button" data-pl-again="1" style="margin-top:10px">أعد الاختبار بأسئلة تانية</button>';
     el.innerHTML = html;
     show(el);
     bindBack(el);
@@ -393,7 +441,7 @@
       try { if (typeof window.openLevel1 === "function") { window.openLevel1(); return; } } catch (e) {}
       try { showTab("lessons"); } catch (e) {}
     });
-    el.querySelector('[data-pl-again]').addEventListener("click", function () { reset(D); intro(); });
+    el.querySelector('[data-pl-again]').addEventListener("click", function () { reset(D); grammar(); });
   }
   function row(a, b, c) {
     return '<div class="pr-line" style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)">' +
@@ -430,5 +478,5 @@
     });
   }
   function open() { return intro(); }
-  window.QulhaPlacement = { open: open, load: load, saved: saved };
+  window.QulhaPlacement = { open: open, load: load, saved: saved, state: function () { return S; }, draw: function () { return drawGrammar(DATA || {}); } };
 })();

@@ -1404,7 +1404,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "112";
+window.__QV = "113";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2032,7 +2032,7 @@ function levelBigHtml() {
 function placementCardHtml() {
   return '<div class="card series-tile" data-place="1">' +
     '<div class="lvl-big-title">' + L("اختبار تحديد المستوى", "Placement test") + "</div>" +
-    '<div class="lvl-big-sub">' + L("5 أجزاء: قواعد، استماع، قراءة، وتقدير الكلمات. حدد مستواك لتبدأ من حيث يناسبك.", "Five parts: grammar, listening, reading and word size. Find where you should start.") + "</div>" +
+    '<div class="lvl-big-sub">' + L("5 أجزاء: قواعد، استماع، قراءة، وتقدير الكلمات. الأسئلة بتتغير كل مرة. حدد مستواك لتبدأ من حيث يناسبك.", "Five parts: grammar, listening, reading and word size. The questions change every time. Find where you should start.") + "</div>" +
     '<div class="lvl-big-row" style="margin:10px 0 0"><span></span><span style="color:var(--gold);font-weight:800">' + L("ابدأ الاختبار ›", "Start the test ›") + "</span></div>" +
   "</div>";
 }
