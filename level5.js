@@ -1,7 +1,7 @@
 /* Qulha — المستوى الخامس (C1): 11 خطوة، كل حلقة ومراجعة لوحدها.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
-  var DATA = null, LOADING = null, SRC = "level5.json?v=" + (window.__QV || "110"), KEY = "qulha.c1";
+  var DATA = null, LOADING = null, SRC = "level5.json?v=" + (window.__QV || "112"), KEY = "qulha.c1";
   var CUR = null, ANSW = {};
   var ICOLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>';
   var ICOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>';
@@ -190,7 +190,7 @@
 
       if (u.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "110") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "112") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
       }
@@ -388,7 +388,7 @@
         '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>";
       if (r.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "110") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "112") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (r.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(r.videoNote) + "</div>" : "");
       }
