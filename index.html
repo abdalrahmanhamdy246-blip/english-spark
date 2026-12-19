@@ -117,6 +117,22 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .series-title{font-size:14.5px;font-weight:700;line-height:1.35}
 .series-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 .series-prog{margin-top:8px}
+/* ---------- أيقونات SVG ---------- */
+.ico{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:-3px}
+.ico-l{width:22px;height:22px}
+.ph-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(227,182,75,.16);color:var(--gold);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;margin-bottom:9px}
+.ph-badge .ico{width:14px;height:14px}
+.ph-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ph-btns button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;padding:10px 4px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--surface3);color:var(--ink)}
+.ph-btns button.ph-main{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e00;border:0}
+.ph-btns .ico{width:15px;height:15px}
+.ph-xp{font-size:11.5px;color:var(--gold);margin-top:10px;font-weight:700}
+.ph-ic{width:40px;height:40px;border-radius:12px;background:rgba(227,182,75,.16);color:var(--gold);display:grid;place-items:center;flex:0 0 auto}
+.ph-count{font-size:11.5px;color:var(--muted);margin-top:6px}
+.btn-mini{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e00;border:0;border-radius:11px;padding:8px 15px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.series-btnrow{display:flex;justify-content:flex-start;margin-top:10px}
+.lvl-cap{color:var(--gold);width:34px;height:34px}
+.lvl-cap svg{width:100%;height:100%}
 /* ---------- هيدر الدروس ---------- */
 .hd-top{display:flex;align-items:center;gap:10px}
 .lang-seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px;border:0;font-family:inherit;cursor:pointer}
@@ -159,7 +175,8 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .l1-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 10px}
 .l1-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:4px;font-family:inherit}
 .l1-chip .n{font-size:18px;font-weight:800;color:var(--ink);line-height:1}
-.l1-chip .k{font-size:10px;line-height:1;opacity:.7}
+.l1-chip .k{font-size:10px;line-height:1;opacity:.75;display:flex;align-items:center;justify-content:center}
+.l1-chip .k svg{width:13px;height:13px}
 .l1-chip .st{position:absolute;top:3px;inset-inline-end:5px;font-size:10px;line-height:1;opacity:.9}
 .l1-chip.open{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.16)}
 .l1-chip.done{background:var(--tint);border-color:var(--gold)}
@@ -590,6 +607,19 @@ const YOUTUBE = {
 /* ============================================================
    السلسلة والحلقات
    ============================================================ */
+/* أيقونات ثابتة (SVG) بلون الهوية، مش إيموجي */
+const ICO = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5"/><path d="M21 9.5V15"/></svg>',
+  phones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><path d="M4 14h2.5v5H5a1 1 0 01-1-1z"/><path d="M20 14h-2.5v5H19a1 1 0 001-1z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0012 0"/><path d="M12 17v4"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4a1 1 0 011-1h2l4-4v14l-4-4H5a1 1 0 01-1-1z"/><path d="M16 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/></svg>',
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>'
+};
 const SERIES = [
   {
     id: "grammar", name: "الجرامر ببساطة", icon: "grammar",
@@ -1291,7 +1321,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "86";
+window.__QV = "87";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1647,9 +1677,20 @@ function qsFor(id) {
 function bestOf(id) { return store.best[id] || null; }
 function isPassed(id) { const b = bestOf(id); return !!(b && b.passed); }
 function totalXP() {
-  return Object.keys(store.best).reduce(function (sum, k) {
+  const base = Object.keys(store.best).reduce(function (sum, k) {
     const b = store.best[k]; return sum + XP_PER_CORRECT * (b && b.correct ? b.correct : 0);
   }, 0);
+  return base + (store.xpBonus || 0);
+}
+/* +5 XP مرة واحدة كل يوم لما تسمع جملة اليوم */
+function awardPhraseXP() {
+  const today = dayKeyOf();
+  if (store.phraseXPDay === today) return;
+  store.phraseXPDay = today;
+  store.xpBonus = (store.xpBonus || 0) + 5;
+  writeStore();
+  refreshHeader();
+  renderLessons();
 }
 function levelInfo() {
   const xp = totalXP();
@@ -1714,19 +1755,21 @@ function seriesCard(s) {
   const done = s.episodes.filter(function (e) { return isPassed(e.id); }).length;
   const total = s.episodes.length;
   const pct = total ? Math.round(done / total * 100) : 0;
+  const label = !total ? L("تصفح", "Browse") : (done >= total ? L("تصفح", "Browse") : (done > 0 ? L("استمر", "Continue") : L("ابدأ", "Start")));
+  const prog = total
+    ? '<div class="series-prog"><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="bar-label"><span>' + done + L(" من ", " of ") + total + L(" حلقات", " episodes") + " (" + pct + '%)</span></div></div>'
+    : "";
   return '<div class="card series-tile" data-series="' + esc(s.id) + '">' +
     '<div class="series-head">' +
       '<div class="series-icon">' + (ICONS[s.icon] || ICONS.grammar) + "</div>" +
       '<div style="flex:1;min-width:0">' +
         '<div class="series-title">' + esc(s.name) + "</div>" +
         '<div class="series-sub">' + esc(s.sub) + "</div>" +
+        prog +
       "</div>" +
-      '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "›" : "‹") + "</div>" +
     "</div>" +
-    '<div class="series-prog">' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="bar-label"><span>' + done + L(" من ", " of ") + total + L(" حلقات", " episodes") + "</span><span>" + pct + "%</span></div>" +
-    "</div>" +
+    '<div class="series-btnrow"><button class="btn-mini" type="button" data-series="' + esc(s.id) + '">' + label + " ‹</button></div>" +
   "</div>";
 }
 function openSeries(id) {
@@ -1800,7 +1843,7 @@ function qulhaCardHtml() {
   const top = li.cur.min + 500;
   return '<div class="card q-card">' +
     '<div class="q-top">' +
-      '<button class="q-search" type="button" data-goquery="1" aria-label="' + L("دوّر على كلمة", "Search a word") + '">🔍</button>' +
+      '<button class="q-search" type="button" data-goquery="1" aria-label="' + L("دوّر على كلمة", "Search a word") + '"><span class="ico">' + ICO.search + "</span></button>" +
       '<div class="q-brand"><b>Qulha · قولها</b><small>Learn it. Say it.</small></div>' +
     "</div>" +
     '<div class="q-lvlrow"><span>' + L("المستوى الحالي", "Current level") + '</span><span id="hdXpCap" dir="ltr">' + li.xp + " XP / " + top + ' XP</span></div>' +
@@ -1815,10 +1858,10 @@ function levelBigHtml() {
     '<div class="lvl-big-top"><div style="flex:1;min-width:0">' +
       '<div class="lvl-big-title">' + L("المستوى الأول • A1", "Level 1 • A1") + "</div>" +
       '<div class="lvl-big-sub">' + L("المحادثة والاستماع الأساسي · 10 خطوات — 6 حلقات و4 مراجعات صوتية", "Basic speaking and listening · 10 steps: 6 lessons and 4 audio reviews") + "</div>" +
-    '</div><div class="lvl-cap">🎓</div></div>' +
+    '</div><div class="lvl-cap">' + ICO.cap + '</div></div>' +
     '<div class="lvl-big-row"><span>' + L("خطوة " + step + " من 10", "Step " + step + " of 10") + '</span><span dir="ltr">' + pct + "%</span></div>" +
     '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-    '<button class="btn-go" type="button" data-l1="1">' + L("ابدأ التعلم الآن", "Start learning now") + ' ▶</button>' +
+    '<button class="btn-go" type="button" data-l1="1">' + L("ابدأ التعلم الآن", "Start learning now") + '<span class="ico">' + ICO.play + "</span></button>" +
   "</div>";
 }
 function placementCardHtml() {
@@ -1827,6 +1870,28 @@ function placementCardHtml() {
     '<div class="lvl-big-sub">' + L("5 أجزاء: قواعد، استماع، قراءة، وتقدير الكلمات. حدد مستواك لتبدأ من حيث يناسبك.", "Five parts: grammar, listening, reading and word size. Find where you should start.") + "</div>" +
     '<div class="lvl-big-row" style="margin:10px 0 0"><span></span><span style="color:var(--gold);font-weight:800">' + L("ابدأ الاختبار ›", "Start the test ›") + "</span></div>" +
   "</div>";
+}
+let phCountBusy = false;
+function fillPhonicsCount() {
+  const el = document.getElementById("phCount");
+  if (!el || phCountBusy || el.getAttribute("data-n")) return;
+  phCountBusy = true;
+  fetch("phonics.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (D) {
+    let n = 0;
+    (D.groups || []).forEach(function (g) { n += (g.items || []).length; });
+    if (n) {
+      el.setAttribute("data-n", String(n));
+      el.textContent = L(n + " صوتًا · استمع الآن", n + " sounds · listen now");
+    }
+  }).catch(function () {}).then(function () { phCountBusy = false; });
+}
+function phonicsCardHtml() {
+  return '<div class="card series-tile" data-phonics="1">' +
+    '<div class="series-head"><div class="ph-ic"><span class="ico ico-l">' + ICO.phones + "</span></div>" +
+    '<div style="flex:1;min-width:0"><div class="series-title">' + L("الصوتيات والنطق الصحيح", "Sounds and pronunciation") + "</div>" +
+    '<div class="series-sub">' + L("كل صوت لوحده: إزاي تنطقه، وأقرب حرف عربي، وكلمات عليه", "Every sound on its own: how to say it, the nearest Arabic letter, and example words") + "</div>" +
+    '<div class="ph-count" id="phCount">' + L("استمع الآن", "Listen now") + "</div></div>" +
+    '<div class="tile-arrow">‹</div></div></div>';
 }
 function renderLessons() {
   const el = document.getElementById("view-lessons");
@@ -1838,8 +1903,8 @@ function renderLessons() {
     placementCardHtml() +
     goalCard() +
     dailyPhraseCard() +
-    tileRow("🎧", L("الصوتيات", "Sounds"), L("كل صوت لوحده، وأقرب حرف عربي", "Every sound, and the nearest Arabic letter"), ' data-phonics="1"') +
-    tileRow("📖", L("قصص", "Stories"), L("قصة قصيرة بفصول وأسئلة", "A short story in chapters"), ' data-gostories="1"') +
+    phonicsCardHtml() +
+    tileRow('<span class="ico ico-l">' + ICO.book + "</span>", L("قصص", "Stories"), L("قصة قصيرة بفصول وأسئلة", "A short story in chapters"), ' data-gostories="1"') +
     '<h2 class="section-title">' + L("حلقات على يوتيوب", "Episodes on YouTube") + "</h2>" +
     SERIES.map(seriesCard).join("") +
     ytSectionHtml();
@@ -1850,9 +1915,10 @@ function renderLessons() {
     b.addEventListener("click", function () {
       if (b.hasAttribute("data-say")) speak(b.getAttribute("data-say"), 0.95);
       else speak(b.getAttribute("data-say-slow"), 0.55);
-      if (b.closest(".phrase-card")) { markActive(); renderLessons(); }
+      if (b.closest(".phrase-card")) { markActive(); if (b.hasAttribute("data-say")) awardPhraseXP(); else renderLessons(); }
     });
   });
+  fillPhonicsCount();
   const pt = document.getElementById("phraseTalk");
   if (pt) pt.addEventListener("click", function () { startPron(phraseOfDay().en, "phrasePron"); markActive(); });
 }
@@ -2211,7 +2277,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "86");
+    sc.src = "level1.js?v=" + (window.__QV || "87");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2233,7 +2299,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "86");
+    sc.src = "placement.js?v=" + (window.__QV || "87");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -2603,36 +2669,32 @@ function streakText(n) {
 function dailyPhraseCard() {
   const p = phraseOfDay();
   const st = streakNow();
+  const gotXP = store.phraseXPDay === dayKeyOf();
   return '<div class="card phrase-card">' +
-    '<span class="phrase-label">جملة اليوم</span>' +
-    '<div class="phrase-en">' + esc(p.en) + '</div>' +
-    '<div class="phrase-ar">' + esc(p.ar) + '</div>' +
-    '<div class="phrase-src">' + L("من ", "From ") + '<bdi dir="auto">' + esc(p.src) + "</bdi></div>" +
-    '<div class="phrase-actions">' +
-      '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(p.en) + '">اسمع الجملة</button>' +
-      '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(p.en) + '">بالراحة</button>' +
-      '<button class="btn btn-ghost btn-sm" type="button" id="phraseTalk">' + L("قولها", "Say it") + '</button>' +
-    '</div>' +
+    '<span class="ph-badge"><span class="ico">' + ICO.bolt + '</span>' + L("جملة اليوم", "Phrase of the day") + "</span>" +
+    '<div class="phrase-en">' + esc(p.en) + "</div>" +
+    '<div class="phrase-ar">' + esc(p.ar) + "</div>" +
+    '<div class="phrase-src">' + L("من ", "From ") + '<bdi dir="auto">' + esc(p.src) + "</bdi>" + L(" · جملة شائعة", " · common phrase") + "</div>" +
+    '<div class="ph-btns">' +
+      '<button type="button" class="ph-main" data-say="' + esc(p.en) + '"><span class="ico">' + ICO.sound + "</span>" + L("اسمع الجملة", "Listen") + "</button>" +
+      '<button type="button" data-say-slow="' + esc(p.en) + '"><span class="ico">' + ICO.slow + "</span>" + L("بالراحة", "Slower") + "</button>" +
+      '<button type="button" id="phraseTalk"><span class="ico">' + ICO.mic + "</span>" + L("قولها", "Say it") + "</button>" +
+    "</div>" +
     '<div id="phrasePron" class="pron-box"></div>' +
-    (st.activeToday ? '<div class="done-line">' + L("تمام، عدّيت النهاردة · ستريكك ", "Done for today · streak ") + streakText(st.cur) + '</div>' : '') +
-  '</div>';
+    (gotXP ? '<div class="ph-xp">' + L("✓ رائع! حصلت على +5 XP اليوم", "✓ Nice! +5 XP today") + "</div>" : "") +
+    (st.activeToday ? '<div class="done-line">' + L("تمام، عدّيت النهاردة · ستريكك ", "Done for today · streak ") + streakText(st.cur) + "</div>" : "") +
+  "</div>";
 }
 function quickQuizCard() {
   const q = store.quick || {};
-  const sub = q.total ? L("أفضل نتيجة ", "Best ") + q.best + "/" + q.total : "٥ أسئلة عشوائية في دقيقة";
+  const best = q.total ? L(" • أفضل نتيجة ", " • best ") + q.best + "/" + q.total : "";
   return '<div class="card quick-card">' +
-    '<div class="quick-head"><div class="quick-ic">' + ICONS.bolt + '</div>' +
-      '<div style="flex:1;min-width:0"><div class="quick-t">اختبار سريع</div>' +
-      '<div class="quick-s">' + esc(sub) + '</div></div></div>' +
-    '<button class="btn btn-gold btn-block" type="button" data-quick="1" style="margin-top:12px">ابدأ اختبار سريع</button>' +
-  '</div>';
+    '<span class="ph-badge"><span class="ico">' + ICO.bolt + "</span>" + L("اختيار سريع", "Quick check") + "</span>" +
+    '<div class="quick-t">' + L("اختبر نفسك الآن", "Test yourself now") + best + "</div>" +
+    '<div class="quick-s">' + L("5 أسئلة سريعة لتثبيت الكلمات والقواعد", "Five quick questions on words and grammar") + "</div>" +
+    '<button class="btn btn-gold btn-block" type="button" data-quick="1" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px"><span class="ico">' + ICO.bolt + "</span>" + L("ابدأ الاختبار السريع", "Start the quick quiz") + "</button>" +
+  "</div>";
 }
-
-/* ============================================================
-   مراجعة الكلمات — كروت بتتقلب
-   ============================================================ */
-let flipIdx = 0;
-let flipOpen = false;
 function reviewCard() {
   const ws = store.words;
   if (!ws.length) {

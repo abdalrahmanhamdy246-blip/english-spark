@@ -3,6 +3,8 @@
 (function () {
   var DATA = null, LOADING = null, SRC = "level1.json?v=" + (window.__QV || "76"), KEY = "qulha.a1";
   var CUR = null, ANSW = {};
+  var ICOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>';
+  var ICOH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><path d="M4 14h2.5v5H5a1 1 0 01-1-1z"/><path d="M20 14h-2.5v5H19a1 1 0 001-1z"/></svg>';
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() {
     if (DATA) return Promise.resolve(DATA);
@@ -86,11 +88,11 @@
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
           if (!u) return;
-          title = u.title; glyph = u.video ? "\ud83c\udfac" : "\ud83c\udfa7";
+          title = u.title; glyph = u.video ? ICOV : ICOH;
         } else {
           var r = reviewById(D, it.id);
           if (!r) return;
-          kind = "rev"; title = r.title; glyph = "\ud83c\udfa7";
+          kind = "rev"; title = r.title; glyph = ICOH;
         }
         if (!done && !locked && !nextTitle) nextTitle = title;
         var cls = done ? "done" : (locked ? "locked" : "open");
