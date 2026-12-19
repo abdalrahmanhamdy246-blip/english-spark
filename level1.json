@@ -2717,37 +2717,54 @@
    ],
    "q": [
     {
-     "clip": "r1-c1",
-     "q": "اللي بيقول: My name is Omar — اسمه إيه؟",
+     "q": "المقطع بيقول: Good morning. How are you? — معناه إيه؟",
      "opts": [
-      "عمر",
-      "علي",
-      "سامي"
+      "صباح الخير، إزاي حالك؟",
+      "مساء الخير، إنت مين؟",
+      "تصبح على خير"
      ],
      "ans": 0,
-     "why": "قال My name is Omar."
+     "why": "Good morning = صباح الخير، و How are you? = إزاي حالك؟"
     },
     {
-     "clip": "r1-c3",
-     "q": "اللي بيقول: I'm from Egypt — هو منين؟",
+     "q": "What do you do? بيسأل عن إيه؟",
      "opts": [
-      "مصر",
-      "السعودية",
-      "الأردن"
+      "الوظيفة",
+      "الاسم",
+      "العمر"
      ],
      "ans": 0,
-     "why": "قال I'm from Egypt."
+     "why": "What do you do? = بتشتغل إيه، يعني بيسأل عن الوظيفة مش عن الاسم ولا السن."
     },
     {
-     "clip": "r1-c4",
-     "q": "اللي بيقول: I'm a student — هو إيه؟",
+     "q": "إزاي تقول «عندي 25 سنة» زي ما في المقطع؟",
      "opts": [
-      "طالب",
-      "مدرس",
-      "مهندس"
+      "I'm 25 years old.",
+      "I have 25 years.",
+      "I am 25 years."
      ],
      "ans": 0,
-     "why": "قال I'm a student."
+     "why": "السن بنقوله بـ years old: I'm 25 years old."
+    },
+    {
+     "q": "المقطع قال: I'm from Egypt, and I live in Cairo. — هو ساكن فين؟",
+     "opts": [
+      "القاهرة",
+      "الإسكندرية",
+      "أسيوط"
+     ],
+     "ans": 0,
+     "why": "قال I live in Cairo، يعني ساكن في القاهرة."
+    },
+    {
+     "q": "لما تعرّف نفسك، تبدأ بإيه؟",
+     "opts": [
+      "My name is …",
+      "What do you do?",
+      "I'm 25 years old."
+     ],
+     "ans": 0,
+     "why": "التعريف بالنفس بيبدأ بالاسم: My name is …"
     }
    ],
    "video": "media/review-1.mp4",
@@ -2901,37 +2918,44 @@
    ],
    "q": [
     {
-     "clip": "r2-c1",
-     "q": "اللي بيقول: I'm twenty-five years old — عنده كام سنة؟",
+     "q": "سارة قالت: I'm a student, and I live in Alexandria. — هي ساكنة فين؟",
      "opts": [
-      "خمسة وعشرين",
-      "خمسة وتلاتين",
-      "خمسة عشر"
+      "الإسكندرية",
+      "القاهرة",
+      "أسيوط"
      ],
      "ans": 0,
-     "why": "قال twenty-five."
+     "why": "قالت I live in Alexandria."
     },
     {
-     "clip": "r2-c3",
-     "q": "اللي بيقول: I work in a bank — بيشتغل فين؟",
+     "q": "Where are you from? بيسأل عن إيه؟",
      "opts": [
-      "بنك",
-      "مدرسة",
-      "مستشفى"
+      "البلد اللي إنت منها",
+      "سنك",
+      "شغلك"
      ],
      "ans": 0,
-     "why": "قال I work in a bank."
+     "why": "Where are you from? = إنت منين، بيسأل عن البلد."
     },
     {
-     "clip": "r2-c5",
-     "q": "اللي بيقول: I like playing football — بيحب إيه؟",
+     "q": "رد على How old are you? — تقول إيه؟",
      "opts": [
-      "الكورة",
-      "القراية",
-      "الطبخ"
+      "I'm 22 years old.",
+      "I'm from Cairo.",
+      "I'm a student."
      ],
      "ans": 0,
-     "why": "قال I like playing football."
+     "why": "السؤال عن السن، فالرد بالسن: I'm 22 years old."
+    },
+    {
+     "q": "إزاي تقول «ساكن في القاهرة»؟",
+     "opts": [
+      "I live in Cairo.",
+      "I live Cairo.",
+      "I'm live in Cairo."
+     ],
+     "ans": 0,
+     "why": "live لازم معاه in + المكان."
     }
    ],
    "video": "media/review-2.mp4",
@@ -3075,37 +3099,44 @@
    ],
    "q": [
     {
-     "clip": "r3-c1",
-     "q": "اللي بيقول: I have two brothers and one sister — عنده إيه؟",
+     "q": "قال: I have one brother and two sisters — عنده كام أخ وأخت؟",
      "opts": [
-      "أخين وأخت",
-      "أخ وأختين",
+      "أخ واحد وأختين",
+      "أخين وأخت واحدة",
       "تلات أخوات"
      ],
      "ans": 0,
-     "why": "قال two brothers and one sister."
+     "why": "one brother = أخ واحد، two sisters = أختين."
     },
     {
-     "clip": "r3-c2",
-     "q": "اللي بيقول: My father works in a school — أبويا بيشتغل فين؟",
+     "q": "My parents live in Cairo — ساكنين فين؟",
      "opts": [
-      "مدرسة",
-      "بنك",
-      "صيدلية"
+      "القاهرة",
+      "الإسكندرية",
+      "أسيوط"
      ],
      "ans": 0,
-     "why": "قال works in a school."
+     "why": "live in Cairo = ساكنين في القاهرة."
     },
     {
-     "clip": "r3-c5",
-     "q": "اللي بيقول: The bank is next to the mosque — البنك جنب إيه؟",
+     "q": "My dad is an engineer — بابا بيشتغل إيه؟",
      "opts": [
-      "الجامع",
-      "الكافيه",
-      "المدرسة"
+      "مهندس",
+      "مدرس",
+      "طالب"
      ],
      "ans": 0,
-     "why": "قال next to the mosque."
+     "why": "engineer = مهندس."
+    },
+    {
+     "q": "mom معناها إيه؟",
+     "opts": [
+      "ماما",
+      "بابا",
+      "أختي"
+     ],
+     "ans": 0,
+     "why": "mom = ماما، و dad = بابا."
     }
    ],
    "video": "media/review-3.mp4",
