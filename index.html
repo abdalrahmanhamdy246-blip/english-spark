@@ -224,6 +224,8 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .lvl-tile.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.16)}
 .lvl-tile.on .lvl-n{color:var(--navy)}
 .lvl-tile.soon{opacity:.5}
+.lvl-tile.prep{opacity:.95;border:1.5px dashed var(--gold);color:var(--gold)}
+.l1-chip .st svg{width:14px;height:14px;display:block}
 /* ---------- خطوات المستوى كأيقونات مرقّمة ---------- */
 .l1-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 10px}
 .l1-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:4px;font-family:inherit}
@@ -668,6 +670,7 @@ const ICO = {
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h8"/><path d="M8 11h5"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>',
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0012 0"/><path d="M12 17v4"/></svg>',
   slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4a1 1 0 011-1h2l4-4v14l-4-4H5a1 1 0 01-1-1z"/><path d="M16 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/></svg>',
@@ -1384,7 +1387,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "98";
+window.__QV = "99";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1898,7 +1901,7 @@ function levelsHtml() {
   var lv = [
     { n: 1, c: "A1", attr: ' data-l1="1"', cls: d1 > 0 ? "on done" : "on" },
     { n: 2, c: "A2", attr: ' data-l2="1"', cls: d2 > 0 ? "on done" : "on" },
-    { n: 3, c: L("قريبًا", "soon"), attr: ' data-soon="1"', cls: "soon" },
+    { n: 3, c: L("بيتجهّز", "In the works"), attr: ' data-l3="1"', cls: "prep" },
     { n: 4, c: L("قريبًا", "soon"), attr: ' data-soon="1"', cls: "soon" },
     { n: 5, c: L("قريبًا", "soon"), attr: ' data-soon="1"', cls: "soon" }
   ];
@@ -2367,7 +2370,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "98");
+    sc.src = "level1.js?v=" + (window.__QV || "99");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2379,7 +2382,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "98");
+    sc.src = "level2.js?v=" + (window.__QV || "99");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2396,6 +2399,59 @@ function openLevel2() {
     el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" onclick="showTab(\'lessons\')">\u2039 رجوع</button><div class="pr-h">المستوى التاني</div></div><div class="empty-state"><h4>المستوى مش متاح دلوقتي</h4><p>محتاج نت أول مرة عشان ينزّل، وبعدها بيشتغل من غير نت.</p></div>';
   });
 }
+function b1Steps() {
+  return [
+    { id: "b1l1", kind: "lesson", t: "الدرس 1", en: "Lesson 1" },
+    { id: "b1r1", kind: "rev", t: "مراجعة صوتية 1", en: "Audio review 1" },
+    { id: "b1l2", kind: "lesson", t: "الدرس 2", en: "Lesson 2" },
+    { id: "b1r2", kind: "rev", t: "مراجعة صوتية 2", en: "Audio review 2" },
+    { id: "b1l3", kind: "lesson", t: "الدرس 3", en: "Lesson 3" },
+    { id: "b1r3", kind: "rev", t: "مراجعة صوتية 3", en: "Audio review 3" },
+    { id: "b1l4", kind: "lesson", t: "الدرس 4", en: "Lesson 4" },
+    { id: "b1l5", kind: "lesson", t: "الدرس 5", en: "Lesson 5" },
+    { id: "b1r4", kind: "rev", t: "مراجعة صوتية 4", en: "Audio review 4" },
+    { id: "b1l6", kind: "lesson", t: "الدرس 6", en: "Lesson 6" },
+    { id: "b1rv", kind: "rev", t: "المراجعة الشاملة", en: "Full review" }
+  ];
+}
+function openLevel3() {
+  var el = document.getElementById("view-level3");
+  if (!el) {
+    el = document.createElement("section");
+    el.id = "view-level3"; el.className = "view hidden";
+    document.querySelector("main").appendChild(el);
+  }
+  var p = {};
+  try { p = JSON.parse(localStorage.getItem("qulha.b1") || "{}") || {}; } catch (e) {}
+  var steps = b1Steps(), doneCount = 0, prevOpen = false, chips = [];
+  steps.forEach(function (it, i) {
+    var done = p[it.id] && p[it.id].done;
+    if (done) doneCount++;
+    var locked = prevOpen;
+    if (it.kind === "lesson" && !done) prevOpen = true;
+    var cls = done ? "done" : (locked ? "locked" : "open");
+    chips.push('<button class="l1-chip ' + cls + '" type="button" data-b1step="' + esc(it.id) + '">' +
+      (locked ? '<span class="st">' + ICO.lock + "</span>" : "") +
+      '<span class="n">' + (i + 1) + "</span>" +
+      '<span class="k">' + ICO.cap + "</span></button>");
+  });
+  var vs = document.querySelectorAll(".view");
+  for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
+  el.classList.remove("hidden");
+  var ts = document.querySelectorAll("nav .tab");
+  for (var j = 0; j < ts.length; j++) ts[j].classList.toggle("active", ts[j].getAttribute("data-tab") === "lessons");
+  el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l3back="1">‹ رجوع</button><div class="pr-h">' + L("المستوى التالت • B1", "Level 3 • B1") + "</div></div>" +
+    '<div class="pr-sub" style="margin-bottom:10px">' + L("11 خطوة — 6 دروس و4 مراجعات صوتية ومراجعة شاملة · الحلقات بتتسجل دلوقتي", "11 steps: 6 lessons, 4 audio reviews and a full review · the episodes are being recorded now") + "</div>" +
+    '<div class="l1-grid">' + chips.join("") + "</div>" +
+    '<div class="l1-legend"><span><i class="lg-open"></i>' + L("مفتوحة", "Open") + '</span><span><i class="lg-done"></i>' + L("خلصت", "Done") + '</span><span><i class="lg-locked"></i>' + L("مقفولة", "Locked") + "</span></div>" +
+    '<div class="l1-next">' + L("أول ما الحلقة تنزل هتلاقيها هنا في مكانها بالترتيب ده. لحد ساعتها الخطوات اللي بعدها مقفولة.", "As soon as an episode lands it shows up here in this order. Until then the steps after it stay locked.") + "</div>";
+  window.scrollTo(0, 0);
+  el.querySelectorAll("[data-b1step]").forEach(function (b) {
+    b.addEventListener("click", function () { toast(L("الحلقة دي لسه بتتسجل", "This episode is still being recorded")); });
+  });
+  var bk = el.querySelector("[data-l3back]");
+  if (bk) bk.addEventListener("click", function () { showTab("lessons"); });
+}
 function openLevel1() {
   loadLevel1Script().then(function () { window.QulhaLevel1.open(); }).catch(function () {
     var el = document.getElementById("view-level1");
@@ -2411,7 +2467,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "98");
+    sc.src = "placement.js?v=" + (window.__QV || "99");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -3618,7 +3674,7 @@ function init() {
     if (mq.addEventListener) mq.addEventListener("change", function () { if (store.theme === "system") applyTheme(); });
   } catch (e) {}
   document.addEventListener("click", function (e) {
-    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics],[data-l1],[data-l2],[data-place],[data-soon],[data-goquery],[data-ltab]") : null;
+    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics],[data-l1],[data-l2],[data-l3],[data-place],[data-soon],[data-goquery],[data-ltab]") : null;
     if (!t) return;
     if (t.hasAttribute("data-ltab")) { lessonsTab = t.getAttribute("data-ltab"); renderLessons(); window.scrollTo(0, 0); return; }
     if (t.hasAttribute("data-goquery")) { showTab("words"); setTimeout(function () { const i = document.getElementById("wordInput"); if (i) i.focus(); }, 250); return; }
@@ -3634,6 +3690,7 @@ function init() {
     if (t.hasAttribute("data-place")) { openPlacement(); return; }
     if (t.hasAttribute("data-l1")) { openLevel1(); return; }
     if (t.hasAttribute("data-l2")) { openLevel2(); return; }
+    if (t.hasAttribute("data-l3")) { openLevel3(); return; }
     if (t.hasAttribute("data-phonics")) { openPhonics(); return; }
     if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
     if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }
