@@ -379,8 +379,8 @@
         });
         html += '<div class="hintline" data-l1-deck="1" style="margin-top:6px"></div>';
       }
-      html += '<h2 class="section-title">الجمل</h2>';
-      r.phrases.forEach(function (ph, i) {
+      if (r.phrases && r.phrases.length) html += '<h2 class="section-title">الجمل</h2>';
+      (r.phrases || []).forEach(function (ph, i) {
         html += '<div class="card" style="margin-bottom:10px">' +
           '<div class="ph-head"><span class="word-latin" dir="ltr">' + (i + 1) + "</span>" +
           '<button class="btn btn-gold btn-sm" type="button" data-l1-clip="' + esc(ph.id) + '">اسمع</button></div>' +

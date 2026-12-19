@@ -2,7 +2,7 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 4 مراحل — 7 حلقات و4 مراجعات صوتية"
+  "sub": "A1 · 4 مراحل — 6 دروس و4 مراجعات صوتية"
  },
  "stages": [
   {
@@ -18,10 +18,6 @@
     {
      "type": "review",
      "id": "r1"
-    },
-    {
-     "type": "lesson",
-     "id": "u1"
     }
    ]
   },
@@ -33,7 +29,7 @@
    "items": [
     {
      "type": "lesson",
-     "id": "u4"
+     "id": "l2"
     },
     {
      "type": "review",
@@ -49,15 +45,15 @@
    "items": [
     {
      "type": "lesson",
-     "id": "u2"
-    },
-    {
-     "type": "lesson",
-     "id": "u5"
+     "id": "l3"
     },
     {
      "type": "review",
      "id": "r3"
+    },
+    {
+     "type": "lesson",
+     "id": "l4"
     }
    ]
   },
@@ -69,15 +65,15 @@
    "items": [
     {
      "type": "lesson",
-     "id": "u3"
+     "id": "l5"
     },
     {
      "type": "lesson",
-     "id": "u6"
+     "id": "l6"
     },
     {
      "type": "review",
-     "id": "r4"
+     "id": "rv"
     }
    ]
   }
@@ -2141,6 +2137,561 @@
      "why": "الحساب = the bill."
     }
    ]
+  },
+  {
+   "id": "l2",
+   "n": 3,
+   "title": "الدرس 2: المعلومات الشخصية",
+   "titleEn": "Lesson 2 · Personal Information",
+   "goal": "في آخر الدرس تقدر تقول اسمك وسنك ومكانك وشغلك، وتسأل حد عن المعلومات دي.",
+   "video": "media/lesson-2.mp4",
+   "videoNote": "المقطع 2:12. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "my name is",
+     "اسمي",
+     "My name is Sara.",
+     "اسمي سارة."
+    ],
+    [
+     "how old are you?",
+     "عندك كام سنة؟",
+     "How old are you?",
+     "عندك كام سنة؟"
+    ],
+    [
+     "years old",
+     "سنة (في العمر)",
+     "I'm 25 years old.",
+     "عندي 25 سنة."
+    ],
+    [
+     "I'm from",
+     "أنا من",
+     "I'm from Egypt.",
+     "أنا من مصر."
+    ],
+    [
+     "live",
+     "يسكن",
+     "I live in Cairo.",
+     "ساكن في القاهرة."
+    ],
+    [
+     "what do you do?",
+     "بتشتغل إيه؟",
+     "What do you do?",
+     "بتشتغل إيه؟"
+    ],
+    [
+     "student",
+     "طالب",
+     "I'm a student.",
+     "أنا طالب."
+    ],
+    [
+     "job",
+     "وظيفة",
+     "My job is a teacher.",
+     "وظيفتي مدرس."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إزاي تسأل حد عن سنه؟",
+     "opts": [
+      "How old are you?",
+      "What do you do?",
+      "Where are you from?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن السن بـ How old are you?"
+    },
+    {
+     "q": "إزاي تقول «عندي 25 سنة»؟",
+     "opts": [
+      "I'm 25 years old.",
+      "I have 25 years.",
+      "I am 25 years."
+     ],
+     "ans": 0,
+     "why": "السن بـ years old، وبنقول I'm مش I have."
+    },
+    {
+     "q": "What do you do? معناها إيه؟",
+     "opts": [
+      "بتشتغل إيه؟",
+      "عندك كام سنة؟",
+      "إنت منين؟"
+     ],
+     "ans": 0,
+     "why": "What do you do? = بتشتغل إيه، يعني بيسأل عن الشغل."
+    },
+    {
+     "q": "عايز تقول إنك من مصر — تقول إيه؟",
+     "opts": [
+      "I'm from Egypt.",
+      "I'm Egypt.",
+      "I live Egypt."
+     ],
+     "ans": 0,
+     "why": "البلد بـ I'm from + البلد، والسكن بـ I live in + المدينة."
+    },
+    {
+     "q": "إزاي تقول «أنا طالب»؟",
+     "opts": [
+      "I'm a student.",
+      "I'm student.",
+      "I a student."
+     ],
+     "ans": 0,
+     "why": "قبل الوظيفة أو الصفة اللي بتبدأ بحرف ساكن بنحط a: I'm a student."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "n": 5,
+   "title": "الدرس 3: العائلة",
+   "titleEn": "Lesson 3 · Family",
+   "goal": "في آخر الدرس تقدر تعرّف عيلتك: مين فيهم وبيشتغلوا إيه.",
+   "video": "media/lesson-3.mp4",
+   "videoNote": "المقطع 1:49. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "mother",
+     "أم",
+     "This is my mother.",
+     "دي أمي."
+    ],
+    [
+     "father",
+     "أب",
+     "My father is a doctor.",
+     "أبويا دكتور."
+    ],
+    [
+     "brother",
+     "أخ",
+     "My brother is a student.",
+     "أخويا طالب."
+    ],
+    [
+     "sister",
+     "أخت",
+     "My sister is a teacher.",
+     "أختي مدرسة."
+    ],
+    [
+     "parents",
+     "الوالدين",
+     "My parents live in Cairo.",
+     "أبويّا وأمي ساكنين في القاهرة."
+    ],
+    [
+     "family",
+     "عيلة",
+     "My family is small.",
+     "عيلتي صغيرة."
+    ],
+    [
+     "this is",
+     "ده / دي",
+     "This is my brother.",
+     "ده أخويا."
+    ],
+    [
+     "teacher",
+     "مدرس",
+     "She is a teacher.",
+     "هي مدرسة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "This is my mother معناها إيه؟",
+     "opts": [
+      "دي أمي",
+      "ده أبويا",
+      "دي أختي"
+     ],
+     "ans": 0,
+     "why": "mother = أم، و This is = دي."
+    },
+    {
+     "q": "إزاي تقول «أخويا طالب»؟",
+     "opts": [
+      "My brother is a student.",
+      "My brother a student.",
+      "My sister is a student."
+     ],
+     "ans": 0,
+     "why": "brother = أخ، ولازم الفعل is: My brother is a student."
+    },
+    {
+     "q": "في المقطع: My sister is a teacher — مين اللي مدرس؟",
+     "opts": [
+      "أختي",
+      "أخويا",
+      "أمي"
+     ],
+     "ans": 0,
+     "why": "sister = أخت، فالجملة بتتكلم عن الأخت."
+    },
+    {
+     "q": "parents معناها إيه؟",
+     "opts": [
+      "أبويّا وأمي",
+      "الأخوات",
+      "العيلة كلها"
+     ],
+     "ans": 0,
+     "why": "parents = الأب والأم مع بعض."
+    },
+    {
+     "q": "My brother is a student — الأخ بيعمل إيه؟",
+     "opts": [
+      "طالب",
+      "مدرس",
+      "مهندس"
+     ],
+     "ans": 0,
+     "why": "student = طالب."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "n": 7,
+   "title": "الدرس 4: الأماكن والاتجاهات",
+   "titleEn": "Lesson 4 · Places & Directions",
+   "goal": "في آخر الدرس تقدر تسأل عن مكان، وتسأل عن الاتجاه، وتفهم الرد.",
+   "video": "media/lesson-4.mp4",
+   "videoNote": "المقطع 1:39. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "station",
+     "محطة",
+     "The station is near here.",
+     "المحطة قريبة من هنا."
+    ],
+    [
+     "supermarket",
+     "سوبرماركت",
+     "Is there a supermarket near here?",
+     "فيه سوبرماركت قريب من هنا؟"
+    ],
+    [
+     "bank",
+     "بنك",
+     "Where is the bank?",
+     "البنك فين؟"
+    ],
+    [
+     "where is",
+     "فين",
+     "Where is the bank?",
+     "البنك فين؟"
+    ],
+    [
+     "go straight",
+     "امشي على طول",
+     "Go straight.",
+     "امشي على طول."
+    ],
+    [
+     "turn left",
+     "خد شمال",
+     "Turn left, then go straight.",
+     "خد شمال وبعدين امشي على طول."
+    ],
+    [
+     "turn right",
+     "خد يمين",
+     "Turn right at the bank.",
+     "خد يمين عند البنك."
+    ],
+    [
+     "near",
+     "قريب",
+     "Is it near here?",
+     "هو قريب من هنا؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إزاي تسأل عن مكان البنك؟",
+     "opts": [
+      "Where is the bank?",
+      "What is the bank?",
+      "How is the bank?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن المكان بـ Where is ...?"
+    },
+    {
+     "q": "Go straight معناها إيه؟",
+     "opts": [
+      "امشي على طول",
+      "خد شمال",
+      "ارجع لورا"
+     ],
+     "ans": 0,
+     "why": "go straight = امشي على طول من غير ما تلف."
+    },
+    {
+     "q": "عايز تقول «خد شمال» — تقول إيه؟",
+     "opts": [
+      "Turn left.",
+      "Turn right.",
+      "Go back."
+     ],
+     "ans": 0,
+     "why": "left = شمال، right = يمين."
+    },
+    {
+     "q": "المقطع قال: Turn left, then go straight — بعد ما تخد شمال تعمل إيه؟",
+     "opts": [
+      "امشي على طول",
+      "ترجع لورا",
+      "تخد يمين"
+     ],
+     "ans": 0,
+     "why": "then go straight = وبعدين امشي على طول."
+    },
+    {
+     "q": "supermarket معناها إيه؟",
+     "opts": [
+      "سوبرماركت",
+      "محطة",
+      "صيدلية"
+     ],
+     "ans": 0,
+     "why": "supermarket = سوبرماركت، station = محطة."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "n": 8,
+   "title": "الدرس 5: الروتين اليومي",
+   "titleEn": "Lesson 5 · Daily Routine",
+   "goal": "في آخر الدرس تقدر تحكي يومك من الصبح لحد ما تنام.",
+   "video": "media/lesson-5.mp4",
+   "videoNote": "المقطع 1:41. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "wake up",
+     "يصحى",
+     "I wake up at 7.",
+     "بصحى الساعة 7."
+    ],
+    [
+     "have breakfast",
+     "يفطر",
+     "I have breakfast at home.",
+     "بفطر في البيت."
+    ],
+    [
+     "go to work",
+     "يروح الشغل",
+     "I go to work at 8.",
+     "بروح الشغل الساعة 8."
+    ],
+    [
+     "have lunch",
+     "يتغدى",
+     "I have lunch at 2.",
+     "بتغدى الساعة 2."
+    ],
+    [
+     "go to sleep",
+     "ينام",
+     "I go to sleep at 11.",
+     "بنام الساعة 11."
+    ],
+    [
+     "at",
+     "الساعة (وقت)",
+     "I wake up at 7.",
+     "بصحى الساعة 7."
+    ],
+    [
+     "morning",
+     "الصبح",
+     "In the morning I have breakfast.",
+     "الصبح بفطر."
+    ],
+    [
+     "every day",
+     "كل يوم",
+     "I go to work every day.",
+     "بروح الشغل كل يوم."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I wake up at 7 معناها إيه؟",
+     "opts": [
+      "بصحى الساعة 7",
+      "بنام الساعة 7",
+      "بروح الشغل الساعة 7"
+     ],
+     "ans": 0,
+     "why": "wake up = يصحى، و at 7 = الساعة 7."
+    },
+    {
+     "q": "إزاي تقول «بتغدى الساعة 2»؟",
+     "opts": [
+      "I have lunch at 2.",
+      "I have lunch in 2.",
+      "I lunch at 2."
+     ],
+     "ans": 0,
+     "why": "الوجبة بـ have lunch، والوقت بـ at."
+    },
+    {
+     "q": "go to sleep معناها إيه؟",
+     "opts": [
+      "ينام",
+      "يصحى",
+      "يشتغل"
+     ],
+     "ans": 0,
+     "why": "go to sleep = ينام."
+    },
+    {
+     "q": "إزاي تقول «بروح الشغل الساعة 8»؟",
+     "opts": [
+      "I go to work at 8.",
+      "I go to work in 8.",
+      "I go work at 8."
+     ],
+     "ans": 0,
+     "why": "go to work = يروح الشغل، والوقت بـ at."
+    },
+    {
+     "q": "have breakfast معناها إيه؟",
+     "opts": [
+      "يفطر",
+      "يتغدى",
+      "ينام"
+     ],
+     "ans": 0,
+     "why": "breakfast = فطار، فـ have breakfast = يفطر."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "n": 9,
+   "title": "الدرس 6: التسوق والطلب",
+   "titleEn": "Lesson 6 · Shopping & Ordering",
+   "goal": "في آخر الدرس تقدر تشتري حاجة، تطلب أكل، وتسأل عن الحساب.",
+   "video": "media/lesson-6.mp4",
+   "videoNote": "المقطع 1:24. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "how much is this?",
+     "ده بكام؟",
+     "How much is this?",
+     "ده بكام؟"
+    ],
+    [
+     "I would like",
+     "عايز",
+     "I would like a coffee, please.",
+     "عايز قهوة لو سمحت."
+    ],
+    [
+     "bill",
+     "الحساب",
+     "Can I have the bill, please?",
+     "ممكن الحساب لو سمحت؟"
+    ],
+    [
+     "pounds",
+     "جنيه",
+     "It's 50 pounds.",
+     "ده بـ 50 جنيه."
+    ],
+    [
+     "card or cash?",
+     "بالكارت ولا كاش؟",
+     "Card or cash?",
+     "بالكارت ولا كاش؟"
+    ],
+    [
+     "cash",
+     "كاش",
+     "I'll pay cash.",
+     "هدفع كاش."
+    ],
+    [
+     "coffee",
+     "قهوة",
+     "I would like a coffee.",
+     "عايز قهوة."
+    ],
+    [
+     "water",
+     "ميّة",
+     "I would like water, please.",
+     "عايز ميّة لو سمحت."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إزاي تسأل عن السعر؟",
+     "opts": [
+      "How much is this?",
+      "How many is this?",
+      "What much is this?"
+     ],
+     "ans": 0,
+     "why": "السعر بـ How much is ...?"
+    },
+    {
+     "q": "I would like a coffee, please معناها إيه؟",
+     "opts": [
+      "عايز قهوة لو سمحت",
+      "عندي قهوة",
+      "مش عايز قهوة"
+     ],
+     "ans": 0,
+     "why": "I would like = عايز، بأسلوب مؤدب."
+    },
+    {
+     "q": "عايز الحساب — تقول إيه؟",
+     "opts": [
+      "Can I have the bill, please?",
+      "Can I have the menu, please?",
+      "Card or cash?"
+     ],
+     "ans": 0,
+     "why": "bill = الحساب، menu = المنيو."
+    },
+    {
+     "q": "Card or cash? معناها إيه؟",
+     "opts": [
+      "بالكارت ولا كاش؟",
+      "الحساب كام؟",
+      "عايز إيه؟"
+     ],
+     "ans": 0,
+     "why": "card = كارت، cash = فلوس كاش."
+    },
+    {
+     "q": "It's 50 pounds معناها إيه؟",
+     "opts": [
+      "ده بـ 50 جنيه",
+      "ده بـ 15 جنيه",
+      "ده غالي أوي"
+     ],
+     "ans": 0,
+     "why": "pounds = جنيه، و It's 50 = بـ 50."
+    }
+   ]
   }
  ],
  "reviews": [
@@ -2332,7 +2883,7 @@
    "id": "r2",
    "n": 2,
    "title": "مراجعة صوتية 2",
-   "sub": "المعلومات الشخصية",
+   "sub": "المعلومات الشخصية: الاسم، السن، المكان، والشغل",
    "intro": "6 جمل عن المعلومات الشخصية: السن، السكن، الشغل، والحاجات اللي بتحبها.",
    "phrases": [
     {
@@ -2406,13 +2957,107 @@
      "ans": 0,
      "why": "قال I like playing football."
     }
+   ],
+   "video": "media/review-2.mp4",
+   "videoNote": "المقطع 1:25. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "where are you from?",
+     "إنت منين؟",
+     "Where are you from?",
+     "إنت منين؟"
+    ],
+    [
+     "I live in",
+     "أنا ساكن في",
+     "I live in Alexandria.",
+     "ساكن في الإسكندرية."
+    ],
+    [
+     "how old are you?",
+     "عندك كام سنة؟",
+     "How old are you?",
+     "عندك كام سنة؟"
+    ],
+    [
+     "years old",
+     "سنة (في العمر)",
+     "I'm 22 years old.",
+     "عندي 22 سنة."
+    ],
+    [
+     "student",
+     "طالب",
+     "I'm a student.",
+     "أنا طالب."
+    ],
+    [
+     "what do you do?",
+     "بتشتغل إيه؟",
+     "What do you do?",
+     "بتشتغل إيه؟"
+    ],
+    [
+     "name",
+     "اسم",
+     "My name is Sara.",
+     "اسمي سارة."
+    ],
+    [
+     "from",
+     "من",
+     "I'm from Egypt.",
+     "أنا من مصر."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "سارة قالت: I'm a student, and I live in Alexandria. — هي ساكنة فين؟",
+     "opts": [
+      "الإسكندرية",
+      "القاهرة",
+      "أسيوط"
+     ],
+     "ans": 0,
+     "why": "قالت I live in Alexandria."
+    },
+    {
+     "q": "Where are you from? بيسأل عن إيه؟",
+     "opts": [
+      "البلد اللي إنت منها",
+      "سنك",
+      "شغلك"
+     ],
+     "ans": 0,
+     "why": "Where are you from? = إنت منين، بيسأل عن البلد."
+    },
+    {
+     "q": "رد على How old are you? — تقول إيه؟",
+     "opts": [
+      "I'm 22 years old.",
+      "I'm from Cairo.",
+      "I'm a student."
+     ],
+     "ans": 0,
+     "why": "السؤال عن السن، فالرد بالسن: I'm 22 years old."
+    },
+    {
+     "q": "إزاي تقول «ساكن في القاهرة»؟",
+     "opts": [
+      "I live in Cairo.",
+      "I live Cairo.",
+      "I'm live in Cairo."
+     ],
+     "ans": 0,
+     "why": "live لازم معاه in + المكان."
+    }
    ]
   },
   {
    "id": "r3",
    "n": 3,
    "title": "مراجعة صوتية 3",
-   "sub": "العائلة والأماكن",
+   "sub": "العائلة: مين فيهم وبيشتغل إيه",
    "intro": "6 جمل عن العيلة والأماكن والاتجاهات. اسمع وكرر، وبعدين جاوب.",
    "phrases": [
     {
@@ -2485,6 +3130,100 @@
      ],
      "ans": 0,
      "why": "قال next to the mosque."
+    }
+   ],
+   "video": "media/review-3.mp4",
+   "videoNote": "المقطع 1:13. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "mom",
+     "ماما",
+     "My mom is a teacher.",
+     "ماما مدرسة."
+    ],
+    [
+     "dad",
+     "بابا",
+     "My dad is an engineer.",
+     "بابا مهندس."
+    ],
+    [
+     "engineer",
+     "مهندس",
+     "My dad is an engineer.",
+     "بابا مهندس."
+    ],
+    [
+     "parents",
+     "الوالدين",
+     "My parents live in Cairo.",
+     "أبويّا وأمي ساكنين في القاهرة."
+    ],
+    [
+     "have",
+     "عندي",
+     "I have one brother.",
+     "عندي أخ واحد."
+    ],
+    [
+     "brother",
+     "أخ",
+     "I have one brother.",
+     "عندي أخ واحد."
+    ],
+    [
+     "sister",
+     "أخت",
+     "I have two sisters.",
+     "عندي أختين."
+    ],
+    [
+     "teacher",
+     "مدرس",
+     "She is a teacher.",
+     "هي مدرسة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "قال: I have one brother and two sisters — عنده كام أخ وأخت؟",
+     "opts": [
+      "أخ واحد وأختين",
+      "أخين وأخت واحدة",
+      "تلات أخوات"
+     ],
+     "ans": 0,
+     "why": "one brother = أخ واحد، two sisters = أختين."
+    },
+    {
+     "q": "My parents live in Cairo — ساكنين فين؟",
+     "opts": [
+      "القاهرة",
+      "الإسكندرية",
+      "أسيوط"
+     ],
+     "ans": 0,
+     "why": "live in Cairo = ساكنين في القاهرة."
+    },
+    {
+     "q": "My dad is an engineer — بابا بيشتغل إيه؟",
+     "opts": [
+      "مهندس",
+      "مدرس",
+      "طالب"
+     ],
+     "ans": 0,
+     "why": "engineer = مهندس."
+    },
+    {
+     "q": "mom معناها إيه؟",
+     "opts": [
+      "ماما",
+      "بابا",
+      "أختي"
+     ],
+     "ans": 0,
+     "why": "mom = ماما، و dad = بابا."
     }
    ]
   },
@@ -2565,6 +3304,170 @@
      ],
      "ans": 0,
      "why": "قال study English."
+    }
+   ]
+  },
+  {
+   "id": "rv",
+   "n": 4,
+   "title": "المراجعة الشاملة",
+   "sub": "كل حاجة: التعريف بالنفس، العائلة، الأماكن، الروتين، والتسوق",
+   "intro": "مراجعة أخيرة للمستوى كله. اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/review-final.mp4",
+   "videoNote": "المقطع 1:32. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "go straight",
+     "امشي على طول",
+     "Go straight.",
+     "امشي على طول."
+    ],
+    [
+     "turn left",
+     "خد شمال",
+     "Turn left, then go straight.",
+     "خد شمال وبعدين امشي على طول."
+    ],
+    [
+     "how much",
+     "بكام",
+     "How much is this coffee?",
+     "القهوة دي بكام؟"
+    ],
+    [
+     "coffee",
+     "قهوة",
+     "I would like a coffee.",
+     "عايز قهوة."
+    ],
+    [
+     "wake up",
+     "يصحى",
+     "I wake up at 7.",
+     "بصحى الساعة 7."
+    ],
+    [
+     "live in",
+     "ساكن في",
+     "I live in Cairo.",
+     "ساكن في القاهرة."
+    ],
+    [
+     "from",
+     "من",
+     "I'm from Egypt.",
+     "أنا من مصر."
+    ],
+    [
+     "at",
+     "الساعة (وقت)",
+     "I wake up at 7.",
+     "بصحى الساعة 7."
+    ]
+   ],
+   "q": [
+    {
+     "q": "قال: Hi, I'm Omar. I'm from Egypt. — هو منين؟",
+     "opts": [
+      "مصر",
+      "السعودية",
+      "الأردن"
+     ],
+     "ans": 0,
+     "why": "قال I'm from Egypt."
+    },
+    {
+     "q": "Turn left, then go straight — يعمل إيه الأول؟",
+     "opts": [
+      "يخد شمال",
+      "يمشي على طول",
+      "يرجع لورا"
+     ],
+     "ans": 0,
+     "why": "Turn left الأول، وبعدين go straight."
+    },
+    {
+     "q": "How much is this coffee? بيسأل عن إيه؟",
+     "opts": [
+      "سعر القهوة",
+      "طعم القهوة",
+      "مكان القهوة"
+     ],
+     "ans": 0,
+     "why": "How much = بكام، فالسؤال عن السعر."
+    },
+    {
+     "q": "wake up ___ 7 — ناقص إيه؟",
+     "opts": [
+      "at",
+      "in",
+      "on"
+     ],
+     "ans": 0,
+     "why": "الوقت بالساعة بنستخدم معاه at: at 7."
+    },
+    {
+     "q": "Hello, I'm Sara. I live in Cairo, and I wake up at 7. — هي بتصحى الساعة كام؟",
+     "opts": [
+      "7",
+      "8",
+      "9"
+     ],
+     "ans": 0,
+     "why": "قالت I wake up at 7."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "قال: Hi, I'm Omar. I'm from Egypt. — هو منين؟",
+     "opts": [
+      "مصر",
+      "السعودية",
+      "الأردن"
+     ],
+     "ans": 0,
+     "why": "قال I'm from Egypt."
+    },
+    {
+     "q": "Turn left, then go straight — يعمل إيه الأول؟",
+     "opts": [
+      "يخد شمال",
+      "يمشي على طول",
+      "يرجع لورا"
+     ],
+     "ans": 0,
+     "why": "Turn left الأول، وبعدين go straight."
+    },
+    {
+     "q": "How much is this coffee? بيسأل عن إيه؟",
+     "opts": [
+      "سعر القهوة",
+      "طعم القهوة",
+      "مكان القهوة"
+     ],
+     "ans": 0,
+     "why": "How much = بكام، فالسؤال عن السعر."
+    },
+    {
+     "q": "wake up ___ 7 — ناقص إيه؟",
+     "opts": [
+      "at",
+      "in",
+      "on"
+     ],
+     "ans": 0,
+     "why": "الوقت بالساعة بنستخدم معاه at: at 7."
+    },
+    {
+     "q": "Hello, I'm Sara. I live in Cairo, and I wake up at 7. — هي بتصحى الساعة كام؟",
+     "opts": [
+      "7",
+      "8",
+      "9"
+     ],
+     "ans": 0,
+     "why": "قالت I wake up at 7."
     }
    ]
   }
