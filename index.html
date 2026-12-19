@@ -1388,7 +1388,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "100";
+window.__QV = "101";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1897,12 +1897,19 @@ function level2Done() {
     return n;
   } catch (e) { return 0; }
 }
+function level3Done() {
+  try {
+    var p = JSON.parse(localStorage.getItem("qulha.b1") || "{}") || {}, n = 0;
+    ["b1l1","b1r1","b1l2","b1r2","b1l3","b1r3","b1l4","b1l5","b1r4","b1l6","b1rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    return n;
+  } catch (e) { return 0; }
+}
 function levelsHtml() {
-  var d1 = level1Done(), d2 = level2Done();
+  var d1 = level1Done(), d2 = level2Done(), b1 = level3Done();
   var lv = [
     { n: 1, c: "A1", attr: ' data-l1="1"', cls: d1 > 0 ? "on done" : "on" },
     { n: 2, c: "A2", attr: ' data-l2="1"', cls: d2 > 0 ? "on done" : "on" },
-    { n: 3, c: L("بيتجهّز", "In the works"), attr: ' data-l3="1"', cls: "prep" },
+    { n: 3, c: "B1", attr: ' data-l3="1"', cls: b1 > 0 ? "on done" : "on" },
     { n: 4, c: L("قريبًا", "soon"), attr: ' data-soon="1"', cls: "soon" },
     { n: 5, c: L("قريبًا", "soon"), attr: ' data-soon="1"', cls: "soon" }
   ];
@@ -2371,7 +2378,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "100");
+    sc.src = "level1.js?v=" + (window.__QV || "101");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2383,7 +2390,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "100");
+    sc.src = "level2.js?v=" + (window.__QV || "101");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2400,58 +2407,27 @@ function openLevel2() {
     el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" onclick="showTab(\'lessons\')">\u2039 رجوع</button><div class="pr-h">المستوى التاني</div></div><div class="empty-state"><h4>المستوى مش متاح دلوقتي</h4><p>محتاج نت أول مرة عشان ينزّل، وبعدها بيشتغل من غير نت.</p></div>';
   });
 }
-function b1Steps() {
-  return [
-    { id: "b1l1", kind: "lesson", t: "الدرس 1", en: "Lesson 1" },
-    { id: "b1r1", kind: "rev", t: "مراجعة صوتية 1", en: "Audio review 1" },
-    { id: "b1l2", kind: "lesson", t: "الدرس 2", en: "Lesson 2" },
-    { id: "b1r2", kind: "rev", t: "مراجعة صوتية 2", en: "Audio review 2" },
-    { id: "b1l3", kind: "lesson", t: "الدرس 3", en: "Lesson 3" },
-    { id: "b1r3", kind: "rev", t: "مراجعة صوتية 3", en: "Audio review 3" },
-    { id: "b1l4", kind: "lesson", t: "الدرس 4", en: "Lesson 4" },
-    { id: "b1l5", kind: "lesson", t: "الدرس 5", en: "Lesson 5" },
-    { id: "b1r4", kind: "rev", t: "مراجعة صوتية 4", en: "Audio review 4" },
-    { id: "b1l6", kind: "lesson", t: "الدرس 6", en: "Lesson 6" },
-    { id: "b1rv", kind: "rev", t: "المراجعة الشاملة", en: "Full review" }
-  ];
+function loadLevel3Script() {
+  if (window.QulhaLevel3) return Promise.resolve();
+  if (window.__level3Loading) return window.__level3Loading;
+  window.__level3Loading = new Promise(function (res, rej) {
+    var sc = document.createElement("script");
+    sc.src = "level3.js?v=" + (window.__QV || "101");
+    sc.onload = function () { res(); };
+    sc.onerror = function () { window.__level3Loading = null; rej(new Error("level3.js")); };
+    document.head.appendChild(sc);
+  });
+  return window.__level3Loading;
 }
 function openLevel3() {
-  var el = document.getElementById("view-level3");
-  if (!el) {
-    el = document.createElement("section");
-    el.id = "view-level3"; el.className = "view hidden";
-    document.querySelector("main").appendChild(el);
-  }
-  var p = {};
-  try { p = JSON.parse(localStorage.getItem("qulha.b1") || "{}") || {}; } catch (e) {}
-  var steps = b1Steps(), doneCount = 0, prevOpen = false, chips = [];
-  steps.forEach(function (it, i) {
-    var done = p[it.id] && p[it.id].done;
-    if (done) doneCount++;
-    var locked = prevOpen;
-    if (it.kind === "lesson" && !done) prevOpen = true;
-    var cls = done ? "done" : (locked ? "locked" : "open");
-    chips.push('<button class="l1-chip ' + cls + '" type="button" data-b1step="' + esc(it.id) + '">' +
-      (locked ? '<span class="st">' + ICO.lock + "</span>" : "") +
-      '<span class="n">' + (i + 1) + "</span>" +
-      '<span class="k">' + ICO.cap + "</span></button>");
+  loadLevel3Script().then(function () { window.QulhaLevel3.open(); }).catch(function () {
+    var el = document.getElementById("view-level3");
+    if (!el) { el = document.createElement("section"); el.id = "view-level3"; el.className = "view hidden"; document.querySelector("main").appendChild(el); }
+    var vs = document.querySelectorAll(".view");
+    for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
+    el.classList.remove("hidden");
+    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" onclick="showTab(\'lessons\')">\u2039 رجوع</button><div class="pr-h">المستوى التالت</div></div><div class="empty-state"><h4>المستوى مش متاح دلوقتي</h4><p>محتاج نت أول مرة عشان ينزّل، وبعدها بيشتغل من غير نت.</p></div>';
   });
-  var vs = document.querySelectorAll(".view");
-  for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
-  el.classList.remove("hidden");
-  var ts = document.querySelectorAll("nav .tab");
-  for (var j = 0; j < ts.length; j++) ts[j].classList.toggle("active", ts[j].getAttribute("data-tab") === "lessons");
-  el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l3back="1">‹ رجوع</button><div class="pr-h">' + L("المستوى التالت • B1", "Level 3 • B1") + "</div></div>" +
-    '<div class="pr-sub" style="margin-bottom:10px">' + L("11 خطوة — 6 دروس و4 مراجعات صوتية ومراجعة شاملة · الحلقات بتتسجل دلوقتي", "11 steps: 6 lessons, 4 audio reviews and a full review · the episodes are being recorded now") + "</div>" +
-    '<div class="l1-grid">' + chips.join("") + "</div>" +
-    '<div class="l1-legend"><span><i class="lg-open"></i>' + L("مفتوحة", "Open") + '</span><span><i class="lg-done"></i>' + L("خلصت", "Done") + '</span><span><i class="lg-locked"></i>' + L("مقفولة", "Locked") + "</span></div>" +
-    '<div class="l1-next">' + L("أول ما الحلقة تنزل هتلاقيها هنا في مكانها بالترتيب ده. لحد ساعتها الخطوات اللي بعدها مقفولة.", "As soon as an episode lands it shows up here in this order. Until then the steps after it stay locked.") + "</div>";
-  window.scrollTo(0, 0);
-  el.querySelectorAll("[data-b1step]").forEach(function (b) {
-    b.addEventListener("click", function () { toast(L("الحلقة دي لسه بتتسجل", "This episode is still being recorded")); });
-  });
-  var bk = el.querySelector("[data-l3back]");
-  if (bk) bk.addEventListener("click", function () { showTab("lessons"); });
 }
 function openLevel1() {
   loadLevel1Script().then(function () { window.QulhaLevel1.open(); }).catch(function () {
@@ -2468,7 +2444,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "100");
+    sc.src = "placement.js?v=" + (window.__QV || "101");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
