@@ -16,6 +16,8 @@
   }
   function prog() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function saveProg(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  /* الخطوة بتتحسب خلصت لما نسبة النجاح توصل 70% */
+  function passedStep(e) { if (!e || !e.done) return false; if (!e.of) return true; return ((e.score || 0) / e.of) >= 0.7; }
   function say(t) {
     try { if (typeof speak === "function") { speak(t, 0.85); return; } } catch (e) {}
     try { var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
@@ -81,7 +83,7 @@
       var steps = stepList(D);
       var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
-        var done = p[it.id] && p[it.id].done;
+        var done = passedStep(p[it.id]);
         if (done) doneCount++;
         var locked = prevLessonOpen;
         if (it.type === "lesson" && !done) prevLessonOpen = true;
@@ -138,7 +140,7 @@
         html += '<div class="hintline" style="margin-bottom:12px">المرحلة دي بعد «' + esc(prev.title) + '». لسه ما خلصتهاش، بس تقدر تفتحها وتشوفها براحتك.</div>';
       }
       st.items.forEach(function (it, i) {
-        var done = p[it.id] && p[it.id].done;
+        var done = passedStep(p[it.id]);
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
           if (!u) return;
@@ -363,6 +365,7 @@
         var p = prog();
         p[u.id] = { done: true, score: right, of: total, quiz: true, at: Date.now() };
         saveProg(p);
+        try { if (window.qulhaAwardStep) window.qulhaAwardStep(u.id, right, total); } catch (e) {}
         if (fb) fb.innerHTML = "تم ✅ جبت " + right + " من " + total + " في اختبار الحلقة. " + (right === total ? "ممتاز، الحلقة كاملة." : (right >= Math.ceil(total / 2) ? "كويس، راجع اللي غلطت فيه وبعدين كمّل." : "راجع الحلقة تاني، وبعدين ارجع للاختبار."));
         var bs = el.querySelector("[data-l1-backstage]");
         if (bs) bs.style.display = "block";
@@ -459,8 +462,9 @@
         for (var k in answers) if (answers[k]) right++;
         var answered = Object.keys(answers).length;
         var p = prog();
-        p[r.id] = { done: answered >= total, score: right, at: Date.now() };
+        p[r.id] = { done: answered >= total, score: right, of: total, at: Date.now() };
         saveProg(p);
+        try { if (window.qulhaAwardStep) window.qulhaAwardStep(r.id, right, total); } catch (e) {}
         var fb = el.querySelector('[data-l1-revfb]');
         if (fb) fb.innerHTML = answered < total
           ? "جاوبت " + answered + " من " + total + " سؤال. كمّل الباقي وبعدين اضغط تاني."

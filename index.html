@@ -1393,12 +1393,18 @@ function goalCard() {
     '<div class="bar" style="margin-top:10px"><i style="width:' + p.pct + '%"></i></div>' +
     '<div class="bar-label"><span>' + p.cur + L(" من ", " of ") + p.g.value + "</span><span>" + p.pct + "%</span></div>" +
     (p.done ? '<div class="done-line">' + L("خلصت هدف النهاردة، برافو عليك.", "You hit today's goal. Well done.") + "</div>" : "") +
+    '<div class="series-sub" style="margin-top:12px">' + L("غيّر هدفك", "Change your goal") + "</div>" +
+    '<div class="theme-row">' +
+      '<button type="button" data-goal="minutes:10" class="' + (p.g.type === "minutes" ? "on" : "") + '">' + L("١٠ دقايق", "10 minutes") + "</button>" +
+      '<button type="button" data-goal="episodes:1" class="' + (p.g.type === "episodes" ? "on" : "") + '">' + L("حلقة", "1 episode") + "</button>" +
+      '<button type="button" data-goal="words:20" class="' + (p.g.type === "words" ? "on" : "") + '">' + L("٢٠ كلمة", "20 words") + "</button>" +
+    "</div>" +
     "</div>";
 }
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "110";
+window.__QV = "111";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1450,7 +1456,7 @@ function srsCard() {
         "Nothing is due today" + (next ? ", next up on " + next : "") + ".") + "</div></div>";
   }
   return '<div class="card"><div class="series-title">' + L("مراجعة", "Review") + "</div>" +
-    '<div class="series-sub">' + L("عندك " + due.length + " كلمة مستحقة النهاردة.", due.length + " words are due today.") + "</div>" +
+    '<div class="series-sub">' + L("عندك " + due.length + " كلمة مستحقة النهاردة، وجلسة المراجعة " + Math.min(12, due.length) + " كلمة.", due.length + " words are due today; this session covers " + Math.min(12, due.length) + ".") + "</div>" +
     '<button class="btn btn-gold btn-block" type="button" id="srsStart" style="margin-top:10px">' +
       L("ابدأ المراجعة", "Start review") + "</button></div>";
 }
@@ -1758,6 +1764,38 @@ function totalXP() {
     const b = store.best[k]; return sum + XP_PER_CORRECT * (b && b.correct ? b.correct : 0);
   }, 0);
   return base + (store.xpBonus || 0);
+}
+/* خطوات المستويات (level1..5.js) بتسجل نقطها هنا تحت المفتاح "lv:"+id */
+function qulhaAwardStep(id, right, total) {
+  if (!id) return;
+  const key = "lv:" + id;
+  const prev = store.best[key] || null;
+  const correct = Math.max(right || 0, prev && prev.correct ? prev.correct : 0);
+  const of = Math.max(total || 0, prev && prev.total ? prev.total : 0);
+  const pass = of ? (correct / of) >= 0.7 : false;
+  store.best[key] = { correct: correct, total: of, passed: pass || !!(prev && prev.passed), at: new Date().toISOString() };
+  try { writeStore(); } catch (e) {}
+  try { if (window.qulhaAward) window.qulhaAward(right || 0); } catch (e) {}
+  try { renderProgress(); } catch (e) {}
+  try { renderLessons(); } catch (e) {}
+  try { refreshHeader(); } catch (e) {}
+}
+window.qulhaAwardStep = qulhaAwardStep;
+/* شهادات المستويات: المستوى خلص لما كل خطواته تخلص */
+function levelCertTargets() {
+  return [
+    { id: "lv:a1", name: "المستوى الأول · A1", done: level1Done(), total: 10 },
+    { id: "lv:a2", name: "المستوى التاني · A2", done: level2Done(), total: 11 },
+    { id: "lv:b1", name: "المستوى التالت · B1", done: level3Done(), total: 11 },
+    { id: "lv:b2", name: "المستوى الرابع · B2", done: level4Done(), total: 11 },
+    { id: "lv:c1", name: "المستوى الخامس · C1", done: level5Done(), total: 11 }
+  ];
+}
+function certTarget(id) {
+  const s = SERIES.filter(function (x) { return x.id === id; })[0];
+  if (s) return s;
+  const lv = levelCertTargets().filter(function (x) { return x.id === id; })[0];
+  return lv ? { id: lv.id, name: lv.name } : null;
 }
 /* +5 XP مرة واحدة كل يوم لما تسمع جملة اليوم */
 function awardPhraseXP() {
@@ -2741,11 +2779,17 @@ function renderProgress() {
     return '<div class="prog-row"><div class="top"><span style="font-weight:700">' + esc(s.name) + "</span><span>" + done + "/" + total + "</span></div>" +
       '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
   }).join("");
-  const certCards = SERIES.filter(seriesDone).map(function (s) {
+  const seriesCertCards = SERIES.filter(seriesDone).map(function (s) {
     return '<div class="card"><div class="series-title">' + L("شهادة إتمام · ", "Certificate of completion · ") + esc(s.name) + "</div>" +
       '<div class="series-sub">خلصت كل حلقات السلسلة دي. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(s.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
   }).join("");
+  const levelCertCards = levelCertTargets().filter(function (x) { return x.done >= x.total; }).map(function (x) {
+    return '<div class="card"><div class="series-title">' + L("شهادة إتمام · ", "Certificate of completion · ") + esc(x.name) + "</div>" +
+      '<div class="series-sub">خلصت كل خطوات المستوى ده. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.</div>' +
+      '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(x.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
+  }).join("");
+  const certCards = seriesCertCards + levelCertCards;
   const ring = 2 * Math.PI * 42;
   const dash = Math.round(ring * Math.max(0, Math.min(100, li.pct)) / 100);
   el.innerHTML =
@@ -2765,54 +2809,15 @@ function renderProgress() {
       '<div class="card stat2-card"><b>' + correctTotal + '</b><span>' + L("إجابة صحيحة", "correct answers") + "</span></div>" +
       '<div class="card stat2-card"><b>' + doneEps + "/" + ALL_EPS.length + '</b><span>' + L("حلقة مكتملة", "episodes done") + "</span></div>" +
       '<div class="card stat2-card"><b>' + st.cur + " " + L("يوم متتالي", "day streak") + '</b><span>' + L("(أفضل: " + st.best + " أيام)", "(best: " + st.best + " days)") + "</span></div>" +
-      '<div class="card stat2-card"><b>' + qTotal + '</b><span>' + L("سؤال متاح", "questions available") + "</span></div>" +
+      '<div class="card stat2-card"><b>' + store.words.length + '</b><span>' + L("كلمة محفوظة", "words saved") + "</span></div>" +
     "</div>" +
     goalCard() +
     '<button class="btn-go" type="button" data-quick="1" style="margin-bottom:12px">' + L("ابدأ اختبار سريع", "Start a quick quiz") + '<span class="ico">' + ICO.bolt + "</span></button>" +
-    '<div class="card">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-        '<div><div class="series-sub">مستواك الحالي</div><div class="series-title" style="font-size:22px">' + levelName(li.cur) + "</div></div>" +
-        '<span class="level-pill">' + li.xp + " XP</span>" +
-      "</div>" +
-      '<div class="bar" style="margin-top:12px"><i style="width:' + li.pct + '%"></i></div>' +
-      '<div class="bar-label"><span>' + (li.next ? L("اللي بعده: ", "Next: ") + levelName(li.next) : "وصلت لآخر مستوى") + "</span><span>" + (li.next ? L("فاضل ", "") + (li.next.min - li.xp) + L(" نقطة", " XP to go") : "برافو") + "</span></div>" +
-      '<div class="ladder">' + ladder + "</div>" +
-      '<div class="stat-grid">' +
-        '<div class="stat"><b>' + doneEps + "/" + ALL_EPS.length + "</b><span>حلقة مكتملة</span></div>" +
-        '<div class="stat"><b>' + correctTotal + "</b><span>إجابة صح</span></div>" +
-        '<div class="stat"><b>' + store.words.length + "</b><span>كلمة محفوظة</span></div>" +
-        '<div class="stat"><b>' + qTotal + "</b><span>سؤال متاح</span></div>" +
-      "</div>" +
-    "</div>" +
-    '<div class="card">' +
-      '<div class="series-title">الستريك</div>' +
-      '<div class="stat-grid">' +
-        '<div class="stat"><b>' + st.cur + "</b><span>أيام متتالية</span></div>" +
-        '<div class="stat"><b>' + st.best + "</b><span>أحسن ستريك</span></div>" +
-      "</div>" +
-      '<div class="series-sub" style="margin-top:8px">' + (st.activeToday
-        ? "عدّيت النهاردة. كمّل بكرة عشان السلسلة تفضل شغالة."
-        : (st.cur > 0 ? "لسه ما عملتش حاجة النهاردة. جملة اليوم أو تمرين واحد يكفي." : "ابدأ بجملة اليوم أو تمرين، والسلسلة تبدأ من ١.")) + "</div>" +
-    "</div>" +
-    '<div class="card">' +
-      '<div class="series-title">الاختبار السريع</div>' +
-      '<div class="series-sub">' + (q.total ? L("أفضل نتيجة ", "Best ") + q.best + "/" + q.total + L(" · ", " · ") + (q.runs || 0) + L(" محاولة", " attempts") : "٥ أسئلة عشوائية من الحلقات اللي خدتها، في دقيقة.") + "</div>" +
-      '<button class="btn btn-quiz btn-block" type="button" data-quick="1" style="margin-top:12px">ابدأ اختبار سريع</button>' +
-    "</div>" +
     '<div class="card">' +
       '<div class="series-title">' + L("اسمك", "Your name") + "</div>" +
       '<div class="series-sub">' + L("بيظهر في الترحيب على الجهاز ده.", "Shown in the greeting on this device.") + "</div>" +
       '<input id="setName" type="text" maxlength="30" autocomplete="off" value="' + esc(store.name || "") + '">' +
       '<button class="btn btn-gold btn-block" type="button" id="saveName" style="margin-top:10px">' + L("احفظ الاسم", "Save name") + "</button>" +
-    "</div>" +
-    '<div class="card">' +
-      '<div class="series-title">' + L("غيّر هدفك", "Change your goal") + "</div>" +
-      '<div class="series-sub">' + L("اختار حاجة تقدر تعملها كل يوم.", "Pick something you can do every day.") + "</div>" +
-      '<div class="theme-row">' +
-        '<button type="button" data-goal="minutes:10" class="' + (store.goal.type === "minutes" ? "on" : "") + '">' + L("١٠ دقايق", "10 minutes") + "</button>" +
-        '<button type="button" data-goal="episodes:1" class="' + (store.goal.type === "episodes" ? "on" : "") + '">' + L("حلقة", "1 episode") + "</button>" +
-        '<button type="button" data-goal="words:20" class="' + (store.goal.type === "words" ? "on" : "") + '">' + L("٢٠ كلمة", "20 words") + "</button>" +
-      "</div>" +
     "</div>" +
     '<div class="card">' +
       '<div class="series-title">' + L("المظهر", "Theme") + "</div>" +
@@ -3157,7 +3162,7 @@ function fitFont(x, text, maxW, size, weight, family) {
   return sz;
 }
 function paintCert() {
-  const s = SERIES.filter(function (x) { return x.id === certSeriesId; })[0];
+  const s = certTarget(certSeriesId);
   if (!s) return;
   const F = 'Tahoma, "Segoe UI", "Noto Kufi Arabic", Arial, sans-serif';
   const W = 1080, H = 1350;
@@ -3241,7 +3246,7 @@ function downloadCert() {
   } catch (e) { save(certCanvas.toDataURL("image/png"), false); }
 }
 function renderCertView(seriesId) {
-  const s = SERIES.filter(function (x) { return x.id === seriesId; })[0];
+  const s = certTarget(seriesId);
   if (!s) return;
   certSeriesId = seriesId;
   if (!(store.certName || "").trim() && nameNow()) { store.certName = nameNow(); writeStore(); }

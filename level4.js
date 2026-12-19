@@ -1,7 +1,7 @@
 /* Qulha — المستوى الرابع (B2): 11 خطوة، كل حلقة ومراجعة لوحدها.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
-  var DATA = null, LOADING = null, SRC = "level4.json?v=" + (window.__QV || "106"), KEY = "qulha.b2";
+  var DATA = null, LOADING = null, SRC = "level4.json?v=" + (window.__QV || "107"), KEY = "qulha.b2";
   var CUR = null, ANSW = {};
   var ICOLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>';
   var ICOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>';
@@ -16,6 +16,8 @@
   }
   function prog() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function saveProg(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  /* الخطوة بتتحسب خلصت لما نسبة النجاح توصل 70% */
+  function passedStep(e) { if (!e || !e.done) return false; if (!e.of) return true; return ((e.score || 0) / e.of) >= 0.7; }
   function say(t) {
     try { if (typeof speak === "function") { speak(t, 0.85); return; } } catch (e) {}
     try { var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
@@ -81,7 +83,7 @@
       var steps = stepList(D);
       var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
-        var done = p[it.id] && p[it.id].done;
+        var done = passedStep(p[it.id]);
         if (done) doneCount++;
         var locked = prevLessonOpen;
         if (it.type === "lesson" && !done) prevLessonOpen = true;
@@ -138,7 +140,7 @@
         html += '<div class="hintline" style="margin-bottom:12px">المرحلة دي بعد «' + esc(prev.title) + '». لسه ما خلصتهاش، بس تقدر تفتحها وتشوفها براحتك.</div>';
       }
       st.items.forEach(function (it, i) {
-        var done = p[it.id] && p[it.id].done;
+        var done = passedStep(p[it.id]);
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
           if (!u) return;
@@ -188,7 +190,7 @@
 
       if (u.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "106") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "107") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
       }
@@ -363,6 +365,7 @@
         var p = prog();
         p[u.id] = { done: true, score: right, of: total, quiz: true, at: Date.now() };
         saveProg(p);
+        try { if (window.qulhaAwardStep) window.qulhaAwardStep(u.id, right, total); } catch (e) {}
         if (fb) fb.innerHTML = "تم ✅ جبت " + right + " من " + total + " في اختبار الحلقة. " + (right === total ? "ممتاز، الحلقة كاملة." : (right >= Math.ceil(total / 2) ? "كويس، راجع اللي غلطت فيه وبعدين كمّل." : "راجع الحلقة تاني، وبعدين ارجع للاختبار."));
         var bs = el.querySelector("[data-l1-backstage]");
         if (bs) bs.style.display = "block";
@@ -385,7 +388,7 @@
         '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>";
       if (r.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "106") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "107") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (r.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(r.videoNote) + "</div>" : "");
       }
@@ -459,8 +462,9 @@
         for (var k in answers) if (answers[k]) right++;
         var answered = Object.keys(answers).length;
         var p = prog();
-        p[r.id] = { done: answered >= total, score: right, at: Date.now() };
+        p[r.id] = { done: answered >= total, score: right, of: total, at: Date.now() };
         saveProg(p);
+        try { if (window.qulhaAwardStep) window.qulhaAwardStep(r.id, right, total); } catch (e) {}
         var fb = el.querySelector('[data-l1-revfb]');
         if (fb) fb.innerHTML = answered < total
           ? "جاوبت " + answered + " من " + total + " سؤال. كمّل الباقي وبعدين اضغط تاني."

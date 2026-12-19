@@ -440,6 +440,8 @@
       if (Date.now() - lastPlay > 700) play();
     };
     document.addEventListener("pointerdown", firstTouch, true);
+    /* ما يفضلش عائم على الشاشة ويغطي المحتوى */
+    setTimeout(function () { try { greetRemoveChip(); } catch (e) {} }, 12000);
   }
 
   /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */
@@ -1477,6 +1479,8 @@
     save();
     syncPoints();
   }
+  /* المستويات في index.html بتستخدم دي عشان نقطها تدخل نفس نظام النقط */
+  window.qulhaAward = award;
   function authRefresh() {
     if (!authReady() || !SESSION || !SESSION.at) return Promise.resolve(false);
     if (SESSION.exp && SESSION.exp - Date.now() > 120000) return Promise.resolve(true);
@@ -1910,6 +1914,9 @@
             '<button class="pr-back" type="button" data-au="up">' + L("حساب جديد", "Create account") + '</button>' +
           '</div>' +
           '<div class="pr-btns" style="margin-top:8px"><button class="pr-back" type="button" data-au="forgot">' + L("نسيت كلمة السر؟", "Forgot password?") + '</button></div>' +
+          '<div id="auGoogleWrap" style="margin-top:12px;display:none">' +
+            '<button class="pr-back" type="button" data-au="google" style="width:100%">' + L("الدخول بجوجل", "Continue with Google") + '</button>' +
+          '</div>' +
           '<div class="pr-sub" style="margin-top:8px">' + L("الحساب بيحفظ تقدمك على أي جهاز.", "An account keeps your progress on any device.") + '</div>' +
         '</div></div>';
     } else {
@@ -1925,6 +1932,13 @@
       '<div class="pr-btns" style="margin-top:10px"><button class="pr-back" type="button" data-au="greet">' +
         (greetOff() ? L("مقفول · شغّله", "Off · turn on") : L("مفتوح · اقفله", "On · turn off")) + '</button></div></div>';
     accView.innerHTML = html;
+    /* زر جوجل بيظهر بس لو المزوّد متفعّل فعلًا على السيرفر */
+    try {
+      var gw = document.getElementById("auGoogleWrap");
+      if (gw && typeof providerOn === "function") {
+        providerOn("google").then(function (on) { if (on) gw.style.display = "block"; }).catch(function () {});
+      }
+    } catch (e) {}
     try { loadAdminStats(); } catch (e) {}
     try { showAccView(); } catch (e) {}
     try { wireAvatars(accView); } catch (e) {}
