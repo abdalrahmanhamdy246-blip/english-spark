@@ -175,6 +175,7 @@
             '<div class="word-ex" dir="ltr" style="text-align:left">' + esc(v[2]) + "</div>" +
             '<div class="word-ex-ar">' + esc(v[3]) + "</div></div>";
         });
+        html += '<div class="hintline" data-l1-deck="1" style="margin-top:6px"></div>';
       }
 
       blocks.forEach(function (g) {
@@ -262,6 +263,16 @@
 
       el.innerHTML = html;
       show(el);
+
+      /* new lesson words go into the spaced-review deck (no duplicates) */
+      if (u.vocab && u.vocab.length) {
+        var added = 0;
+        try { if (window.qulhaAddDeckWords) added = window.qulhaAddDeckWords(u.vocab); } catch (e) {}
+        var deckNote = el.querySelector("[data-l1-deck]");
+        if (deckNote) deckNote.innerHTML = added > 0
+          ? "اتضافت " + added + " كلمة من الحلقة دي لمراجعة الكلمات، وهتلاقيها في المراجعة المتباعدة."
+          : "كلمات الحلقة دي موجودة في مراجعة الكلمات بالفعل.";
+      }
 
       el.querySelectorAll("[data-l1-say]").forEach(function (b) { b.addEventListener("click", function () { say(b.getAttribute("data-l1-say")); }); });
 
