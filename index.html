@@ -117,6 +117,36 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .series-title{font-size:14.5px;font-weight:700;line-height:1.35}
 .series-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 .series-prog{margin-top:8px}
+/* ---------- هيدر الدروس ---------- */
+.hd-top{display:flex;align-items:center;gap:10px}
+.lang-seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px;border:0;font-family:inherit;cursor:pointer}
+.lang-seg .ls{font-size:11.5px;font-weight:700;color:#c8d6e6;padding:4px 9px;border-radius:999px;letter-spacing:.4px;direction:ltr}
+.lang-seg .ls.on{background:rgba(255,255,255,.92);color:var(--navy)}
+.hd-mid{flex:1;min-width:0;text-align:end}
+.hd-name{font-size:16px;font-weight:800;line-height:1.3}
+.hd-wave{font-size:15px}
+.hd-chips{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:4px}
+.hd-brand{font-size:11.5px;color:#9fb3c9}
+.chip{background:rgba(227,182,75,.16);color:#f0cf7a;border:1px solid rgba(227,182,75,.35);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.hd-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,#3a5b80,#22364f);display:grid;place-items:center;font-weight:800;font-size:15px;color:#f0cf7a;border:1px solid rgba(255,255,255,.2);flex:0 0 auto}
+/* كارت قولها */
+.q-top{display:flex;align-items:center;gap:10px}
+.q-search{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--surface3);display:grid;place-items:center;cursor:pointer;color:var(--muted);font-size:15px;padding:0}
+.q-brand{flex:1;min-width:0;text-align:end}
+.q-brand b{font-size:15px;font-weight:800}
+.q-brand small{display:block;font-size:11px;color:var(--muted);direction:ltr}
+.q-lvlrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.q-track{height:7px;border-radius:999px;background:var(--track);margin-top:6px;overflow:hidden}
+.q-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#f6d98a);transition:width .4s ease}
+/* كارت المستوى الكبير */
+.lvl-big{border:2px solid var(--gold);background:linear-gradient(160deg,rgba(227,182,75,.12),rgba(227,182,75,.02))}
+.lvl-big-top{display:flex;align-items:flex-start;gap:10px}
+.lvl-big-title{font-size:17px;font-weight:800}
+.lvl-big-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.7}
+.lvl-cap{font-size:26px;line-height:1;flex:0 0 auto}
+.lvl-big-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+.btn-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e00;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.btn-go:active{transform:translateY(1px)}
 /* ---------- المستويات كأيقونات ---------- */
 .lvl-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
 .lvl-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;padding:6px 2px;font-family:inherit}
@@ -469,22 +499,20 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 </head>
 <body>
 <div class="appbar">
-  <div class="appbar-top">
-    <svg class="spark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="22" cy="22" r="12.5" stroke="#e3b64b" stroke-width="6.4"/>
-      <path d="M30.5 30.5 L39 39" stroke="#e3b64b" stroke-width="6.4" stroke-linecap="round"/>
-    </svg>
-    <div class="brand">Qulha<small>قولها · <bdi dir="ltr">Learn it. Say it.</bdi></small></div>
-    <button class="lang-btn" id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
+  <div class="hd-top">
+    <button class="lang-seg" id="langBtn" type="button" aria-label="تغيير اللغة">
+      <span class="ls" data-l="ar">AR</span><span class="ls" data-l="en">EN</span>
+    </button>
+    <div class="hd-mid">
+      <div class="hd-name"><span class="hd-wave">\ud83d\udc4b</span> <span id="hdGreet">أهلاً</span> <span id="hdName"></span></div>
+      <div class="hd-chips">
+        <span class="chip" id="xpText">0 XP</span>
+        <span class="chip hidden" id="streakPill"></span>
+        <span class="hd-brand">· قولها</span>
+      </div>
+    </div>
+    <div class="hd-av" id="hdAvatar">Q</div>
   </div>
-  <div class="levelbar">
-    <span class="level-pill" id="levelPill">مبتدئ</span>
-    <span class="levelbar-right">
-      <span class="streak-pill hidden" id="streakPill"></span>
-      <span class="xp-text" id="xpText">0 XP</span>
-    </span>
-  </div>
-  <div class="mini-track"><div class="mini-fill" id="levelFill"></div></div>
 </div>
 
 <main>
@@ -1263,7 +1291,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "84";
+window.__QV = "85";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1531,8 +1559,9 @@ function applyLangDir() {
   document.documentElement.dir = en ? "ltr" : "rtl";
   const b = document.getElementById("langBtn");
   if (b) {
-    b.textContent = en ? "ع" : "EN";
-    b.setAttribute("aria-label", en ? "التبديل للعربي" : "Switch language");
+    b.setAttribute("aria-label", en ? "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0644\u0644\u0639\u0631\u0628\u064a" : "Switch language");
+    const segs = b.querySelectorAll(".ls");
+    for (let i = 0; i < segs.length; i++) segs[i].classList.toggle("on", segs[i].getAttribute("data-l") === (en ? "en" : "ar"));
   }
 }
 
@@ -1766,17 +1795,49 @@ function levelsHtml() {
       '<span class="lvl-c">' + x.c + "</span></button>";
   }).join("") + "</div>";
 }
+function qulhaCardHtml() {
+  const li = levelInfo();
+  const top = li.next ? li.next.min : li.cur.min + 500;
+  return '<div class="card q-card">' +
+    '<div class="q-top">' +
+      '<button class="q-search" type="button" data-goquery="1" aria-label="' + L("دوّر على كلمة", "Search a word") + '">\ud83d\udd0d</button>' +
+      '<div class="q-brand"><b>Qulha · قولها</b><small>Learn it. Say it.</small></div>' +
+    "</div>" +
+    '<div class="q-lvlrow"><span>' + L("المستوى الحالي", "Current level") + '</span><span id="hdXpCap" dir="ltr">' + li.xp + " XP / " + top + ' XP</span></div>' +
+    '<div class="q-track"><i id="hdFill" style="width:' + li.pct + '%"></i></div>' +
+  "</div>";
+}
+function levelBigHtml() {
+  const d = level1Done();
+  const pct = Math.round(d / 10 * 100);
+  const step = Math.min(d + 1, 10);
+  return '<div class="card lvl-big">' +
+    '<div class="lvl-big-top"><div style="flex:1;min-width:0">' +
+      '<div class="lvl-big-title">' + L("المستوى الأول • A1", "Level 1 • A1") + "</div>" +
+      '<div class="lvl-big-sub">' + L("المحادثة والاستماع الأساسي · 10 خطوات — 6 حلقات و4 مراجعات صوتية", "Basic speaking and listening · 10 steps: 6 lessons and 4 audio reviews") + "</div>" +
+    '</div><div class="lvl-cap">\ud83c\udf93</div></div>' +
+    '<div class="lvl-big-row"><span>' + L("خطوة " + step + " من 10", "Step " + step + " of 10") + '</span><span dir="ltr">' + pct + "%</span></div>" +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<button class="btn-go" type="button" data-l1="1">' + L("ابدأ التعلم الآن", "Start learning now") + ' \u25b6</button>' +
+  "</div>";
+}
+function placementCardHtml() {
+  return '<div class="card series-tile" data-place="1">' +
+    '<div class="lvl-big-title">' + L("اختبار تحديد المستوى", "Placement test") + "</div>" +
+    '<div class="lvl-big-sub">' + L("5 أجزاء: قواعد، استماع، قراءة، وتقدير الكلمات. حدد مستواك لتبدأ من حيث يناسبك.", "Five parts: grammar, listening, reading and word size. Find where you should start.") + "</div>" +
+    '<div class="lvl-big-row" style="margin:10px 0 0"><span></span><span style="color:var(--gold);font-weight:800">' + L("ابدأ الاختبار ›", "Start the test ›") + "</span></div>" +
+  "</div>";
+}
 function renderLessons() {
   const el = document.getElementById("view-lessons");
   if (seriesView) { renderSeriesView(el); return; }
   el.innerHTML =
-    '<div class="greet-card"><div class="greet-hi">' + esc(greetLine()) + '</div>' +
-      '<div class="greet-line">' + esc(dailyLine()) + "</div></div>" +
-    tileRow("\ud83e\udded", L("اختبار تحديد المستوى", "Placement test"), L("5 أجزاء، وفي الآخر تقولك تبدأ منين", "Five parts, and where to start"), ' data-place="1"') +
-    '<h2 class="section-title">' + L("المستويات", "Levels") + "</h2>" +
+    qulhaCardHtml() +
+    levelBigHtml() +
     levelsHtml() +
-    '<h2 class="section-title">' + L("النهاردة", "Today") + "</h2>" +
-    goalCard() + dailyPhraseCard() + quickQuizCard() +
+    placementCardHtml() +
+    goalCard() +
+    dailyPhraseCard() +
     tileRow("\ud83c\udfa7", L("الصوتيات", "Sounds"), L("كل صوت لوحده، وأقرب حرف عربي", "Every sound, and the nearest Arabic letter"), ' data-phonics="1"') +
     tileRow("\ud83d\udcd6", L("قصص", "Stories"), L("قصة قصيرة بفصول وأسئلة", "A short story in chapters"), ' data-gostories="1"') +
     '<h2 class="section-title">' + L("حلقات على يوتيوب", "Episodes on YouTube") + "</h2>" +
@@ -1907,20 +1968,32 @@ function ytMaybeRefresh() {
 
 function refreshHeader() {
   const li = levelInfo();
-  document.getElementById("levelPill").textContent = levelName(li.cur);
-  document.getElementById("xpText").textContent = li.xp + " XP";
-  document.getElementById("levelFill").style.width = li.pct + "%";
+  const base = li.cur.min, top = li.next ? li.next.min : li.cur.min + 500;
+  const nm = nameNow();
+  const g = document.getElementById("hdGreet"), nEl = document.getElementById("hdName");
+  if (g) g.textContent = nm ? L("أهلاً", "Hi") : L("أهلاً", "Hi");
+  if (nEl) nEl.textContent = nm || "";
+  const av = document.getElementById("hdAvatar");
+  if (av) av.textContent = nm ? nm.trim().charAt(0) : "Q";
+  const xp = document.getElementById("xpText");
+  if (xp) xp.textContent = li.xp + " XP";
+  const fill = document.getElementById("hdFill");
+  if (fill) fill.style.width = li.pct + "%";
+  const cap = document.getElementById("hdXpCap");
+  if (cap) cap.textContent = li.xp + " XP / " + top + " XP";
   const sp = document.getElementById("streakPill");
   if (sp) {
     const st = streakNow();
     if (st.cur > 0) {
-      sp.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.5 4 5.5 5.6 5.5 10A5.5 5.5 0 016 12.5C6 9.5 7.8 8.2 8.6 6.2c.9 1.4 1.6 2 2.6 2.6C11.9 6.9 11.4 4.6 12 2z"/></svg>' + st.cur;
+      sp.innerHTML = st.cur + L(" يوم", " d") + ' <span aria-hidden="true">\ud83d\udd25</span>';
       sp.setAttribute("title", "أيام متتالية");
       sp.classList.remove("hidden");
     } else {
       sp.classList.add("hidden");
     }
   }
+  const segs = document.querySelectorAll("#langBtn .ls");
+  for (let i = 0; i < segs.length; i++) segs[i].classList.toggle("on", segs[i].getAttribute("data-l") === (store.lang === "en" ? "en" : "ar"));
 }
 
 /* ============================================================
@@ -2138,7 +2211,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "84");
+    sc.src = "level1.js?v=" + (window.__QV || "85");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2160,7 +2233,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "84");
+    sc.src = "placement.js?v=" + (window.__QV || "85");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -3347,8 +3420,9 @@ function init() {
     if (mq.addEventListener) mq.addEventListener("change", function () { if (store.theme === "system") applyTheme(); });
   } catch (e) {}
   document.addEventListener("click", function (e) {
-    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics],[data-l1],[data-place],[data-soon]") : null;
+    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics],[data-l1],[data-place],[data-soon],[data-goquery]") : null;
     if (!t) return;
+    if (t.hasAttribute("data-goquery")) { showTab("words"); setTimeout(function () { const i = document.getElementById("wordInput"); if (i) i.focus(); }, 250); return; }
     if (t.hasAttribute("data-soon")) { toast(L("المستوى ده لسه بيتجهّز", "This level is in the works")); return; }
     if (t.hasAttribute("data-goal")) {
       const p = String(t.getAttribute("data-goal")).split(":");
