@@ -130,21 +130,21 @@
     {
      "q": "الفيديو قال: didn't + go، مش didn't went. ليه؟",
      "opts": [
-      "بعد didn't الفعل يرجع للمصدر",
       "went هي الصح دايمًا",
+      "بعد didn't الفعل يرجع للمصدر",
       "الاتنين صح"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "didn't بتحمل الماضي لوحدها، فالفعل بعدها يبقى مصدر: didn't go."
     },
     {
      "q": "إزاي تقول «مجتش الشغل يوم الجمعة»؟",
      "opts": [
-      "I didn't go to work on Friday.",
       "I didn't went to work on Friday.",
-      "I not go to work on Friday."
+      "I not go to work on Friday.",
+      "I didn't go to work on Friday."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "didn't + go، ومش didn't went."
     },
     {
@@ -160,11 +160,11 @@
     {
      "q": "We ate pizza yesterday — إحنا عملنا إيه؟",
      "opts": [
-      "أكلنا بيتزا امبارح",
       "اشترينا بيتزا بكرة",
+      "أكلنا بيتزا امبارح",
       "عملنا بيتزا النهاردة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "ate = أكلنا (ماضي eat)، و yesterday = امبارح."
     }
    ]
@@ -241,21 +241,21 @@
     {
      "q": "إزاي تقول «ناوي أسافر الشهر الجاي»؟",
      "opts": [
-      "I'm going to travel next month.",
       "I go to travel next month.",
+      "I'm going to travel next month.",
       "I'm travel next month."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الخطة بـ I'm going to + الفعل في المصدر."
     },
     {
      "q": "next weekend معناها إيه؟",
      "opts": [
-      "الويك إند الجاي",
       "الويك إند اللي فات",
-      "النهاردة"
+      "النهاردة",
+      "الويك إند الجاي"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "next = الجاي، weekend = الويك إند."
     },
     {
@@ -271,11 +271,11 @@
     {
      "q": "I'm going to start a new course — هو ناوي يعمل إيه؟",
      "opts": [
-      "يبدأ كورس جديد",
       "يخلص كورس قديم",
+      "يبدأ كورس جديد",
       "يسافر الشهر الجاي"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "start a new course = يبدأ كورس جديد."
     }
    ]
@@ -352,21 +352,21 @@
     {
      "q": "الصفة الطويلة زي expensive بتقارن إزاي؟",
      "opts": [
-      "more expensive than",
       "expensiver than",
+      "more expensive than",
       "most expensive than"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الصفة الطويلة بتاخد more: more expensive than."
     },
     {
      "q": "عايز تقول رأيك — تبدأ بإيه؟",
      "opts": [
-      "In my opinion…",
       "In my phone…",
-      "On my opinion…"
+      "On my opinion…",
+      "In my opinion…"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "الرأي بيبدأ بـ In my opinion = في رأيي."
     },
     {
@@ -382,11 +382,11 @@
     {
      "q": "إيه الصح؟",
      "opts": [
-      "This one is better than that one.",
       "This one is more better than that one.",
+      "This one is better than that one.",
       "This one is gooder than that one."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "better هي مقارنة good، ومبنحطش more معاها."
     }
    ]
@@ -463,21 +463,21 @@
     {
      "q": "I have a reservation under Omar — الحجز باسم مين؟",
      "opts": [
-      "عمر",
       "أحمد",
+      "عمر",
       "سارة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "under Omar = باسم عمر."
     },
     {
      "q": "إزاي تسأل لو الفطار شامل؟",
      "opts": [
-      "Is breakfast included?",
       "Is breakfast include?",
-      "Breakfast is included?"
+      "Breakfast is included?",
+      "Is breakfast included?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "included = شامل، والسؤال يبدأ بـ Is."
     },
     {
@@ -493,11 +493,11 @@
     {
      "q": "عايز كرسي جنب الشباك — تقول إيه؟",
      "opts": [
-      "Can I have a window seat?",
       "Can I have a window food?",
+      "Can I have a window seat?",
       "Can I have a seat window?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "window seat = كرسي جنب الشباك."
     }
    ]
@@ -574,21 +574,21 @@
     {
      "q": "عايز تغيّر ميعاد الدكتور — تقول إيه؟",
      "opts": [
-      "Can I reschedule my appointment?",
       "Can I remove my appointment?",
+      "Can I reschedule my appointment?",
       "Can I repeat my appointment?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "reschedule = تغيير الميعاد لميعاد تاني."
     },
     {
      "q": "You should get some rest معناها إيه؟",
      "opts": [
-      "لازم ترتاح شوية",
       "لازم تشتغل شوية",
-      "لازم تاكل شوية"
+      "لازم تاكل شوية",
+      "لازم ترتاح شوية"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "should = لازم/الأفضل، و rest = راحة."
     },
     {
@@ -604,11 +604,11 @@
     {
      "q": "إزاي تقول «محتاج أشوف دكتور»؟",
      "opts": [
-      "I need to see a doctor.",
       "I need see a doctor.",
+      "I need to see a doctor.",
       "I need to look a doctor."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "need to + الفعل، و see a doctor = يروح لدكتور."
     }
    ]
@@ -685,21 +685,21 @@
     {
      "q": "deadline معناها إيه؟",
      "opts": [
-      "آخر ميعاد للتسليم",
       "أول يوم في الشغل",
+      "آخر ميعاد للتسليم",
       "اسم الشركة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "deadline = آخر ميعاد لازم تسلّم فيه."
     },
     {
      "q": "عايز تأجل الاجتماع — تقول إيه؟",
      "opts": [
-      "Can we move the meeting to tomorrow?",
       "Can we make the meeting tomorrow?",
-      "Can we take the meeting tomorrow?"
+      "Can we take the meeting tomorrow?",
+      "Can we move the meeting to tomorrow?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "move the meeting = تغيير ميعاد الاجتماع."
     },
     {
@@ -715,11 +715,11 @@
     {
      "q": "attachment معناها إيه؟",
      "opts": [
-      "المرفق",
       "الموضوع",
+      "المرفق",
       "المرسل"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "attachment = الملف المرفق مع الرسالة."
     }
    ]
@@ -799,21 +799,21 @@
     {
      "q": "I stayed at home and rested — عمل إيه؟",
      "opts": [
-      "قعد في البيت وارتاح",
       "سافر واتفسح",
+      "قعد في البيت وارتاح",
       "اشتغل في البيت"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "stayed = قعد، rested = ارتاح."
     },
     {
      "q": "النفي الصح لـ She called me:",
      "opts": [
-      "She didn't call me.",
       "She didn't called me.",
-      "She not called me."
+      "She not called me.",
+      "She didn't call me."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "بعد didn't الفعل يبقى مصدر: didn't call."
     },
     {
@@ -901,21 +901,21 @@
     {
      "q": "Tomorrow I'm going to meet Rami — هيعمل إيه بكرة؟",
      "opts": [
-      "هيقابل رامي",
       "هيكلم رامي",
+      "هيقابل رامي",
       "هيسافر مع رامي"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "meet = يقابل، و going to = خطة."
     },
     {
      "q": "إزاي تسأل حد «ناوي تيجي؟»",
      "opts": [
-      "Are you going to come?",
       "Do you going to come?",
-      "Are you go to come?"
+      "Are you go to come?",
+      "Are you going to come?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السؤال بـ Are you going to + المصدر."
     },
     {
@@ -1003,21 +1003,21 @@
     {
      "q": "إزاي تسأل «أنهي واحد مريح أكتر؟»",
      "opts": [
-      "Which one is more comfortable?",
       "Which one is comfortabler?",
+      "Which one is more comfortable?",
       "Which one more comfortable is?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الصفة الطويلة بـ more، والسؤال بـ Which one."
     },
     {
      "q": "best option معناها إيه؟",
      "opts": [
-      "أحسن اختيار",
       "أرخص اختيار",
-      "أصعب اختيار"
+      "أصعب اختيار",
+      "أحسن اختيار"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "best = أحسن، option = اختيار."
     },
     {
@@ -1105,21 +1105,21 @@
     {
      "q": "عندك سخونية وعايز تأجل الميعاد — تقول إيه؟",
      "opts": [
-      "I have a bad fever, so I need to reschedule my appointment.",
       "I have a bad fever, so I need to repeat my appointment.",
+      "I have a bad fever, so I need to reschedule my appointment.",
       "I have a bad fever, so I need to remove my appointment."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "fever = سخونية، و reschedule = تغيير الميعاد."
     },
     {
      "q": "إزاي تسأل لو الفطار شامل في الأوضة؟",
      "opts": [
-      "Is breakfast included in the room?",
       "Is breakfast include in the room?",
-      "Breakfast included in the room?"
+      "Breakfast included in the room?",
+      "Is breakfast included in the room?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السؤال بـ Is + included."
     },
     {
@@ -1207,21 +1207,21 @@
     {
      "q": "I'm going to book the tickets tonight — هيعمل إيه؟",
      "opts": [
-      "هيحجز التذاكر الليلة",
       "هيلغي التذاكر الليلة",
+      "هيحجز التذاكر الليلة",
       "هيشتري تذاكر امبارح"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "book = يحجز، tickets = تذاكر، tonight = الليلة."
     },
     {
      "q": "Yesterday I missed the bus, so I'm going to leave earlier tomorrow — ليه هيخرج أبدر؟",
      "opts": [
-      "لأن الأتوبيس فاته امبارح",
       "لأنه مسافر",
-      "لأنه تعبان"
+      "لأنه تعبان",
+      "لأن الأتوبيس فاته امبارح"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "so = عشان كده، والسبب إن الأتوبيس فاته."
     },
     {
@@ -1237,11 +1237,11 @@
     {
      "q": "إزاي تقول «ممكن أغيّر ميعادي؟»",
      "opts": [
-      "Can I reschedule my appointment?",
       "Can I reschedule my doctor?",
+      "Can I reschedule my appointment?",
       "Can I reschedule my fever?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "appointment = الميعاد، و reschedule = تغييره."
     }
    ]

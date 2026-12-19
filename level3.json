@@ -130,21 +130,21 @@
     {
      "q": "تحط إيه في السؤال عشان تسأل حد «جربت كذا قبل كده؟»",
      "opts": [
-      "ever",
       "yet",
+      "ever",
       "already"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "ever بتيجي في السؤال عن تجربة حصلت في أي وقت قبل كده. yet بتيجي في النفي والسؤال عن حاجة لسه ما حصلتش."
     },
     {
      "q": "«لسه ما خلصتش التقرير» — الصح إيه؟",
      "opts": [
-      "I haven't finished the report yet.",
       "I haven't finished the report already.",
-      "I didn't finish the report yet."
+      "I didn't finish the report yet.",
+      "I haven't finished the report yet."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "النفي مع yet في المضارع التام: haven't finished ... yet. و already مش بتيجي في النفي."
     },
     {
@@ -160,11 +160,11 @@
     {
      "q": "already معناها إيه في «Have you already sent it?»",
      "opts": [
-      "بعتّه خلاص؟",
       "لسه هتبعته؟",
+      "بعتّه خلاص؟",
       "بعتّه امتى؟"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "already = خلاص / بالفعل، يعني الحاجة حصلت قبل المتوقع أو قبل الوقت اللي حد مستنيه."
     }
    ]
@@ -241,21 +241,21 @@
     {
      "q": "عايز تتخيل حاجة مش حقيقية: «لو كان عندي وقت كنت اتعلمت إسباني»",
      "opts": [
-      "If I had more time, I would learn Spanish.",
       "If I have more time, I would learn Spanish.",
+      "If I had more time, I would learn Spanish.",
       "If I had more time, I will learn Spanish."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الشرط التخيلي: if + ماضي بسيط، والجزء التاني would + فعل."
     },
     {
      "q": "unless معناها إيه؟",
      "opts": [
-      "إلا لو",
       "عشان كده",
-      "بعد ما"
+      "بعد ما",
+      "إلا لو"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "unless = إلا لو. We'll miss the train unless we hurry = هنفوّت القطر إلا لو استعجلنا."
     },
     {
@@ -271,11 +271,11 @@
     {
      "q": "would بتدخل في أي نوع شرط؟",
      "opts": [
-      "الشرط التخيلي اللي مش حقيقي",
       "الشرط الواقعي اللي متوقع يحصل",
+      "الشرط التخيلي اللي مش حقيقي",
       "الأمر والنهي"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "would بتيجي مع if + ماضي في الحالات التخيلية، ومش بتيجي في الشرط الواقعي."
     }
    ]
@@ -352,21 +352,21 @@
     {
      "q": "«ينفع نعيد النظر في الجدول الزمني؟»",
      "opts": [
-      "Could we reconsider the timeline?",
       "Could we reconsider the money?",
+      "Could we reconsider the timeline?",
       "Could we reconsider yesterday?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "reconsider = يعيد النظر، و timeline = الجدول الزمني. could بتخلي الطلب مهذب."
     },
     {
      "q": "عايز تقول «مش متأكد إني موافق»:",
      "opts": [
-      "I'm not sure I agree.",
       "I'm not agree.",
-      "I don't sure I agree."
+      "I don't sure I agree.",
+      "I'm not sure I agree."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "التعبير الثابت I'm not sure I agree. و agree فعل مش صفة، فمش بنقول I'm not agree."
     },
     {
@@ -382,11 +382,11 @@
     {
      "q": "حد قال رأي وأنت عايز تقبله وتكمّل:",
      "opts": [
-      "Fair enough, let's go with that.",
       "Fair enough, let's not.",
+      "Fair enough, let's go with that.",
       "That's not fair."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Fair enough معناها «تمام، مقبول»، وبتقفل النقاش بهدوء وتكمّل."
     }
    ]
@@ -463,21 +463,21 @@
     {
      "q": "قال / قالّي — إيه الفرق؟",
      "opts": [
-      "said + الكلام، told + الشخص",
       "said + الشخص، told + الكلام",
+      "said + الكلام، told + الشخص",
       "مفيش فرق خالص"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "said he was busy (من غير شخص)، told me he was busy (بالشخص)."
     },
     {
      "q": "«سألت إذا كنت خلصت»:",
      "opts": [
-      "She asked if I had finished.",
       "She asked if I finished.",
-      "She asked that I had finished."
+      "She asked that I had finished.",
+      "She asked if I had finished."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السؤال المنقول بيفتح بـ asked if، والفعل بيرجع للماضي التام: had finished."
     },
     {
@@ -493,11 +493,11 @@
     {
      "q": "لما تنقل كلام حد، الفعل بيرجع إيه؟",
      "opts": [
-      "خطوة للماضي",
       "خطوة للمستقبل",
+      "خطوة للماضي",
       "ما بيتغيرش خالص"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "القاعدة الأساسية: الفعل بيرجع خطوة للماضي (is → was، have finished → had finished)."
     }
    ]
@@ -574,21 +574,21 @@
     {
      "q": "حوّل «Someone repaired the car» للمجهول:",
      "opts": [
-      "The car was repaired.",
       "The car repaired.",
+      "The car was repaired.",
       "The car is repair."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "المفعول بيبقى في الأول، والفعل was + repaired، والفاعل بيتشال أو يتحط بعد by."
     },
     {
      "q": "«الطلبات بتتعالج في خلال 24 ساعة»:",
      "opts": [
-      "Orders are processed within 24 hours.",
       "Orders process within 24 hours.",
-      "Orders are processing within 24 hours."
+      "Orders are processing within 24 hours.",
+      "Orders are processed within 24 hours."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "جمع + مضارع بسيط مبني للمجهول: are processed. و within = في خلال."
     },
     {
@@ -604,11 +604,11 @@
     {
      "q": "«الاجتماع اتأجل»:",
      "opts": [
-      "The meeting has been postponed.",
       "The meeting has postponed.",
+      "The meeting has been postponed.",
       "The meeting is postpone."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "المضارع التام مبني للمجهول: has been + التصريف التالت (postponed)."
     }
    ]
@@ -685,21 +685,21 @@
     {
      "q": "«خلي في بالك إن التوقيتات مختلفة»:",
      "opts": [
-      "Keep in mind that time zones differ.",
       "Keep on mind that time zones differ.",
+      "Keep in mind that time zones differ.",
       "Put in mind that time zones differ."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "التعبير الثابت Keep in mind that + جملة كاملة."
     },
     {
      "q": "on the same page معناها إيه؟",
      "opts": [
-      "متفقين على نفس الفهم",
       "على نفس الصفحة في الكتاب",
-      "بنفس السرعة"
+      "بنفس السرعة",
+      "متفقين على نفس الفهم"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "تعبير مجازي معناه إننا فاهمين ومتفقين على نفس الحاجة."
     },
     {
@@ -715,11 +715,11 @@
     {
      "q": "workaround أقرب معنى ليه؟",
      "opts": [
-      "حل بديل للمشكلة",
       "سبب المشكلة",
+      "حل بديل للمشكلة",
       "آخر موعد"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "workaround = طريقة تشتغل بيها حوالين المشكلة لحد ما الحل الأساسي ييجي."
     }
    ]
@@ -799,21 +799,21 @@
     {
      "q": "«من متى تعرفه؟» بالإنجليزي:",
      "opts": [
-      "How long have you known him?",
       "How long do you know him?",
+      "How long have you known him?",
       "How much have you known him?"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "السؤال عن مدة مع المضارع التام بيفتح بـ How long have you ..."
     },
     {
      "q": "«وصلت لسه؟» — تحط إيه؟",
      "opts": [
-      "Has she arrived yet?",
       "Has she arrived already?",
-      "Did she arrived yet?"
+      "Did she arrived yet?",
+      "Has she arrived yet?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "في السؤال عن حاجة لسه ما حصلتش بنستخدم yet، والفعل بعد has يكون التصريف التالت."
     },
     {
@@ -829,11 +829,11 @@
     {
      "q": "الاختصار I've معناه إيه؟",
      "opts": [
-      "I have",
       "I would",
+      "I have",
       "I had"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "I've = I have، وبتيجي في المضارع التام: I've been, I've never worked."
     }
    ]
@@ -911,21 +911,21 @@
     {
      "q": "«لو أنا مكانك» بالإنجليزي:",
      "opts": [
-      "If I were you",
       "If I am you",
+      "If I were you",
       "If I was your place"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "التعبير الثابت If I were you، وبعده I'd (= I would) + فعل."
     },
     {
      "q": "unless في «We'll miss the train unless we hurry» معناها:",
      "opts": [
-      "إلا لو",
       "عشان",
-      "بعد ما"
+      "بعد ما",
+      "إلا لو"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "unless = إلا لو. الجملة: هنفوّت القطر إلا لو استعجلنا."
     },
     {
@@ -941,11 +941,11 @@
     {
      "q": "I'd اختصار إيه؟",
      "opts": [
-      "I would",
       "I had",
+      "I would",
       "I did"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "في الجمل التخيلية I'd = I would: I'd accept the offer."
     }
    ]
@@ -1023,21 +1023,21 @@
     {
      "q": "«ده قلق منطقي» بالإنجليزي:",
      "opts": [
-      "That's a valid concern.",
       "That's a valid problem.",
+      "That's a valid concern.",
       "That's a concern valid."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "valid concern = ملاحظة في محلها. بتستخدمها لما تعترف بوجهة نظر الطرف التاني."
     },
     {
      "q": "عايز تعتذر بأدب عن حضور حاجة:",
      "opts": [
-      "I'm afraid I can't make it.",
       "I can't come, sorry.",
-      "I'm afraid I don't make it."
+      "I'm afraid I don't make it.",
+      "I'm afraid I can't make it."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "I'm afraid I can't make it تعبير مهذب ومهني للاعتذار عن الحضور."
     },
     {
@@ -1053,11 +1053,11 @@
     {
      "q": "Fair enough بتستخدم إمتى؟",
      "opts": [
-      "لما تقبل رأي حد وتكمّل",
       "لما ترفض رأي حد",
+      "لما تقبل رأي حد وتكمّل",
       "لما تسأل سؤال"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Fair enough معناها «تمام، مقبول» وبتقفل النقطة بهدوء."
     }
    ]
@@ -1135,21 +1135,21 @@
     {
      "q": "«العقد قيد المراجعة»:",
      "opts": [
-      "The contract is being reviewed.",
       "The contract is reviewing.",
+      "The contract is being reviewed.",
       "The contract is been reviewed."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "is being + التصريف التالت = بيحصل دلوقتي ومبني للمجهول."
     },
     {
      "q": "«التذاكر كلها اتباعت»:",
      "opts": [
-      "All tickets have been sold out.",
       "All tickets have sold out.",
-      "All tickets are sell out."
+      "All tickets are sell out.",
+      "All tickets have been sold out."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "sold out تعبير ثابت معناه اتباع بالكامل، ومبني للمجهول: have been sold out."
     },
     {
@@ -1165,11 +1165,11 @@
     {
      "q": "لما تنقل سؤال حد، asked بتتصل بـ إيه؟",
      "opts": [
-      "if أو whether",
       "that بس",
+      "if أو whether",
       "لازم for"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "السؤال المنقول بيفتح بـ asked if / asked whether، مش بـ that."
     }
    ]
@@ -1247,21 +1247,21 @@
     {
      "q": "«التحديث اتبعث قبل الموعد»:",
      "opts": [
-      "The update was sent before the deadline.",
       "The update sent before the deadline.",
+      "The update was sent before the deadline.",
       "The update was send before the deadline."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "مبني للمجهول: was + التصريف التالت (sent)."
     },
     {
      "q": "«لو أنا مكانك كنت راجعتها تاني»:",
      "opts": [
-      "If I were you, I'd double-check that.",
       "If I am you, I'd double-check that.",
-      "If I were you, I will double-check that."
+      "If I were you, I will double-check that.",
+      "If I were you, I'd double-check that."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "الشرط التخيلي: If I were you + I'd (would) + فعل."
     },
     {
@@ -1277,11 +1277,11 @@
     {
      "q": "«مش متأكد إني موافق» بالإنجليزي:",
      "opts": [
-      "I'm not sure I agree.",
       "I'm not agree.",
+      "I'm not sure I agree.",
       "I don't sure I agree."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "التعبير الثابت I'm not sure I agree."
     }
    ]
