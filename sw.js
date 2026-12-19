@@ -1,7 +1,7 @@
 /* Qulha service worker: keeps the app shell available offline.
    Navigations go to the network first so a new deploy lands, and fall back
    to the cached shell when there is no connection. */
-const CACHE = "qulha-v92";
+const CACHE = "qulha-v93";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./practice.js", "./content.json", "./shadow.json", "./situations.json", "./stories.json", "./accents.json", "./b32/a0.b64", "./b32/h0.b64", "./b32/h1.b64", "./b32/s0.b64", "./b32/s1.b64", "./b32/g0.b64", "./b32/g1.b64", "./b32/g2.b64", "./b32/g3.b64", "./audio/pl-l1.mp3", "./audio/pl-l2.mp3", "./audio/pl-l3.mp3", "./audio/r1-c1.mp3", "./audio/r1-c2.mp3", "./audio/r1-c3.mp3", "./audio/r1-c4.mp3", "./audio/r1-c5.mp3", "./audio/r1-c6.mp3", "./audio/r2-c1.mp3", "./audio/r2-c2.mp3", "./audio/r2-c3.mp3", "./audio/r2-c4.mp3", "./audio/r2-c5.mp3", "./audio/r2-c6.mp3", "./audio/r3-c1.mp3", "./audio/r3-c2.mp3", "./audio/r3-c3.mp3", "./audio/r3-c4.mp3", "./audio/r3-c5.mp3", "./audio/r3-c6.mp3", "./audio/r4-c1.mp3", "./audio/r4-c2.mp3", "./audio/r4-c3.mp3", "./audio/r4-c4.mp3", "./audio/r4-c5.mp3", "./audio/r4-c6.mp3"];
 
 self.addEventListener("install", function (e) {
