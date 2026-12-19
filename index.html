@@ -117,6 +117,26 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .series-title{font-size:14.5px;font-weight:700;line-height:1.35}
 .series-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 .series-prog{margin-top:8px}
+/* ---------- تاب تقدمي ---------- */
+.pf-card{display:flex;align-items:center;gap:10px}
+.pf-mid{flex:1;min-width:0;text-align:end}
+.pf-name{font-size:16px;font-weight:800}
+.pf-badges{display:flex;gap:6px;justify-content:flex-end;margin-top:5px}
+.pg-top{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.donut{position:relative;width:104px;height:104px;flex:0 0 auto}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-track{fill:none;stroke:var(--track);stroke-width:9}
+.donut-fill{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .5s ease}
+.donut-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-in b{font-size:24px;font-weight:800;color:var(--gold)}
+.donut-in span{font-size:11px;color:var(--muted);direction:ltr}
+.pg-info{flex:1;min-width:0;text-align:end}
+.pg-rank{font-size:22px;font-weight:800;color:var(--gold);line-height:1.2}
+.pg-next{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat2-card{margin-bottom:0 !important;text-align:center;padding:14px 10px}
+.stat2-card b{display:block;font-size:16px;font-weight:800}
+.stat2-card span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
 /* ---------- تاب الكلمات ---------- */
 .wtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
 .wtitle h2{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -663,6 +683,7 @@ const ICO = {
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
   chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
 };
 const SERIES = [
@@ -1366,7 +1387,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "93";
+window.__QV = "94";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2350,7 +2371,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "93");
+    sc.src = "level1.js?v=" + (window.__QV || "94");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2362,7 +2383,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "93");
+    sc.src = "level2.js?v=" + (window.__QV || "94");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2394,7 +2415,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "93");
+    sc.src = "placement.js?v=" + (window.__QV || "94");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -2618,8 +2639,35 @@ function renderProgress() {
       '<div class="series-sub">خلصت كل حلقات السلسلة دي. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(s.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
   }).join("");
+  const nm = nameNow() || "";
+  const ring = 2 * Math.PI * 42;
+  const dash = Math.round(ring * Math.max(0, Math.min(100, li.pct)) / 100);
   el.innerHTML =
-    '<h2 class="section-title">تقدمي</h2>' +
+    '<div class="card pf-card">' +
+      '<button class="wtool" type="button" data-settings="1" aria-label="' + L("إعدادات", "Settings") + '"><span class="ico">' + ICO.gear + "</span></button>" +
+      '<div class="pf-mid"><div class="pf-name">' + esc(nm || L("مرحبًا", "Hello")) + "</div>" +
+        '<div class="pf-badges"><span class="wcount">✨ ' + levelName(li.cur) + '</span><span class="wcount">🔥 ' + st.cur + "</span></div></div>" +
+      '<div class="hd-av" style="width:46px;height:46px;font-size:18px;border:2px solid var(--gold)">' + (nm ? esc(nm.trim().charAt(0)) : "Q") + "</div>" +
+    "</div>" +
+    '<div class="card">' +
+      '<div class="wtitle" style="margin:0 0 10px"><h2>' + L("تقدمي", "My progress") + "</h2></div>" +
+      '<div class="pg-top">' +
+        '<div class="donut"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="donut-track"/>' +
+          '<circle cx="50" cy="50" r="42" class="donut-fill" stroke-dasharray="' + dash + " " + Math.round(ring) + '"/></svg>' +
+          '<div class="donut-in"><b>' + li.xp + '</b><span>XP</span></div></div>' +
+        '<div class="pg-info"><div class="series-sub">' + L("مستواك الحالي", "Current level") + "</div>" +
+          '<div class="pg-rank">' + levelName(li.cur) + "</div>" +
+          '<div class="pg-next">' + (li.next ? L("المستوى القادم: ", "Next: ") + levelName(li.next) + " · " + L("فاضل ", "") + Math.max(0, li.next.min - li.xp) + L(" نقطة", " XP") : L("وصلت لآخر مستوى", "Top level reached")) + "</div></div>" +
+      "</div>" +
+      '<div class="ladder">' + ladder + "</div>" +
+    "</div>" +
+    '<div class="stat2">' +
+      '<div class="card stat2-card"><b>' + correctTotal + '</b><span>' + L("إجابة صحيحة", "correct answers") + "</span></div>" +
+      '<div class="card stat2-card"><b>' + doneEps + "/" + ALL_EPS.length + '</b><span>' + L("حلقة مكتملة", "episodes done") + "</span></div>" +
+      '<div class="card stat2-card"><b>' + st.cur + " " + L("يوم متتالي", "day streak") + '</b><span>' + L("(أفضل: " + st.best + " أيام)", "(best: " + st.best + " days)") + "</span></div>" +
+      '<div class="card stat2-card"><b>' + qTotal + '</b><span>' + L("سؤال متاح", "questions available") + "</span></div>" +
+    "</div>" +
+    '<button class="btn-go" type="button" data-quick="1" style="margin-bottom:12px">' + L("ابدأ اختبار سريع", "Start a quick quiz") + '<span class="ico">' + ICO.bolt + "</span></button>" +
     '<div class="card">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
         '<div><div class="series-sub">مستواك الحالي</div><div class="series-title" style="font-size:22px">' + levelName(li.cur) + "</div></div>" +
