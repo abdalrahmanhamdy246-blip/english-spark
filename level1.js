@@ -76,35 +76,36 @@
     return load().then(function (D) {
       var p = prog(), el = view();
       var steps = stepList(D);
-      var html = top(D.level.title, 'data-l1-back="lessons"') +
-        '<div class="pr-sub" style="margin-bottom:12px">' + esc(D.level.sub) + "</div>";
-      var prevLessonOpen = false;
+      var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
         var done = p[it.id] && p[it.id].done;
+        if (done) doneCount++;
         var locked = prevLessonOpen;
         if (it.type === "lesson" && !done) prevLessonOpen = true;
-        var title = "", sub = "", kind = "unit";
+        var title = "", kind = "unit", glyph = "";
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
           if (!u) return;
-          title = u.title; sub = u.goal || "";
+          title = u.title; glyph = u.video ? "\ud83c\udfac" : "\ud83c\udfa7";
         } else {
           var r = reviewById(D, it.id);
           if (!r) return;
-          kind = "rev"; title = r.title;
-          var n = (r.vocab && r.vocab.length) ? r.vocab.length + " كلمات" : ((r.phrases && r.phrases.length) ? r.phrases.length + " جمل" : "");
-          sub = r.sub + (n ? " · " + n : "") + " و" + (r.q || []).length + " أسئلة";
+          kind = "rev"; title = r.title; glyph = "\ud83c\udfa7";
         }
-        var icon = done ? "\u2705" : (locked ? "\ud83d\udd12" : String(i + 1));
-        html += '<div class="card series-tile" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '" style="margin-bottom:12px' + (done ? ";border-color:var(--gold)" : "") + '">' +
-          '<div class="series-head"><div class="series-icon">' + icon + "</div>" +
-          '<div style="flex:1;min-width:0"><div class="series-title">' + esc(title) + "</div>" +
-          '<div class="series-sub">' + esc(sub) + "</div>" +
-          (done && it.type === "lesson" ? '<div class="series-sub" style="margin-top:4px;opacity:.85">\u062e\u0644\u0635\u062a \u00b7 \u0627\u062e\u062a\u0628\u0627\u0631\u0647\u0627 ' + ((p[it.id] && p[it.id].score) || 0) + " \u0645\u0646 " + ((p[it.id] && p[it.id].of) || ((unitById(D, it.id) || {}).quiz || []).length) + "</div>" : "") +
-          "</div>" +
-          '<div class="tile-arrow">\u2039</div></div></div>';
+        if (!done && !locked && !nextTitle) nextTitle = title;
+        var cls = done ? "done" : (locked ? "locked" : "open");
+        var mark = done ? "\u2713" : (locked ? "\ud83d\udd12" : String(i + 1));
+        chips.push('<button class="l1-chip ' + cls + '" type="button" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '">' +
+          '<span class="n">' + mark + "</span>" +
+          '<span class="k">' + glyph + "</span></button>");
       });
-      html += '<div class="hintline">\u0643\u0644 \u062e\u0637\u0648\u0629 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0644\u064a \u0628\u0639\u062f\u0647\u0627. \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0646\u0637\u0642 \u0648\u0627\u0633\u062a\u0645\u0627\u0639\u060c \u0645\u0634 \u0642\u0648\u0627\u0639\u062f.</div>';
+      var html = top(D.level.title, 'data-l1-back="lessons"') +
+        '<div class="pr-sub" style="margin-bottom:10px">' + esc(D.level.sub) + " · " + doneCount + " من " + steps.length + "</div>" +
+        '<div class="l1-grid">' + chips.join("") + "</div>" +
+        '<div class="l1-legend"><span><i class="lg-open"></i>' + esc("مفتوحة") + '</span>' +
+          '<span><i class="lg-done"></i>' + esc("خلصت") + '</span>' +
+          '<span><i class="lg-locked"></i>' + esc("مقفولة") + "</span></div>" +
+        (nextTitle ? '<div class="l1-next">' + esc("الجاي: " + nextTitle) + "</div>" : '<div class="l1-next">' + esc("خلصت كل خطوات المستوى ده.") + "</div>");
       el.innerHTML = html;
       show(el);
       el.querySelectorAll("[data-l1-unit]").forEach(function (b) {
