@@ -117,6 +117,34 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .series-title{font-size:14.5px;font-weight:700;line-height:1.35}
 .series-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 .series-prog{margin-top:8px}
+/* ---------- تاب الكلمات ---------- */
+.wtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.wtitle h2{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.wtitle h2 .ico{width:20px;height:20px;color:var(--gold)}
+.wtools{display:flex;gap:8px}
+.wtool{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.wtool .ico{width:16px;height:16px}
+.wcard{border:2px solid var(--gold);background:linear-gradient(160deg,rgba(227,182,75,.12),rgba(227,182,75,.02))}
+.wcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wcount{background:rgba(227,182,75,.16);color:var(--gold);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.wbig{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 8px}
+.wbig b{font-size:30px;font-weight:800;direction:ltr;line-height:1.1}
+.wbig .ico{width:22px;height:22px;color:var(--gold)}
+.whint{text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+.wnav{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin-top:16px}
+.wnav button{border-radius:13px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.wnav .wprev{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.wnav .wnext{background:linear-gradient(180deg,var(--gold),var(--gold2));border:0;color:#2a1e00}
+.wnav .ico{width:14px;height:14px}
+.wrow{display:flex;align-items:center;gap:6px;margin-top:12px}
+.wrow b{font-size:15px;font-weight:800;direction:ltr}
+.wrow .wtype{font-size:11.5px;color:var(--muted);margin-inline-start:auto}
+.wacts{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.wacts .wlisten{background:rgba(227,182,75,.16);color:var(--gold);border:1px solid rgba(227,182,75,.4);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.wacts .wdel{background:none;border:0;color:#e06a6a;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:0}
+.wacts .wok{color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.wacts .ico{width:13px;height:13px}
+.wsort{background:var(--surface3);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 /* ---------- شريط تابات الدروس ---------- */
 .ltabrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-top:-4px}
 .ltabrow::-webkit-scrollbar{display:none}
@@ -623,7 +651,14 @@ const ICO = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0012 0"/><path d="M12 17v4"/></svg>',
   slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4a1 1 0 011-1h2l4-4v14l-4-4H5a1 1 0 01-1-1z"/><path d="M16 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/></svg>',
-  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>'
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2.5"/><path d="M7 6V4.5h14V16h-4"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 011 1v15l-6-4-6 4V5a1 1 0 011-1z"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
 };
 const SERIES = [
   {
@@ -1326,7 +1361,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "90";
+window.__QV = "91";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2286,29 +2321,31 @@ function speak(text, rate, tries) {
 }
 function savedCard() {
   if (!store.words.length) {
-    return '<div class="card"><div class="series-title">كلماتي</div>' +
-      '<div class="series-sub">لسه محفظتش كلمات. دوّر على كلمة واضغط «احفظ الكلمة» وهتلاقيها هنا مع ملاحظاتك.</div></div>';
+    return '<div class="card"><div class="wcard-top"><span class="series-title">' + L("كلماتي", "My words") + ' (0)</span></div>' +
+      '<div class="series-sub" style="margin-top:6px">' + L("لسه محفظتش كلمات. دوّر على كلمة واضغط «احفظ الكلمة».", "No words yet. Search a word and tap save.") + "</div></div>";
   }
   const items = store.words.map(function (w) {
     const v = VOCAB.filter(function (x) { return x[0] === w.w; })[0];
     const meaning = v ? v[1] : "";
     return '<div class="saved-item">' +
-      '<div class="saved-word">' + esc(w.w) + "</div>" +
-      '<div class="saved-note">' + esc(meaning) + "</div>" +
-      '<input class="note-input" type="text" data-note="' + esc(w.w) + '" placeholder="اكتب ملاحظتك على الكلمة…" value="' + esc(w.note || "") + '">' +
-      '<div class="saved-actions">' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-say="' + esc(w.w) + '">اسمع</button>' +
-        '<button class="btn btn-danger btn-sm" type="button" data-del="' + esc(w.w) + '">امسح</button>' +
+      '<div class="wrow"><b>' + esc(w.w) + '</b><span class="ico" style="width:14px;height:14px;color:var(--gold)">' + ICO.sound + "</span>" +
+        (meaning ? '<span class="wtype">' + esc(meaning) + "</span>" : "") + "</div>" +
+      '<input class="note-input" type="text" data-note="' + esc(w.w) + '" placeholder="' + L("أضف ملاحظة أو جملة على الكلمة…", "Add a note or a sentence…") + '" value="' + esc(w.note || "") + '">' +
+      '<div class="wacts">' +
+        '<button class="wlisten" type="button" data-say="' + esc(w.w) + '"><span class="ico">' + ICO.sound + "</span>" + L("اسمع الصوت", "Listen") + "</button>" +
+        '<button class="wdel" type="button" data-del="' + esc(w.w) + '"><span class="ico">' + ICO.trash + "</span>" + L("حذف من القائمة", "Delete") + "</button>" +
+        '<span class="wok"><span class="ico" style="color:var(--gold)">' + ICO.check + "</span>" + L("تم الحفظ", "Saved") + "</span>" +
       "</div></div>";
   }).join("");
-  return '<div class="card"><div class="series-title">' + L("كلماتي", "My words") + ' (' + store.words.length + ")</div>" + items + "</div>";
+  return '<div class="card"><div class="wcard-top"><span class="series-title"><span class="ico" style="width:16px;height:16px;color:var(--gold);vertical-align:-3px">' + ICO.bookmark + "</span> " + L("كلماتي", "My words") + " (" + store.words.length + ')</span>' +
+    '<button class="wsort" type="button" data-wsort="1">' + L("الأحدث أولًا", "Newest first") + "</button></div>" + items + "</div>";
 }
 function loadLevel1Script() {
   if (window.QulhaLevel1) return Promise.resolve();
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "90");
+    sc.src = "level1.js?v=" + (window.__QV || "91");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2320,7 +2357,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "90");
+    sc.src = "level2.js?v=" + (window.__QV || "91");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2352,7 +2389,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "90");
+    sc.src = "placement.js?v=" + (window.__QV || "91");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -2454,7 +2491,10 @@ function delWord(word) {
 function renderWords() {
   const el = document.getElementById("view-words");
   el.innerHTML =
-    '<h2 class="section-title">الكلمات</h2>' +
+    '<div class="wtitle"><h2><span class="ico">' + ICO.card + '</span>' + L("مراجعة الكلمات", "Word review") + "</h2>" +
+      '<div class="wtools"><button class="wtool" type="button" data-wsearch="1"><span class="ico">' + ICO.search + "</span></button>" +
+      '<button class="wtool" type="button" data-wfilter="1"><span class="ico">' + ICO.filter + "</span></button></div></div>" +
+    reviewCard() +
     '<div class="card">' +
       '<div class="search-row">' +
         '<input id="wordInput" type="text" dir="auto" placeholder="اكتب كلمة إنجليزي أو عربي…" autocomplete="off" autocapitalize="none" spellcheck="false">' +
@@ -2463,7 +2503,7 @@ function renderWords() {
       '<div class="hintline">اكتب الكلمة بالإنجليزي أو بالعربي، وهتلاقي معناها من قاموس شغال أوفلاين، وتسمع نطقها من صوت الموبايل.</div>' +
       '<div id="wordResult"></div>' +
     "</div>" +
-    srsCard() + reviewCard() + savedCard();
+    srsCard() + savedCard();
   const srsBtn = document.getElementById("srsStart");
   if (srsBtn) srsBtn.addEventListener("click", startReview);
   const fc = document.getElementById("flipCard");
@@ -2751,37 +2791,34 @@ function quickQuizCard() {
 function reviewCard() {
   const ws = store.words;
   if (!ws.length) {
-    return '<div class="card"><div class="review-top"><div class="series-title">مراجعة الكلمات</div></div>' +
-      '<div class="series-sub">احفظ كلمة من فوق، وهتلاقي هنا كارت تراجع بيه كل الكلمات اللي حفظتها.</div></div>';
+    return '<div class="card wcard"><div class="wcard-top"><span class="wcount">' + L("0 كلمة", "0 words") + "</span>" +
+      '<span class="series-title">' + L("بطاقة المراجعة", "Review card") + "</span></div>" +
+      '<div class="whint" style="margin-top:16px">' + L("احفظ كلمة من تحت، وهتلاقي هنا بطاقة تراجع بيها كل كلماتك.", "Save a word below and this card will help you review them.") + "</div></div>";
   }
   if (flipIdx >= ws.length) flipIdx = 0;
   if (flipIdx < 0) flipIdx = ws.length - 1;
   const w = ws[flipIdx];
   const v = VOCAB.filter(function (x) { return x[0] === w.w; })[0] || null;
+  const pct = Math.round((flipIdx + 1) / ws.length * 100);
   let face;
   if (flipOpen) {
-    face = '<div class="flip-meaning">' + esc(v ? v[1] : "مش في القائمة") + '</div>' +
-      (v ? '<div class="flip-ex">' + esc(v[2]) + '</div><div class="flip-ex-ar">' + esc(v[3]) + '</div>' : '') +
-      (w.note ? '<div class="flip-note">' + esc(w.note) + '</div>' : '') +
-      '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(w.w) + '" style="margin-top:10px">اسمع النطق</button>' +
-      '<div class="flip-hint" style="margin-top:6px">دوس على الكارت تاني ترجع للكلمة</div>';
+    face = '<div class="whint" style="margin-top:14px">' + esc(v ? v[1] : "") + "</div>" +
+      (v ? '<div class="flip-ex" style="text-align:center">' + esc(v[2]) + "</div>" : "") +
+      (w.note ? '<div class="whint" style="margin-top:6px">' + esc(w.note) + "</div>" : "");
   } else {
-    face = '<div class="flip-word">' + esc(w.w) + '</div>' +
-      '<div class="flip-hint">دوس على الكارت تشوف المعنى</div>';
+    face = '<div class="wbig"><b>' + esc(w.w) + '</b><span class="ico">' + ICO.sound + "</span></div>" +
+      '<div class="whint">' + L("اضغط على البطاقة لإظهار المعنى وترجمة الكلمة", "Tap the card to show the meaning") + "</div>";
   }
-  return '<div class="card">' +
-    '<div class="review-top"><div class="series-title">مراجعة الكلمات</div>' +
-      '<div class="review-count">' + (flipIdx + 1) + L(" من ", " of ") + ws.length + '</div></div>' +
-    '<div class="flip' + (flipOpen ? ' flip-in' : '') + '" id="flipCard">' + face + '</div>' +
-    '<div class="review-nav">' +
-      '<button class="btn btn-ghost btn-sm" type="button" id="flipPrev">السابق</button>' +
-      '<button class="btn btn-quiz btn-sm" type="button" id="flipNext">الكلمة اللي بعدها</button>' +
-    '</div></div>';
+  return '<div class="card wcard" id="flipCard">' +
+    '<div class="wcard-top"><span class="wcount">' + ws.length + L(" كلمة", " words") + "</span>" +
+      '<span class="series-title">' + L("بطاقة ", "Card ") + (flipIdx + 1) + L(" من ", " of ") + ws.length + "</span></div>" +
+    '<div class="q-track" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' +
+    face +
+    '<div class="wnav">' +
+      '<button class="wprev" type="button" id="flipPrev"><span class="ico">' + ICO.chevR + "</span>" + L("السابق", "Previous") + "</button>" +
+      '<button class="wnext" type="button" id="flipNext">' + L("الكلمة التالية", "Next word") + '<span class="ico">' + ICO.chevL + "</span></button>" +
+    "</div></div>";
 }
-
-/* ============================================================
-   الاختبار السريع
-   ============================================================ */
 function shuffleArr(a) {
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
