@@ -119,7 +119,7 @@
             '<div style="flex:1;min-width:0"><div class="series-title">' + esc(u.title) + "</div>" +
             '<div class="series-sub">' + esc(u.goal) + "</div></div>" +
             '<div class="tile-arrow">‹</div></div>' +
-            (done ? '<div class="series-prog"><div class="bar"><i style="width:100%"></i></div><div class="bar-label"><span>خلصت الحلقة · ' + (p[u.id].score || 0) + ' من ' + (u.exercises || []).length + '</span><span>100%</span></div></div>' : "") +
+            (done ? '<div class="series-prog"><div class="bar"><i style="width:100%"></i></div><div class="bar-label"><span>خلصت الحلقة · اختبارها ' + (p[u.id].score || 0) + ' من ' + (p[u.id].of || (u.quiz || []).length) + '</span><span>100%</span></div></div>' : "") +
             "</div>";
         } else {
           var r = reviewById(D, it.id);
@@ -151,6 +151,7 @@
       if (!u) return list();
       CUR = u;
       var el = view();
+      el.removeAttribute("data-qz-checked");
       var blocks = u.grammar || [];
       var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
@@ -223,9 +224,21 @@
         '<div class="pr-sub" style="line-height:1.8">' + esc(u.speak.task) + "</div>" +
         '<div style="margin-top:10px">' + u.speak.checklist.map(function (c, i) {
           return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" data-l1-chk="' + i + '"><span class="pr-sub">' + esc(c) + "</span></label>";
-        }).join("") + "</div></div>" +
-        '<button class="btn btn-gold btn-block" type="button" data-l1-done="1" style="margin-top:14px">خلصت الحلقة</button>' +
-        '<div class="pr-sub" data-l1-donefb="1" style="margin-top:10px;min-height:20px"></div>';
+        }).join("") + "</div></div>";
+
+      html += '<h2 class="section-title">اختبار الحلقة</h2>' +
+        '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">ده اختبار الحلقة: ' + ((u.quiz || []).length) + ' أسئلة على اللي اتعلمته فيها. مش هيبان صح ولا غلط غير لما تصحّح، والتصحيح هو اللي بيسجل إنك خلصت الحلقة.</div>' +
+        '<div class="card">' +
+        (u.quiz || []).map(function (q, i) {
+          return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
+            '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
+            '<div class="pr-btns" style="flex-wrap:wrap">' +
+            q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            '</div><div class="pr-sub" data-l1-qzfb2="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
+        }).join("") + "</div>" +
+        '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
+        '<div class="pr-sub" data-l1-qzfb="1" style="margin-top:10px;min-height:20px"></div>' +
+        '<button class="btn btn-ghost btn-block" type="button" data-l1-backstage="1" style="margin-top:10px;display:none">ارجع للمرحلة</button>';
 
       el.innerHTML = html;
       show(el);
@@ -259,20 +272,43 @@
       });
       var back = el.querySelector("[data-l1-back]");
       if (back) back.addEventListener("click", function () { backToStage(u.id); });
-      var done = el.querySelector("[data-l1-done]");
-      if (done) done.addEventListener("click", function () {
-        var total = u.exercises.length, right = 0;
-        for (var k in ANSW) if (ANSW[k]) right++;
-        var answered = Object.keys(ANSW).length;
-        var p = prog();
-        p[u.id] = { done: answered >= total, score: right, at: Date.now() };
-        saveProg(p);
-        var fb = el.querySelector('[data-l1-donefb="1"]');
-        if (fb) fb.innerHTML = answered < total
-          ? "جاوبت " + answered + " من " + total + " تمرين. كمّل الباقي وبعدين اضغط تاني."
-          : "تم ✅ جبت " + right + " من " + total + ". " + (right === total ? "ممتاز، الحلقة كاملة." : "راجع التمارين اللي غلطت فيها.");
-        if (answered >= total) setTimeout(function () { backToStage(u.id); }, 1200);
+      /* lesson quiz */
+      var QZ = {};
+      el.querySelectorAll("[data-l1-qz]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var parts = b.getAttribute("data-l1-qz").split(":"), i = +parts[0], k = +parts[1];
+          if (el.getAttribute("data-qz-checked")) return;
+          QZ[i] = k;
+          el.querySelectorAll('[data-l1-qz^="' + i + ':"]').forEach(function (x) { x.style.borderColor = ""; x.style.opacity = ".7"; });
+          b.style.borderColor = "var(--gold)"; b.style.opacity = "1";
+        });
       });
+      var qzCheck = el.querySelector("[data-l1-qzcheck]");
+      if (qzCheck) qzCheck.addEventListener("click", function () {
+        var qs = u.quiz || [], total = qs.length, right = 0, missing = 0;
+        for (var i = 0; i < total; i++) {
+          if (QZ[i] === undefined) { missing++; continue; }
+          var ok = QZ[i] === qs[i].ans;
+          if (ok) right++;
+          var fb2 = el.querySelector('[data-l1-qzfb2="' + i + '"]');
+          if (fb2) fb2.innerHTML = (ok ? "✅ صح. " : "❌ الصح: " + esc(qs[i].opts[qs[i].ans]) + ". ") + esc(qs[i].why || "");
+        }
+        var fb = el.querySelector('[data-l1-qzfb]');
+        if (missing) {
+          if (fb) fb.innerHTML = "فاضل " + missing + " سؤال من غير إجابة. جاوبهم كلهم وبعدين صحّح.";
+          return;
+        }
+        el.setAttribute("data-qz-checked", "1");
+        if (qzCheck) { qzCheck.disabled = true; qzCheck.style.opacity = ".5"; }
+        var p = prog();
+        p[u.id] = { done: true, score: right, of: total, quiz: true, at: Date.now() };
+        saveProg(p);
+        if (fb) fb.innerHTML = "تم ✅ جبت " + right + " من " + total + " في اختبار الحلقة. " + (right === total ? "ممتاز، الحلقة كاملة." : (right >= Math.ceil(total / 2) ? "كويس، راجع اللي غلطت فيه وبعدين كمّل." : "راجع الحلقة تاني، وبعدين ارجع للاختبار."));
+        var bs = el.querySelector("[data-l1-backstage]");
+        if (bs) bs.style.display = "block";
+      });
+      var bsBtn = el.querySelector("[data-l1-backstage]");
+      if (bsBtn) bsBtn.addEventListener("click", function () { backToStage(u.id); });
     });
   }
   function backToStage(id) {

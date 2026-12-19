@@ -321,6 +321,62 @@
      "I'm from Egypt.",
      "أنا من مصر."
     ]
+   ],
+   "quiz": [
+    {
+     "q": "Hello, I ___ Sara.",
+     "opts": [
+      "am",
+      "is",
+      "are",
+      "be"
+     ],
+     "ans": 0,
+     "why": "مع I بنستخدم am."
+    },
+    {
+     "q": "Nice ___ meet you.",
+     "opts": [
+      "to",
+      "for",
+      "at",
+      "of"
+     ],
+     "ans": 0,
+     "why": "بنقول Nice to meet you."
+    },
+    {
+     "q": "___ are you?",
+     "opts": [
+      "How",
+      "What",
+      "Who",
+      "Where"
+     ],
+     "ans": 0,
+     "why": "السؤال عن الحال: How are you?"
+    },
+    {
+     "q": "He ___ from Egypt.",
+     "opts": [
+      "am",
+      "is",
+      "are",
+      "be"
+     ],
+     "ans": 1,
+     "why": "مع he بنستخدم is."
+    },
+    {
+     "q": "Good morning معناها إيه؟",
+     "opts": [
+      "صباح الخير",
+      "مساء الخير",
+      "تصبح على خير"
+     ],
+     "ans": 0,
+     "why": "Good morning = صباح الخير."
+    }
    ]
   },
   {
@@ -573,6 +629,63 @@
      "I don't like getting up early.",
      "مش بحب أصحى بدري."
     ]
+   ],
+   "quiz": [
+    {
+     "q": "She ___ playing football.",
+     "opts": [
+      "like",
+      "likes",
+      "liking",
+      "is like"
+     ],
+     "ans": 1,
+     "why": "مع she الفعل بياخد s."
+    },
+    {
+     "q": "I enjoy ___ books.",
+     "opts": [
+      "read",
+      "reading",
+      "to read",
+      "reads"
+     ],
+     "ans": 1,
+     "why": "بعد enjoy الفعل + ing."
+    },
+    {
+     "q": "___ old are you?",
+     "opts": [
+      "How",
+      "What",
+      "Who",
+      "Where"
+     ],
+     "ans": 0,
+     "why": "بنقول How old are you?"
+    },
+    {
+     "q": "I'm twenty-five ___ old.",
+     "opts": [
+      "years",
+      "year",
+      "age",
+      "old"
+     ],
+     "ans": 0,
+     "why": "twenty-five years old."
+    },
+    {
+     "q": "He ___ like coffee.",
+     "opts": [
+      "don't",
+      "doesn't",
+      "isn't",
+      "not"
+     ],
+     "ans": 1,
+     "why": "النفي مع he بـ doesn't."
+    }
    ]
   },
   {
@@ -632,42 +745,43 @@
    ],
    "grammar": [
     {
-     "title": "my / your / his / her و «الـ s» بتاعة الملكية",
+     "title": "my / your / his / her و«الـ s» الملكية",
      "body": [
-      "عشان تقول حاجة حد، بتحط my أو your أو his أو her قبل الاسم.",
+      "عشان تقول إن حاجة ملك حد، بتحط my أو your أو his أو her قبل الاسم.",
+      "المعنى: my = ملكي، your = ملكك، his = ملكه، her = ملكها، our = ملكنا، their = ملكهم.",
       "مع الأسماء (مش الضمائر) بتضيف 's: Omar's father = أبو عمر.",
-      "خد بالك: his للولد و her للبنت، ومش بنقول «his sister» لو بنتكلم عن بنت."
+      "خد بالك: his للولد و her للبنت، ومش بنقول his لو بنتكلم عن بنت."
      ],
      "table": [
       [
        "I",
        "my",
-       "بتاعي"
+       "ملكي"
       ],
       [
        "you",
        "your",
-       "بتاعك"
+       "ملكك"
       ],
       [
        "he",
        "his",
-       "بتاعه"
+       "ملكه"
       ],
       [
        "she",
        "her",
-       "بتاعها"
+       "ملكها"
       ],
       [
        "we",
        "our",
-       "بتاعنا"
+       "ملكنا"
       ],
       [
        "they",
        "their",
-       "بتاعهم"
+       "ملكهم"
       ]
      ],
      "examples": [
@@ -817,6 +931,62 @@
      "My brother is married.",
      "أخويا متجوز."
     ]
+   ],
+   "quiz": [
+    {
+     "q": "This is my sister. ___ name is Mona.",
+     "opts": [
+      "His",
+      "Her",
+      "She",
+      "Hers"
+     ],
+     "ans": 1,
+     "why": "sister = she، والملكية her."
+    },
+    {
+     "q": "Omar is my brother. ___ father is a doctor.",
+     "opts": [
+      "His",
+      "Her",
+      "He",
+      "Him"
+     ],
+     "ans": 0,
+     "why": "Omar = he، والملكية his."
+    },
+    {
+     "q": "This is ___ book. (ملكي)",
+     "opts": [
+      "my",
+      "me",
+      "I",
+      "mine"
+     ],
+     "ans": 0,
+     "why": "قبل الاسم بنستخدم my."
+    },
+    {
+     "q": "They are my parents. ___ house is big.",
+     "opts": [
+      "Their",
+      "They",
+      "Them",
+      "There"
+     ],
+     "ans": 0,
+     "why": "parents = they، والملكية their."
+    },
+    {
+     "q": "Omar's father معناها إيه؟",
+     "opts": [
+      "أبو عمر",
+      "عمر أبو",
+      "أبويا"
+     ],
+     "ans": 0,
+     "why": "الـ 's بتضيف الملكية: Omar's father = أبو عمر."
+    }
    ]
   },
   {
@@ -1068,6 +1238,63 @@
      "How can I get to the market?",
      "أوصل للسوق إزاي؟"
     ]
+   ],
+   "quiz": [
+    {
+     "q": "There ___ a mosque near my house.",
+     "opts": [
+      "are",
+      "is",
+      "be",
+      "am"
+     ],
+     "ans": 1,
+     "why": "مفرد، فبنستخدم there is."
+    },
+    {
+     "q": "The café is ___ the bank. (قصاد)",
+     "opts": [
+      "opposite",
+      "under",
+      "in",
+      "on"
+     ],
+     "ans": 0,
+     "why": "قصاد = opposite."
+    },
+    {
+     "q": "___ straight and turn right.",
+     "opts": [
+      "Go",
+      "Take",
+      "Put",
+      "Make"
+     ],
+     "ans": 0,
+     "why": "الاتجاه: Go straight."
+    },
+    {
+     "q": "Are there ___ shops here?",
+     "opts": [
+      "some",
+      "any",
+      "much",
+      "a"
+     ],
+     "ans": 1,
+     "why": "في السؤال بنستخدم any."
+    },
+    {
+     "q": "Turn ___ at the mosque. (شمال)",
+     "opts": [
+      "left",
+      "right",
+      "straight",
+      "near"
+     ],
+     "ans": 0,
+     "why": "شمال = left."
+    }
    ]
   },
   {
@@ -1372,6 +1599,63 @@
      "I was at home last night.",
      "كنت في البيت امبارح بالليل."
     ]
+   ],
+   "quiz": [
+    {
+     "q": "She ___ up at seven every day.",
+     "opts": [
+      "wake",
+      "wakes",
+      "waking",
+      "woke"
+     ],
+     "ans": 1,
+     "why": "مع she بنضيف s: wakes."
+    },
+    {
+     "q": "I go to work ___ bus.",
+     "opts": [
+      "with",
+      "by",
+      "in",
+      "on"
+     ],
+     "ans": 1,
+     "why": "وسيلة المواصلات بـ by."
+    },
+    {
+     "q": "Yesterday I ___ to the market.",
+     "opts": [
+      "go",
+      "went",
+      "goed",
+      "gone"
+     ],
+     "ans": 1,
+     "why": "go فعل شاذ وماضيه went."
+    },
+    {
+     "q": "They ___ at home last night.",
+     "opts": [
+      "was",
+      "were",
+      "are",
+      "is"
+     ],
+     "ans": 1,
+     "why": "مع they في الماضي were."
+    },
+    {
+     "q": "I didn't ___ breakfast.",
+     "opts": [
+      "had",
+      "have",
+      "having",
+      "has"
+     ],
+     "ans": 1,
+     "why": "بعد didn't الفعل بيرجع لأصله."
+    }
    ]
   },
   {
@@ -1664,6 +1948,63 @@
      "I'm going to buy a phone next week.",
      "هشتري تليفون الأسبوع الجاي."
     ]
+   ],
+   "quiz": [
+    {
+     "q": "How much ___ these shoes?",
+     "opts": [
+      "is",
+      "are",
+      "do",
+      "does"
+     ],
+     "ans": 1,
+     "why": "these shoes جمع، فبنستخدم are."
+    },
+    {
+     "q": "___ bag is very nice. (بعيدة عني)",
+     "opts": [
+      "This",
+      "That",
+      "These",
+      "Them"
+     ],
+     "ans": 1,
+     "why": "مفرد وبعيد = that."
+    },
+    {
+     "q": "I ___ take it, please.",
+     "opts": [
+      "will",
+      "am",
+      "do",
+      "did"
+     ],
+     "ans": 0,
+     "why": "قرار في نفس اللحظة: I'll take it."
+    },
+    {
+     "q": "I'm going to ___ a new phone.",
+     "opts": [
+      "buy",
+      "buying",
+      "bought",
+      "buys"
+     ],
+     "ans": 0,
+     "why": "بعد going to الفعل الأصلي."
+    },
+    {
+     "q": "Can I have the ___ , please? (الحساب)",
+     "opts": [
+      "bill",
+      "menu",
+      "price",
+      "size"
+     ],
+     "ans": 0,
+     "why": "الحساب = the bill."
+    }
    ]
   }
  ],
