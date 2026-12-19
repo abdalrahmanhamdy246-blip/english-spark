@@ -360,8 +360,26 @@
       var el = view(), answers = {};
       var html = top(D.level.title + " · " + r.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(r.title) + " · " + esc(r.sub) + "</h2>" +
-        '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>" +
-        '<h2 class="section-title">الجمل</h2>';
+        '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>";
+      if (r.video) {
+        html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
+          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          "</div>" +
+          (r.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(r.videoNote) + "</div>" : "");
+      }
+      if (r.vocab) {
+        html += '<h2 class="section-title">كلمات المراجعة</h2>';
+        r.vocab.forEach(function (v) {
+          html += '<div class="card ph-item" style="margin-bottom:10px">' +
+            '<div class="ph-head"><span class="word-latin" dir="ltr">' + esc(v[0]) + "</span>" +
+            '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(v[0]) + '">اسمع</button></div>' +
+            '<div class="word-ar">' + esc(v[1]) + "</div>" +
+            '<div class="word-ex" dir="ltr" style="text-align:left">' + esc(v[2]) + "</div>" +
+            '<div class="word-ex-ar">' + esc(v[3]) + "</div></div>";
+        });
+        html += '<div class="hintline" data-l1-deck="1" style="margin-top:6px"></div>';
+      }
+      html += '<h2 class="section-title">الجمل</h2>';
       r.phrases.forEach(function (ph, i) {
         html += '<div class="card" style="margin-bottom:10px">' +
           '<div class="ph-head"><span class="word-latin" dir="ltr">' + (i + 1) + "</span>" +
@@ -384,6 +402,15 @@
         '<div class="pr-sub" data-l1-revfb="1" style="margin-top:10px;min-height:20px"></div>';
       el.innerHTML = html;
       show(el);
+      el.querySelectorAll("[data-l1-say]").forEach(function (b) { b.addEventListener("click", function () { say(b.getAttribute("data-l1-say")); }); });
+      if (r.vocab && r.vocab.length) {
+        var radded = 0;
+        try { if (window.qulhaAddDeckWords) radded = window.qulhaAddDeckWords(r.vocab); } catch (e) {}
+        var rnote = el.querySelector("[data-l1-deck]");
+        if (rnote) rnote.innerHTML = radded > 0
+          ? "اتضافت " + radded + " كلمة من المراجعة دي لمراجعة الكلمات."
+          : "كلمات المراجعة دي موجودة في مراجعة الكلمات بالفعل.";
+      }
       var files = {};
       r.phrases.forEach(function (ph) { files[ph.id] = ph; });
       el.querySelectorAll("[data-l1-clip]").forEach(function (b) {
