@@ -1711,6 +1711,18 @@ function renderLessons() {
       if (b.closest(".phrase-card")) { markActive(); renderLessons(); }
     });
   });
+  if (el && !el.querySelector("[data-l1]")) {
+    el.insertAdjacentHTML("afterbegin",
+      '<h2 class="section-title">' + L("المستوى الأول", "Level 1") + '</h2>' +
+      '<div class="card series-tile" data-l1="1" style="margin-bottom:12px;border:2px solid var(--gold)">' +
+        '<div class="series-head">' +
+          '<div class="series-icon">🎓</div>' +
+          '<div style="flex:1;min-width:0"><div class="series-title">' + L("المستوى الأول · A1", "Level 1 · A1") + '</div>' +
+          '<div class="series-sub">' + L("منهج متدرج: 3 وحدات — كلمات، قاعدة، استماع، قراءة، تمارين، ومهمة كلام", "A real course: 3 units — words, grammar, listening, reading, exercises, speaking") + '</div></div>' +
+          '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + '</div>' +
+        '</div>' +
+      '</div>');
+  }
   if (el && !el.querySelector("[data-phonics]")) {
     el.insertAdjacentHTML("beforeend",
       '<h2 class="section-title">' + L("الصوتيات", "Sounds") + '</h2>' +
@@ -2063,6 +2075,28 @@ function savedCard() {
       "</div></div>";
   }).join("");
   return '<div class="card"><div class="series-title">' + L("كلماتي", "My words") + ' (' + store.words.length + ")</div>" + items + "</div>";
+}
+function loadLevel1Script() {
+  if (window.QulhaLevel1) return Promise.resolve();
+  if (window.__l1Loading) return window.__l1Loading;
+  window.__l1Loading = new Promise(function (res, rej) {
+    var sc = document.createElement("script");
+    sc.src = "level1.js";
+    sc.onload = function () { res(); };
+    sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
+    document.head.appendChild(sc);
+  });
+  return window.__l1Loading;
+}
+function openLevel1() {
+  loadLevel1Script().then(function () { window.QulhaLevel1.open(); }).catch(function () {
+    var el = document.getElementById("view-level1");
+    if (!el) { el = document.createElement("section"); el.id = "view-level1"; el.className = "view hidden"; document.querySelector("main").appendChild(el); }
+    var vs = document.querySelectorAll(".view");
+    for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
+    el.classList.remove("hidden");
+    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" onclick="showTab(\'lessons\')">\u2039 رجوع</button><div class="pr-h">المستوى الأول</div></div><div class="empty-state"><h4>المنهج مش متاح دلوقتي</h4><p>محتاج نت أول مرة عشان ينزّل، وبعدها بيشتغل من غير نت.</p></div>';
+  });
 }
 function loadPhonicsScript() {
   if (window.QulhaPhonics) return Promise.resolve();
@@ -3234,7 +3268,7 @@ function init() {
     if (mq.addEventListener) mq.addEventListener("change", function () { if (store.theme === "system") applyTheme(); });
   } catch (e) {}
   document.addEventListener("click", function (e) {
-    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics]") : null;
+    const t = e.target.closest ? e.target.closest("[data-series],[data-gostories],[data-theme-set],[data-goal],[data-phonics],[data-l1]") : null;
     if (!t) return;
     if (t.hasAttribute("data-goal")) {
       const p = String(t.getAttribute("data-goal")).split(":");
@@ -3244,6 +3278,7 @@ function init() {
       toast(L("تم، الهدف بقى " + goalName(store.goal), "Saved, your goal is now " + goalName(store.goal)));
       return;
     }
+    if (t.hasAttribute("data-l1")) { openLevel1(); return; }
     if (t.hasAttribute("data-phonics")) { openPhonics(); return; }
     if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
     if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }
