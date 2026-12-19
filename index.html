@@ -1711,17 +1711,6 @@ function renderLessons() {
       if (b.closest(".phrase-card")) { markActive(); renderLessons(); }
     });
   });
-  if (el && !el.querySelector("[data-place]")) {
-    el.insertAdjacentHTML("afterbegin",
-      '<div class="card series-tile" data-place="1" style="margin-bottom:12px">' +
-        '<div class="series-head">' +
-          '<div class="series-icon">🧭</div>' +
-          '<div style="flex:1;min-width:0"><div class="series-title">' + L("اختبار تحديد المستوى", "Placement test") + '</div>' +
-          '<div class="series-sub">' + L("15 سؤال في 5 دقايق، يقولك تبدأ من أنهي مستوى", "15 questions in 5 minutes: it tells you where to start") + '</div></div>' +
-          '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + '</div>' +
-        '</div>' +
-      '</div>');
-  }
   if (el && !el.querySelector("[data-l1]")) {
     el.insertAdjacentHTML("afterbegin",
       '<h2 class="section-title">' + L("المستوى الأول", "Level 1") + '</h2>' +
@@ -1730,6 +1719,17 @@ function renderLessons() {
           '<div class="series-icon">🎓</div>' +
           '<div style="flex:1;min-width:0"><div class="series-title">' + L("المستوى الأول · A1", "Level 1 · A1") + '</div>' +
           '<div class="series-sub">' + L("منهج متدرج: 3 وحدات — كلمات، قاعدة، استماع، قراءة، تمارين، ومهمة كلام", "A real course: 3 units — words, grammar, listening, reading, exercises, speaking") + '</div></div>' +
+          '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + '</div>' +
+        '</div>' +
+      '</div>');
+  }
+  if (el && !el.querySelector("[data-place]")) {
+    el.insertAdjacentHTML("afterbegin",
+      '<div class="card series-tile" data-place="1" style="margin-bottom:12px">' +
+        '<div class="series-head">' +
+          '<div class="series-icon">🧭</div>' +
+          '<div style="flex:1;min-width:0"><div class="series-title">' + L("اختبار تحديد المستوى", "Placement test") + '</div>' +
+          '<div class="series-sub">' + L("15 سؤال في 5 دقايق، يقولك تبدأ من أنهي مستوى", "15 questions in 5 minutes: it tells you where to start") + '</div></div>' +
           '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + '</div>' +
         '</div>' +
       '</div>');
