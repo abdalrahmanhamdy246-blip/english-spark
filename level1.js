@@ -1,7 +1,7 @@
 /* Qulha — المستوى الأول (A1): 4 مراحل، 6 حلقات، 4 مراجعات صوتية.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
-  var DATA = null, LOADING = null, SRC = "level1.json?v=" + (window.__QV || "75"), KEY = "qulha.a1";
+  var DATA = null, LOADING = null, SRC = "level1.json?v=" + (window.__QV || "76"), KEY = "qulha.a1";
   var CUR = null, ANSW = {};
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() {
@@ -160,7 +160,7 @@
 
       if (u.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(u.video) + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
       }
