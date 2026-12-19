@@ -1103,7 +1103,9 @@ function normStore(d) {
         note: typeof w.note === "string" ? w.note : "",
         at: typeof w.at === "string" ? w.at : "",
         due: typeof w.due === "string" ? w.due : "",
-        step: +w.step > 0 ? Math.min(3, +w.step) : 0
+        step: +w.step > 0 ? Math.min(3, +w.step) : 0,
+        meaning: typeof w.meaning === "string" ? w.meaning : "",
+        src: typeof w.src === "string" ? w.src : ""
       };
     }).filter(function (w) { return w.w; }) : [],
     goal: { type: gtype, value: gval },
@@ -1387,7 +1389,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "95";
+window.__QV = "96";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1445,7 +1447,7 @@ function srsCard() {
 }
 let srs = null;
 function startReview() {
-  const due = dueWords().filter(function (w) { return meaningOf(w.w); });
+  const due = dueWords().filter(function (w) { return meaningOf(w.w) || w.meaning; });
   if (!due.length) { toast(L("مفيش كلمات مستحقة النهاردة", "Nothing is due today")); return; }
   const bank = [];
   store.words.forEach(function (w) { const m = meaningOf(w.w); if (m && bank.indexOf(m) < 0) bank.push(m); });
@@ -2351,7 +2353,7 @@ function savedCard() {
   }
   const items = store.words.map(function (w) {
     const v = VOCAB.filter(function (x) { return x[0] === w.w; })[0];
-    const meaning = v ? v[1] : "";
+    const meaning = (v ? v[1] : "") || w.meaning || meaningOf(w.w) || "";
     return '<div class="saved-item">' +
       '<div class="wrow"><b>' + esc(w.w) + '</b><span class="ico" style="width:14px;height:14px;color:var(--gold)">' + ICO.sound + "</span>" +
         (meaning ? '<span class="wtype">' + esc(meaning) + "</span>" : "") + "</div>" +
@@ -2370,7 +2372,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "95");
+    sc.src = "level1.js?v=" + (window.__QV || "96");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2382,7 +2384,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "95");
+    sc.src = "level2.js?v=" + (window.__QV || "96");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2414,7 +2416,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "95");
+    sc.src = "placement.js?v=" + (window.__QV || "96");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -2906,8 +2908,9 @@ function reviewCard() {
   const v = VOCAB.filter(function (x) { return x[0] === w.w; })[0] || null;
   const pct = Math.round((flipIdx + 1) / ws.length * 100);
   let face;
+  const mean = (v ? v[1] : "") || meaningOf(w.w) || w.meaning || "";
   if (flipOpen) {
-    face = '<div class="whint" style="margin-top:14px">' + esc(v ? v[1] : "") + "</div>" +
+    face = '<div class="whint" style="margin-top:14px">' + esc(mean || L("المعنى مش متاح — دوّر عليه في القاموس", "No meaning yet — look it up in the dictionary")) + "</div>" +
       (v ? '<div class="flip-ex" style="text-align:center">' + esc(v[2]) + "</div>" : "") +
       (w.note ? '<div class="whint" style="margin-top:6px">' + esc(w.note) + "</div>" : "");
   } else {
