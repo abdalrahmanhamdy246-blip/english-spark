@@ -2040,15 +2040,28 @@ function savedCard() {
   }).join("");
   return '<div class="card"><div class="series-title">' + L("كلماتي", "My words") + ' (' + store.words.length + ")</div>" + items + "</div>";
 }
+function loadDictScript() {
+  if (window.QulhaDict) return Promise.resolve();
+  if (window.__dictLoading) return window.__dictLoading;
+  window.__dictLoading = new Promise(function (res, rej) {
+    var sc = document.createElement("script");
+    sc.src = "dict.js";
+    sc.onload = function () { res(); };
+    sc.onerror = function () { window.__dictLoading = null; rej(new Error("dict.js")); };
+    document.head.appendChild(sc);
+  });
+  return window.__dictLoading;
+}
 function lookupWord(raw) {
-  const q = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const q = String(raw || "").trim().replace(/\s+/g, " ");
   const box = document.getElementById("wordResult");
   if (!box) return;
   if (!q) { box.innerHTML = ""; return; }
-  const hit = VOCAB.filter(function (v) { return v[0] === q; })[0];
+  const hit = VOCAB.filter(function (v) { return v[0] === q.toLowerCase(); })[0];
+  let html = "";
   if (hit) {
-    const saved = store.words.some(function (w) { return w.w === q; });
-    box.innerHTML = '<div class="word-card">' +
+    const saved = store.words.some(function (w) { return w.w === hit[0]; });
+    html += '<div class="word-card">' +
       '<div class="word-head"><span class="word-latin">' + esc(hit[0]) + '</span><span class="badge">في القائمة</span></div>' +
       '<div class="word-ar">' + esc(hit[1]) + "</div>" +
       '<div class="word-ex">' + esc(hit[2]) + "</div>" +
@@ -2058,16 +2071,16 @@ function lookupWord(raw) {
         '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(hit[0]) + '">بالراحة</button>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(hit[0]) + '">' + (saved ? "محفوظة" : "احفظ الكلمة") + "</button>" +
       "</div></div>";
-  } else {
-    const link = DICT_BASE + encodeURIComponent(q) + "/";
-    box.innerHTML = '<div class="empty-state">' +
-      '<h4>«<bdi dir="auto">' + esc(q) + "</bdi>» مش في القائمة</h4>" +
-      "<p>الكلمات اللي في التطبيق هي كلمات دروس القناة. مش هخترعلك معنى مش موجود، بس تقدر تفتح قاموس عربي-إنجليزي وتشوف المعنى بنفسك.</p>" +
-      '<div class="speak-row">' +
-        '<a class="btn btn-gold btn-sm" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">افتح قاموس</a>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-say="' + esc(q) + '">اسمع النطق</button>' +
-      "</div></div>";
   }
+  html += '<div id="dictBox"><div class="hintline">بيدوّر في القاموس…</div></div>';
+  box.innerHTML = html;
+  loadDictScript().then(function () { return window.QulhaDict.render(q); }).then(function (h) {
+    const d = document.getElementById("dictBox");
+    if (d) d.innerHTML = h;
+  }).catch(function () {
+    const d = document.getElementById("dictBox");
+    if (d) d.innerHTML = '<div class="empty-state"><h4>القاموس مش متاح دلوقتي</h4><p>القاموس بينزل أول مرة تحتاجها، وبعدها بيشتغل من غير نت.</p></div>';
+  });
 }
 function saveWord(word) {
   if (store.words.some(function (w) { return w.w === word; })) { toast("الكلمة دي محفوظة عندك بالفعل"); return; }
@@ -2089,10 +2102,10 @@ function renderWords() {
     '<h2 class="section-title">الكلمات</h2>' +
     '<div class="card">' +
       '<div class="search-row">' +
-        '<input id="wordInput" type="text" dir="ltr" placeholder="اكتب كلمة إنجليزي…" autocomplete="off" autocapitalize="none" spellcheck="false">' +
+        '<input id="wordInput" type="text" dir="auto" placeholder="اكتب كلمة إنجليزي أو عربي…" autocomplete="off" autocapitalize="none" spellcheck="false">' +
         '<button class="btn btn-quiz" type="button" id="wordBtn">دوّر</button>' +
       "</div>" +
-      '<div class="hintline">اكتب الكلمة بالإنجليزي، وهتلاقي معناها بالعربي ومثال عليها، وتسمع نطقها من صوت الموبايل.</div>' +
+      '<div class="hintline">اكتب الكلمة بالإنجليزي أو بالعربي، وهتلاقي معناها من قاموس شغال أوفلاين، وتسمع نطقها من صوت الموبايل.</div>' +
       '<div id="wordResult"></div>' +
     "</div>" +
     srsCard() + reviewCard() + savedCard();
