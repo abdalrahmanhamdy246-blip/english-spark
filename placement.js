@@ -364,7 +364,7 @@
 
       '<h2 class="section-title" style="margin-top:16px">تقدير حجم كلماتك</h2>' +
       '<div class="card">' +
-        '<div class="pr-name">حوالي ' + fmt(ve.lo) + " – " + fmt(ve.hi) + " كلمة</div>" +
+        '<div class="pr-name">' + vocabPhrase(ve) + "</div>" +
         '<div class="pr-sub" style="margin-top:8px;line-height:1.9">ده تقدير تقريبي، مش رقم دقيق. بيقيس الكلمات اللي بتعرف معناها لما تشوفها، في حدود أول 5,000 كلمة شايعة في الإنجليزي. الكلمات النادرة والكلام اللي بتقوله بنفسك مش داخلين في الحساب.</div>' +
         '<div style="margin-top:10px">' + ve.rows.map(function (r) {
           return '<div class="pr-line" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span class="pr-sub">' + esc(r.label) + "</span><b>" + r.c + " من " + r.n + "</b></div>";
@@ -399,6 +399,12 @@
     return '<div class="pr-line" style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)">' +
       '<span><b>' + esc(a) + '</b><div class="pr-sub" style="margin-top:2px">' + esc(c) + "</div></span>" +
       '<b style="white-space:nowrap">' + esc(b) + "</b></div>";
+  }
+  function vocabPhrase(ve) {
+    if (ve.hi < 400) return "أقل من 500 كلمة";
+    if (ve.hi >= 5000) return "حوالي 5,000 كلمة أو أكتر";
+    if (ve.hi - ve.lo < 400) return "حوالي " + fmt(Math.round((ve.lo + ve.hi) / 200) * 100) + " كلمة";
+    return "حوالي " + fmt(ve.lo) + " – " + fmt(ve.hi) + " كلمة";
   }
   function fmt(n) { try { return n.toLocaleString("en-US"); } catch (e) { return String(n); } }
 
