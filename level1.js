@@ -1,4 +1,5 @@
-/* Qulha — المستوى الأول (A1) units 1-3. Data: level1.json (lazy, cached by the SW). */
+/* Qulha — المستوى الأول (A1): 4 مراحل، 6 حلقات، 4 مراجعات صوتية.
+   Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level1.json", KEY = "qulha.a1";
   var CUR = null, ANSW = {};
@@ -15,6 +16,20 @@
   function say(t) {
     try { if (typeof speak === "function") { speak(t, 0.85); return; } } catch (e) {}
     try { var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) {}
+  }
+  var AUD = null;
+  function play(file, text) {
+    if (file) {
+      try {
+        if (!AUD) AUD = new Audio();
+        AUD.onerror = function () { AUD = null; say(text); };
+        AUD.src = file;
+        var p = AUD.play();
+        if (p && p.catch) p.catch(function () { say(text); });
+        return;
+      } catch (e) {}
+    }
+    say(text);
   }
   function view() {
     var el = document.getElementById("view-level1");
@@ -36,44 +51,113 @@
   function top(title, backAttr) {
     return '<div class="pr-top"><button class="pr-back" type="button" ' + backAttr + '>‹ رجوع</button><div class="pr-h">' + esc(title) + "</div></div>";
   }
+  function unitById(D, id) { for (var i = 0; i < D.units.length; i++) if (D.units[i].id === id) return D.units[i]; return null; }
+  function reviewById(D, id) { for (var i = 0; i < D.reviews.length; i++) if (D.reviews[i].id === id) return D.reviews[i]; return null; }
+  function stageDone(D, st, p) {
+    for (var i = 0; i < st.items.length; i++) {
+      var it = st.items[i];
+      if (!(p[it.id] && p[it.id].done)) return false;
+    }
+    return true;
+  }
+  function stageCount(D, st, p) {
+    var done = 0;
+    st.items.forEach(function (it) { if (p[it.id] && p[it.id].done) done++; });
+    return { done: done, total: st.items.length };
+  }
+
+  /* ---------- level screen: the four stages ---------- */
   function list() {
     return load().then(function (D) {
       var p = prog(), el = view();
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(D.level.sub) + "</div>";
-      D.units.forEach(function (u) {
-        var done = p[u.id] && p[u.id].done;
-        html += '<div class="card series-tile" data-l1-unit="' + esc(u.id) + '" style="margin-bottom:12px">' +
-          '<div class="series-head"><div class="series-icon">' + (done ? "✅" : u.n) + "</div>" +
-          '<div style="flex:1;min-width:0"><div class="series-title">' + esc(u.title) + "</div>" +
-          '<div class="series-sub">' + esc(u.goal) + "</div></div>" +
-          '<div class="tile-arrow">‹</div></div>' +
-          (done ? '<div class="series-prog"><div class="bar"><i style="width:100%"></i></div><div class="bar-label"><span>خلصت الوحدة · ' + (p[u.id].score || 0) + ' من ' + (u.exercises || []).length + '</span><span>100%</span></div></div>' : "") +
-          "</div>";
+      D.stages.forEach(function (st, i) {
+        var c = stageCount(D, st, p);
+        var prev = i > 0 ? D.stages[i - 1] : null;
+        var locked = prev && !stageDone(D, prev, p);
+        var full = c.done === c.total;
+        html += '<div class="card series-tile" data-l1-stage="' + esc(st.id) + '" style="margin-bottom:12px' + (full ? ";border-color:var(--gold)" : "") + '">' +
+          '<div class="series-head"><div class="series-icon">' + (full ? "✅" : (locked ? "🔒" : st.n)) + "</div>" +
+          '<div style="flex:1;min-width:0"><div class="series-title">' + esc(st.title) + "</div>" +
+          '<div class="series-sub">' + esc(st.sub) + "</div>" +
+          '<div class="series-sub" style="margin-top:4px;opacity:.85">' + c.done + " من " + c.total + (locked ? " · المرحلة اللي قبلها لسه" : "") + "</div></div>" +
+          '<div class="tile-arrow">‹</div></div></div>';
       });
-      html += '<div class="hintline">المستوى ده 3 وحدات. كل وحدة: كلمات، قاعدة، استماع، قراءة، تمارين، ومهمة كلام.</div>';
+      html += '<div class="hintline">كل مرحلة: حلقات + مراجعة صوتية في آخرها. المراجعة نطق واستماع، مش قواعد.</div>';
       el.innerHTML = html;
       show(el);
-      el.querySelectorAll("[data-l1-unit]").forEach(function (b) {
-        b.addEventListener("click", function () { ANSW = {}; unit(b.getAttribute("data-l1-unit")); });
+      el.querySelectorAll("[data-l1-stage]").forEach(function (b) {
+        b.addEventListener("click", function () { stage(b.getAttribute("data-l1-stage")); });
       });
       var back = el.querySelector("[data-l1-back]");
       if (back) back.addEventListener("click", function () { try { showTab("lessons"); } catch (e) {} });
     });
   }
+
+  /* ---------- one stage ---------- */
+  function stage(id) {
+    return load().then(function (D) {
+      var p = prog(), el = view();
+      var st = null, idx = -1;
+      D.stages.forEach(function (s, i) { if (s.id === id) { st = s; idx = i; } });
+      if (!st) return list();
+      var prev = idx > 0 ? D.stages[idx - 1] : null;
+      var locked = prev && !stageDone(D, prev, p);
+      var html = top(D.level.title + " · " + st.title, 'data-l1-back="list"') +
+        "<h2 class=\"section-title\">" + esc(st.title) + " · " + esc(st.sub) + "</h2>";
+      if (locked) {
+        html += '<div class="hintline" style="margin-bottom:12px">المرحلة دي بعد «' + esc(prev.title) + '». لسه ما خلصتهاش، بس تقدر تفتحها وتشوفها براحتك.</div>';
+      }
+      st.items.forEach(function (it, i) {
+        var done = p[it.id] && p[it.id].done;
+        if (it.type === "lesson") {
+          var u = unitById(D, it.id);
+          if (!u) return;
+          html += '<div class="card series-tile" data-l1-unit="' + esc(u.id) + '" style="margin-bottom:12px">' +
+            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : u.n) + "</div>" +
+            '<div style="flex:1;min-width:0"><div class="series-title">' + esc(u.title) + "</div>" +
+            '<div class="series-sub">' + esc(u.goal) + "</div></div>" +
+            '<div class="tile-arrow">‹</div></div>' +
+            (done ? '<div class="series-prog"><div class="bar"><i style="width:100%"></i></div><div class="bar-label"><span>خلصت الحلقة · ' + (p[u.id].score || 0) + ' من ' + (u.exercises || []).length + '</span><span>100%</span></div></div>' : "") +
+            "</div>";
+        } else {
+          var r = reviewById(D, it.id);
+          if (!r) return;
+          html += '<div class="card series-tile" data-l1-rev="' + esc(r.id) + '" style="margin-bottom:12px">' +
+            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : "🎧") + "</div>" +
+            '<div style="flex:1;min-width:0"><div class="series-title">' + esc(r.title) + "</div>" +
+            '<div class="series-sub">' + esc(r.sub) + " · " + r.phrases.length + " جمل و" + r.q.length + " أسئلة</div></div>" +
+            '<div class="tile-arrow">‹</div></div></div>';
+        }
+      });
+      el.innerHTML = html;
+      show(el);
+      el.querySelectorAll("[data-l1-unit]").forEach(function (b) {
+        b.addEventListener("click", function () { ANSW = {}; unit(b.getAttribute("data-l1-unit")); });
+      });
+      el.querySelectorAll("[data-l1-rev]").forEach(function (b) {
+        b.addEventListener("click", function () { ANSW = {}; review(b.getAttribute("data-l1-rev")); });
+      });
+      var back = el.querySelector("[data-l1-back]");
+      if (back) back.addEventListener("click", function () { list(); });
+    });
+  }
+
+  /* ---------- one lesson ---------- */
   function unit(id) {
     return load().then(function (D) {
-      var u = D.units.filter(function (x) { return x.id === id; })[0];
+      var u = unitById(D, id);
       if (!u) return list();
       CUR = u;
       var el = view();
-      var html = top(D.level.title + " · وحدة " + u.n, 'data-l1-back="list"') +
+      var blocks = u.grammar || [];
+      var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
 
-      /* vocabulary */
-      html += '<h2 class="section-title">كلمات الوحدة</h2>';
-      u.vocab.forEach(function (v, i) {
+      html += '<h2 class="section-title">كلمات الحلقة</h2>';
+      u.vocab.forEach(function (v) {
         html += '<div class="card ph-item" style="margin-bottom:10px">' +
           '<div class="ph-head"><span class="word-latin" dir="ltr">' + esc(v[0]) + "</span>" +
           '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(v[0]) + '">اسمع</button></div>' +
@@ -82,20 +166,20 @@
           '<div class="word-ex-ar">' + esc(v[3]) + "</div></div>";
       });
 
-      /* grammar */
-      html += '<h2 class="section-title">' + esc(u.grammar.title) + "</h2>" +
-        '<div class="card">' + u.grammar.body.map(function (b) { return '<div class="pr-sub" style="margin:6px 0;line-height:1.8">' + esc(b) + "</div>"; }).join("") +
-        '<div style="margin-top:10px">' + u.grammar.table.map(function (r) {
-          return '<div class="pr-line" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)">' +
-            '<bdi dir="ltr">' + esc(r[0]) + "</bdi><b>" + esc(r[1]) + '</b><span class="pr-sub">' + esc(r[2]) + "</span></div>";
-        }).join("") + "</div>" +
-        '<div style="margin-top:12px">' + u.grammar.examples.map(function (e) {
-          return '<div class="pr-line" style="margin:8px 0"><div class="pr-en" dir="ltr">' + esc(e[0]) + "</div>" +
-            '<div class="pr-ar">' + esc(e[1]) + "</div>" +
-            '<button class="btn btn-ghost btn-sm" type="button" data-l1-say="' + esc(e[0]) + '">اسمع</button></div>';
-        }).join("") + "</div></div>";
+      blocks.forEach(function (g) {
+        html += '<h2 class="section-title">' + esc(g.title) + "</h2>" +
+          '<div class="card">' + g.body.map(function (b) { return '<div class="pr-sub" style="margin:6px 0;line-height:1.8">' + esc(b) + "</div>"; }).join("") +
+          '<div style="margin-top:10px">' + g.table.map(function (r) {
+            return '<div class="pr-line" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)">' +
+              '<bdi dir="ltr">' + esc(r[0]) + "</bdi><b>" + esc(r[1]) + '</b><span class="pr-sub">' + esc(r[2]) + "</span></div>";
+          }).join("") + "</div>" +
+          '<div style="margin-top:12px">' + g.examples.map(function (e) {
+            return '<div class="pr-line" style="margin:8px 0"><div class="pr-en" dir="ltr">' + esc(e[0]) + "</div>" +
+              '<div class="pr-ar">' + esc(e[1]) + "</div>" +
+              '<button class="btn btn-ghost btn-sm" type="button" data-l1-say="' + esc(e[0]) + '">اسمع</button></div>';
+          }).join("") + "</div></div>";
+      });
 
-      /* listening */
       html += '<h2 class="section-title">استماع</h2>';
       u.listen.forEach(function (l, i) {
         html += '<div class="card" style="margin-bottom:10px">' +
@@ -106,7 +190,6 @@
           '</div><div class="pr-sub" data-l1-lfb="' + i + '" style="margin-top:8px"></div></div>';
       });
 
-      /* reading */
       html += '<h2 class="section-title">قراءة</h2><div class="card">' +
         '<div class="pr-name">' + esc(u.read.title) + "</div>" +
         '<div class="pr-en" dir="ltr" style="text-align:left;line-height:1.8;margin-top:8px">' + esc(u.read.text) + "</div>" +
@@ -118,7 +201,6 @@
           '</div><div class="pr-sub" data-l1-rfb="' + i + '" style="margin-top:8px"></div></div>';
       });
 
-      /* exercises */
       html += '<h2 class="section-title">تمارين</h2><div class="card">' +
         u.exercises.map(function (q, i) {
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
@@ -128,13 +210,12 @@
             '</div><div class="pr-sub" data-l1-exfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
         }).join("") + "</div>";
 
-      /* speaking */
       html += '<h2 class="section-title">مهمة الكلام</h2><div class="card">' +
         '<div class="pr-sub" style="line-height:1.8">' + esc(u.speak.task) + "</div>" +
         '<div style="margin-top:10px">' + u.speak.checklist.map(function (c, i) {
           return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" data-l1-chk="' + i + '"><span class="pr-sub">' + esc(c) + "</span></label>";
         }).join("") + "</div></div>" +
-        '<button class="btn btn-gold btn-block" type="button" data-l1-done="1" style="margin-top:14px">خلصت الوحدة</button>' +
+        '<button class="btn btn-gold btn-block" type="button" data-l1-done="1" style="margin-top:14px">خلصت الحلقة</button>' +
         '<div class="pr-sub" data-l1-donefb="1" style="margin-top:10px;min-height:20px"></div>';
 
       el.innerHTML = html;
@@ -168,7 +249,7 @@
         });
       });
       var back = el.querySelector("[data-l1-back]");
-      if (back) back.addEventListener("click", function () { list(); });
+      if (back) back.addEventListener("click", function () { backToStage(u.id); });
       var done = el.querySelector("[data-l1-done]");
       if (done) done.addEventListener("click", function () {
         var total = u.exercises.length, right = 0;
@@ -180,11 +261,88 @@
         var fb = el.querySelector('[data-l1-donefb="1"]');
         if (fb) fb.innerHTML = answered < total
           ? "جاوبت " + answered + " من " + total + " تمرين. كمّل الباقي وبعدين اضغط تاني."
-          : "تم ✅ جبت " + right + " من " + total + ". " + (right === total ? "ممتاز، الوحدة كاملة." : "راجع التمارين اللي غلطت فيها.");
-        if (answered >= total) setTimeout(function () { list(); }, 1200);
+          : "تم ✅ جبت " + right + " من " + total + ". " + (right === total ? "ممتاز، الحلقة كاملة." : "راجع التمارين اللي غلطت فيها.");
+        if (answered >= total) setTimeout(function () { backToStage(u.id); }, 1200);
       });
     });
   }
+  function backToStage(id) {
+    load().then(function (D) {
+      var sid = null;
+      D.stages.forEach(function (s) { s.items.forEach(function (it) { if (it.id === id) sid = s.id; }); });
+      if (sid) stage(sid); else list();
+    });
+  }
+
+  /* ---------- one audio review ---------- */
+  function review(id) {
+    return load().then(function (D) {
+      var r = reviewById(D, id);
+      if (!r) return list();
+      var el = view(), answers = {};
+      var html = top(D.level.title + " · " + r.title, 'data-l1-back="stage"') +
+        "<h2 class=\"section-title\">" + esc(r.title) + " · " + esc(r.sub) + "</h2>" +
+        '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>" +
+        '<h2 class="section-title">الجمل</h2>';
+      r.phrases.forEach(function (ph, i) {
+        html += '<div class="card" style="margin-bottom:10px">' +
+          '<div class="ph-head"><span class="word-latin" dir="ltr">' + (i + 1) + "</span>" +
+          '<button class="btn btn-gold btn-sm" type="button" data-l1-clip="' + esc(ph.id) + '">اسمع</button></div>' +
+          '<div class="pr-en" dir="ltr" style="text-align:left;margin-top:6px">' + esc(ph.en) + "</div>" +
+          '<div class="pr-ar" style="margin-top:6px">' + esc(ph.ar) + "</div>" +
+          '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-l1-rep="' + i + '"><span class="pr-sub">كررتها بصوت عالي</span></label>' +
+          "</div>";
+      });
+      html += '<h2 class="section-title">أسئلة</h2>';
+      r.q.forEach(function (q, i) {
+        html += '<div class="card" style="margin-bottom:10px">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-l1-clip="' + esc(q.clip) + '">اسمع تاني</button>' +
+          '<div class="pr-sub" style="margin-top:8px">' + esc(q.q) + "</div>" +
+          '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
+          q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-rq="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+          '</div><div class="pr-sub" data-l1-rqfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
+      });
+      html += '<button class="btn btn-gold btn-block" type="button" data-l1-revdone="1" style="margin-top:14px">خلصت المراجعة</button>' +
+        '<div class="pr-sub" data-l1-revfb="1" style="margin-top:10px;min-height:20px"></div>';
+      el.innerHTML = html;
+      show(el);
+      var files = {};
+      r.phrases.forEach(function (ph) { files[ph.id] = ph; });
+      el.querySelectorAll("[data-l1-clip]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var cid = b.getAttribute("data-l1-clip"), ph = files[cid];
+          if (ph) play(ph.file, ph.en);
+          else say("");
+        });
+      });
+      el.querySelectorAll("[data-l1-rq]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var parts = b.getAttribute("data-l1-rq").split(":"), i = +parts[0], k = +parts[1];
+          var q = r.q[i], fb = el.querySelector('[data-l1-rqfb="' + i + '"]');
+          var ok = k === q.ans;
+          answers[i] = ok;
+          if (fb) fb.innerHTML = (ok ? "✅ صح. " : "❌ لأ. ") + esc(q.why || "");
+        });
+      });
+      var back = el.querySelector("[data-l1-back]");
+      if (back) back.addEventListener("click", function () { backToStage(r.id); });
+      var doneBtn = el.querySelector("[data-l1-revdone]");
+      if (doneBtn) doneBtn.addEventListener("click", function () {
+        var total = r.q.length, right = 0;
+        for (var k in answers) if (answers[k]) right++;
+        var answered = Object.keys(answers).length;
+        var p = prog();
+        p[r.id] = { done: answered >= total, score: right, at: Date.now() };
+        saveProg(p);
+        var fb = el.querySelector('[data-l1-revfb]');
+        if (fb) fb.innerHTML = answered < total
+          ? "جاوبت " + answered + " من " + total + " سؤال. كمّل الباقي وبعدين اضغط تاني."
+          : "تم ✅ " + right + " من " + total + ". " + (right === total ? "المراجعة كاملة." : "اسمع الجمل تاني وراجع.");
+        if (answered >= total) setTimeout(function () { backToStage(r.id); }, 1200);
+      });
+    });
+  }
+
   function open() { return list(); }
-  window.QulhaLevel1 = { open: open, load: load };
+  window.QulhaLevel1 = { open: open, load: load, list: list, stage: stage, unit: unit, review: review };
 })();
