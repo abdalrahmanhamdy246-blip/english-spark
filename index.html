@@ -3252,6 +3252,34 @@ QUESTIONS.kAp=[
 ["اسمع الكلمة واختار الكلمة اللي سمعتها",["map","cap","tap","nap"],0,"اللي سمعتها map.","map"]
 ];
 renderLessons();
+
+/* Qulha: leila ep4 - Can you jump? */ (function(){
+  var s=SERIES.filter(function(x){return x.id==="leila";})[0];
+  if(!s) return;
+  if(s.episodes.filter(function(e){return e.id==="l4";}).length) return;
+  var ep={id:"l4",tag:"حلقة ٤",title:"Can you jump?",sub:"Can you…? · Yes, I can / No, I can't"};
+  s.episodes.push(ep);
+  ALL_EPS.push({id:"l4",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"leila",seriesName:s.name});
+  YOUTUBE.l4="";
+  VOCAB.push(
+    ["jump","ينطّ","Can you jump?","تقدر تنطّ؟"],
+    ["run","يجري","I can run fast.","أقدر أجري بسرعة."],
+    ["swim","يعوم","Can she swim?","تقدر تعوم؟"]
+  );
+})();
+QUESTIONS.l4=[
+["إزاي تسأل صاحبك «تقدر تنطّ؟» بالإنجليزي؟",["Can you jump?","You can jump?","Do you jump can?","Are you jump?"],0,"السؤال بـ Can you + الفعل: Can you jump?"],
+["إزاي ترد بـ «أيوه، أقدر»؟",["Yes, I can.","Yes, I do.","Yes, I am.","Yes, I can't."],0,"الرد القصير: Yes, I can."],
+["إزاي ترد بـ «لأ، مش أقدر»؟",["No, I can't.","No, I don't.","No, I not.","No, I can."],0,"الرد القصير: No, I can't."],
+["مشمش تقدر تعوم؟ الإجابة في الحلقة كانت إيه؟",["No, she can't.","Yes, she can.","Yes, she is.","She can jump."],0,"مشمش قطة، والقطط مش بتحب الماية: No, she can't."],
+["ليه مشمش مش بتعوم؟",["لأن القطط مش بتحب الماية","لأنها صغيرة","لأنها تعبانة","لأن الماية سخنة"],0,"في الحلقة: Cats do not like water."],
+["jump معناها إيه؟",["ينطّ","يجري","يعوم","يلعب"],0,"jump = ينطّ."],
+["run معناها إيه؟",["يجري","ينطّ","يعوم","يقف"],0,"run = يجري."],
+["swim معناها إيه؟",["يعوم","يجري","ينطّ","ينام"],0,"swim = يعوم في الماية."],
+["«I can run fast» معناها إيه؟",["أقدر أجري بسرعة","أقدر أنطّ عالي","مش أقدر أجري","أقدر أعوم بسرعة"],0,"run fast = يجري بسرعة."],
+["اسمع الكلمة واختار الكلمة اللي سمعتها",["swim","jump","run","fast"],0,"اللي سمعتها swim.","swim"]
+];
+renderLessons();
 </script>
 <script>
 (function () {
