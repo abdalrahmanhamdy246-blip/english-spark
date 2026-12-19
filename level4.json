@@ -1,0 +1,1290 @@
+{
+ "level": {
+  "title": "المستوى الرابع",
+  "sub": "B2 · 11 خطوة — 6 دروس و5 مراجعات صوتية"
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "n": 1,
+   "title": "المستوى الرابع",
+   "sub": "11 خطوة بالترتيب",
+   "items": [
+    {
+     "type": "review",
+     "id": "b2l1"
+    },
+    {
+     "type": "review",
+     "id": "b2r1"
+    },
+    {
+     "type": "review",
+     "id": "b2l2"
+    },
+    {
+     "type": "review",
+     "id": "b2r2"
+    },
+    {
+     "type": "review",
+     "id": "b2l3"
+    },
+    {
+     "type": "review",
+     "id": "b2r3"
+    },
+    {
+     "type": "review",
+     "id": "b2l4"
+    },
+    {
+     "type": "review",
+     "id": "b2l5"
+    },
+    {
+     "type": "review",
+     "id": "b2r4"
+    },
+    {
+     "type": "review",
+     "id": "b2l6"
+    },
+    {
+     "type": "review",
+     "id": "b2rv"
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "b2l1",
+   "n": 1,
+   "title": "الدرس 1: الأزمنة المتقدمة والربط الزمني",
+   "titleEn": "Lesson 1 · Narrative & Perfect Tenses",
+   "goal": "في آخر الدرس تقدر تحكي حكاية بترتيبها الصح: إيه اللي حصل الأول، وإيه اللي بدأ ولسه مستمر لحد دلوقتي.",
+   "video": "media/b2-l1.mp4",
+   "videoNote": "المقطع 1:36. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "had + p.p.",
+     "الماضي التام: الحاجة اللي حصلت الأول",
+     "By the time we arrived, the meeting had started.",
+     "لما وصلنا، الاجتماع كان بدأ خلاص."
+    ],
+    [
+     "have / has been + V-ing",
+     "مستمر من الماضي ولسه مكمل",
+     "I've been working on this proposal all morning.",
+     "شغّال على العرض ده طول الصبح."
+    ],
+    [
+     "by the time",
+     "بحلول الوقت اللي",
+     "By the time we arrived, the meeting had started.",
+     "لما وصلنا، الاجتماع كان بدأ خلاص."
+    ],
+    [
+     "prior to",
+     "قبل (زي before، بس رسمي)",
+     "Prior to the launch, we ran two tests.",
+     "قبل الإطلاق، عملنا اختبارين."
+    ],
+    [
+     "proposal",
+     "عرض / مقترح",
+     "I've been working on this proposal all morning.",
+     "شغّال على العرض ده طول الصبح."
+    ],
+    [
+     "reach",
+     "يوصل لـ (حد)",
+     "I've been trying to reach you since noon.",
+     "بحاول أوصلك من الضهر."
+    ],
+    [
+     "signed",
+     "وقّع",
+     "Had they already signed?",
+     "كانوا وقّعوا خلاص؟"
+    ],
+    [
+     "left",
+     "مشي / ساب",
+     "When I arrived, he had already left.",
+     "لما وصلت، كان مشي خلاص."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "«لما وصلنا، الاجتماع كان بدأ خلاص» — إيه الصح؟",
+     "opts": [
+      "By the time we arrived, the meeting had started.",
+      "By the time we arrived, the meeting has started.",
+      "By the time we arrived, the meeting started already."
+     ],
+     "ans": 0,
+     "why": "الحاجة اللي حصلت الأول بتاخد had + التصريف التالت، والحاجة التانية ماضي عادي."
+    },
+    {
+     "q": "الأسبقية في الماضي: إيه الجملة الصح؟",
+     "opts": [
+      "When I arrived, he left.",
+      "When I arrived, he had already left.",
+      "When I arrived, he has leave."
+     ],
+     "ans": 1,
+     "why": "he had already left يعني إنه مشي قبل ما أوصل، فالماضي التام هو اللي بيوضّح الأسبقية."
+    },
+    {
+     "q": "«بحاول أوصلك من الضهر» بالإنجليزي:",
+     "opts": [
+      "I try to reach you since noon.",
+      "I've tried to reach you since noon.",
+      "I've been trying to reach you since noon."
+     ],
+     "ans": 2,
+     "why": "المحاولة بدأت ولسه مستمرة، فبنستخدم have been + ing، و since بتيجي مع نقطة زمنية زي noon."
+    },
+    {
+     "q": "«By the time» معناها إيه؟",
+     "opts": [
+      "بحلول الوقت اللي",
+      "بعد ما خلص",
+      "عشان الوقت"
+     ],
+     "ans": 0,
+     "why": "By the time = بحلول الوقت اللي، وبعدها بنحكي حاجة كانت خلصت."
+    },
+    {
+     "q": "«قبل الإطلاق، عملنا اختبارين» بالإنجليزي:",
+     "opts": [
+      "Prior the launch, we ran two tests.",
+      "Prior to the launch, we ran two tests.",
+      "Prior of the launch, we ran two tests."
+     ],
+     "ans": 1,
+     "why": "prior to + اسم، وبتستخدمها في الكلام الرسمي بدل before."
+    }
+   ]
+  },
+  {
+   "id": "b2l2",
+   "n": 2,
+   "title": "الدرس 2: الشرطيات الثالثة والمختلطة",
+   "titleEn": "Lesson 2 · Third & Mixed Conditionals",
+   "goal": "في آخر الدرس تقدر تتكلم عن حاجة فاتت وندمان عليها، وتقول إيه اللي كان هيحصل لو اتعملت غير كده.",
+   "video": "media/b2-l2.mp4",
+   "videoNote": "المقطع 1:32. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "if + had + p.p.",
+     "الشرط التالت: لو كان حصل",
+     "If I had known earlier, I would have adjusted the plan.",
+     "لو كنت عرفت بدري، كنت عدّلت الخطة."
+    ],
+    [
+     "would have + p.p.",
+     "كان هيعمل (نتيجة ما حصلتش)",
+     "If she had studied, she would have passed.",
+     "لو كانت ذاكرت، كانت نجحت."
+    ],
+    [
+     "regret",
+     "ندم",
+     "My only regret is not starting sooner.",
+     "أكتر حاجة بندم عليها إني ما بدأتش بدري."
+    ],
+    [
+     "hindsight",
+     "النظر للورا بعد ما حصل",
+     "In hindsight, we should have waited.",
+     "بعد اللي حصل، كان المفروض نستنى."
+    ],
+    [
+     "delayed",
+     "أجّل / اتأخر",
+     "If we hadn't delayed the launch, we would be further ahead.",
+     "لو ما كنا أجّلنا الإطلاق، كنا بقينا متقدمين أكتر."
+    ],
+    [
+     "adjusted",
+     "عدّل",
+     "If I had known earlier, I would have adjusted the plan.",
+     "لو كنت عرفت بدري، كنت عدّلت الخطة."
+    ],
+    [
+     "joined",
+     "انضم",
+     "I would have joined if I hadn't been traveling.",
+     "كنت هانضم لو ما كنتش مسافر."
+    ],
+    [
+     "further ahead",
+     "متقدم أكتر",
+     "If we hadn't delayed the launch, we would be further ahead.",
+     "لو ما كنا أجّلنا الإطلاق، كنا بقينا متقدمين أكتر."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "الشرط التالت: إيه الجملة الصح؟",
+     "opts": [
+      "If she had studied, she would have passed.",
+      "If she studied, she would have passed.",
+      "If she has studied, she will pass."
+     ],
+     "ans": 0,
+     "why": "الشرط التالت: if + had + p.p. في الأول، و would have + p.p. في التاني."
+    },
+    {
+     "q": "«لو كنت عرفت بدري، كنت عدّلت الخطة» بالإنجليزي:",
+     "opts": [
+      "If I knew earlier, I would adjust the plan.",
+      "If I had known earlier, I would have adjusted the plan.",
+      "If I have known earlier, I would adjust the plan."
+     ],
+     "ans": 1,
+     "why": "السبب في الماضي (had known) والنتيجة اللي ما حصلتش برضه في الماضي (would have adjusted)."
+    },
+    {
+     "q": "If we hadn't delayed the launch, we would be further ahead. — النتيجة إمتى؟",
+     "opts": [
+      "في المستقبل",
+      "في الماضي قبل السبب",
+      "دلوقتي: سبب في الماضي ونتيجة في الحاضر"
+     ],
+     "ans": 2,
+     "why": "ده الشرط المختلط: السبب ماضي (hadn't delayed) والنتيجة حاضرة، فبنقول would be مش would have been."
+    },
+    {
+     "q": "«hindsight» معناها إيه؟",
+     "opts": [
+      "النظر للورا بعد ما حصل",
+      "توقع المستقبل",
+      "نسيان الماضي"
+     ],
+     "ans": 0,
+     "why": "In hindsight = بعد ما حصل وعرفت النتيجة، وأغلب استخدامها مع كان المفروض."
+    },
+    {
+     "q": "«كنت هانضم لو ما كنتش مسافر» بالإنجليزي:",
+     "opts": [
+      "I would join if I hadn't been traveling.",
+      "I would have joined if I hadn't been traveling.",
+      "I will have joined if I wasn't traveling."
+     ],
+     "ans": 1,
+     "why": "النتيجة الماضية بتاخد would have + p.p.، والشرط if + had + p.p."
+    }
+   ]
+  },
+  {
+   "id": "b2l3",
+   "n": 3,
+   "title": "الدرس 3: الدقة والتباين والتحوط",
+   "titleEn": "Lesson 3 · Nuance, Contrast & Hedging",
+   "goal": "في آخر الدرس تقدر تقول رأيك بدقة ومن غير مبالغة، وتعترض بأدب من غير ما تبان قاطع.",
+   "video": "media/b2-l3.mp4",
+   "videoNote": "المقطع 1:28. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "tend to",
+     "غالبًا بيعمل",
+     "Prices tend to rise before the holidays.",
+     "الأسعار غالبًا بتزيد قبل الأعياد."
+    ],
+    [
+     "arguably",
+     "ممكن نقول إن / فيه حجة إن",
+     "This is arguably the most cost-effective choice.",
+     "ممكن نقول إن ده أكتر اختيار موفّر للتكلفة."
+    ],
+    [
+     "nevertheless",
+     "رغم كده",
+     "Nevertheless, we need to verify the figures.",
+     "رغم كده، محتاجين نتأكد من الأرقام."
+    ],
+    [
+     "despite",
+     "رغم + اسم",
+     "Despite the constraints, the team delivered on time.",
+     "رغم القيود، الفريق سلّم في الموعد."
+    ],
+    [
+     "it seems likely that",
+     "يبدو إنه محتمل إن",
+     "It seems likely that demand will grow.",
+     "يبدو إن الطلب هيزيد."
+    ],
+    [
+     "constraints",
+     "قيود",
+     "Despite the constraints, the team delivered on time.",
+     "رغم القيود، الفريق سلّم في الموعد."
+    ],
+    [
+     "cost-effective",
+     "موفّر للتكلفة",
+     "This is arguably the most cost-effective choice.",
+     "ممكن نقول إن ده أكتر اختيار موفّر للتكلفة."
+    ],
+    [
+     "verify",
+     "يتأكد من / يتحقق",
+     "Nevertheless, we need to verify the figures.",
+     "رغم كده، محتاجين نتأكد من الأرقام."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "استخدام صح: despite ولا although؟",
+     "opts": [
+      "Despite the rain, we went.",
+      "Despite it rained, we went.",
+      "Despite of the rain, we went."
+     ],
+     "ans": 0,
+     "why": "despite + اسم، و although + جملة كاملة. و Despite of غلط خالص."
+    },
+    {
+     "q": "«رغم القيود، الفريق سلّم في الموعد» بالإنجليزي:",
+     "opts": [
+      "Although the constraints, the team delivered on time.",
+      "Despite the constraints, the team delivered on time.",
+      "Despite of the constraints, the team delivered on time."
+     ],
+     "ans": 1,
+     "why": "constraints اسم، فبتيجي بعد despite من غير of."
+    },
+    {
+     "q": "«nevertheless» معناها إيه؟",
+     "opts": [
+      "بالتالي",
+      "زي ما قلت",
+      "رغم كده"
+     ],
+     "ans": 2,
+     "why": "nevertheless بتربط جملة بتناقض اللي قبلها، يعني رغم كده."
+    },
+    {
+     "q": "«arguably» بتضيف إيه للجملة؟",
+     "opts": [
+      "بتخفف الحكم: ممكن نقول إن / فيه حجة إن",
+      "بتأكد الحكم تمامًا",
+      "بتخلي الجملة سؤال"
+     ],
+     "ans": 0,
+     "why": "arguably أداة تحوط، بتخلي رأيك أقل قاطعية وأسهل في النقاش."
+    },
+    {
+     "q": "«الأسعار غالبًا بتزيد قبل الأعياد» بالإنجليزي:",
+     "opts": [
+      "Prices tend rising before the holidays.",
+      "Prices tend to rise before the holidays.",
+      "Prices are tend to rise before the holidays."
+     ],
+     "ans": 1,
+     "why": "tend to + المصدر، ومش بنحط are قبل tend."
+    }
+   ]
+  },
+  {
+   "id": "b2l4",
+   "n": 4,
+   "title": "الدرس 4: التفاوض والحلول الوسط",
+   "titleEn": "Lesson 4 · Negotiation & Compromises",
+   "goal": "في آخر الدرس تقدر تقول إيه اللي مش قابل للتنازل، وإيه اللي ممكن نتقابل فيه في النص.",
+   "video": "media/b2-l4.mp4",
+   "videoNote": "المقطع 1:20. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "trade-off",
+     "مقايضة: تاخد حاجة وتسيب حاجة",
+     "Every plan involves a trade-off.",
+     "كل خطة فيها مقايضة."
+    ],
+    [
+     "meet halfway",
+     "نتقابل في النص",
+     "Can we meet halfway on the delivery date?",
+     "نقدر نتقابل في النص بخصوص موعد التسليم؟"
+    ],
+    [
+     "non-negotiable",
+     "غير قابل للتفاوض",
+     "The deadline is non-negotiable.",
+     "الموعد النهائي غير قابل للتفاوض."
+    ],
+    [
+     "contingent on",
+     "مشروط بـ",
+     "Our approval is contingent on final QA.",
+     "موافقتنا مشروطة بالفحص النهائي للجودة."
+    ],
+    [
+     "delivery date",
+     "موعد التسليم",
+     "Can we meet halfway on the delivery date?",
+     "نقدر نتقابل في النص بخصوص موعد التسليم؟"
+    ],
+    [
+     "approval",
+     "موافقة",
+     "Our approval is contingent on final QA.",
+     "موافقتنا مشروطة بالفحص النهائي للجودة."
+    ],
+    [
+     "QA",
+     "فحص الجودة",
+     "Our approval is contingent on final QA.",
+     "موافقتنا مشروطة بالفحص النهائي للجودة."
+    ],
+    [
+     "deadline",
+     "الموعد النهائي",
+     "The deadline is non-negotiable.",
+     "الموعد النهائي غير قابل للتفاوض."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "«نقدر نتقابل في النص بخصوص موعد التسليم؟» بالإنجليزي:",
+     "opts": [
+      "Can we meet halfway on the delivery date?",
+      "Can we meet in the middle of the delivery date?",
+      "Can we meet half on the delivery date?"
+     ],
+     "ans": 0,
+     "why": "التعبير الثابت هو meet halfway on something."
+    },
+    {
+     "q": "contingent on: إيه الجملة الصح؟",
+     "opts": [
+      "Our approval is contingent of final QA.",
+      "Our approval is contingent on final QA.",
+      "Our approval is depending final QA."
+     ],
+     "ans": 1,
+     "why": "contingent on + اسم. و depend لازم يبقى depends on، مش depending لوحده."
+    },
+    {
+     "q": "في تفاوض، إيه اللي ينفع تقوله؟",
+     "opts": [
+      "We refuse to talk.",
+      "This is yesterday.",
+      "We can meet halfway on pricing."
+     ],
+     "ans": 2,
+     "why": "عرض حل وسط (meet halfway) بيفتح النقاش، أما الرفض المباشر بيقفله."
+    },
+    {
+     "q": "«non-negotiable» معناها إيه؟",
+     "opts": [
+      "غير قابل للتفاوض",
+      "ممكن نتناقش فيه",
+      "لسه هنشوف"
+     ],
+     "ans": 0,
+     "why": "non-negotiable يعني النقطة دي ثابتة ومش محل تنازل."
+    },
+    {
+     "q": "«trade-off» معناها إيه؟",
+     "opts": [
+      "خصم في السعر",
+      "مقايضة: تاخد حاجة وتسيب حاجة",
+      "تبديل المنتج"
+     ],
+     "ans": 1,
+     "why": "trade-off إن كل اختيار فيه مكسب وخسارة، لازم تختار إيه الأهم."
+    }
+   ]
+  },
+  {
+   "id": "b2l5",
+   "n": 5,
+   "title": "الدرس 5: الأفعال المركبة والمتلازمات",
+   "titleEn": "Lesson 5 · Phrasal Verbs & Collocations",
+   "goal": "في آخر الدرس تقدر تستخدم أفعال مركبة ومتلازمات شغّالة في الشغل بدل الكلام العام.",
+   "video": "media/b2-l5.mp4",
+   "videoNote": "المقطع 1:22. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "follow up on",
+     "تتابع (حاجة)",
+     "Let's follow up on the client's request.",
+     "خلّينا نتابع طلب العميل."
+    ],
+    [
+     "scale back",
+     "تصغّر / تقلّل",
+     "We had to scale back the pilot.",
+     "اضطرينا نصغّر التجربة."
+    ],
+    [
+     "bridge the gap",
+     "تسد الفجوة",
+     "We need to bridge the gap between design and tech.",
+     "محتاجين نسد الفجوة بين التصميم والتقنية."
+    ],
+    [
+     "raise concerns",
+     "يثير مخاوف / يبدي قلق",
+     "Stakeholders raised concerns about scope.",
+     "أصحاب المصلحة أبدوا قلقهم من نطاق الشغل."
+    ],
+    [
+     "stakeholders",
+     "أصحاب المصلحة",
+     "Stakeholders raised concerns about scope.",
+     "أصحاب المصلحة أبدوا قلقهم من نطاق الشغل."
+    ],
+    [
+     "scope",
+     "نطاق الشغل",
+     "Stakeholders raised concerns about scope.",
+     "أصحاب المصلحة أبدوا قلقهم من نطاق الشغل."
+    ],
+    [
+     "pilot",
+     "تجربة أولية",
+     "We had to scale back the pilot.",
+     "اضطرينا نصغّر التجربة."
+    ],
+    [
+     "request",
+     "طلب",
+     "Let's follow up on the client's request.",
+     "خلّينا نتابع طلب العميل."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إيه المتلازمة الصح مع كلمة concerns؟",
+     "opts": [
+      "raise concerns",
+      "make concerns",
+      "do concerns"
+     ],
+     "ans": 0,
+     "why": "بنقول raise concerns، مش make concerns. المتلازمات بتتحفظ زي ما هي."
+    },
+    {
+     "q": "«محتاجين نسد الفجوة بين التصميم والتقنية» بالإنجليزي:",
+     "opts": [
+      "We need to close the gap bridge between design and tech.",
+      "We need to bridge the gap between design and tech.",
+      "We need to bridge the difference of design and tech."
+     ],
+     "ans": 1,
+     "why": "bridge the gap between A and B هي الصيغة الثابتة."
+    },
+    {
+     "q": "«follow up on» معناها إيه؟",
+     "opts": [
+      "تسيب حاجة",
+      "تبدأ حاجة من الأول",
+      "تتابع حاجة"
+     ],
+     "ans": 2,
+     "why": "follow up on = تتابع الموضوع لحد ما يقفل."
+    },
+    {
+     "q": "«scale back» معناها إيه؟",
+     "opts": [
+      "تصغّر / تقلّل",
+      "تكبّر",
+      "تأجّل"
+     ],
+     "ans": 0,
+     "why": "scale back = تقلّل الحجم أو الطموح، عكس scale up."
+    },
+    {
+     "q": "«اضطرينا نصغّر التجربة» بالإنجليزي:",
+     "opts": [
+      "We had to scale down back the pilot.",
+      "We had to scale back the pilot.",
+      "We had to small the pilot."
+     ],
+     "ans": 1,
+     "why": "scale back الفعل المركب الصح، و pilot هي التجربة الأولية."
+    }
+   ]
+  },
+  {
+   "id": "b2l6",
+   "n": 6,
+   "title": "الدرس 6: العروض وسرد البيانات",
+   "titleEn": "Lesson 6 · Presentations & Data",
+   "goal": "في آخر الدرس تقدر تعرض أرقامك في اجتماع وتقول أهم نقطة والفرق اللي حصل في الأرقام.",
+   "video": "media/b2-l6.mp4",
+   "videoNote": "المقطع 1:22. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "key takeaway",
+     "أهم نقطة تاخدها",
+     "The main takeaway is that retention improved.",
+     "أهم نقطة إن نسبة الاستمرار اتحسّنت."
+    ],
+    [
+     "plateaued",
+     "ثبّت ومابقاش بيزيد",
+     "Sign-ups plateaued in June.",
+     "التسجيلات ثبّتت في يونيو."
+    ],
+    [
+     "surge",
+     "زيادة حادة",
+     "Adoption surged after the onboarding update.",
+     "الاستخدام زاد زيادة حادة بعد تحديث التعريف بالتطبيق."
+    ],
+    [
+     "benchmark",
+     "مرجع للمقارنة",
+     "To recap, let's look at the benchmark.",
+     "باختصار، خلّينا نبص على مرجع المقارنة."
+    ],
+    [
+     "retention",
+     "نسبة الاستمرار",
+     "The main takeaway is that retention improved.",
+     "أهم نقطة إن نسبة الاستمرار اتحسّنت."
+    ],
+    [
+     "adoption",
+     "نسبة الاستخدام / التبنّي",
+     "Adoption surged after the onboarding update.",
+     "الاستخدام زاد زيادة حادة بعد تحديث التعريف بالتطبيق."
+    ],
+    [
+     "to recap",
+     "باختصار / نلخّص",
+     "To recap, let's look at the benchmark.",
+     "باختصار، خلّينا نبص على مرجع المقارنة."
+    ],
+    [
+     "figures",
+     "أرقام",
+     "These figures tell a clear story.",
+     "الأرقام دي بتحكي حكاية واضحة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "surge و plateau: إيه الفرق؟",
+     "opts": [
+      "surge = زيادة حادة، plateau = ثبات",
+      "surge = ثبات، plateau = زيادة حادة",
+      "الاتنين معناهم نقص"
+     ],
+     "ans": 0,
+     "why": "surge قفزة كبيرة لفوق، plateau إن الرقم وقف مكانه."
+    },
+    {
+     "q": "«الاستخدام زاد زيادة حادة بعد تحديث التعريف بالتطبيق» بالإنجليزي:",
+     "opts": [
+      "Adoption surged after the onboarding updated.",
+      "Adoption surged after the onboarding update.",
+      "Adoption is surge after the onboarding update."
+     ],
+     "ans": 1,
+     "why": "surged فعل ماضي، و onboarding update اسم مركب."
+    },
+    {
+     "q": "«key takeaway» معناها إيه؟",
+     "opts": [
+      "آخر حاجة في العرض",
+      "سؤال الجمهور",
+      "أهم نقطة تاخدها"
+     ],
+     "ans": 2,
+     "why": "key takeaway = الرسالة اللي عايز الجمهور يخرج بيها."
+    },
+    {
+     "q": "«to recap» معناها إيه؟",
+     "opts": [
+      "باختصار / نلخّص",
+      "نبدأ من الأول",
+      "نغيّر الموضوع"
+     ],
+     "ans": 0,
+     "why": "to recap بتفتح بيه الجزء الأخير عشان تلخّص اللي قلته."
+    },
+    {
+     "q": "«benchmark» معناها إيه؟",
+     "opts": [
+      "هدف مستحيل",
+      "مرجع للمقارنة",
+      "خطأ في الحساب"
+     ],
+     "ans": 1,
+     "why": "benchmark = الرقم أو المعيار اللي بتقارن بيه نتيجتك."
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "id": "b2r1",
+   "n": 2,
+   "title": "مراجعة صوتية 1",
+   "sub": "الاختصارات المتقدمة",
+   "intro": "اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/b2-r1.mp4",
+   "videoNote": "المقطع 0:55. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "We'd been waiting for an hour before it opened.",
+     "كنا مستنيين ساعة قبل ما يفتح.",
+     "We'd been waiting for an hour before it opened.",
+     "كنا مستنيين ساعة قبل ما يفتح."
+    ],
+    [
+     "We'd = we had",
+     "الاختصار هنا معناه we had مش we would",
+     "We'd been waiting for an hour.",
+     "كنا مستنيين ساعة."
+    ],
+    [
+     "She's been leading the team since June.",
+     "هي بتقود الفريق من يونيو.",
+     "She's been leading the team since June.",
+     "هي بتقود الفريق من يونيو."
+    ],
+    [
+     "She's = she has",
+     "الاختصار هنا معناه she has مع been",
+     "She's been leading the team since June.",
+     "هي بتقود الفريق من يونيو."
+    ],
+    [
+     "How long had you been living there?",
+     "كنت عايش هناك قد إيه؟",
+     "How long had you been living there?",
+     "كنت عايش هناك قد إيه؟"
+    ],
+    [
+     "since",
+     "من (نقطة زمنية)",
+     "She's been leading the team since June.",
+     "هي بتقود الفريق من يونيو."
+    ],
+    [
+     "leading",
+     "يقود",
+     "She's been leading the team since June.",
+     "هي بتقود الفريق من يونيو."
+    ],
+    [
+     "reviewing",
+     "بيراجع",
+     "I've been reviewing the feedback.",
+     "براجع الملاحظات."
+    ]
+   ],
+   "q": [
+    {
+     "q": "«كنا مستنيين ساعة قبل ما يفتح» بالإنجليزي:",
+     "opts": [
+      "We'd been waiting for an hour before it opened.",
+      "We'd waited an hour before it opened.",
+      "We were waiting an hour before it opened."
+     ],
+     "ans": 0,
+     "why": "المدة المستمرة قبل نقطة ماضية بتاخد had been + ing، والاختصار We'd = we had."
+    },
+    {
+     "q": "How long had you been living there? — السؤال عن إيه؟",
+     "opts": [
+      "خطة مستقبلية",
+      "مدة مستمرة قبل نقطة ماضية",
+      "سعر حاجة"
+     ],
+     "ans": 1,
+     "why": "How long + had been + ing بيسأل عن مدة كانت مستمرة وخلصت عند نقطة في الماضي."
+    },
+    {
+     "q": "since ولا for؟ إيه الجملة الصح؟",
+     "opts": [
+      "She's been leading the team for June.",
+      "She leads the team since June.",
+      "She's been leading the team since June."
+     ],
+     "ans": 2,
+     "why": "since بتيجي مع نقطة زمنية محددة، والجملة محتاجة has been + ing."
+    },
+    {
+     "q": "I've been ___ the feedback.",
+     "opts": [
+      "reviewing",
+      "review",
+      "reviewed"
+     ],
+     "ans": 0,
+     "why": "بعد have been بنستخدم الفعل + ing."
+    },
+    {
+     "q": "في She's been leading، الاختصار She's معناه إيه؟",
+     "opts": [
+      "she is",
+      "she has",
+      "she was"
+     ],
+     "ans": 1,
+     "why": "لما ييجي بعدها been يبقى She's = she has."
+    }
+   ]
+  },
+  {
+   "id": "b2r2",
+   "n": 4,
+   "title": "مراجعة صوتية 2",
+   "sub": "التحسّر والافتراض",
+   "intro": "اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/b2-r2.mp4",
+   "videoNote": "المقطع 0:54. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "Had we acted sooner, we'd have avoided the loss.",
+     "لو كنا اتحركنا بدري، كنا تجنّبنا الخسارة.",
+     "Had we acted sooner, we'd have avoided the loss.",
+     "لو كنا اتحركنا بدري، كنا تجنّبنا الخسارة."
+    ],
+    [
+     "If I weren't so busy, I'd attend.",
+     "لو ما كنتش مشغول كده، كنت هحضر.",
+     "If I weren't so busy, I'd attend.",
+     "لو ما كنتش مشغول كده، كنت هحضر."
+    ],
+    [
+     "If I had left earlier, I wouldn't have missed it.",
+     "لو كنت مشيت بدري، ما كنتش فوّتتها.",
+     "If I had left earlier, I wouldn't have missed it.",
+     "لو كنت مشيت بدري، ما كنتش فوّتتها."
+    ],
+    [
+     "What would you have done differently?",
+     "كنت هتعمل إيه بشكل مختلف؟",
+     "What would you have done differently?",
+     "كنت هتعمل إيه بشكل مختلف؟"
+    ],
+    [
+     "avoided",
+     "تجنّب",
+     "Had we acted sooner, we'd have avoided the loss.",
+     "لو كنا اتحركنا بدري، كنا تجنّبنا الخسارة."
+    ],
+    [
+     "loss",
+     "خسارة",
+     "Had we acted sooner, we'd have avoided the loss.",
+     "لو كنا اتحركنا بدري، كنا تجنّبنا الخسارة."
+    ],
+    [
+     "missed",
+     "فوّت",
+     "If I had left earlier, I wouldn't have missed it.",
+     "لو كنت مشيت بدري، ما كنتش فوّتتها."
+    ],
+    [
+     "acted",
+     "اتحرك / تصرّف",
+     "Had we acted sooner, we'd have avoided the loss.",
+     "لو كنا اتحركنا بدري، كنا تجنّبنا الخسارة."
+    ]
+   ],
+   "q": [
+    {
+     "q": "Had we acted sooner, ... — إيه التكملة الصح؟",
+     "opts": [
+      "we'd have avoided the loss.",
+      "we'd avoid the loss.",
+      "we will avoid the loss."
+     ],
+     "ans": 0,
+     "why": "Had we acted = If we had acted، والنتيجة الماضية بتاخد would have + p.p."
+    },
+    {
+     "q": "«لو ما كنتش مشغول كده، كنت هحضر» بالإنجليزي:",
+     "opts": [
+      "If I wasn't so busy, I would have attend.",
+      "If I weren't so busy, I'd attend.",
+      "If I am not so busy, I'd attend."
+     ],
+     "ans": 1,
+     "why": "حالة حاضرة غير حقيقية: if + past simple، والنتيجة would + المصدر."
+    },
+    {
+     "q": "«كنت هتعمل إيه بشكل مختلف؟» بالإنجليزي:",
+     "opts": [
+      "What will you have done differently?",
+      "What did you do differently?",
+      "What would you have done differently?"
+     ],
+     "ans": 2,
+     "why": "السؤال عن ماضي افتراضي بياخد would have + p.p."
+    },
+    {
+     "q": "«لو كنت مشيت بدري، ما كنتش فوّتتها» بالإنجليزي:",
+     "opts": [
+      "If I had left earlier, I wouldn't have missed it.",
+      "If I left earlier, I wouldn't miss it.",
+      "If I had left earlier, I wouldn't miss it."
+     ],
+     "ans": 0,
+     "why": "الطرفين في الماضي: had left و wouldn't have missed."
+    },
+    {
+     "q": "في we'd have avoided، الاختصار we'd معناه إيه؟",
+     "opts": [
+      "we had",
+      "we would",
+      "we did"
+     ],
+     "ans": 1,
+     "why": "لما ييجي بعدها have يبقى we'd = we would."
+    }
+   ]
+  },
+  {
+   "id": "b2r3",
+   "n": 6,
+   "title": "مراجعة صوتية 3",
+   "sub": "التحوط والتباين",
+   "intro": "اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/b2-r3.mp4",
+   "videoNote": "المقطع 0:56. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "Although demand rose, margins remained tight.",
+     "رغم إن الطلب زاد، الهوامش فضلت مضغوطة.",
+     "Although demand rose, margins remained tight.",
+     "رغم إن الطلب زاد، الهوامش فضلت مضغوطة."
+    ],
+    [
+     "It appears that the rollout is on track.",
+     "يبدو إن الإطلاق ماشي في مساره.",
+     "It appears that the rollout is on track.",
+     "يبدو إن الإطلاق ماشي في مساره."
+    ],
+    [
+     "That seems somewhat counterintuitive.",
+     "ده يبدو مخالف للتوقع شوية.",
+     "That seems somewhat counterintuitive.",
+     "ده يبدو مخالف للتوقع شوية."
+    ],
+    [
+     "Despite the setback, we kept going.",
+     "رغم الانتكاسة، كمّلنا.",
+     "Despite the setback, we kept going.",
+     "رغم الانتكاسة، كمّلنا."
+    ],
+    [
+     "margins",
+     "هوامش الربح",
+     "Although demand rose, margins remained tight.",
+     "رغم إن الطلب زاد، الهوامش فضلت مضغوطة."
+    ],
+    [
+     "rollout",
+     "إطلاق (تدريجي)",
+     "It appears that the rollout is on track.",
+     "يبدو إن الإطلاق ماشي في مساره."
+    ],
+    [
+     "setback",
+     "انتكاسة",
+     "Despite the setback, we kept going.",
+     "رغم الانتكاسة، كمّلنا."
+    ],
+    [
+     "counterintuitive",
+     "مخالف للتوقع",
+     "That seems somewhat counterintuitive.",
+     "ده يبدو مخالف للتوقع شوية."
+    ]
+   ],
+   "q": [
+    {
+     "q": "___ the setback, we kept going.",
+     "opts": [
+      "Despite",
+      "Although",
+      "Despite of"
+     ],
+     "ans": 0,
+     "why": "setback اسم، فبيجي بعد despite. و although محتاجة جملة كاملة."
+    },
+    {
+     "q": "It appears that ... بتقول إيه؟",
+     "opts": [
+      "أنا متأكد إن",
+      "يبدو إن (من غير تأكيد)",
+      "مستحيل إن"
+     ],
+     "ans": 1,
+     "why": "it appears that أداة تحوط، بتقدم المعلومة كإنطباع مش كحقيقة مؤكدة."
+    },
+    {
+     "q": "«رغم إن الطلب زاد، الهوامش فضلت مضغوطة» بالإنجليزي:",
+     "opts": [
+      "Despite demand rose, margins remained tight.",
+      "Although demand rose, margins was tight.",
+      "Although demand rose, margins remained tight."
+     ],
+     "ans": 2,
+     "why": "although + جملة كاملة، و margins جمع فبياخد remained مش was."
+    },
+    {
+     "q": "«margins» معناها إيه؟",
+     "opts": [
+      "هوامش الربح",
+      "عدد الموظفين",
+      "المخزون"
+     ],
+     "ans": 0,
+     "why": "margins = الفرق بين التكلفة وسعر البيع."
+    },
+    {
+     "q": "«rollout» معناها إيه؟",
+     "opts": [
+      "استرجاع",
+      "إطلاق تدريجي",
+      "إغلاق"
+     ],
+     "ans": 1,
+     "why": "rollout = طرح منتج أو ميزة على مراحل."
+    }
+   ]
+  },
+  {
+   "id": "b2r4",
+   "n": 9,
+   "title": "مراجعة صوتية 4",
+   "sub": "التفاوض والأفعال المركبة",
+   "intro": "اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/b2-r4.mp4",
+   "videoNote": "المقطع 0:53. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "We had to scale back the pilot.",
+     "اضطرينا نصغّر التجربة.",
+     "We had to scale back the pilot.",
+     "اضطرينا نصغّر التجربة."
+    ],
+    [
+     "I'll follow up once legal signs off.",
+     "هتابع أول ما القانوني يوافق.",
+     "I'll follow up once legal signs off.",
+     "هتابع أول ما القانوني يوافق."
+    ],
+    [
+     "Can we table that item for now?",
+     "نأجّل النقطة دي دلوقتي؟",
+     "Can we table that item for now?",
+     "نأجّل النقطة دي دلوقتي؟"
+    ],
+    [
+     "They bridged the gap with a phased rollout.",
+     "سدّوا الفجوة بإطلاق على مراحل.",
+     "They bridged the gap with a phased rollout.",
+     "سدّوا الفجوة بإطلاق على مراحل."
+    ],
+    [
+     "signs off",
+     "يوافق رسميًا",
+     "I'll follow up once legal signs off.",
+     "هتابع أول ما القانوني يوافق."
+    ],
+    [
+     "table (فعل)",
+     "يأجّل النقطة لوقت تاني",
+     "Can we table that item for now?",
+     "نأجّل النقطة دي دلوقتي؟"
+    ],
+    [
+     "phased",
+     "على مراحل",
+     "They bridged the gap with a phased rollout.",
+     "سدّوا الفجوة بإطلاق على مراحل."
+    ],
+    [
+     "legal",
+     "القسم القانوني",
+     "I'll follow up once legal signs off.",
+     "هتابع أول ما القانوني يوافق."
+    ]
+   ],
+   "q": [
+    {
+     "q": "«نأجّل النقطة دي دلوقتي؟» بالإنجليزي:",
+     "opts": [
+      "Can we table that item for now?",
+      "Can we table on that item for now?",
+      "Can we put table that item for now?"
+     ],
+     "ans": 0,
+     "why": "table هنا فعل وبياخد المفعول على طول: table that item."
+    },
+    {
+     "q": "في الاجتماعات، فعل table معناه إيه؟",
+     "opts": [
+      "نحطها على الترابيزة",
+      "نأجّل النقاش فيها",
+      "نلغيها نهائي"
+     ],
+     "ans": 1,
+     "why": "في اجتماعات الشغل table = نأجّل البند لوقت تاني."
+    },
+    {
+     "q": "«اضطرينا نصغّر التجربة» بالإنجليزي:",
+     "opts": [
+      "We had to scale down the pilot back.",
+      "We had to smaller the pilot.",
+      "We had to scale back the pilot."
+     ],
+     "ans": 2,
+     "why": "scale back فعل مركب كامل، ومش بنقول smaller كفعل."
+    },
+    {
+     "q": "«signs off» معناها إيه؟",
+     "opts": [
+      "يوافق رسميًا",
+      "يوقّع بإيده",
+      "يسيب الشغل"
+     ],
+     "ans": 0,
+     "why": "sign off = موافقة رسمية على حاجة قبل ما تتنفّذ."
+    },
+    {
+     "q": "«سدّوا الفجوة بإطلاق على مراحل» بالإنجليزي:",
+     "opts": [
+      "They bridged the gap with a phase rollout.",
+      "They bridged the gap with a phased rollout.",
+      "They closed the bridge with a phased rollout."
+     ],
+     "ans": 1,
+     "why": "phased صفة من phase، والتركيب الثابت bridge the gap."
+    }
+   ]
+  },
+  {
+   "id": "b2rv",
+   "n": 11,
+   "title": "المراجعة الشاملة",
+   "sub": "كل حاجة لحد دلوقتي",
+   "intro": "اسمع، كرر، وبعدين جاوب على الأسئلة.",
+   "video": "media/b2-rv.mp4",
+   "videoNote": "المقطع 1:29. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "phrases": [],
+   "vocab": [
+    [
+     "By the time we launched, QA had finished.",
+     "لما أطلقنا، كان فحص الجودة خلص.",
+     "By the time we launched, QA had finished.",
+     "لما أطلقنا، كان فحص الجودة خلص."
+    ],
+    [
+     "Despite the delay, retention surged.",
+     "رغم التأخير، نسبة الاستمرار زادت زيادة حادة.",
+     "Despite the delay, retention surged.",
+     "رغم التأخير، نسبة الاستمرار زادت زيادة حادة."
+    ],
+    [
+     "Let's follow up and meet halfway.",
+     "خلّينا نتابع ونتقابل في النص.",
+     "Let's follow up and meet halfway.",
+     "خلّينا نتابع ونتقابل في النص."
+    ],
+    [
+     "If we had scaled back earlier, we'd have avoided the bottleneck.",
+     "لو كنا صغّرنا بدري، كنا تجنّبنا الزحمة.",
+     "If we had scaled back earlier, we'd have avoided the bottleneck.",
+     "لو كنا صغّرنا بدري، كنا تجنّبنا الزحمة."
+    ],
+    [
+     "bottleneck",
+     "عنق الزجاجة (نقطة الاختناق)",
+     "If we had scaled back earlier, we'd have avoided the bottleneck.",
+     "لو كنا صغّرنا بدري، كنا تجنّبنا الزحمة."
+    ],
+    [
+     "launched",
+     "أطلق",
+     "By the time we launched, QA had finished.",
+     "لما أطلقنا، كان فحص الجودة خلص."
+    ],
+    [
+     "delay",
+     "تأخير",
+     "Despite the delay, retention surged.",
+     "رغم التأخير، نسبة الاستمرار زادت زيادة حادة."
+    ],
+    [
+     "retention",
+     "نسبة الاستمرار",
+     "Despite the delay, retention surged.",
+     "رغم التأخير، نسبة الاستمرار زادت زيادة حادة."
+    ]
+   ],
+   "q": [
+    {
+     "q": "أسبقية في الماضي: إيه الصح؟",
+     "opts": [
+      "When I arrived, he had already left.",
+      "When I arrived, he left.",
+      "When I arrived, he has leave."
+     ],
+     "ans": 0,
+     "why": "had already left = مشي قبل ما أوصل، فالماضي التام بيوضّح الأسبقية."
+    },
+    {
+     "q": "الشرط التالت: إيه الجملة الصح؟",
+     "opts": [
+      "If she studied, she would have passed.",
+      "If she had studied, she would have passed.",
+      "If she has studied, she will pass."
+     ],
+     "ans": 1,
+     "why": "if + had + p.p. مع would have + p.p."
+    },
+    {
+     "q": "إيه المتلازمة الصح؟",
+     "opts": [
+      "make concerns",
+      "do concerns",
+      "raise concerns"
+     ],
+     "ans": 2,
+     "why": "raise concerns هي المتلازمة، مش make ولا do."
+    },
+    {
+     "q": "«لو كنا صغّرنا بدري، كنا تجنّبنا الزحمة» بالإنجليزي:",
+     "opts": [
+      "If we had scaled back earlier, we'd have avoided the bottleneck.",
+      "If we scaled back earlier, we'd avoid the bottleneck.",
+      "If we have scaled back earlier, we'd avoid the bottleneck."
+     ],
+     "ans": 0,
+     "why": "السبب والنتيجة الاتنين في الماضي: had scaled back و would have avoided."
+    },
+    {
+     "q": "«رغم التأخير، نسبة الاستمرار زادت زيادة حادة» بالإنجليزي:",
+     "opts": [
+      "Although the delay, retention surged.",
+      "Despite the delay, retention surged.",
+      "Despite of the delay, retention surged."
+     ],
+     "ans": 1,
+     "why": "delay اسم، فبيجي بعد despite من غير of."
+    }
+   ]
+  }
+ ]
+}
