@@ -127,9 +127,10 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .lvl-tile.soon{opacity:.5}
 /* ---------- خطوات المستوى كأيقونات مرقّمة ---------- */
 .l1-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 10px}
-.l1-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:4px;font-family:inherit}
-.l1-chip .n{font-size:17px;font-weight:800;color:var(--ink);line-height:1}
-.l1-chip .k{font-size:11px;line-height:1;opacity:.85}
+.l1-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:4px;font-family:inherit}
+.l1-chip .n{font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.l1-chip .k{font-size:10px;line-height:1;opacity:.7}
+.l1-chip .st{position:absolute;top:3px;inset-inline-end:5px;font-size:10px;line-height:1;opacity:.9}
 .l1-chip.open{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.16)}
 .l1-chip.done{background:var(--tint);border-color:var(--gold)}
 .l1-chip.done .n{color:var(--tint-ink)}
@@ -1262,7 +1263,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "83";
+window.__QV = "84";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2137,7 +2138,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "83");
+    sc.src = "level1.js?v=" + (window.__QV || "84");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2159,7 +2160,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "83");
+    sc.src = "placement.js?v=" + (window.__QV || "84");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);

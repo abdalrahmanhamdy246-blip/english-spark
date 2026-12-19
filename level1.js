@@ -94,9 +94,10 @@
         }
         if (!done && !locked && !nextTitle) nextTitle = title;
         var cls = done ? "done" : (locked ? "locked" : "open");
-        var mark = done ? "\u2713" : (locked ? "\ud83d\udd12" : String(i + 1));
+        var state = done ? "\u2713" : (locked ? "\ud83d\udd12" : "");
         chips.push('<button class="l1-chip ' + cls + '" type="button" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '">' +
-          '<span class="n">' + mark + "</span>" +
+          (state ? '<span class="st">' + state + "</span>" : "") +
+          '<span class="n">' + (i + 1) + "</span>" +
           '<span class="k">' + glyph + "</span></button>");
       });
       var html = top(D.level.title, 'data-l1-back="lessons"') +
