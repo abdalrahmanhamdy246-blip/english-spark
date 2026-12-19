@@ -1,0 +1,212 @@
+{
+ "intro": {
+  "title": "اختبار تحديد المستوى",
+  "sub": "15 سؤال من السهل للصعب. الغرض إننا نعرف تبدأ من أنهي مستوى، مش إننا نمتحنك.",
+  "lines": [
+   "جاوب من غير ما تدوّر ولا تفتح قاموس.",
+   "لو مش متأكد، اختار أقرب حاجة وكمّل. مفيش عقاب على الغلط.",
+   "مفيش وقت محدد، خد راحتك."
+  ],
+  "start": "ابدأ الاختبار"
+ },
+ "questions": [
+  {
+   "band": "A1",
+   "q": "I ___ a student.",
+   "opts": [
+    "is",
+    "am",
+    "are",
+    "be"
+   ],
+   "ans": 1,
+   "why": "مع I بنستخدم am."
+  },
+  {
+   "band": "A1",
+   "q": "She ___ two brothers.",
+   "opts": [
+    "have",
+    "is",
+    "has",
+    "are"
+   ],
+   "ans": 2,
+   "why": "مع he / she / it بنستخدم has."
+  },
+  {
+   "band": "A1",
+   "q": "Where ___ you from?",
+   "opts": [
+    "are",
+    "is",
+    "do",
+    "am"
+   ],
+   "ans": 0,
+   "why": "السؤال بـ be بيبدأ بالفعل: Where are you from?"
+  },
+  {
+   "band": "A1",
+   "q": "This is my sister. ___ name is Mona.",
+   "opts": [
+    "His",
+    "She",
+    "Hers",
+    "Her"
+   ],
+   "ans": 3,
+   "why": "sister = she، والملكية her."
+  },
+  {
+   "band": "A2",
+   "q": "I ___ to the gym yesterday.",
+   "opts": [
+    "go",
+    "went",
+    "gone",
+    "going"
+   ],
+   "ans": 1,
+   "why": "yesterday = ماضي، والفعل التاني go ← went."
+  },
+  {
+   "band": "A2",
+   "q": "My brother is ___ than me.",
+   "opts": [
+    "tall",
+    "tallest",
+    "taller",
+    "more tall"
+   ],
+   "ans": 2,
+   "why": "مقارنة بين اتنين: tall ← taller."
+  },
+  {
+   "band": "A2",
+   "q": "Have you ever ___ sushi?",
+   "opts": [
+    "ate",
+    "eat",
+    "eating",
+    "eaten"
+   ],
+   "ans": 3,
+   "why": "بعد have / has بنستخدم التصريف التالت: eaten."
+  },
+  {
+   "band": "A2",
+   "q": "If it rains tomorrow, we ___ at home.",
+   "opts": [
+    "stayed",
+    "will stay",
+    "stay",
+    "would stay"
+   ],
+   "ans": 1,
+   "why": "الشرط الأول: If + مضارع، والنتيجة will + فعل."
+  },
+  {
+   "band": "B1",
+   "q": "I've been working here ___ 2019.",
+   "opts": [
+    "for",
+    "from",
+    "since",
+    "during"
+   ],
+   "ans": 2,
+   "why": "since مع نقطة بداية في الزمن، for مع مدة."
+  },
+  {
+   "band": "B1",
+   "q": "The report ___ by the manager last week.",
+   "opts": [
+    "wrote",
+    "was written",
+    "is written",
+    "has written"
+   ],
+   "ans": 1,
+   "why": "المبني للمجهول في الماضي: was + التصريف التالت."
+  },
+  {
+   "band": "B1",
+   "q": "I'm looking forward to ___ you.",
+   "opts": [
+    "see",
+    "saw",
+    "be seen",
+    "seeing"
+   ],
+   "ans": 3,
+   "why": "بعد looking forward to بييجي الفعل + ing."
+  },
+  {
+   "band": "B1",
+   "q": "She said she ___ tired.",
+   "opts": [
+    "is",
+    "was",
+    "has been",
+    "will be"
+   ],
+   "ans": 1,
+   "why": "كلام غير مباشر في الماضي: is بترجع was."
+  },
+  {
+   "band": "B2",
+   "q": "Had I known about the traffic, I ___ earlier.",
+   "opts": [
+    "would leave",
+    "had left",
+    "would have left",
+    "will leave"
+   ],
+   "ans": 2,
+   "why": "شرط تالت: had + التصريف التالت، والنتيجة would have + التصريف التالت."
+  },
+  {
+   "band": "B2",
+   "q": "___ the delay, the project finished on time.",
+   "opts": [
+    "Although",
+    "Despite",
+    "However",
+    "Even"
+   ],
+   "ans": 1,
+   "why": "Despite + اسم (the delay). Although محتاجة جملة كاملة بعدها."
+  },
+  {
+   "band": "B2",
+   "q": "Not only ___ late, but he also forgot the file.",
+   "opts": [
+    "he was",
+    "he is",
+    "is he",
+    "was he"
+   ],
+   "ans": 3,
+   "why": "بعد Not only في أول الجملة بيتقلب الترتيب: was he."
+  }
+ ],
+ "levels": {
+  "A1": {
+   "name": "A1 · مبتدئ",
+   "line": "ده بداية طبيعية. اللي محتاجه دلوقتي هو الأساسيات: الأزمنة البسيطة والكلمات اللي بتستخدمها كل يوم، وجمل كاملة من غير تفكير."
+  },
+  "A2": {
+   "name": "A2 · أساسي",
+   "line": "بتعرف تتكلم في مواضيع اليوم العادي، بس محتاج توسّع الكلمات وتظبط الأزمنة، خصوصاً الماضي والتصريف التالت."
+  },
+  "B1": {
+   "name": "B1 · متوسط",
+   "line": "بتعبّر عن رأيك وتفهم معظم اللي بتسمعه. اللي ناقصك هو الدقة: الأزمنة المركبة وحروف الجر والتعبيرات الجاهزة."
+  },
+  "B2": {
+   "name": "B2 · فوق المتوسط",
+   "line": "مستواك عالي. محتاج تصقل الأسلوب والتعبيرات اللي أهل اللغة بيستخدموها، وتقلل الأخطاء الصغيرة."
+  }
+ }
+}
