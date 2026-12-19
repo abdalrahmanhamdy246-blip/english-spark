@@ -2,7 +2,7 @@
    Parts: 1 adaptive grammar/vocab (30) · 2 listening (3 clips) · 3 reading (4 q) ·
    4 vocabulary size estimate (20) · 5 optional speaking + writing. */
 (function () {
-  var DATA = null, LOADING = null, SRC = "placement.json", KEY = "qulha.placement", WKEY = "qulha.placement.writing";
+  var DATA = null, LOADING = null, SRC = "placement.json?v=" + (window.__QV || "75"), KEY = "qulha.placement", WKEY = "qulha.placement.writing";
   var S = null; /* session state */
   var CUR = 0, PICKS = [];
 

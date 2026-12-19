@@ -1,7 +1,7 @@
 /* Qulha — المستوى الأول (A1): 4 مراحل، 6 حلقات، 4 مراجعات صوتية.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
-  var DATA = null, LOADING = null, SRC = "level1.json", KEY = "qulha.a1";
+  var DATA = null, LOADING = null, SRC = "level1.json?v=" + (window.__QV || "75"), KEY = "qulha.a1";
   var CUR = null, ANSW = {};
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() {
@@ -152,7 +152,7 @@
       CUR = u;
       var el = view();
       el.removeAttribute("data-qz-checked");
-      var blocks = u.grammar || [];
+      var blocks = Array.isArray(u.grammar) ? u.grammar : (u.grammar ? [u.grammar] : []);
       var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
         (u.titleEn ? '<div class="pr-sub" dir="ltr" style="text-align:left;margin:-4px 0 8px;opacity:.85">' + esc(u.titleEn) + "</div>" : "") +
@@ -421,6 +421,15 @@
     });
   }
 
-  function open() { return list(); }
+  function errorScreen() {
+    var el = view();
+    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l1-back="lessons">‹ رجوع</button><div class="pr-h">المستوى الأول</div></div>' +
+      '<div class="empty-state"><h4>مش قادر أحمل المنهج</h4><p>يمكن النت قطع في النص. اضغط تحديث وجرب تاني.</p></div>' +
+      '<button class="btn btn-gold btn-block" type="button" onclick="location.reload()" style="margin-top:12px">حدّث الصفحة</button>';
+    show(el);
+    var b = el.querySelector("[data-l1-back]");
+    if (b) b.addEventListener("click", function () { try { showTab("lessons"); } catch (e) {} });
+  }
+  function open() { return list().catch(function () { errorScreen(); }); }
   window.QulhaLevel1 = { open: open, load: load, list: list, stage: stage, unit: unit, review: review };
 })();
