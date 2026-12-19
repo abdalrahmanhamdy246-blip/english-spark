@@ -127,21 +127,21 @@
     {
      "q": "إمتى بنقول Good morning؟",
      "opts": [
-      "الصبح",
       "بالليل قبل النوم",
+      "الصبح",
       "وانت خارج من البيت"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Good morning للصبح لحد الضهر تقريباً."
     },
     {
      "q": "إمتى بنقول Good evening؟",
      "opts": [
-      "بعد الضهر وبالليل",
       "الصبح بدري",
-      "وانت بتتعرف على حد جديد"
+      "وانت بتتعرف على حد جديد",
+      "بعد الضهر وبالليل"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "Good evening من بعد الضهر لحد بالليل."
     },
     {
@@ -157,21 +157,21 @@
     {
      "q": "Good night بتتقال إمتى؟",
      "opts": [
-      "قبل ما تنام أو وانت ماشي بالليل",
       "الصبح",
+      "قبل ما تنام أو وانت ماشي بالليل",
       "وانت بتسلم على حد أول مرة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Good night للوداع بالليل، مش للتحية."
     },
     {
      "q": "إيه الفرق بين Hello و Hi؟",
      "opts": [
-      "Hi أخف وأكتر بين الأصحاب",
       "Hi رسمية أكتر",
-      "مفيش فرق خالص"
+      "مفيش فرق خالص",
+      "Hi أخف وأكتر بين الأصحاب"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "الاتنين تحية، بس Hi أخف وبنتستخدمها أكتر مع الناس القريبة."
     },
     {
@@ -444,44 +444,44 @@
     {
      "q": "Nice ___ meet you.",
      "opts": [
-      "to",
       "for",
+      "to",
       "at",
       "of"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "بنقول Nice to meet you."
     },
     {
      "q": "___ are you?",
      "opts": [
-      "How",
       "What",
       "Who",
+      "How",
       "Where"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السؤال عن الحال: How are you?"
     },
     {
      "q": "He ___ from Egypt.",
      "opts": [
       "am",
-      "is",
       "are",
-      "be"
+      "be",
+      "is"
      ],
-     "ans": 1,
+     "ans": 3,
      "why": "مع he بنستخدم is."
     },
     {
      "q": "Good morning معناها إيه؟",
      "opts": [
-      "صباح الخير",
       "مساء الخير",
+      "صباح الخير",
       "تصبح على خير"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Good morning = صباح الخير."
     }
    ]
@@ -741,12 +741,12 @@
     {
      "q": "She ___ playing football.",
      "opts": [
-      "like",
       "likes",
+      "like",
       "liking",
       "is like"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "مع she الفعل بياخد s."
     },
     {
@@ -763,34 +763,34 @@
     {
      "q": "___ old are you?",
      "opts": [
-      "How",
       "What",
       "Who",
+      "How",
       "Where"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "بنقول How old are you?"
     },
     {
      "q": "I'm twenty-five ___ old.",
      "opts": [
-      "years",
       "year",
       "age",
-      "old"
+      "old",
+      "years"
      ],
-     "ans": 0,
+     "ans": 3,
      "why": "twenty-five years old."
     },
     {
      "q": "He ___ like coffee.",
      "opts": [
-      "don't",
       "doesn't",
+      "don't",
       "isn't",
       "not"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "النفي مع he بـ doesn't."
     }
    ]
@@ -1043,55 +1043,55 @@
     {
      "q": "This is my sister. ___ name is Mona.",
      "opts": [
-      "His",
       "Her",
+      "His",
       "She",
       "Hers"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "sister = she، والملكية her."
     },
     {
      "q": "Omar is my brother. ___ father is a doctor.",
      "opts": [
-      "His",
       "Her",
+      "His",
       "He",
       "Him"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Omar = he، والملكية his."
     },
     {
      "q": "This is ___ book. (ملكي)",
      "opts": [
-      "my",
       "me",
       "I",
+      "my",
       "mine"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "قبل الاسم بنستخدم my."
     },
     {
      "q": "They are my parents. ___ house is big.",
      "opts": [
-      "Their",
       "They",
       "Them",
-      "There"
+      "There",
+      "Their"
      ],
-     "ans": 0,
+     "ans": 3,
      "why": "parents = they، والملكية their."
     },
     {
      "q": "Omar's father معناها إيه؟",
      "opts": [
-      "أبو عمر",
       "عمر أبو",
+      "أبو عمر",
       "أبويا"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الـ 's بتضيف الملكية: Omar's father = أبو عمر."
     }
    ]
@@ -1350,45 +1350,45 @@
     {
      "q": "There ___ a mosque near my house.",
      "opts": [
-      "are",
       "is",
+      "are",
       "be",
       "am"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "مفرد، فبنستخدم there is."
     },
     {
      "q": "The café is ___ the bank. (قصاد)",
      "opts": [
-      "opposite",
       "under",
+      "opposite",
       "in",
       "on"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "قصاد = opposite."
     },
     {
      "q": "___ straight and turn right.",
      "opts": [
-      "Go",
       "Take",
       "Put",
+      "Go",
       "Make"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "الاتجاه: Go straight."
     },
     {
      "q": "Are there ___ shops here?",
      "opts": [
       "some",
-      "any",
       "much",
-      "a"
+      "a",
+      "any"
      ],
-     "ans": 1,
+     "ans": 3,
      "why": "في السؤال بنستخدم any."
     },
     {
@@ -1711,12 +1711,12 @@
     {
      "q": "She ___ up at seven every day.",
      "opts": [
-      "wake",
       "wakes",
+      "wake",
       "waking",
       "woke"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "مع she بنضيف s: wakes."
     },
     {
@@ -1734,33 +1734,33 @@
      "q": "Yesterday I ___ to the market.",
      "opts": [
       "go",
-      "went",
       "goed",
+      "went",
       "gone"
      ],
-     "ans": 1,
+     "ans": 2,
      "why": "go فعل شاذ وماضيه went."
     },
     {
      "q": "They ___ at home last night.",
      "opts": [
       "was",
-      "were",
       "are",
-      "is"
+      "is",
+      "were"
      ],
-     "ans": 1,
+     "ans": 3,
      "why": "مع they في الماضي were."
     },
     {
      "q": "I didn't ___ breakfast.",
      "opts": [
-      "had",
       "have",
+      "had",
       "having",
       "has"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "بعد didn't الفعل بيرجع لأصله."
     }
    ]
@@ -2060,12 +2060,12 @@
     {
      "q": "How much ___ these shoes?",
      "opts": [
-      "is",
       "are",
+      "is",
       "do",
       "does"
      ],
-     "ans": 1,
+     "ans": 0,
      "why": "these shoes جمع، فبنستخدم are."
     },
     {
@@ -2082,23 +2082,23 @@
     {
      "q": "I ___ take it, please.",
      "opts": [
-      "will",
       "am",
       "do",
+      "will",
       "did"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "قرار في نفس اللحظة: I'll take it."
     },
     {
      "q": "I'm going to ___ a new phone.",
      "opts": [
-      "buy",
       "buying",
       "bought",
-      "buys"
+      "buys",
+      "buy"
      ],
-     "ans": 0,
+     "ans": 3,
      "why": "بعد going to الفعل الأصلي."
     },
     {
@@ -2186,21 +2186,21 @@
     {
      "q": "إزاي تقول «عندي 25 سنة»؟",
      "opts": [
-      "I'm 25 years old.",
       "I have 25 years.",
+      "I'm 25 years old.",
       "I am 25 years."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "السن بـ years old، وبنقول I'm مش I have."
     },
     {
      "q": "What do you do? معناها إيه؟",
      "opts": [
-      "بتشتغل إيه؟",
       "عندك كام سنة؟",
-      "إنت منين؟"
+      "إنت منين؟",
+      "بتشتغل إيه؟"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "What do you do? = بتشتغل إيه، يعني بيسأل عن الشغل."
     },
     {
@@ -2216,11 +2216,11 @@
     {
      "q": "إزاي تقول «أنا طالب»؟",
      "opts": [
-      "I'm a student.",
       "I'm student.",
+      "I'm a student.",
       "I a student."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "قبل الوظيفة أو الصفة اللي بتبدأ بحرف ساكن بنحط a: I'm a student."
     }
    ]
@@ -2297,21 +2297,21 @@
     {
      "q": "إزاي تقول «أخويا طالب»؟",
      "opts": [
-      "My brother is a student.",
       "My brother a student.",
+      "My brother is a student.",
       "My sister is a student."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "brother = أخ، ولازم الفعل is: My brother is a student."
     },
     {
      "q": "في المقطع: My sister is a teacher — مين اللي مدرس؟",
      "opts": [
-      "أختي",
       "أخويا",
-      "أمي"
+      "أمي",
+      "أختي"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "sister = أخت، فالجملة بتتكلم عن الأخت."
     },
     {
@@ -2327,11 +2327,11 @@
     {
      "q": "My brother is a student — الأخ بيعمل إيه؟",
      "opts": [
-      "طالب",
       "مدرس",
+      "طالب",
       "مهندس"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "student = طالب."
     }
    ]
@@ -2408,21 +2408,21 @@
     {
      "q": "Go straight معناها إيه؟",
      "opts": [
-      "امشي على طول",
       "خد شمال",
+      "امشي على طول",
       "ارجع لورا"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "go straight = امشي على طول من غير ما تلف."
     },
     {
      "q": "عايز تقول «خد شمال» — تقول إيه؟",
      "opts": [
-      "Turn left.",
       "Turn right.",
-      "Go back."
+      "Go back.",
+      "Turn left."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "left = شمال، right = يمين."
     },
     {
@@ -2438,11 +2438,11 @@
     {
      "q": "supermarket معناها إيه؟",
      "opts": [
-      "سوبرماركت",
       "محطة",
+      "سوبرماركت",
       "صيدلية"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "supermarket = سوبرماركت، station = محطة."
     }
    ]
@@ -2519,21 +2519,21 @@
     {
      "q": "إزاي تقول «بتغدى الساعة 2»؟",
      "opts": [
-      "I have lunch at 2.",
       "I have lunch in 2.",
+      "I have lunch at 2.",
       "I lunch at 2."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "الوجبة بـ have lunch، والوقت بـ at."
     },
     {
      "q": "go to sleep معناها إيه؟",
      "opts": [
-      "ينام",
       "يصحى",
-      "يشتغل"
+      "يشتغل",
+      "ينام"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "go to sleep = ينام."
     },
     {
@@ -2549,11 +2549,11 @@
     {
      "q": "have breakfast معناها إيه؟",
      "opts": [
-      "يفطر",
       "يتغدى",
+      "يفطر",
       "ينام"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "breakfast = فطار، فـ have breakfast = يفطر."
     }
    ]
@@ -2630,21 +2630,21 @@
     {
      "q": "I would like a coffee, please معناها إيه؟",
      "opts": [
-      "عايز قهوة لو سمحت",
       "عندي قهوة",
+      "عايز قهوة لو سمحت",
       "مش عايز قهوة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "I would like = عايز، بأسلوب مؤدب."
     },
     {
      "q": "عايز الحساب — تقول إيه؟",
      "opts": [
-      "Can I have the bill, please?",
       "Can I have the menu, please?",
-      "Card or cash?"
+      "Card or cash?",
+      "Can I have the bill, please?"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "bill = الحساب، menu = المنيو."
     },
     {
@@ -2660,11 +2660,11 @@
     {
      "q": "It's 50 pounds معناها إيه؟",
      "opts": [
-      "ده بـ 50 جنيه",
       "ده بـ 15 جنيه",
+      "ده بـ 50 جنيه",
       "ده غالي أوي"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "pounds = جنيه، و It's 50 = بـ 50."
     }
    ]
@@ -2729,21 +2729,21 @@
     {
      "q": "What do you do? بيسأل عن إيه؟",
      "opts": [
-      "الوظيفة",
       "الاسم",
+      "الوظيفة",
       "العمر"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "What do you do? = بتشتغل إيه، يعني بيسأل عن الوظيفة مش عن الاسم ولا السن."
     },
     {
      "q": "إزاي تقول «عندي 25 سنة» زي ما في المقطع؟",
      "opts": [
-      "I'm 25 years old.",
       "I have 25 years.",
-      "I am 25 years."
+      "I am 25 years.",
+      "I'm 25 years old."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السن بنقوله بـ years old: I'm 25 years old."
     },
     {
@@ -2759,11 +2759,11 @@
     {
      "q": "لما تعرّف نفسك، تبدأ بإيه؟",
      "opts": [
-      "My name is …",
       "What do you do?",
+      "My name is …",
       "I'm 25 years old."
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "التعريف بالنفس بيبدأ بالاسم: My name is …"
     }
    ],
@@ -2930,21 +2930,21 @@
     {
      "q": "Where are you from? بيسأل عن إيه؟",
      "opts": [
-      "البلد اللي إنت منها",
       "سنك",
+      "البلد اللي إنت منها",
       "شغلك"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Where are you from? = إنت منين، بيسأل عن البلد."
     },
     {
      "q": "رد على How old are you? — تقول إيه؟",
      "opts": [
-      "I'm 22 years old.",
       "I'm from Cairo.",
-      "I'm a student."
+      "I'm a student.",
+      "I'm 22 years old."
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "السؤال عن السن، فالرد بالسن: I'm 22 years old."
     },
     {
@@ -3111,21 +3111,21 @@
     {
      "q": "My parents live in Cairo — ساكنين فين؟",
      "opts": [
-      "القاهرة",
       "الإسكندرية",
+      "القاهرة",
       "أسيوط"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "live in Cairo = ساكنين في القاهرة."
     },
     {
      "q": "My dad is an engineer — بابا بيشتغل إيه؟",
      "opts": [
-      "مهندس",
       "مدرس",
-      "طالب"
+      "طالب",
+      "مهندس"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "engineer = مهندس."
     },
     {
@@ -3294,22 +3294,22 @@
      "clip": "r4-c2",
      "q": "اللي بيقول: Yesterday I went to the market — راح فين؟",
      "opts": [
-      "السوق",
       "الشغل",
+      "السوق",
       "المدرسة"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "قال went to the market."
     },
     {
      "clip": "r4-c6",
      "q": "اللي بيقول: Tomorrow I'm going to study English — هيعمل إيه بكرة؟",
      "opts": [
-      "هيذاكر إنجليزي",
       "هيشتري حاجة",
-      "هيسافر"
+      "هيسافر",
+      "هيذاكر إنجليزي"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "قال study English."
     }
    ]
@@ -3387,21 +3387,21 @@
     {
      "q": "Turn left, then go straight — يعمل إيه الأول؟",
      "opts": [
-      "يخد شمال",
       "يمشي على طول",
+      "يخد شمال",
       "يرجع لورا"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "Turn left الأول، وبعدين go straight."
     },
     {
      "q": "How much is this coffee? بيسأل عن إيه؟",
      "opts": [
-      "سعر القهوة",
       "طعم القهوة",
-      "مكان القهوة"
+      "مكان القهوة",
+      "سعر القهوة"
      ],
-     "ans": 0,
+     "ans": 2,
      "why": "How much = بكام، فالسؤال عن السعر."
     },
     {
@@ -3417,11 +3417,11 @@
     {
      "q": "Hello, I'm Sara. I live in Cairo, and I wake up at 7. — هي بتصحى الساعة كام؟",
      "opts": [
-      "7",
       "8",
+      "7",
       "9"
      ],
-     "ans": 0,
+     "ans": 1,
      "why": "قالت I wake up at 7."
     }
    ],
