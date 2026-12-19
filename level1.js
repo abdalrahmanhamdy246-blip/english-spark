@@ -78,11 +78,11 @@
       var steps = stepList(D);
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(D.level.sub) + "</div>";
-      var blocked = false;
+      var prevLessonOpen = false;
       steps.forEach(function (it, i) {
         var done = p[it.id] && p[it.id].done;
-        var locked = blocked;
-        if (!done) blocked = true;
+        var locked = prevLessonOpen;
+        if (it.type === "lesson" && !done) prevLessonOpen = true;
         var title = "", sub = "", kind = "unit";
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
