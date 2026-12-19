@@ -115,7 +115,7 @@
           var u = unitById(D, it.id);
           if (!u) return;
           html += '<div class="card series-tile" data-l1-unit="' + esc(u.id) + '" style="margin-bottom:12px">' +
-            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : u.n) + "</div>" +
+            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : (u.video ? "🎬" : u.n)) + "</div>" +
             '<div style="flex:1;min-width:0"><div class="series-title">' + esc(u.title) + "</div>" +
             '<div class="series-sub">' + esc(u.goal) + "</div></div>" +
             '<div class="tile-arrow">‹</div></div>' +
@@ -155,17 +155,27 @@
       var blocks = u.grammar || [];
       var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
+        (u.titleEn ? '<div class="pr-sub" dir="ltr" style="text-align:left;margin:-4px 0 8px;opacity:.85">' + esc(u.titleEn) + "</div>" : "") +
         '<div class="pr-sub" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
 
-      html += '<h2 class="section-title">كلمات جديدة</h2>';
-      u.vocab.forEach(function (v) {
-        html += '<div class="card ph-item" style="margin-bottom:10px">' +
-          '<div class="ph-head"><span class="word-latin" dir="ltr">' + esc(v[0]) + "</span>" +
-          '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(v[0]) + '">اسمع</button></div>' +
-          '<div class="word-ar">' + esc(v[1]) + "</div>" +
-          '<div class="word-ex" dir="ltr" style="text-align:left">' + esc(v[2]) + "</div>" +
-          '<div class="word-ex-ar">' + esc(v[3]) + "</div></div>";
-      });
+      if (u.video) {
+        html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
+          '<video controls playsinline preload="metadata" src="' + esc(u.video) + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          "</div>" +
+          (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
+      }
+
+      if (u.vocab) {
+        html += '<h2 class="section-title">كلمات جديدة</h2>';
+        u.vocab.forEach(function (v) {
+          html += '<div class="card ph-item" style="margin-bottom:10px">' +
+            '<div class="ph-head"><span class="word-latin" dir="ltr">' + esc(v[0]) + "</span>" +
+            '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(v[0]) + '">اسمع</button></div>' +
+            '<div class="word-ar">' + esc(v[1]) + "</div>" +
+            '<div class="word-ex" dir="ltr" style="text-align:left">' + esc(v[2]) + "</div>" +
+            '<div class="word-ex-ar">' + esc(v[3]) + "</div></div>";
+        });
+      }
 
       blocks.forEach(function (g) {
         html += '<h2 class="section-title">' + esc(g.title) + "</h2>" +
@@ -181,50 +191,60 @@
           }).join("") + "</div></div>";
       });
 
-      html += '<h2 class="section-title">تدريب سمعي</h2>';
-      u.listen.forEach(function (l, i) {
-        html += '<div class="card" style="margin-bottom:10px">' +
-          '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(l.say) + '">اسمع الجملة</button>' +
-          '<div class="pr-sub" style="margin-top:8px">' + esc(l.q) + "</div>" +
-          '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
-          l.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-l="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
-          '</div><div class="pr-sub" data-l1-lfb="' + i + '" style="margin-top:8px"></div></div>';
-      });
+      if (u.listen) {
+        html += '<h2 class="section-title">تدريب سمعي</h2>';
+        u.listen.forEach(function (l, i) {
+          html += '<div class="card" style="margin-bottom:10px">' +
+            '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(l.say) + '">اسمع الجملة</button>' +
+            '<div class="pr-sub" style="margin-top:8px">' + esc(l.q) + "</div>" +
+            '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
+            l.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-l="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            '</div><div class="pr-sub" data-l1-lfb="' + i + '" style="margin-top:8px"></div></div>';
+        });
+      }
 
-      html += '<h2 class="section-title">جمل للممارسة الفورية</h2>' +
-        '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">اسمع الجملة، وبعدين قولها بصوت عالي باسمك ومعلوماتك.</div>';
-      (u.practice || []).forEach(function (sn) {
-        html += '<div class="card" style="margin-bottom:10px">' +
-          '<div class="pr-en" dir="ltr" style="text-align:left">' + esc(sn[0]) + "</div>" +
-          '<div class="pr-ar" style="margin-top:6px">' + esc(sn[1]) + "</div>" +
-          '<button class="btn btn-gold btn-sm" type="button" style="margin-top:8px" data-l1-say="' + esc(sn[0]) + '">اسمع</button></div>';
-      });
+      if (u.practice) {
+        html += '<h2 class="section-title">جمل للممارسة الفورية</h2>' +
+          '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">اسمع الجملة، وبعدين قولها بصوت عالي باسمك ومعلوماتك.</div>';
+        u.practice.forEach(function (sn) {
+          html += '<div class="card" style="margin-bottom:10px">' +
+            '<div class="pr-en" dir="ltr" style="text-align:left">' + esc(sn[0]) + "</div>" +
+            '<div class="pr-ar" style="margin-top:6px">' + esc(sn[1]) + "</div>" +
+            '<button class="btn btn-gold btn-sm" type="button" style="margin-top:8px" data-l1-say="' + esc(sn[0]) + '">اسمع</button></div>';
+        });
+      }
 
-      html += '<h2 class="section-title">قراءة</h2><div class="card">' +
-        '<div class="pr-name">' + esc(u.read.title) + "</div>" +
-        '<div class="pr-en" dir="ltr" style="text-align:left;line-height:1.8;margin-top:8px">' + esc(u.read.text) + "</div>" +
-        '<div class="pr-ar" style="margin-top:10px">' + esc(u.read.ar) + "</div></div>";
-      u.read.q.forEach(function (q, i) {
-        html += '<div class="card" style="margin-top:10px"><div class="pr-sub">' + esc(q.q) + "</div>" +
-          '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
-          q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-r="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
-          '</div><div class="pr-sub" data-l1-rfb="' + i + '" style="margin-top:8px"></div></div>';
-      });
+      if (u.read) {
+        html += '<h2 class="section-title">قراءة</h2><div class="card">' +
+          '<div class="pr-name">' + esc(u.read.title) + "</div>" +
+          '<div class="pr-en" dir="ltr" style="text-align:left;line-height:1.8;margin-top:8px">' + esc(u.read.text) + "</div>" +
+          '<div class="pr-ar" style="margin-top:10px">' + esc(u.read.ar) + "</div></div>";
+        u.read.q.forEach(function (q, i) {
+          html += '<div class="card" style="margin-top:10px"><div class="pr-sub">' + esc(q.q) + "</div>" +
+            '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
+            q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-r="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            '</div><div class="pr-sub" data-l1-rfb="' + i + '" style="margin-top:8px"></div></div>';
+        });
+      }
 
-      html += '<h2 class="section-title">تمرين</h2><div class="card">' +
-        u.exercises.map(function (q, i) {
-          return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
-            '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
-            '<div class="pr-btns" style="flex-wrap:wrap">' +
-            q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-ex="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
-            '</div><div class="pr-sub" data-l1-exfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
-        }).join("") + "</div>";
+      if (u.exercises) {
+        html += '<h2 class="section-title">تمرين</h2><div class="card">' +
+          u.exercises.map(function (q, i) {
+            return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
+              '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
+              '<div class="pr-btns" style="flex-wrap:wrap">' +
+              q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-ex="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+              '</div><div class="pr-sub" data-l1-exfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
+          }).join("") + "</div>";
+      }
 
-      html += '<h2 class="section-title">مهمة الكلام</h2><div class="card">' +
-        '<div class="pr-sub" style="line-height:1.8">' + esc(u.speak.task) + "</div>" +
-        '<div style="margin-top:10px">' + u.speak.checklist.map(function (c, i) {
-          return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" data-l1-chk="' + i + '"><span class="pr-sub">' + esc(c) + "</span></label>";
-        }).join("") + "</div></div>";
+      if (u.speak) {
+        html += '<h2 class="section-title">مهمة الكلام</h2><div class="card">' +
+          '<div class="pr-sub" style="line-height:1.8">' + esc(u.speak.task) + "</div>" +
+          '<div style="margin-top:10px">' + u.speak.checklist.map(function (c, i) {
+            return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" data-l1-chk="' + i + '"><span class="pr-sub">' + esc(c) + "</span></label>";
+          }).join("") + "</div></div>";
+      }
 
       html += '<h2 class="section-title">اختبار الحلقة</h2>' +
         '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">ده اختبار الحلقة: ' + ((u.quiz || []).length) + ' أسئلة على اللي اتعلمته فيها. مش هيبان صح ولا غلط غير لما تصحّح، والتصحيح هو اللي بيسجل إنك خلصت الحلقة.</div>' +
@@ -272,6 +292,7 @@
       });
       var back = el.querySelector("[data-l1-back]");
       if (back) back.addEventListener("click", function () { backToStage(u.id); });
+
       /* lesson quiz */
       var QZ = {};
       el.querySelectorAll("[data-l1-qz]").forEach(function (b) {
@@ -311,6 +332,7 @@
       if (bsBtn) bsBtn.addEventListener("click", function () { backToStage(u.id); });
     });
   }
+
   function backToStage(id) {
     load().then(function (D) {
       var sid = null;
