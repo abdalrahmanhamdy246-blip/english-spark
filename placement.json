@@ -1,196 +1,936 @@
 {
  "intro": {
   "title": "اختبار تحديد المستوى",
-  "sub": "15 سؤال من السهل للصعب. الغرض إننا نعرف تبدأ من أنهي مستوى، مش إننا نمتحنك.",
+  "sub": "5 أجزاء في حوالي 20 دقيقة. الغرض إننا نعرف تبدأ من أنهي مستوى، مش إننا نمتحنك.",
   "lines": [
-   "جاوب من غير ما تدوّر ولا تفتح قاموس.",
-   "لو مش متأكد، اختار أقرب حاجة وكمّل. مفيش عقاب على الغلط.",
-   "مفيش وقت محدد، خد راحتك."
+   "الجزء 1: 30 سؤال قواعد وكلمات، بيصعب ويسهل حسب إجاباتك.",
+   "الجزء 2: 3 مقاطع استماع قصيرة، كل مقطع بيتسمع مرة واحدة (وفيه تكرار واحد).",
+   "الجزء 3: نص قراءة قصير وعليه 4 أسئلة.",
+   "الجزء 4: 20 كلمة، اختار معناها الصح — بيدي تقدير تقريبي لحجم كلماتك.",
+   "الجزء 5 (اختياري): تسجيل كلام 20–30 ثانية + سطرين كتابة.",
+   "كل حاجة بتشتغل من غير نت بعد ما التطبيق يفتح مرة واحدة. مفيش حاجة بتتبعت لأي سيرفر."
   ],
   "start": "ابدأ الاختبار"
  },
- "questions": [
-  {
-   "band": "A1",
-   "q": "I ___ a student.",
-   "opts": [
-    "is",
-    "am",
-    "are",
-    "be"
-   ],
-   "ans": 1,
-   "why": "مع I بنستخدم am."
-  },
-  {
-   "band": "A1",
-   "q": "She ___ two brothers.",
-   "opts": [
-    "have",
-    "is",
-    "has",
-    "are"
-   ],
-   "ans": 2,
-   "why": "مع he / she / it بنستخدم has."
-  },
-  {
-   "band": "A1",
-   "q": "Where ___ you from?",
-   "opts": [
-    "are",
-    "is",
-    "do",
-    "am"
-   ],
-   "ans": 0,
-   "why": "السؤال بـ be بيبدأ بالفعل: Where are you from?"
-  },
-  {
-   "band": "A1",
-   "q": "This is my sister. ___ name is Mona.",
-   "opts": [
-    "His",
-    "She",
-    "Hers",
-    "Her"
-   ],
-   "ans": 3,
-   "why": "sister = she، والملكية her."
-  },
-  {
-   "band": "A2",
-   "q": "I ___ to the gym yesterday.",
-   "opts": [
-    "go",
-    "went",
-    "gone",
-    "going"
-   ],
-   "ans": 1,
-   "why": "yesterday = ماضي، والفعل التاني go ← went."
-  },
-  {
-   "band": "A2",
-   "q": "My brother is ___ than me.",
-   "opts": [
-    "tall",
-    "tallest",
-    "taller",
-    "more tall"
-   ],
-   "ans": 2,
-   "why": "مقارنة بين اتنين: tall ← taller."
-  },
-  {
-   "band": "A2",
-   "q": "Have you ever ___ sushi?",
-   "opts": [
-    "ate",
-    "eat",
-    "eating",
-    "eaten"
-   ],
-   "ans": 3,
-   "why": "بعد have / has بنستخدم التصريف التالت: eaten."
-  },
-  {
-   "band": "A2",
-   "q": "If it rains tomorrow, we ___ at home.",
-   "opts": [
-    "stayed",
-    "will stay",
-    "stay",
-    "would stay"
-   ],
-   "ans": 1,
-   "why": "الشرط الأول: If + مضارع، والنتيجة will + فعل."
-  },
-  {
-   "band": "B1",
-   "q": "I've been working here ___ 2019.",
-   "opts": [
-    "for",
-    "from",
-    "since",
-    "during"
-   ],
-   "ans": 2,
-   "why": "since مع نقطة بداية في الزمن، for مع مدة."
-  },
-  {
-   "band": "B1",
-   "q": "The report ___ by the manager last week.",
-   "opts": [
-    "wrote",
-    "was written",
-    "is written",
-    "has written"
-   ],
-   "ans": 1,
-   "why": "المبني للمجهول في الماضي: was + التصريف التالت."
-  },
-  {
-   "band": "B1",
-   "q": "I'm looking forward to ___ you.",
-   "opts": [
-    "see",
-    "saw",
-    "be seen",
-    "seeing"
-   ],
-   "ans": 3,
-   "why": "بعد looking forward to بييجي الفعل + ing."
-  },
-  {
-   "band": "B1",
-   "q": "She said she ___ tired.",
-   "opts": [
-    "is",
-    "was",
-    "has been",
-    "will be"
-   ],
-   "ans": 1,
-   "why": "كلام غير مباشر في الماضي: is بترجع was."
-  },
-  {
-   "band": "B2",
-   "q": "Had I known about the traffic, I ___ earlier.",
-   "opts": [
-    "would leave",
-    "had left",
-    "would have left",
-    "will leave"
-   ],
-   "ans": 2,
-   "why": "شرط تالت: had + التصريف التالت، والنتيجة would have + التصريف التالت."
-  },
-  {
-   "band": "B2",
-   "q": "___ the delay, the project finished on time.",
-   "opts": [
-    "Although",
-    "Despite",
-    "However",
-    "Even"
-   ],
-   "ans": 1,
-   "why": "Despite + اسم (the delay). Although محتاجة جملة كاملة بعدها."
-  },
-  {
-   "band": "B2",
-   "q": "Not only ___ late, but he also forgot the file.",
-   "opts": [
-    "he was",
-    "he is",
-    "is he",
-    "was he"
-   ],
-   "ans": 3,
-   "why": "بعد Not only في أول الجملة بيتقلب الترتيب: was he."
-  }
- ],
+ "grammar": {
+  "count": 30,
+  "start": 3.0,
+  "items": [
+   {
+    "d": 1,
+    "q": "I ___ a student.",
+    "opts": [
+     "is",
+     "am",
+     "are",
+     "be"
+    ],
+    "ans": 1,
+    "why": "مع I بنستخدم am."
+   },
+   {
+    "d": 1,
+    "q": "She ___ two brothers.",
+    "opts": [
+     "have",
+     "is",
+     "has",
+     "are"
+    ],
+    "ans": 2,
+    "why": "مع he / she / it بنستخدم has."
+   },
+   {
+    "d": 1,
+    "q": "Where ___ you from?",
+    "opts": [
+     "are",
+     "is",
+     "do",
+     "am"
+    ],
+    "ans": 0,
+    "why": "السؤال بـ be بيبدأ بالفعل: Where are you from?"
+   },
+   {
+    "d": 1,
+    "q": "This is my sister. ___ name is Mona.",
+    "opts": [
+     "His",
+     "She",
+     "Hers",
+     "Her"
+    ],
+    "ans": 3,
+    "why": "sister = she، والملكية her."
+   },
+   {
+    "d": 1,
+    "q": "This is ___ book.",
+    "opts": [
+     "I",
+     "my",
+     "me",
+     "mine"
+    ],
+    "ans": 1,
+    "why": "قبل الاسم بنستخدم my."
+   },
+   {
+    "d": 1,
+    "q": "She ___ a teacher.",
+    "opts": [
+     "am",
+     "is",
+     "are",
+     "be"
+    ],
+    "ans": 1,
+    "why": "مع she بنستخدم is."
+   },
+   {
+    "d": 1,
+    "q": "He ___ to school every day.",
+    "opts": [
+     "go",
+     "goes",
+     "going",
+     "gone"
+    ],
+    "ans": 1,
+    "why": "مع he بنضيف es: goes."
+   },
+   {
+    "d": 1,
+    "q": "I have two ___ .",
+    "opts": [
+     "sister",
+     "sisters",
+     "sisteres",
+     "a sister"
+    ],
+    "ans": 1,
+    "why": "الجمع بنضيف s: sisters."
+   },
+   {
+    "d": 1,
+    "q": "___ old are you?",
+    "opts": [
+     "How",
+     "What",
+     "Who",
+     "Where"
+    ],
+    "ans": 0,
+    "why": "بنقول How old are you?"
+   },
+   {
+    "d": 1,
+    "q": "It's ___ apple.",
+    "opts": [
+     "a",
+     "an",
+     "two",
+     "some"
+    ],
+    "ans": 1,
+    "why": "قبل الصوت المتحرك بنستخدم an."
+   },
+   {
+    "d": 2,
+    "q": "I ___ to the gym yesterday.",
+    "opts": [
+     "go",
+     "went",
+     "gone",
+     "going"
+    ],
+    "ans": 1,
+    "why": "yesterday = ماضي، والفعل التاني go ← went."
+   },
+   {
+    "d": 2,
+    "q": "My brother is ___ than me.",
+    "opts": [
+     "tall",
+     "tallest",
+     "taller",
+     "more tall"
+    ],
+    "ans": 2,
+    "why": "مقارنة بين اتنين: tall ← taller."
+   },
+   {
+    "d": 2,
+    "q": "Have you ever ___ sushi?",
+    "opts": [
+     "ate",
+     "eat",
+     "eating",
+     "eaten"
+    ],
+    "ans": 3,
+    "why": "بعد have / has بنستخدم التصريف التالت: eaten."
+   },
+   {
+    "d": 2,
+    "q": "If it rains tomorrow, we ___ at home.",
+    "opts": [
+     "stayed",
+     "will stay",
+     "stay",
+     "would stay"
+    ],
+    "ans": 1,
+    "why": "الشرط الأول: If + مضارع، والنتيجة will + فعل."
+   },
+   {
+    "d": 2,
+    "q": "She is good ___ English.",
+    "opts": [
+     "in",
+     "at",
+     "on",
+     "for"
+    ],
+    "ans": 1,
+    "why": "بنقول good at + حاجة."
+   },
+   {
+    "d": 2,
+    "q": "I'm going ___ the shop.",
+    "opts": [
+     "to",
+     "at",
+     "in",
+     "for"
+    ],
+    "ans": 0,
+    "why": "going to + مكان."
+   },
+   {
+    "d": 2,
+    "q": "I've ___ finished my homework.",
+    "opts": [
+     "yet",
+     "already",
+     "still",
+     "ever"
+    ],
+    "ans": 1,
+    "why": "already مع الإثبات في المضارع التام."
+   },
+   {
+    "d": 2,
+    "q": "What ___ you do last weekend?",
+    "opts": [
+     "do",
+     "did",
+     "does",
+     "are"
+    ],
+    "ans": 1,
+    "why": "السؤال عن الماضي بـ did."
+   },
+   {
+    "d": 2,
+    "q": "It's the ___ film I've ever seen.",
+    "opts": [
+     "good",
+     "better",
+     "best",
+     "more good"
+    ],
+    "ans": 2,
+    "why": "التفضيل بين كتير: the best."
+   },
+   {
+    "d": 2,
+    "q": "How long ___ you lived here?",
+    "opts": [
+     "do",
+     "did",
+     "have",
+     "are"
+    ],
+    "ans": 2,
+    "why": "المضارع التام: How long have you lived ...?"
+   },
+   {
+    "d": 3,
+    "q": "I've been working here ___ 2019.",
+    "opts": [
+     "for",
+     "from",
+     "since",
+     "during"
+    ],
+    "ans": 2,
+    "why": "since مع نقطة بداية في الزمن، for مع مدة."
+   },
+   {
+    "d": 3,
+    "q": "The report ___ by the manager last week.",
+    "opts": [
+     "wrote",
+     "was written",
+     "is written",
+     "has written"
+    ],
+    "ans": 1,
+    "why": "المبني للمجهول في الماضي: was + التصريف التالت."
+   },
+   {
+    "d": 3,
+    "q": "I'm looking forward to ___ you.",
+    "opts": [
+     "see",
+     "saw",
+     "be seen",
+     "seeing"
+    ],
+    "ans": 3,
+    "why": "بعد looking forward to بييجي الفعل + ing."
+   },
+   {
+    "d": 3,
+    "q": "She said she ___ tired.",
+    "opts": [
+     "is",
+     "was",
+     "has been",
+     "will be"
+    ],
+    "ans": 1,
+    "why": "كلام غير مباشر في الماضي: is بترجع was."
+   },
+   {
+    "d": 3,
+    "q": "If I ___ more time, I would travel.",
+    "opts": [
+     "have",
+     "had",
+     "will have",
+     "would have"
+    ],
+    "ans": 1,
+    "why": "الشرط التاني: If + ماضي بسيط، والنتيجة would + فعل."
+   },
+   {
+    "d": 3,
+    "q": "I wish I ___ more money.",
+    "opts": [
+     "have",
+     "had",
+     "will have",
+     "am having"
+    ],
+    "ans": 1,
+    "why": "بعد I wish بنستخدم الماضي للتعبير عن حاجة مش موجودة."
+   },
+   {
+    "d": 3,
+    "q": "She's the woman ___ works in the bank.",
+    "opts": [
+     "which",
+     "who",
+     "whose",
+     "where"
+    ],
+    "ans": 1,
+    "why": "للشخص بنستخدم who."
+   },
+   {
+    "d": 3,
+    "q": "By the time we arrived, the film ___ .",
+    "opts": [
+     "started",
+     "had started",
+     "has started",
+     "starts"
+    ],
+    "ans": 1,
+    "why": "حاجة حصلت قبل حاجة تانية في الماضي: had + التصريف التالت."
+   },
+   {
+    "d": 3,
+    "q": "He's interested ___ learning Japanese.",
+    "opts": [
+     "on",
+     "in",
+     "at",
+     "for"
+    ],
+    "ans": 1,
+    "why": "بنقول interested in."
+   },
+   {
+    "d": 3,
+    "q": "I'd rather ___ at home tonight.",
+    "opts": [
+     "stay",
+     "to stay",
+     "staying",
+     "stayed"
+    ],
+    "ans": 0,
+    "why": "بعد would rather بييجي الفعل من غير to."
+   },
+   {
+    "d": 4,
+    "q": "Had I known about the traffic, I ___ earlier.",
+    "opts": [
+     "would leave",
+     "had left",
+     "would have left",
+     "will leave"
+    ],
+    "ans": 2,
+    "why": "شرط تالت: had + التصريف التالت، والنتيجة would have + التصريف التالت."
+   },
+   {
+    "d": 4,
+    "q": "___ the delay, the project finished on time.",
+    "opts": [
+     "Although",
+     "Despite",
+     "However",
+     "Even"
+    ],
+    "ans": 1,
+    "why": "Despite + اسم (the delay). Although محتاجة جملة كاملة بعدها."
+   },
+   {
+    "d": 4,
+    "q": "Not only ___ late, but he also forgot the file.",
+    "opts": [
+     "he was",
+     "he is",
+     "is he",
+     "was he"
+    ],
+    "ans": 3,
+    "why": "بعد Not only في أول الجملة بيتقلب الترتيب: was he."
+   },
+   {
+    "d": 4,
+    "q": "The house ___ roof was damaged is being repaired.",
+    "opts": [
+     "which",
+     "whose",
+     "who",
+     "that"
+    ],
+    "ans": 1,
+    "why": "الملكية في الوصل: whose."
+   },
+   {
+    "d": 4,
+    "q": "She would have passed if she ___ harder.",
+    "opts": [
+     "studied",
+     "had studied",
+     "studies",
+     "would study"
+    ],
+    "ans": 1,
+    "why": "الشرط التالت: if + had + التصريف التالت."
+   },
+   {
+    "d": 4,
+    "q": "It's high time we ___ .",
+    "opts": [
+     "leave",
+     "left",
+     "will leave",
+     "leaving"
+    ],
+    "ans": 1,
+    "why": "بعد It's high time بنستخدم الماضي."
+   },
+   {
+    "d": 4,
+    "q": "The meeting has been put ___ until Monday.",
+    "opts": [
+     "off",
+     "out",
+     "up",
+     "down"
+    ],
+    "ans": 0,
+    "why": "put off = يأجل."
+   },
+   {
+    "d": 4,
+    "q": "I'm not used to ___ so early.",
+    "opts": [
+     "get up",
+     "getting up",
+     "got up",
+     "be getting"
+    ],
+    "ans": 1,
+    "why": "بعد used to (بمعنى متعود) بييجي الفعل + ing."
+   },
+   {
+    "d": 4,
+    "q": "He denied ___ the window.",
+    "opts": [
+     "break",
+     "breaking",
+     "to break",
+     "broke"
+    ],
+    "ans": 1,
+    "why": "بعد deny بييجي الفعل + ing."
+   },
+   {
+    "d": 4,
+    "q": "Little ___ that he would win.",
+    "opts": [
+     "he knew",
+     "did he know",
+     "he did know",
+     "knew he"
+    ],
+    "ans": 1,
+    "why": "بعد Little في أول الجملة بيتقلب الترتيب."
+   },
+   {
+    "d": 5,
+    "q": "Had it not been for her help, we ___ the deadline.",
+    "opts": [
+     "would miss",
+     "would have missed",
+     "had missed",
+     "will miss"
+    ],
+    "ans": 1,
+    "why": "شرط تالت منفي: would have + التصريف التالت."
+   },
+   {
+    "d": 5,
+    "q": "Not until much later ___ the truth.",
+    "opts": [
+     "did we learn",
+     "we learned",
+     "we did learn",
+     "learned we"
+    ],
+    "ans": 0,
+    "why": "بعد Not until في أول الجملة بيتقلب الترتيب."
+   },
+   {
+    "d": 5,
+    "q": "She's the only one of the students who ___ the answer.",
+    "opts": [
+     "know",
+     "knows",
+     "knowing",
+     "have known"
+    ],
+    "ans": 1,
+    "why": "الفعل بيتبع one (مفرد) مش students."
+   },
+   {
+    "d": 5,
+    "q": "The report is said ___ last week.",
+    "opts": [
+     "to be published",
+     "to have been published",
+     "being published",
+     "published"
+    ],
+    "ans": 1,
+    "why": "الحدث خلص قبل الكلام: to have been + التصريف التالت."
+   },
+   {
+    "d": 5,
+    "q": "He spoke as though he ___ there himself.",
+    "opts": [
+     "was",
+     "were",
+     "is",
+     "has been"
+    ],
+    "ans": 1,
+    "why": "as though + were للحالة غير الحقيقية."
+   },
+   {
+    "d": 5,
+    "q": "No sooner ___ than the phone rang.",
+    "opts": [
+     "had I sat down",
+     "I had sat down",
+     "did I sat down",
+     "I sat down"
+    ],
+    "ans": 0,
+    "why": "بعد No sooner بيتقلب الترتيب مع had."
+   }
+  ]
+ },
+ "listening": {
+  "note": "كل مقطع بيتسمع مرة واحدة، وفيه تكرار واحد بس لو حبيت.",
+  "clips": [
+   {
+    "id": "pl-l1",
+    "text": "The supermarket closes at nine every day, but on Friday it closes at eleven.",
+    "q": "السوبرماركت بيقفل الساعة كام يوم الجمعة؟",
+    "opts": [
+     "حداشر",
+     "تسعة",
+     "عشرة"
+    ],
+    "ans": 0,
+    "ar": "السوبرماركت بيقفل الساعة تسعة كل يوم، بس يوم الجمعة بيقفل الساعة حداشر.",
+    "why": "هو قال: on Friday it closes at eleven.",
+    "file": "audio/pl-l1.mp3"
+   },
+   {
+    "id": "pl-l2",
+    "text": "I was going to take the train to work this morning, but there was a strike, so I drove instead. The drive took two hours because of the traffic.",
+    "q": "ليه مركبش القطر؟",
+    "opts": [
+     "عشان كان فيه إضراب",
+     "عشان القطر كان متأخر",
+     "عشان نسى التذكرة"
+    ],
+    "ans": 0,
+    "ar": "كنت هاخد القطر الصبح، بس كان فيه إضراب، فسقت العربية بدالها. المشوار خد ساعتين بسبب الزحمة.",
+    "why": "هو قال: there was a strike, so I drove instead.",
+    "file": "audio/pl-l2.mp3"
+   },
+   {
+    "id": "pl-l3",
+    "text": "The manager said the report has to be on her desk by Thursday at the latest. If it isn't ready, we'll have to move the client meeting to next week.",
+    "q": "لازم التقرير يوصل امتى؟",
+    "opts": [
+     "الخميس",
+     "الأربع",
+     "الأسبوع الجاي"
+    ],
+    "ans": 0,
+    "ar": "المديرة قالت التقرير لازم يكون على مكتبها يوم الخميس على أقصى تقدير. ولو مش جاهز، هنأجل اجتماع العميل للأسبوع الجاي.",
+    "why": "هو قال: by Thursday at the latest.",
+    "file": "audio/pl-l3.mp3"
+   }
+  ]
+ },
+ "reading": {
+  "title": "Layla's new job",
+  "text": "Layla started a new job last month. She works in a small office near the station, and she goes there by metro because the traffic in the morning is terrible. Her day starts at nine, but she usually arrives twenty minutes early to make coffee and read her emails. The job is harder than her old one, but she likes the people. On Fridays the office closes at two, so she meets her sister for lunch. Next month she is going to start an English course after work, because she wants to talk to the new clients from London.",
+  "ar": "ليلى بدأت شغل جديد الشهر اللي فات. بتشتغل في مكتب صغير جنب المحطة، وبتروح بالمترو عشان الزحمة الصبح وحشة. يومها بيبدأ تسعة، بس عادةً بتوصل بدري عشرين دقيقة تعمل قهوة وتقرا إيميلاتها. الشغل أصعب من شغلها القديم، بس هي بتحب الناس. يوم الجمعة المكتب بيقفل الساعة اتنين، فبتتقابل مع أختها على الغدا. الشهر الجاي هتبدأ كورس إنجليزي بعد الشغل، عشان عايزة تتكلم مع العملاء الجداد اللي من لندن.",
+  "q": [
+   {
+    "q": "ليه بتروح الشغل بالمترو؟",
+    "opts": [
+     "عشان الزحمة الصبح وحشة",
+     "عشان المحطة قريبة",
+     "عشان مفيش أتوبيس"
+    ],
+    "ans": 0,
+    "why": "النص بيقول: the traffic in the morning is terrible."
+   },
+   {
+    "q": "بتوصل الشغل قبل الميعاد بكام دقيقة؟",
+    "opts": [
+     "عشرين دقيقة",
+     "عشر دقايق",
+     "نص ساعة"
+    ],
+    "ans": 0,
+    "why": "النص بيقول: she usually arrives twenty minutes early."
+   },
+   {
+    "q": "بتعمل إيه يوم الجمعة بعد الشغل؟",
+    "opts": [
+     "بتتغدى مع أختها",
+     "بتروح الكورس",
+     "بتقعد في المكتب"
+    ],
+    "ans": 0,
+    "why": "النص بيقول: she meets her sister for lunch."
+   },
+   {
+    "q": "ليه هتبدأ كورس إنجليزي؟",
+    "opts": [
+     "عشان تتكلم مع العملاء الجداد",
+     "عشان تسافر لندن",
+     "عشان الشغل صعب"
+    ],
+    "ans": 0,
+    "why": "النص بيقول: because she wants to talk to the new clients from London."
+   }
+  ]
+ },
+ "vocab": {
+  "bands": [
+   {
+    "id": "b1k",
+    "from": 1,
+    "to": 1000,
+    "size": 1000,
+    "label": "أول 1000 كلمة"
+   },
+   {
+    "id": "b2k",
+    "from": 1001,
+    "to": 2000,
+    "size": 1000,
+    "label": "1000–2000"
+   },
+   {
+    "id": "b3k",
+    "from": 2001,
+    "to": 3000,
+    "size": 1000,
+    "label": "2000–3000"
+   },
+   {
+    "id": "b5k",
+    "from": 3001,
+    "to": 5000,
+    "size": 2000,
+    "label": "3000–5000"
+   }
+  ],
+  "items": [
+   {
+    "w": "become",
+    "band": "b1k",
+    "opts": [
+     "يصبح",
+     "يرشد",
+     "ماركة",
+     "قدرة"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "guide",
+    "band": "b1k",
+    "opts": [
+     "ناضج",
+     "حركة",
+     "افتتاحية",
+     "يرشد"
+    ],
+    "ans": 3
+   },
+   {
+    "w": "council",
+    "band": "b1k",
+    "opts": [
+     "يتبرع",
+     "يرشد",
+     "مجلس",
+     "حساس"
+    ],
+    "ans": 2
+   },
+   {
+    "w": "loan",
+    "band": "b1k",
+    "opts": [
+     "كابل",
+     "قرض",
+     "مجلس",
+     "محطة"
+    ],
+    "ans": 1
+   },
+   {
+    "w": "brand",
+    "band": "b1k",
+    "opts": [
+     "ماركة",
+     "يتجنب",
+     "يكسب",
+     "استثناء"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "traffic",
+    "band": "b2k",
+    "opts": [
+     "برج",
+     "مجلس",
+     "محطة",
+     "مرور وزحمة"
+    ],
+    "ans": 3
+   },
+   {
+    "w": "station",
+    "band": "b2k",
+    "opts": [
+     "ناضج",
+     "حركة",
+     "محطة",
+     "ماركة"
+    ],
+    "ans": 2
+   },
+   {
+    "w": "ability",
+    "band": "b2k",
+    "opts": [
+     "يتبرع",
+     "قدرة",
+     "يوصل لـ",
+     "حساس"
+    ],
+    "ans": 1
+   },
+   {
+    "w": "mature",
+    "band": "b2k",
+    "opts": [
+     "ناضج",
+     "برج",
+     "مجلس",
+     "مرور وزحمة"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "cable",
+    "band": "b2k",
+    "opts": [
+     "محطة",
+     "يتجنب",
+     "يكسب",
+     "كابل"
+    ],
+    "ans": 3
+   },
+   {
+    "w": "avoid",
+    "band": "b3k",
+    "opts": [
+     "عنبر في مستشفى",
+     "يصبح",
+     "يتجنب",
+     "افتتاحية"
+    ],
+    "ans": 2
+   },
+   {
+    "w": "movement",
+    "band": "b3k",
+    "opts": [
+     "يكسب",
+     "حركة",
+     "محطة",
+     "كابل"
+    ],
+    "ans": 1
+   },
+   {
+    "w": "reach",
+    "band": "b3k",
+    "opts": [
+     "يوصل لـ",
+     "ناضج",
+     "حركة",
+     "حساس"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "gain",
+    "band": "b3k",
+    "opts": [
+     "استثناء",
+     "برج",
+     "مجلس",
+     "يكسب"
+    ],
+    "ans": 3
+   },
+   {
+    "w": "editorial",
+    "band": "b3k",
+    "opts": [
+     "محطة",
+     "كابل",
+     "افتتاحية",
+     "قرض"
+    ],
+    "ans": 2
+   },
+   {
+    "w": "sensitive",
+    "band": "b5k",
+    "opts": [
+     "عنبر في مستشفى",
+     "حساس",
+     "يتجنب",
+     "يكسب"
+    ],
+    "ans": 1
+   },
+   {
+    "w": "exception",
+    "band": "b5k",
+    "opts": [
+     "استثناء",
+     "يتبرع",
+     "يرشد",
+     "ماركة"
+    ],
+    "ans": 0
+   },
+   {
+    "w": "ward",
+    "band": "b5k",
+    "opts": [
+     "مرور وزحمة",
+     "ناضج",
+     "حركة",
+     "عنبر في مستشفى"
+    ],
+    "ans": 3
+   },
+   {
+    "w": "donate",
+    "band": "b5k",
+    "opts": [
+     "حساس",
+     "برج",
+     "يتبرع",
+     "يوصل لـ"
+    ],
+    "ans": 2
+   },
+   {
+    "w": "tower",
+    "band": "b5k",
+    "opts": [
+     "محطة",
+     "برج",
+     "يصبح",
+     "قرض"
+    ],
+    "ans": 1
+   }
+  ],
+  "note": "ده بيقيس الكلمات اللي بتعرف معناها لما تشوفها. مش بيقيس الكلام ولا الكتابة."
+ },
+ "speaking": {
+  "title": "مهمة الكلام (اختياري)",
+  "prompt": "اتكلم 20–30 ثانية عن يومك: بتصحى إمتى، بتعمل إيه، وبتحب إيه في يومك.",
+  "seconds": 30,
+  "min": 20,
+  "note": "التسجيل بيفضل على جهازك. التطبيق مش بيبعته لأي مكان. تقدر تنزّله وتبعته للمدرّس لو عايز يتصحح."
+ },
+ "writing": {
+  "title": "كتابة سطرين (اختياري)",
+  "prompt": "اكتب سطرين بالإنجليزي عن خطتك بكرة.",
+  "note": "الكتابة دي محتاجة مراجعة من مدرّس، ومش داخلة في حساب المستوى."
+ },
  "levels": {
   "A1": {
    "name": "A1 · مبتدئ",
@@ -207,6 +947,10 @@
   "B2": {
    "name": "B2 · فوق المتوسط",
    "line": "مستواك عالي. محتاج تصقل الأسلوب والتعبيرات اللي أهل اللغة بيستخدموها، وتقلل الأخطاء الصغيرة."
+  },
+  "C1": {
+   "name": "C1 · متقدم",
+   "line": "مستواك متقدم في القراءة والقواعد. اللي بيفرق دلوقتي هو الكلام والكتابة الحرة، والتفاصيل الصغيرة في الأسلوب."
   }
  }
 }
