@@ -1238,7 +1238,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "80";
+window.__QV = "81";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1746,7 +1746,7 @@ function renderLessons() {
         '<div class="series-head">' +
           '<div class="series-icon">🎓</div>' +
           '<div style="flex:1;min-width:0"><div class="series-title">' + L("المستوى الأول · A1", "Level 1 · A1") + '</div>' +
-          '<div class="series-sub">' + L("4 مراحل — 6 حلقات و4 مراجعات صوتية، كل مرحلة بتبني على اللي قبلها", "Four stages: 6 lessons and 4 audio reviews, each stage built on the one before") + '</div></div>' +
+          '<div class="series-sub">' + L("10 خطوات — 6 حلقات و4 مراجعات صوتية، كل خطوة بتفتح اللي بعدها", "Ten steps: 6 lessons and 4 audio reviews, each step unlocks the next") + '</div></div>' +
           '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "\u203a" : "\u2039") + '</div>' +
         '</div>' +
       '</div>');
@@ -2120,7 +2120,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "80");
+    sc.src = "level1.js?v=" + (window.__QV || "81");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2142,7 +2142,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "80");
+    sc.src = "placement.js?v=" + (window.__QV || "81");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);

@@ -282,7 +282,7 @@
         }).join("") + "</div>" +
         '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
         '<div class="pr-sub" data-l1-qzfb="1" style="margin-top:10px;min-height:20px"></div>' +
-        '<button class="btn btn-ghost btn-block" type="button" data-l1-backstage="1" style="margin-top:10px;display:none">ارجع للمرحلة</button>';
+        '<button class="btn btn-ghost btn-block" type="button" data-l1-backstage="1" style="margin-top:10px;display:none">ارجع للخطوات</button>';
 
       el.innerHTML = html;
       show(el);
