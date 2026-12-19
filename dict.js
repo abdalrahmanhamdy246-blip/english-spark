@@ -82,7 +82,7 @@
             '<div class="speak-row">' +
               '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(e[0]) + '">اسمع النطق</button>' +
               '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(e[0]) + '">بالراحة</button>' +
-              '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(e[0]) + '">احفظ الكلمة</button>' +
+              '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(e[0]) + '" data-mean="' + esc(e[1]) + '">احفظ الكلمة</button>' +
             "</div></div>";
         } else if (res.near.length) {
           html += '<div class="word-card"><div class="word-head"><span class="word-latin">' + esc(q) + "</span>" +
@@ -98,7 +98,7 @@
           html += '<div class="word-card"><div class="word-head"><span class="word-latin" dir="rtl">' + esc(res.exact[0][1]) + "</span>" +
             posChip(res.exact[0][3]) + '<span class="badge">قاموس</span></div>' +
             '<div class="word-ar" dir="ltr" style="text-align:left">' + esc(res.exact[0][2]) + "</div>" +
-            '<div class="speak-row"><button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(res.exact[0][2].split(/[;,،]/)[0].trim()) + '">احفظ أول كلمة إنجليزي</button></div></div>';
+            '<div class="speak-row"><button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(res.exact[0][2].split(/[;؛,،]/)[0].trim()) + '" data-mean="' + esc(q) + '">احفظ أول كلمة إنجليزي</button></div></div>';
           if (res.exact.length > 1) {
             html += '<div class="word-card"><div class="word-sub" style="margin-bottom:6px">معاني تانية</div>' +
               res.exact.slice(1).map(function (r) {

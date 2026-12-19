@@ -1106,6 +1106,16 @@ function normStore(d) {
         meaning: typeof w.meaning === "string" ? w.meaning : "",
         src: typeof w.src === "string" ? w.src : ""
       };
+    }).map(function (w) {
+      /* تصليح الإدخالات القديمة اللي اتخزنت كسطر معاني كامل بدل كلمة واحدة */
+      if (/[؛;]/.test(w.w)) {
+        var parts = w.w.split(/[؛;]/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (parts.length > 1) {
+          if (!w.meaning) w.meaning = parts.slice(1).join("؛ ");
+          w.w = parts[0];
+        }
+      }
+      return w;
     }).filter(function (w) { return w.w; }) : [],
     goal: { type: gtype, value: gval },
     today: {
@@ -1388,7 +1398,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "101";
+window.__QV = "102";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2378,7 +2388,7 @@ function loadLevel1Script() {
   if (window.__l1Loading) return window.__l1Loading;
   window.__l1Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level1.js?v=" + (window.__QV || "101");
+    sc.src = "level1.js?v=" + (window.__QV || "102");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__l1Loading = null; rej(new Error("level1.js")); };
     document.head.appendChild(sc);
@@ -2390,7 +2400,7 @@ function loadLevel2Script() {
   if (window.__level2Loading) return window.__level2Loading;
   window.__level2Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level2.js?v=" + (window.__QV || "101");
+    sc.src = "level2.js?v=" + (window.__QV || "102");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level2Loading = null; rej(new Error("level2.js")); };
     document.head.appendChild(sc);
@@ -2412,7 +2422,7 @@ function loadLevel3Script() {
   if (window.__level3Loading) return window.__level3Loading;
   window.__level3Loading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "level3.js?v=" + (window.__QV || "101");
+    sc.src = "level3.js?v=" + (window.__QV || "102");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__level3Loading = null; rej(new Error("level3.js")); };
     document.head.appendChild(sc);
@@ -2444,7 +2454,7 @@ function loadPlacementScript() {
   if (window.__plLoading) return window.__plLoading;
   window.__plLoading = new Promise(function (res, rej) {
     var sc = document.createElement("script");
-    sc.src = "placement.js?v=" + (window.__QV || "101");
+    sc.src = "placement.js?v=" + (window.__QV || "102");
     sc.onload = function () { res(); };
     sc.onerror = function () { window.__plLoading = null; rej(new Error("placement.js")); };
     document.head.appendChild(sc);
@@ -2516,7 +2526,7 @@ function lookupWord(raw) {
       '<div class="speak-row">' +
         '<button class="btn btn-gold btn-sm" type="button" data-say="' + esc(hit[0]) + '">اسمع النطق</button>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-say-slow="' + esc(hit[0]) + '">بالراحة</button>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(hit[0]) + '">' + (saved ? "محفوظة" : "احفظ الكلمة") + "</button>" +
+        '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(hit[0]) + '" data-mean="' + esc(hit[1]) + '">' + (saved ? "محفوظة" : "احفظ الكلمة") + "</button>" +
       "</div></div>";
   }
   html += '<div id="dictBox"><div class="hintline">بيدوّر في القاموس…</div></div>';
@@ -2529,9 +2539,11 @@ function lookupWord(raw) {
     if (d) d.innerHTML = '<div class="empty-state"><h4>القاموس مش متاح دلوقتي</h4><p>القاموس بينزل أول مرة تحتاجها، وبعدها بيشتغل من غير نت.</p></div>';
   });
 }
-function saveWord(word) {
-  if (store.words.some(function (w) { return w.w === word; })) { toast("الكلمة دي محفوظة عندك بالفعل"); return; }
-  store.words.unshift({ w: word, note: "", at: new Date().toISOString(), due: todayKey(), step: 0 });
+function saveWord(word, meaning) {
+  const wd = String(word || "").trim();
+  if (!wd) return;
+  if (store.words.some(function (w) { return w.w === wd; })) { toast("الكلمة دي محفوظة عندك بالفعل"); return; }
+  store.words.unshift({ w: wd, note: "", at: new Date().toISOString(), due: todayKey(), step: 0, meaning: String(meaning || "").trim() });
   writeStore();
   bumpToday("words", 1);
   renderWords();
@@ -2879,7 +2891,7 @@ function reviewCard() {
   const v = VOCAB.filter(function (x) { return x[0] === w.w; })[0] || null;
   const pct = Math.round((flipIdx + 1) / ws.length * 100);
   let face;
-  const mean = (v ? v[1] : "") || meaningOf(w.w) || w.meaning || "";
+  const mean = (v ? v[1] : "") || w.meaning || meaningOf(w.w) || "";
   if (flipOpen) {
     face = '<div class="whint" style="margin-top:14px">' + esc(mean || L("المعنى مش متاح — دوّر عليه في القاموس", "No meaning yet — look it up in the dictionary")) + "</div>" +
       (v ? '<div class="flip-ex" style="text-align:center">' + esc(v[2]) + "</div>" : "") +
@@ -3596,7 +3608,7 @@ function init() {
     if (!t) return;
     if (t.hasAttribute("data-say")) speak(t.getAttribute("data-say"), 0.95);
     else if (t.hasAttribute("data-say-slow")) speak(t.getAttribute("data-say-slow"), 0.55);
-    else if (t.hasAttribute("data-save")) saveWord(t.getAttribute("data-save"));
+    else if (t.hasAttribute("data-save")) saveWord(t.getAttribute("data-save"), t.getAttribute("data-mean") || "");
     else if (t.hasAttribute("data-del")) delWord(t.getAttribute("data-del"));
   });
   wv.addEventListener("change", function (e) {
