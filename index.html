@@ -304,6 +304,9 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
   background:var(--ok-bg);color:var(--ok-ink);white-space:nowrap;
 }
 .badge.soon{background:var(--surface2);color:var(--muted)}
+.ep-group{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-weight:800;font-size:14px;color:var(--gold)}
+.ep-group:first-child{margin-top:4px}
+.ep-group-n{background:var(--surface2);color:var(--muted);font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
 .ep-actions{display:flex;gap:8px;margin-top:10px}
 .ep-actions .btn{flex:1 1 0;min-width:0;font-size:13px;padding:0 8px}
 
@@ -731,6 +734,8 @@ const ICO = {
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
   chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
 };
+/* مجموعات جوه سلسلة Qulha Kids */
+const SERIES_GROUPS = { bonny: "تأسيس: بوني وليو", leila: "حكايات: ليلى وعمر" };
 const SERIES = [
   {
     id: "grammar", name: "الجرامر ببساطة", icon: "grammar",
@@ -764,24 +769,18 @@ const SERIES = [
     ]
   },
   {
-    id: "kids", name: "تأسيس الإنجليزي مع بوني وليو", icon: "kids",
-    sub: "للصغيرين: حروف وألوان وكلمات",
+    id: "kids", name: "Qulha Kids", icon: "kids",
+    sub: "إنجليزي للصغيرين: تأسيس بوني وليو، وبعدها مغامرات ليلى وعمر",
     episodes: [
-      { id:"kHello", tag:"حلقة ١", title:"Hello & Bye-bye",      sub:"أول كلمتين إنجليزي" },
-      { id:"k1",     tag:"حلقة ٢", title:"حرف A",                sub:"صوت الحرف مع أمثلة" },
-      { id:"k2",     tag:"حلقة ٣", title:"حرف B والألوان",       sub:"B مع blue / yellow / red" },
-      { id:"k3",     tag:"حلقة ٤", title:"حرف C والألوان",       sub:"صوت C مع الألوان" },
-      { id:"kBlend", tag:"حلقة ٥", title:"نلزق الأصوات ونعمل كلمة", sub:"blending للأطفال" },
-      { id:"kAt",    tag:"حلقة ٦", title:"عيلة at",              sub:"cat, bat, hat, mat" }
-    ]
-  },
-  {
-    id: "leila", name: "مغامرات ليلى وعمر", icon: "story",
-    sub: "كارتون قصير بإنجليزي بسيط",
-    episodes: [
-      { id:"l1", tag:"حلقة ١", title:"القطة فين؟",           sub:"in / on / under" },
-      { id:"l2", tag:"حلقة ٢", title:"مشمش مش عايزة تاكل",   sub:"Do you like…? Yes, I do" },
-      { id:"l3", tag:"حلقة ٣", title:"كام واحدة؟",            sub:"How many…? · one to five" }
+      { id:"kHello", group:"bonny", tag:"حلقة ١", title:"Hello & Bye-bye", sub:"أول كلمتين إنجليزي" },
+      { id:"k1", group:"bonny", tag:"حلقة ٢", title:"حرف A", sub:"صوت الحرف مع أمثلة" },
+      { id:"k2", group:"bonny", tag:"حلقة ٣", title:"حرف B والألوان", sub:"B مع blue / yellow / red" },
+      { id:"k3", group:"bonny", tag:"حلقة ٤", title:"حرف C والألوان", sub:"صوت C مع الألوان" },
+      { id:"kBlend", group:"bonny", tag:"حلقة ٥", title:"نلزق الأصوات ونعمل كلمة", sub:"blending للأطفال" },
+      { id:"kAt", group:"bonny", tag:"حلقة ٦", title:"عيلة at", sub:"cat, bat, hat, mat" },
+      { id:"l1", group:"leila", tag:"حلقة ١", title:"القطة فين؟", sub:"in / on / under" },
+      { id:"l2", group:"leila", tag:"حلقة ٢", title:"مشمش مش عايزة تاكل", sub:"Do you like…? Yes, I do" },
+      { id:"l3", group:"leila", tag:"حلقة ٣", title:"كام واحدة؟", sub:"How many…? · one to five" }
     ]
   }
 ];
@@ -1451,7 +1450,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "122";
+window.__QV = "123";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1985,11 +1984,20 @@ function seriesCard(s) {
 }
 function openSeries(id) {
   seriesView = id;
+  try {
+    var _s = SERIES.filter(function (x) { return x.id === id; })[0];
+    if (_s) {
+      document.title = _s.name + " — قولها Qulha";
+      var _od = document.querySelector('meta[property="og:title"]');
+      if (_od) _od.setAttribute("content", _s.name + " — قولها Qulha");
+    }
+  } catch (e) {}
   renderLessons();
   window.scrollTo(0, 0);
 }
 function closeSeries() {
   seriesView = null;
+  try { setViewMeta("lessons"); } catch (e) {}
   renderLessons();
   window.scrollTo(0, 0);
 }
@@ -2007,7 +2015,19 @@ function renderSeriesView(el) {
     '<div class="card">' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="bar-label" style="margin-bottom:10px"><span>' + done + L(" من ", " of ") + total + L(" حلقات مكتملة", " episodes done") + "</span><span>" + pct + "%</span></div>" +
-      s.episodes.map(function (e) { return epRow(epById(e.id)); }).join("") +
+      (function () {
+        var out = "", last = null;
+        s.episodes.forEach(function (e) {
+          var g = e.group || "";
+          if (g && g !== last) {
+            out += '<div class="ep-group">' + esc(SERIES_GROUPS[g] || g) +
+              '<span class="ep-group-n">' + s.episodes.filter(function (x) { return x.group === g; }).length + '</span></div>';
+          }
+          last = g;
+          out += epRow(epById(e.id));
+        });
+        return out;
+      })() +
     "</div>";
   document.getElementById("seriesBack").addEventListener("click", closeSeries);
   el.querySelectorAll("[data-quiz]").forEach(function (b) {
@@ -3978,7 +3998,7 @@ renderLessons();
   var s=SERIES.filter(function(x){return x.id==="kids";})[0];
   if(!s) return;
   if(s.episodes.filter(function(e){return e.id==="kAp";}).length) return;
-  var ep={id:"kAp",tag:"حلقة ٨",title:"عيلة ap",sub:"kuh · ah · puh — cap, map, tap, nap"};
+  var ep={id:"kAp",group:"bonny",tag:"حلقة ٨",title:"عيلة ap",sub:"kuh · ah · puh — cap, map, tap, nap"};
   s.episodes.push(ep);
   ALL_EPS.push({id:"kAp",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"kids",seriesName:s.name});
   YOUTUBE.kAp="";
@@ -4004,12 +4024,12 @@ QUESTIONS.kAp=[
 renderLessons();
 
 /* Qulha: leila ep4 - Can you jump? */ (function(){
-  var s=SERIES.filter(function(x){return x.id==="leila";})[0];
+  var s=SERIES.filter(function(x){return x.id==="kids";})[0];
   if(!s) return;
   if(s.episodes.filter(function(e){return e.id==="l4";}).length) return;
-  var ep={id:"l4",tag:"حلقة ٤",title:"Can you jump?",sub:"Can you…? · Yes, I can / No, I can't"};
+  var ep={id:"l4",group:"leila",tag:"حلقة ٤",title:"Can you jump?",sub:"Can you…? · Yes, I can / No, I can't"};
   s.episodes.push(ep);
-  ALL_EPS.push({id:"l4",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"leila",seriesName:s.name});
+  ALL_EPS.push({id:"l4",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"kids",seriesName:s.name});
   YOUTUBE.l4="https://www.youtube.com/watch?v=x_lQif-jdIA";
   VOCAB.push(
     ["jump","ينطّ","Can you jump?","تقدر تنطّ؟"],
@@ -4078,7 +4098,7 @@ renderLessons();
   });
   window.__showUpdateBar = showUpdate;
 })();
-QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟",["How many?","How old?","Where?","What?"],0,"How many…? = كام واحدة، بنسأل بيها عن العدد."],["apples معناها إيه؟",["تفاح","سلة","موز","عيش"],0,"apples = تفاح، وbasket = سلة."],["إيه الرقم اللي بعد four؟",["five","three","two","one"],0,"الترتيب: one, two, three, four, five."],["فيه تلات تفاحات في السلة. تقول إيه؟",["Three apples.","Two apples.","Five apples.","One apple."],0,"تلاتة = three، وبنحط الرقم قبل الاسم: three apples."]];renderLessons();/* Qulha: kids ep7 - عيلة an */ (function(){var s=SERIES.filter(function(x){return x.id==="kids";})[0];var ep={id:"kAn",tag:"حلقة ٧",title:"عيلة an",sub:"puh · ah · nnn — pan, van, can, fan"};s.episodes.push(ep);ALL_EPS.push({id:"kAn",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"kids",seriesName:s.name});YOUTUBE.kAn="";VOCAB.push(["pan","طاسة","This is a pan.","دي طاسة."],["van","فان (عربية نقل صغيرة)","The van is big.","الفان كبير."],["can","علبة","Open the can.","افتح العلبة."],["fan","مروحة","The fan is on.","المروحة شغالة."]);})();QUESTIONS.kAn=[["إيه أصوات حروف pan بالترتيب؟",["puh · ah · nnn","buh · ah · nnn","puh · ee · nnn","ah · puh · nnn"],0,"p + a + n = puh · ah · nnn."],["إيه الحرفين اللي ثابتين في كل كلمات الحلقة؟",["an","pa","va","ca"],0,"كل الكلمات بتخلص بـ an: pan, van, can, fan."],["في عيلة an، إيه اللي بيتغير من كلمة لكلمة؟",["أول حرف","آخر حرف","الحرف اللي في النص","مفيش حاجة"],0,"اللي بيتغير أول حرف، وan بتفضل زي ما هي."]];QUESTIONS.kAn.push(["pan معناها إيه؟",["طاسة","علبة","مروحة","فان"],0,"pan = طاسة."],["van معناها إيه؟",["فان (عربية نقل صغيرة)","طاسة","علبة","مروحة"],0,"van = فان."],["can معناها إيه؟",["علبة","طاسة","مروحة","فان"],0,"can = علبة."],["fan معناها إيه؟",["مروحة","علبة","طاسة","فان"],0,"fan = مروحة."],["اسمع الكلمة واختار الكلمة اللي سمعتها",["fan","van","pan","can"],0,"اللي سمعتها fan.","fan"]);(function(){var _q=qsFor;qsFor=function(id){return _q(id).map(function(q,i){q.say=((QUESTIONS[id]||[])[i]||[])[4]||"";return q;});};var _s=shuffleQ;shuffleQ=function(q){var r=_s(q);r.say=q.say||"";return r;};var _r=renderQuiz;renderQuiz=function(){_r.apply(null,arguments);try{var q=quiz&&quiz.qs[quiz.i];if(!q||!q.say)return;var box=document.querySelector(".qcard");if(!box||document.getElementById("qSay"))return;var d=document.createElement("div");d.className="q-say";d.style.margin="2px 0 10px";var b=document.createElement("button");b.type="button";b.id="qSay";b.className="btn btn-gold btn-sm";b.textContent=L("اسمع الكلمة","Hear the word");b.addEventListener("click",function(){speak(q.say,0.7);});d.appendChild(b);var t=box.querySelector(".q-text");if(t&&t.nextSibling)box.insertBefore(d,t.nextSibling);else box.appendChild(d);}catch(e){}};})();renderLessons();YOUTUBE.kAn="https://www.youtube.com/shorts/cf8Q5ll4uuc";renderLessons();/* Qulha: quiz feedback sounds */
+QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟",["How many?","How old?","Where?","What?"],0,"How many…? = كام واحدة، بنسأل بيها عن العدد."],["apples معناها إيه؟",["تفاح","سلة","موز","عيش"],0,"apples = تفاح، وbasket = سلة."],["إيه الرقم اللي بعد four؟",["five","three","two","one"],0,"الترتيب: one, two, three, four, five."],["فيه تلات تفاحات في السلة. تقول إيه؟",["Three apples.","Two apples.","Five apples.","One apple."],0,"تلاتة = three، وبنحط الرقم قبل الاسم: three apples."]];renderLessons();/* Qulha: kids ep7 - عيلة an */ (function(){var s=SERIES.filter(function(x){return x.id==="kids";})[0];var ep={id:"kAn",group:"bonny",tag:"حلقة ٧",title:"عيلة an",sub:"puh · ah · nnn — pan, van, can, fan"};s.episodes.push(ep);ALL_EPS.push({id:"kAn",tag:ep.tag,title:ep.title,sub:ep.sub,seriesId:"kids",seriesName:s.name});YOUTUBE.kAn="";VOCAB.push(["pan","طاسة","This is a pan.","دي طاسة."],["van","فان (عربية نقل صغيرة)","The van is big.","الفان كبير."],["can","علبة","Open the can.","افتح العلبة."],["fan","مروحة","The fan is on.","المروحة شغالة."]);})();QUESTIONS.kAn=[["إيه أصوات حروف pan بالترتيب؟",["puh · ah · nnn","buh · ah · nnn","puh · ee · nnn","ah · puh · nnn"],0,"p + a + n = puh · ah · nnn."],["إيه الحرفين اللي ثابتين في كل كلمات الحلقة؟",["an","pa","va","ca"],0,"كل الكلمات بتخلص بـ an: pan, van, can, fan."],["في عيلة an، إيه اللي بيتغير من كلمة لكلمة؟",["أول حرف","آخر حرف","الحرف اللي في النص","مفيش حاجة"],0,"اللي بيتغير أول حرف، وan بتفضل زي ما هي."]];QUESTIONS.kAn.push(["pan معناها إيه؟",["طاسة","علبة","مروحة","فان"],0,"pan = طاسة."],["van معناها إيه؟",["فان (عربية نقل صغيرة)","طاسة","علبة","مروحة"],0,"van = فان."],["can معناها إيه؟",["علبة","طاسة","مروحة","فان"],0,"can = علبة."],["fan معناها إيه؟",["مروحة","علبة","طاسة","فان"],0,"fan = مروحة."],["اسمع الكلمة واختار الكلمة اللي سمعتها",["fan","van","pan","can"],0,"اللي سمعتها fan.","fan"]);(function(){var _q=qsFor;qsFor=function(id){return _q(id).map(function(q,i){q.say=((QUESTIONS[id]||[])[i]||[])[4]||"";return q;});};var _s=shuffleQ;shuffleQ=function(q){var r=_s(q);r.say=q.say||"";return r;};var _r=renderQuiz;renderQuiz=function(){_r.apply(null,arguments);try{var q=quiz&&quiz.qs[quiz.i];if(!q||!q.say)return;var box=document.querySelector(".qcard");if(!box||document.getElementById("qSay"))return;var d=document.createElement("div");d.className="q-say";d.style.margin="2px 0 10px";var b=document.createElement("button");b.type="button";b.id="qSay";b.className="btn btn-gold btn-sm";b.textContent=L("اسمع الكلمة","Hear the word");b.addEventListener("click",function(){speak(q.say,0.7);});d.appendChild(b);var t=box.querySelector(".q-text");if(t&&t.nextSibling)box.insertBefore(d,t.nextSibling);else box.appendChild(d);}catch(e){}};})();renderLessons();YOUTUBE.kAn="https://www.youtube.com/shorts/cf8Q5ll4uuc";renderLessons();/* Qulha: quiz feedback sounds */
 (function(){
   var SRC={ok:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAACQAAAzwATU1NTU1NTU1NTU1kZGRkZGRkZGRkZHp6enp6enp6enp6kJCQkJCQkJCQkJCmpqampqampqampr29vb29vb29vb2909PT09PT09PT09Pp6enp6enp6enp6f//////////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQEQAAAAAAAAAM8RKSsEgAAAAAAAAAAAAAA//MoxAAKwALiOUAYArY26Dal8Tg+D58EAQBAEFg+D/B8H3+DgIAgCAYB8H8ufwQB8/5z+CAIBi8CBOAQCAAAAV/9Qh8mhygv//MoxBARIS6gv4egAPfgQAgBfAMmEFIj8BmwhHSyDZk1iURcpSJ5//SLwrwXVESNsRRRrqEiGy1ZqoJhL+DX/9ql/4AI6A5b//MoxAYOIR48AYCoAJIAY/QEA8DMDRBw1h+wGASwCwD//9MgAGBSAAUfSeRc0EFgLBUkmrETLps7//V7f//+pQk8sl/gLzL5//MoxAgPMXK0yYGYAJGKWuuxFiIjjFTzExdDgZKASoMQWWOYDVwMCUj998pFk4XjF//5seJ8Y8d5cVrI0eG+Fgql/cxKpDRm//MoxAYOkW5kAcCoAEXQAoKAwyKgMio4Dl52AxaHgMLhQDAQBC6kcJwvJP////rMTUojKi5QMGDUAYKhqkgqBeRV7etRJ8WE//MoxAYM+WYwAAapBAyDBiI2/M52w2idFxfheowAERYrIu3///8yMTInhzQFwwGVoAWPjAJc0Ps//9b///66xjH/4X8Z55GJ//MoxA0OWgIkAA7bBBiCKdc2hAYy9rcQWsiYIIXQavtTfs2r69ZuMKBhiYF9k//////523//T3/9Vfn//8whwhDFa28PnyeU//MoxA4K0VogAAvLBOjAC4IM5SWYgM6lKWUpaGM9DG1K2pdDGoHhoAuklU7ZWssclZQQME4GlK0wzP//BqqgxMDVRByKqqpf//MoxB0I+IjsCABGgZVf////lVRMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",bad:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAAvQAVVVVVVVVVVVVVVVVbW1tbW1tbW1tbW1thoaGhoaGhoaGhoaGhp6enp6enp6enp6enra2tra2tra2tra2trbPz8/Pz8/Pz8/Pz8/n5+fn5+fn5+fn5+fn////////////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQDQAAAAAAAAAL0tBkoIgAAAAAAAAAAAAAA//MoxAANQGqEWVgAAAwDoDO2dsPWHVOqdp6+DEY85O8TWNDeB6kYjD+OW77/xuX09Pmaid8HwfB8//lwcDHBDlAQSJAlsAgE//MoxAYOwKq+WZo4AgIBAABKh4NQqwVHpC5IBVhCHcILAWanBRGNAApK3yMEXJCoAb8dKA+Hf8iPDoS+Co0NfrOrZkAQDDAf//MoxAYOWFYoAd4AAAPDBZHSMOEG4wSQZjA3HrMCl9A1dT4DIuIBMYQJ8OD9MBcCYwJQGBIA5aKmshmo1fKP/WqEr3MMYNHp//MoxAcMKEYkANd0IDSDjq9TOv+z2pszE4djYPD6xhUepg+8or4BcEW/Qm3CNnLf//////+rXSFeSaMsSTBm4BCgD0nDPGkR//MoxBEMWDooTsb0AKAhYicRbGEXwycJS+j1J/qeS19Pu9X/fv///uXv/T19qrVEATifZk6p3+BxGiQ65GMCsS+1tIqsUV/d//MoxBoMKEYcANYSINaJJX6N1jlvilVs19Ho5HXo62W2/q9FGpONNvhZOstFDzQNloxNlDlwixBuy8jzdP787IyT/V2ez0M///MoxCQLcC4oXn4YAO/SGv/nf9PTvlkxwLCUEip2GM7LYXcjA2CVnAllSzAoMJAyCakpo04qwyZBYXDJmpmoX//////////q//MoxDEMgHXIAMPMKBdMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"};
   var SFX={},on=true;
@@ -4100,7 +4120,7 @@ QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟
   try {
     var s = SERIES.filter(function (x) { return x.id === "kids"; })[0];
     if (!s) return;
-    var order = ["kHello","k1","k2","k3","kBlend","kAt","kAn","kAp"];
+    var order = ["kHello","k1","k2","k3","kBlend","kAt","kAn","kAp","l1","l2","l3","l4"];
     s.episodes.sort(function (a, b) {
       var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
       if (ia < 0) ia = 999; if (ib < 0) ib = 999;
