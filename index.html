@@ -1450,7 +1450,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "131";
+window.__QV = "132";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -4069,6 +4069,7 @@ renderLessons();
     btn.type = "button";
     btn.textContent = (document.documentElement.lang === "en") ? "Refresh" : "حدّث";
     btn.addEventListener("click", function () {
+      if (window.__qulhaHardReset) { window.__qulhaHardReset(); return; }
       try { caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }); } catch (e) {}
       setTimeout(function () { location.reload(); }, 120);
     });
@@ -4084,8 +4085,45 @@ renderLessons();
     if (!hadCtrl) { hadCtrl = true; return; }
     showUpdate();
   });
+  function canReset() {
+    try {
+      var last = parseInt(sessionStorage.getItem("qulha.reset") || "0", 10);
+      if (Date.now() - last < 60000) return false;
+      sessionStorage.setItem("qulha.reset", String(Date.now()));
+      return true;
+    } catch (e) { return true; }
+  }
+  function hardReset() {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      var u = location.pathname + "?fresh=" + Date.now();
+      location.replace(u);
+    }
+    try {
+      var jobs = [];
+      if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+      if (navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+      Promise.all(jobs).then(go, go);
+      setTimeout(go, 1500);
+    } catch (e) { go(); }
+  }
+  window.__qulhaHardReset = hardReset;
+  function checkVersion() {
+    if (!window.fetch) return;
+    fetch("sw.js?cb=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /qulha-v(\d+)/.exec(t);
+      if (!m) return;
+      var remote = parseInt(m[1], 10), local = parseInt(window.__QV || "0", 10);
+      if (remote > local && canReset()) hardReset();
+    }).catch(function () {});
+  }
+  window.addEventListener("load", function () { setTimeout(checkVersion, 900); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkVersion(); });
+  window.addEventListener("online", checkVersion);
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+    navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
       if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener("updatefound", function () {
         const nw = reg.installing;
