@@ -1683,6 +1683,8 @@
     out.best = mval(srv.best || {}, loc.best || {});
     out.words = mwords(srv.words || [], loc.words || []);
     out.quick = mval(srv.quick || {}, loc.quick || {});
+    /* كروت «تحدي» بقت جزء من XP، فلازم تتجمع بالأكبر مش تتكتب من الأول */
+    out.cardCorrect = Math.max(+srv.cardCorrect || 0, +loc.cardCorrect || 0);
     var ss = srv.streak || {}, ls = loc.streak || {};
     out.streak = {
       cur: Math.max(+ss.cur || 0, +ls.cur || 0),
@@ -2244,8 +2246,11 @@
       if (!c) return;
       schedule(c.id, a === "k");
       bumpToday();
-      /* نفس مقياس الإجابة الصح: 10 للكارت اللي عرفته، وصفر للي لسه */
-      if (a === "k") award(10);
+      /* نفس مقياس الإجابة الصح: 10 للكارت اللي عرفته، وصفر للي لسه، ونفس الـ10 XP كمان */
+      if (a === "k") {
+        award(10);
+        try { if (window.qulhaAddCardXP) window.qulhaAddCardXP(1); } catch (e) {}
+      }
       save();
       if (a === "k") CARD.known++; else CARD.again++;
       CARD.i++; CARD.flipped = false;
