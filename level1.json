@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 17 خطوة — 12 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 18 خطوة — 13 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "17 خطوة بالترتيب",
+   "sub": "18 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -70,6 +70,10 @@
     {
      "type": "lesson",
      "id": "l12"
+    },
+    {
+     "type": "lesson",
+     "id": "l15"
     },
     {
      "type": "lesson",
@@ -1544,6 +1548,117 @@
      ],
      "ans": 0,
      "why": "فوق سطح الترابيزة = on the table."
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "n": 15,
+   "title": "الدرس 15: اللي بحبه واللي مش بحبه",
+   "titleEn": "Lesson 15 · Likes and Dislikes",
+   "goal": "في آخر الدرس تقدر تقول بتحب إيه ومش بتحب إيه بأربع درجات، وتسأل حد بتحب إيه وترد.",
+   "video": "media/lesson-15.mp4",
+   "videoNote": "المقطع 4:33. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "love",
+     "بعشق (بحب جدًا)",
+     "I love pizza.",
+     "أنا بعشق البيتزا."
+    ],
+    [
+     "like",
+     "بحب",
+     "I like tea.",
+     "أنا بحب الشاي."
+    ],
+    [
+     "don't like",
+     "مش بحب",
+     "I don't like coffee.",
+     "أنا مش بحب القهوة."
+    ],
+    [
+     "hate",
+     "بكره",
+     "I hate cold weather.",
+     "أنا بكره الجو البارد."
+    ],
+    [
+     "swimming",
+     "العوم",
+     "Do you like swimming?",
+     "بتحب العوم؟"
+    ],
+    [
+     "cooking",
+     "الطبخ",
+     "She loves cooking pasta.",
+     "هي بتحب تطبخ مكرونة."
+    ],
+    [
+     "reading",
+     "القراية",
+     "I like reading.",
+     "أنا بحب القراية."
+    ],
+    [
+     "travel",
+     "السفر",
+     "I like travel.",
+     "أنا بحب السفر."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تسأل صاحبك «بتحب العوم؟». تقول إيه؟",
+     "opts": [
+      "Do you like swimming?",
+      "Do you like swim?",
+      "Are you like swimming?"
+     ],
+     "ans": 0,
+     "why": "السؤال: Do you like + الفعل بـ ing."
+    },
+    {
+     "q": "«Do you like coffee?» ومش بتحبها. الرد إيه؟",
+     "opts": [
+      "No, I don't.",
+      "No, I'm not.",
+      "No, I doesn't."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Do، فالرد بـ don't."
+    },
+    {
+     "q": "عايز تسأل عن منى: بتحب الطبخ؟ تقول إيه؟",
+     "opts": [
+      "Does she like cooking?",
+      "Do she like cooking?",
+      "Is she like cooking?"
+     ],
+     "ans": 0,
+     "why": "مع he و she بنسأل بـ Does، والفعل بيرجع زي ما هو: like."
+    },
+    {
+     "q": "«أنا بكره الجو البارد» بالإنجليزي؟",
+     "opts": [
+      "I hate cold weather.",
+      "I don't like cold weather.",
+      "I love cold weather."
+     ],
+     "ans": 0,
+     "why": "hate = بكره، أقوى من don't like."
+    },
+    {
+     "q": "إيه الفرق بين «I like music» و«I like listening to music»؟",
+     "opts": [
+      "التانية فيها فعل بـ ing بعد like",
+      "مفيش فرق خالص",
+      "التانية غلط"
+     ],
+     "ans": 0,
+     "why": "بعد like ينفع اسم (music) أو فعل + ing (listening)."
     }
    ]
   }
