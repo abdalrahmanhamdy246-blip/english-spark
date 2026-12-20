@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 12 خطوات — 8 حلقات و4 مراجعات صوتية"
+  "sub": "A1 · 13 خطوة — 9 حلقات و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "12 خطوة بالترتيب",
+   "sub": "13 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -54,6 +54,10 @@
     {
      "type": "lesson",
      "id": "l8"
+    },
+    {
+     "type": "lesson",
+     "id": "l9"
     },
     {
      "type": "review",
@@ -968,6 +972,117 @@
      ],
      "ans": 0,
      "why": "thirteen, fourteen, fifteen… nineteen كلها بتنتهي بـ teen."
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "n": 12,
+   "title": "الدرس 9: أيام الأسبوع والشهور",
+   "titleEn": "Lesson 9 · Days and Months",
+   "goal": "في آخر الدرس تقدر تقول أيام الأسبوع والشهور، وتسأل وتجاوب عن اليوم والتاريخ ولو عيد ميلادك.",
+   "video": "media/lesson-9.mp4",
+   "videoNote": "المقطع 4:28. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "Monday",
+     "الاتنين",
+     "It is Monday.",
+     "النهارده الاتنين."
+    ],
+    [
+     "Wednesday",
+     "الأربع",
+     "We have English on Wednesday.",
+     "عندنا إنجليزي يوم الأربع."
+    ],
+    [
+     "Saturday",
+     "السبت",
+     "The weekend starts on Saturday.",
+     "الويك إند بيبدأ يوم السبت."
+    ],
+    [
+     "weekend",
+     "آخر الأسبوع (الويك إند)",
+     "Friday and Saturday are the weekend in Egypt.",
+     "الجمعة والسبت هما الويك إند في مصر."
+    ],
+    [
+     "month",
+     "شهر",
+     "March is a nice month.",
+     "مارس شهر حلو."
+    ],
+    [
+     "What day is it today?",
+     "النهارده يوم إيه؟",
+     "What day is it today?",
+     "النهارده يوم إيه؟"
+    ],
+    [
+     "on + day",
+     "في (مع الأيام)",
+     "See you on Thursday.",
+     "أشوفك يوم الخميس."
+    ],
+    [
+     "in + month",
+     "في (مع الشهور)",
+     "My birthday is in October.",
+     "عيد ميلادي في أكتوبر."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تقول «يوم الاتنين» — إيه الصح؟",
+     "opts": [
+      "on Monday",
+      "in Monday",
+      "at Monday"
+     ],
+     "ans": 0,
+     "why": "مع أيام الأسبوع بنستخدم on."
+    },
+    {
+     "q": "عايز تقول «في شهر يونيو» — إيه الصح؟",
+     "opts": [
+      "in June",
+      "on June",
+      "at June"
+     ],
+     "ans": 0,
+     "why": "مع الشهور بنستخدم in."
+    },
+    {
+     "q": "إزاي تسأل «النهارده يوم إيه؟»",
+     "opts": [
+      "What day is it today?",
+      "What month is it today?",
+      "How day is it today?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن اليوم بـ What day is it today?"
+    },
+    {
+     "q": "عيد ميلادك في مارس. تقول إيه؟",
+     "opts": [
+      "My birthday is in March.",
+      "My birthday is on March.",
+      "My birthday is at March."
+     ],
+     "ans": 0,
+     "why": "الشهر بياخد in: in March."
+    },
+    {
+     "q": "الويك إند في مصر يوم إيه؟",
+     "opts": [
+      "الجمعة والسبت",
+      "السبت والأحد",
+      "الخميس والجمعة"
+     ],
+     "ans": 0,
+     "why": "الفيديو بيقول إن الويك إند في مصر الجمعة والسبت، وفي بلاد كتير السبت والأحد."
     }
    ]
   }
