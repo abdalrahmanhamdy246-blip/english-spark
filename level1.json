@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 18 خطوة — 13 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 19 خطوة — 14 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "18 خطوة بالترتيب",
+   "sub": "19 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -70,6 +70,10 @@
     {
      "type": "lesson",
      "id": "l12"
+    },
+    {
+     "type": "lesson",
+     "id": "l14"
     },
     {
      "type": "lesson",
@@ -1659,6 +1663,118 @@
      ],
      "ans": 0,
      "why": "بعد like ينفع اسم (music) أو فعل + ing (listening)."
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "n": 14,
+   "title": "الدرس 14: يومي",
+   "titleEn": "Lesson 14 · My Daily Routine",
+   "goal": "في آخر الدرس تقدر تحكي يومك بالترتيب وبالساعة، وتقول بتعمل إيه دايمًا وبتعمل إيه أبدًا.",
+   "video": "media/lesson-14.mp4",
+   "videoNote": "المقطع 4:37. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "wake up",
+     "بصحى",
+     "I wake up at 6:00.",
+     "أنا بصحى الساعة ٦."
+    ],
+    [
+     "have breakfast",
+     "بفطر",
+     "I have breakfast at 7:00.",
+     "بفطر الساعة ٧."
+    ],
+    [
+     "go to work",
+     "بروح الشغل",
+     "He goes to work at 8:00.",
+     "هو بيروح الشغل الساعة ٨."
+    ],
+    [
+     "come home",
+     "برجع البيت",
+     "I come home at 5:00.",
+     "برجع البيت الساعة ٥."
+    ],
+    [
+     "go to bed",
+     "بنام",
+     "I go to bed at 11:00.",
+     "بنام الساعة ١١."
+    ],
+    [
+     "always",
+     "دايمًا",
+     "I always drink tea in the morning.",
+     "أنا دايمًا بشرب شاي الصبح."
+    ],
+    [
+     "usually",
+     "عادةً",
+     "I usually wake up at 6:00.",
+     "أنا عادةً بصحى الساعة ٦."
+    ],
+    [
+     "never",
+     "عمرى ما (أبدًا)",
+     "I never drink coffee.",
+     "أنا عمرى ما بشرب قهوة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تسأل صاحبك بيصحى الساعة كام. تقول إيه؟",
+     "opts": [
+      "What time do you wake up?",
+      "What time you wake up?",
+      "What time does you wake up?"
+     ],
+     "ans": 0,
+     "why": "السؤال: What time do you + الفعل."
+    },
+    {
+     "q": "«هو بيروح الشغل الساعة ٨» بالإنجليزي؟",
+     "opts": [
+      "He goes to work at 8:00.",
+      "He go to work at 8:00.",
+      "He going to work at 8:00."
+     ],
+     "ans": 0,
+     "why": "مع he و she و it بنزود s على الفعل: go ← goes."
+    },
+    {
+     "q": "«هي بتفطر الساعة ١» بالإنجليزي؟",
+     "opts": [
+      "She has breakfast at 1:00.",
+      "She have breakfast at 1:00.",
+      "She haves breakfast at 1:00."
+     ],
+     "ans": 0,
+     "why": "have مع he/she/it بتبقى has."
+    },
+    {
+     "q": "«أنا عمرى ما بشرب قهوة» بالإنجليزي؟",
+     "opts": [
+      "I never drink coffee.",
+      "I always drink coffee.",
+      "I usually drink coffee."
+     ],
+     "ans": 0,
+     "why": "never = عمرى ما، وalways = دايمًا."
+    },
+    {
+     "q": "usually معناها إيه؟",
+     "opts": [
+      "عادةً (أغلب الأيام)",
+      "دايمًا كل يوم",
+      "عمرى ما",
+      "ساعات"
+     ],
+     "ans": 0,
+     "why": "usually = عادةً، وalways = كل يوم، وsometimes = ساعات، وnever = عمرى ما."
     }
    ]
   }
