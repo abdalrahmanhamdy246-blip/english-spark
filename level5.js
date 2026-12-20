@@ -249,7 +249,7 @@
             '<button class="btn btn-gold btn-sm" type="button" data-l1-say="' + esc(l.say) + '">اسمع الجملة</button>' +
             '<div class="pr-sub" style="margin-top:8px">' + esc(l.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
-            l.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-l="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            l.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-l="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-lfb="' + i + '" style="margin-top:8px"></div></div>';
         });
       }
@@ -273,7 +273,7 @@
         u.read.q.forEach(function (q, i) {
           html += '<div class="card" style="margin-top:10px"><div class="pr-sub">' + esc(q.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
-            q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-r="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-r="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-rfb="' + i + '" style="margin-top:8px"></div></div>';
         });
       }
@@ -284,7 +284,7 @@
             return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
               '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
               '<div class="pr-btns" style="flex-wrap:wrap">' +
-              q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-ex="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+              q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-ex="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
               '</div><div class="pr-sub" data-l1-exfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
           }).join("") + "</div>";
       }
@@ -304,7 +304,7 @@
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
             '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap">' +
-            q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-qzfb2="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
         }).join("") + "</div>" +
         '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
@@ -373,7 +373,7 @@
           var ok = QZ[i] === qs[i].ans;
           if (ok) right++;
           var fb2 = el.querySelector('[data-l1-qzfb2="' + i + '"]');
-          if (fb2) fb2.innerHTML = (ok ? "✅ صح. " : "❌ الصح: " + esc(qs[i].opts[qs[i].ans]) + ". ") + esc(qs[i].why || "");
+          if (fb2) fb2.innerHTML = (ok ? "✅ صح. " : "❌ الصح: " + '<bdi class="iso" dir="ltr">' + esc(qs[i].opts[qs[i].ans]) + "</bdi>. ") + esc(qs[i].why || "");
         }
         var fb = el.querySelector('[data-l1-qzfb]');
         if (missing) {
@@ -445,7 +445,7 @@
           '<button class="btn btn-ghost btn-sm" type="button" data-l1-clip="' + esc(q.clip) + '">اسمع تاني</button>' +
           '<div class="pr-sub" style="margin-top:8px">' + esc(q.q) + "</div>" +
           '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
-          q.opts.map(function (o, k) { return '<button class="pr-back" type="button" data-l1-rq="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+          q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-rq="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
           '</div><div class="pr-sub" data-l1-rqfb="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
       });
       html += '<button class="btn btn-gold btn-block" type="button" data-l1-revdone="1" style="margin-top:14px">خلصت المراجعة</button>' +
@@ -501,7 +501,7 @@
 
   function errorScreen() {
     var el = view();
-    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l1-back="lessons">‹ رجوع</button><div class="pr-h">المستوى الخامس</div></div>' +
+    el.innerHTML = '<div class="pr-top"><button class="pr-back iso" dir="auto" type="button" data-l1-back="lessons">‹ رجوع</button><div class="pr-h">المستوى الخامس</div></div>' +
       '<div class="empty-state"><h4>مش قادر أحمل المنهج</h4><p>يمكن النت قطع في النص. اضغط تحديث وجرب تاني.</p></div>' +
       '<button class="btn btn-gold btn-block" type="button" onclick="location.reload()" style="margin-top:12px">حدّث الصفحة</button>';
     show(el);

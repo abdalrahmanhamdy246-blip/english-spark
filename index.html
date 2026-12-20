@@ -134,6 +134,8 @@ h1,h2,h3,h4,p{margin:0}
 .xp-text{font-size:13px;color:#d7e2ee;direction:ltr;unicode-bidi:isolate}
 /* عزل اتجاه النص: أي نص إنجليزي جوّه بلوك عربي */
 .iso{unicode-bidi:isolate}
+.pr-btns .pr-back.iso{text-align:start}
+.pr-opt .t,.pr-chip,.word-ex,.word-latin{unicode-bidi:isolate}
 .mini-track{height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden;display:flex}
 .mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),#f6d98a);width:0;transition:width .4s ease}
 
@@ -1450,7 +1452,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "142";
+window.__QV = "143";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];

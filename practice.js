@@ -653,7 +653,7 @@
       var cls = "pr-opt";
       if (rpCur.picked >= 0) { if (o.ok) cls += " ok"; else if (k === rpCur.picked) cls += " no"; }
       return '<button type="button" class="' + cls + '" data-pr="opt:' + k + '">' +
-        '<span class="t">' + esc(o.t) + '</span>' +
+        '<span class="t" dir="auto">' + esc(o.t) + '</span>' +
         (rpCur.picked >= 0 && o.ar ? '<span class="a">' + esc(o.ar) + '</span>' : '') + '</button>';
     }).join("");
     var after = "";
@@ -721,8 +721,8 @@
     var words = sbWords(sbCur.i);
     var bank = seedShuffle(words.map(function (w, k) { return { w: w, k: k }; }), sbCur.i + 3);
     var pool = bank.filter(function (b) { return sbCur.pick.indexOf(b.k) < 0; });
-    var picked = sbCur.pick.map(function (k) { return '<button class="pr-chip" type="button" data-pr="unpick:' + k + '">' + esc(words[k]) + '</button>'; }).join("");
-    var rest = pool.map(function (b) { return '<button class="pr-chip" type="button" data-pr="pick:' + b.k + '">' + esc(b.w) + '</button>'; }).join("");
+    var picked = sbCur.pick.map(function (k) { return '<button class="pr-chip" dir="auto" type="button" data-pr="unpick:' + k + '">' + esc(words[k]) + '</button>'; }).join("");
+    var rest = pool.map(function (b) { return '<button class="pr-chip" dir="auto" type="button" data-pr="pick:' + b.k + '">' + esc(b.w) + '</button>'; }).join("");
     var target = words.join(" ");
     var built = sbCur.pick.map(function (k) { return words[k]; }).join(" ");
     var fb = "";
