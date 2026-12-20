@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 13 خطوة — 9 حلقات و4 مراجعات صوتية"
+  "sub": "A1 · 16 خطوة — 11 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "13 خطوة بالترتيب",
+   "sub": "16 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -58,6 +58,18 @@
     {
      "type": "lesson",
      "id": "l9"
+    },
+    {
+     "type": "lesson",
+     "id": "l10"
+    },
+    {
+     "type": "lesson",
+     "id": "l11"
+    },
+    {
+     "type": "lesson",
+     "id": "l12"
     },
     {
      "type": "review",
@@ -1083,6 +1095,340 @@
      ],
      "ans": 0,
      "why": "الفيديو بيقول إن الويك إند في مصر الجمعة والسبت، وفي بلاد كتير السبت والأحد."
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "n": 13,
+   "title": "الدرس 10: الساعة والوقت",
+   "titleEn": "Lesson 10 · What time is it?",
+   "goal": "في آخر الدرس تقدر تقرا الساعة بأكتر من طريقة، وتقول المواعيد، وتفرق بين الصبح وبالليل.",
+   "video": "media/lesson-10.mp4",
+   "videoNote": "المقطع 4:12. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "What time is it?",
+     "الساعة كام؟",
+     "What time is it? It is 3:00.",
+     "الساعة كام؟ الساعة 3."
+    ],
+    [
+     "o'clock",
+     "بالظبط (الساعة كام)",
+     "It is 7 o'clock.",
+     "الساعة 7 بالظبط."
+    ],
+    [
+     "half past",
+     "والنص (و30 دقيقة)",
+     "It is half past four.",
+     "الساعة أربعة والنص."
+    ],
+    [
+     "a quarter past",
+     "والربع (و15 دقيقة)",
+     "It is a quarter past six.",
+     "الساعة ستة والربع."
+    ],
+    [
+     "a quarter to",
+     "إلا ربع",
+     "It is a quarter to nine.",
+     "الساعة تسعة إلا ربع."
+    ],
+    [
+     "at + time",
+     "الساعة (مع الوقت)",
+     "The class is at 10:00.",
+     "الحصة الساعة 10."
+    ],
+    [
+     "in the morning",
+     "الصبح",
+     "I study in the morning.",
+     "بذاكر الصبح."
+    ],
+    [
+     "Excuse me",
+     "لو سمحت (للسؤال بأدب)",
+     "Excuse me, what time is it?",
+     "لو سمحت، الساعة كام؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إزاي تسأل حد عن الوقت؟",
+     "opts": [
+      "What time is it?",
+      "What clock is it?",
+      "How time is it?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن الوقت بـ What time is it?"
+    },
+    {
+     "q": "الساعة 4:30 — تقول إيه؟",
+     "opts": [
+      "It is half past four.",
+      "It is half to four.",
+      "It is a quarter past four."
+     ],
+     "ans": 0,
+     "why": "30 دقيقة = half past + الساعة اللي قبل."
+    },
+    {
+     "q": "الساعة 8:45 — تقول إيه؟",
+     "opts": [
+      "It is a quarter to nine.",
+      "It is a quarter past nine.",
+      "It is half past eight."
+     ],
+     "ans": 0,
+     "why": "45 دقيقة = إلا ربع من الساعة اللي جاية."
+    },
+    {
+     "q": "الحصة الساعة 10 — تقول إيه؟",
+     "opts": [
+      "The class is at 10:00.",
+      "The class is in 10:00.",
+      "The class is on 10:00."
+     ],
+     "ans": 0,
+     "why": "مع الوقت بنستخدم at."
+    },
+    {
+     "q": "8:00 AM معناها إيه؟",
+     "opts": [
+      "الساعة 8 الصبح",
+      "الساعة 8 بالليل",
+      "الساعة 8 والنص"
+     ],
+     "ans": 0,
+     "why": "AM = الصبح، و PM = بعد الضهر وبالليل."
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "n": 14,
+   "title": "الدرس 11: الأكل والشرب",
+   "titleEn": "Lesson 11 · Food and Drink",
+   "goal": "في آخر الدرس تقدر تسمّي الأكل والشرب اللي حواليك، وتعرض على حد حاجة بأدب، وترد بالقبول أو الرفض.",
+   "video": "media/lesson-11.mp4",
+   "videoNote": "المقطع 4:37. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "bread",
+     "عيش",
+     "I have bread for breakfast.",
+     "بفطر عيش."
+    ],
+    [
+     "rice",
+     "رز",
+     "We eat rice every day.",
+     "بناكل رز كل يوم."
+    ],
+    [
+     "chicken",
+     "فراخ",
+     "The chicken is very good.",
+     "الفراخ حلوة جدًا."
+    ],
+    [
+     "cheese",
+     "جبنة",
+     "Bread and cheese, please.",
+     "عيش وجبنة لو سمحت."
+    ],
+    [
+     "water",
+     "مية",
+     "I drink water in the morning.",
+     "بشرب مية الصبح."
+    ],
+    [
+     "tea",
+     "شاي",
+     "Do you want tea?",
+     "تحب شاي؟"
+    ],
+    [
+     "Do you want…?",
+     "تحب / عايز…؟",
+     "Do you want coffee?",
+     "تحب قهوة؟"
+    ],
+    [
+     "Yes, please",
+     "أيوه لو سمحت",
+     "Do you want juice? Yes, please.",
+     "تحب عصير؟ أيوه لو سمحت."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إيه الصح: تفاحة؟",
+     "opts": [
+      "an apple",
+      "a apple",
+      "some a apple"
+     ],
+     "ans": 0,
+     "why": "apple بتبدأ بحرف متحرك، فبناخد an."
+    },
+    {
+     "q": "إيه الصح: موزة؟",
+     "opts": [
+      "a banana",
+      "an banana",
+      "a bananas"
+     ],
+     "ans": 0,
+     "why": "banana بتبدأ بحرف ساكن، فبناخد a."
+    },
+    {
+     "q": "عايز تقول إنك بتحب الرز عمومًا. إيه الصح؟",
+     "opts": [
+      "I like rice.",
+      "I like a rice.",
+      "I like an rice."
+     ],
+     "ans": 0,
+     "why": "rice مش بتتعد، فمفيش a أو an قبلها."
+    },
+    {
+     "q": "حد قالك Do you want tea? وعايز توافق بأدب. ترد إيه؟",
+     "opts": [
+      "Yes, please.",
+      "Yes, I want.",
+      "Give me tea."
+     ],
+     "ans": 0,
+     "why": "القبول المؤدب: Yes, please."
+    },
+    {
+     "q": "عايز ترفض بأدب. ترد إيه؟",
+     "opts": [
+      "No, thank you.",
+      "No, I don't want.",
+      "No tea."
+     ],
+     "ans": 0,
+     "why": "الرفض المؤدب: No, thank you."
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "n": 15,
+   "title": "الدرس 12: في المطعم",
+   "titleEn": "Lesson 12 · At the Restaurant",
+   "goal": "في آخر الدرس تقدر تدخل مطعم، تطلب أكل وشرب بأدب، تسأل عن السعر، وتطلب الفاتورة.",
+   "video": "media/lesson-12.mp4",
+   "videoNote": "المقطع 4:27. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "menu",
+     "المنيو",
+     "Can I see the menu?",
+     "ممكن أشوف المنيو؟"
+    ],
+    [
+     "waiter",
+     "الويتر (اللي بيخدم)",
+     "The waiter is very kind.",
+     "الويتر لطيف جدًا."
+    ],
+    [
+     "table for two",
+     "ترابيزة لاتنين",
+     "A table for two, please.",
+     "ترابيزة لاتنين لو سمحت."
+    ],
+    [
+     "I'd like",
+     "أنا عايز (بأدب)",
+     "I'd like chicken and rice.",
+     "عايز فراخ ورز."
+    ],
+    [
+     "delicious",
+     "لذيذ",
+     "The food is delicious.",
+     "الأكل لذيذ."
+    ],
+    [
+     "How much is…?",
+     "بكام…؟",
+     "How much is the chicken?",
+     "الفراخ بكام؟"
+    ],
+    [
+     "the bill",
+     "الفاتورة",
+     "Can I have the bill, please?",
+     "ممكن الفاتورة لو سمحت؟"
+    ],
+    [
+     "Enjoy your meal",
+     "بالهنا والشفا",
+     "Enjoy your meal!",
+     "بالهنا والشفا!"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "داخل مطعم وعايز ترابيزة لاتنين. تقول إيه؟",
+     "opts": [
+      "A table for two, please.",
+      "A table two, please.",
+      "Two table for me."
+     ],
+     "ans": 0,
+     "why": "الصيغة المؤدبة: A table for two, please."
+    },
+    {
+     "q": "عايز تطلب أكل بأدب. تقول إيه؟",
+     "opts": [
+      "I'd like chicken and rice, please.",
+      "I want chicken now.",
+      "Give me chicken."
+     ],
+     "ans": 0,
+     "why": "I'd like = عايز، لكن بأدب، ودي الصيغة اللي بتتقال في المطاعم."
+    },
+    {
+     "q": "إزاي تسأل عن سعر الفراخ؟",
+     "opts": [
+      "How much is the chicken?",
+      "How many is the chicken?",
+      "How much are the chicken?"
+     ],
+     "ans": 0,
+     "why": "سعر حاجة واحدة: How much is…؟"
+    },
+    {
+     "q": "عايز الفاتورة. تقول إيه؟",
+     "opts": [
+      "Can I have the bill, please?",
+      "Can I have the menu, please?",
+      "Can I have the table, please?"
+     ],
+     "ans": 0,
+     "why": "bill = الفاتورة، و menu = المنيو."
+    },
+    {
+     "q": "الويتر قال Enjoy your meal — معناها إيه؟",
+     "opts": [
+      "بالهنا والشفا",
+      "الحساب كام",
+      "اتفضل المنيو",
+      "استنى شوية"
+     ],
+     "ans": 0,
+     "why": "Enjoy your meal = بالهنا والشفا، بتتقال قبل ما حد ياكل."
     }
    ]
   }
