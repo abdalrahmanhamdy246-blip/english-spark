@@ -675,7 +675,7 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
    الروابط دي متأخدة من القناة نفسها. لو غيّرت فيديو، غيّر اللينك هنا.
    ============================================================ */
 const YOUTUBE = {
-  /* --- الجرامر ببساطة --- */
+  /* --- Grammar Bites --- */
   g1:         "https://www.youtube.com/watch?v=jDfBf0e9teE",
   gv:         "https://www.youtube.com/watch?v=PQGTYVQYd8c",
   gb:         "",
@@ -738,7 +738,7 @@ const ICO = {
 const SERIES_GROUPS = { bonny: "تأسيس: بوني وليو", leila: "حكايات: ليلى وعمر" };
 const SERIES = [
   {
-    id: "grammar", name: "الجرامر ببساطة", icon: "grammar",
+    id: "grammar", name: "Grammar Bites", icon: "grammar",
     sub: "قواعد الإنجليزي من الصفر، درس ورا درس",
     episodes: [
       { id:"g1",         tag:"الدرس ١", title:"الحروف والنطق",                 sub:"حروف الإنجليزي ونطقها الصح من الصفر" },
@@ -757,7 +757,7 @@ const SERIES = [
     ]
   },
   {
-    id: "practical", name: "إنجليزي ينفعك في موقف", icon: "chat",
+    id: "practical", name: "Qulha Situations", icon: "chat",
     sub: "مواقف حقيقية وجمل جاهزة تقولها",
     episodes: [
       { id:"p1", tag:"حلقة ١", title:"عرّف نفسك",              sub:"Tell me about yourself" },
@@ -1450,7 +1450,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "123";
+window.__QV = "125";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -4130,7 +4130,7 @@ QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟
   } catch (e) {}
 })();
 
-/* Qulha: الجرامر ببساطة — الدرس ٦: أسماء الإشارة this · that · these · those */
+/* Qulha: Grammar Bites — الدرس ٦: أسماء الإشارة this · that · these · those */
 VOCAB.push(
   ["this", "ده / دي (قريب ومفرد)", "This is my book.", "ده كتابي."],
   ["these", "دول (قريب وجمع)", "These are my books.", "دول كتبي."],
