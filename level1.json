@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 20 خطوة — 15 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 23 خطوة — 18 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "20 خطوة بالترتيب",
+   "sub": "23 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -86,6 +86,18 @@
     {
      "type": "lesson",
      "id": "l16"
+    },
+    {
+     "type": "lesson",
+     "id": "l17"
+    },
+    {
+     "type": "lesson",
+     "id": "l18"
+    },
+    {
+     "type": "lesson",
+     "id": "l19"
     },
     {
      "type": "review",
@@ -1890,6 +1902,340 @@
      ],
      "ans": 0,
      "why": "السؤال بـ Does، فالرد: No, he doesn't. وبعدها has مع he."
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "n": 18,
+   "title": "الدرس 18: أماكن في البلد",
+   "titleEn": "Lesson 18 · Places in Town",
+   "goal": "في آخر الدرس تقدر تسمّي أماكن البلد، وتسأل عن مكان بأدب، وتوصّل حد للطريق صح.",
+   "video": "media/lesson-18.mp4",
+   "videoNote": "المقطع 4:26. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "bank",
+     "بنك",
+     "Where is the bank?",
+     "البنك فين؟"
+    ],
+    [
+     "pharmacy",
+     "صيدلية",
+     "It is next to the pharmacy.",
+     "هو جنب الصيدلية."
+    ],
+    [
+     "supermarket",
+     "سوبر ماركت",
+     "The supermarket is on the corner.",
+     "السوبر ماركت على الناصية."
+    ],
+    [
+     "go straight",
+     "امشي على طول",
+     "Go straight, then turn left.",
+     "امشي على طول، وبعدين خد شمال."
+    ],
+    [
+     "turn left",
+     "خد شمال",
+     "Turn left at the corner.",
+     "خد شمال عند الناصية."
+    ],
+    [
+     "turn right",
+     "خد يمين",
+     "Go straight, then turn right.",
+     "امشي على طول، وبعدين خد يمين."
+    ],
+    [
+     "next to",
+     "جنب",
+     "The bank is next to the pharmacy.",
+     "البنك جنب الصيدلية."
+    ],
+    [
+     "opposite",
+     "قصاد",
+     "The school is opposite the park.",
+     "المدرسة قصاد الجنينة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تسأل عن البنك بأدب. تقول إيه؟",
+     "opts": [
+      "Excuse me, where is the bank?",
+      "Where is bank?",
+      "Excuse me, where the bank?"
+     ],
+     "ans": 0,
+     "why": "نبدأ بـ Excuse me، وبعدها where is + الاسم."
+    },
+    {
+     "q": "«امشي على طول وبعدين خد شمال» بالإنجليزي؟",
+     "opts": [
+      "Go straight, then turn left.",
+      "Go straight, then turn right.",
+      "Turn left, then go straight."
+     ],
+     "ans": 0,
+     "why": "go straight = امشي على طول، turn left = خد شمال."
+    },
+    {
+     "q": "«البنك جنب الصيدلية» بالإنجليزي؟",
+     "opts": [
+      "The bank is next to the pharmacy.",
+      "The bank is opposite the pharmacy.",
+      "The bank is on the pharmacy."
+     ],
+     "ans": 0,
+     "why": "next to = جنب، وopposite = قصاد."
+    },
+    {
+     "q": "opposite معناها إيه؟",
+     "opts": [
+      "قصاد",
+      "جنب",
+      "على الناصية",
+      "بعيد"
+     ],
+     "ans": 0,
+     "why": "opposite = قصاد (في الناحية التانية)."
+    },
+    {
+     "q": "«Is there a pharmacy near here?» وفعلاً فيه صيدلية قريبة. الرد إيه؟",
+     "opts": [
+      "Yes, there is.",
+      "Yes, it is.",
+      "Yes, there are."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Is there، فالرد: Yes, there is."
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "n": 17,
+   "title": "الدرس 17: فيه وفي (there is / there are)",
+   "titleEn": "Lesson 17 · There is / There are",
+   "goal": "في آخر الدرس تقدر تقول فيه إيه في المكان، وتنفي، وتسأل «فيه…؟» وتفهم الفرق بين some و any.",
+   "video": "media/lesson-17.mp4",
+   "videoNote": "المقطع 4:41. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "there is",
+     "فيه (لحاجة واحدة)",
+     "There is a book on the table.",
+     "فيه كتاب على الترابيزة."
+    ],
+    [
+     "there are",
+     "فيه (لأكتر من حاجة)",
+     "There are three books on the table.",
+     "فيه تلات كتب على الترابيزة."
+    ],
+    [
+     "there's",
+     "اختصار there is",
+     "There's a bag under the chair.",
+     "فيه شنطة تحت الكرسي."
+    ],
+    [
+     "some",
+     "شوية / بعض (في الكلام العادي)",
+     "There are some apples.",
+     "فيه شوية تفاح."
+    ],
+    [
+     "any",
+     "أي (في النفي والسؤال)",
+     "There aren't any apples.",
+     "مفيش تفاح خالص."
+    ],
+    [
+     "Is there…?",
+     "فيه…؟ (سؤال)",
+     "Is there a bank near here?",
+     "فيه بنك قريب من هنا؟"
+    ],
+    [
+     "Are there…?",
+     "فيه…؟ (سؤال عن أكتر من حاجة)",
+     "Are there any shops?",
+     "فيه محلات؟"
+    ],
+    [
+     "isn't / aren't",
+     "مفيش (نفي)",
+     "There isn't a TV.",
+     "مفيش تليفزيون."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "«فيه كتاب على الترابيزة» بالإنجليزي؟",
+     "opts": [
+      "There is a book on the table.",
+      "There are a book on the table.",
+      "There is books on the table."
+     ],
+     "ans": 0,
+     "why": "حاجة واحدة = there is."
+    },
+    {
+     "q": "«فيه تلات كراسي في الأوضة» بالإنجليزي؟",
+     "opts": [
+      "There are three chairs in the room.",
+      "There is three chairs in the room.",
+      "There are three chair in the room."
+     ],
+     "ans": 0,
+     "why": "أكتر من حاجة = there are، والاسم بيبقى جمع: chairs."
+    },
+    {
+     "q": "«مفيش تليفزيون» بالإنجليزي؟",
+     "opts": [
+      "There isn't a TV.",
+      "There aren't a TV.",
+      "There is no a TV."
+     ],
+     "ans": 0,
+     "why": "النفي مع حاجة واحدة: There isn't a…"
+    },
+    {
+     "q": "«Are there any shops?» وفعلاً فيه محلات. الرد إيه؟",
+     "opts": [
+      "Yes, there are.",
+      "Yes, there is.",
+      "Yes, they are."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Are there، فالرد: Yes, there are."
+    },
+    {
+     "q": "في السؤال والنفي بنستخدم إيه؟",
+     "opts": [
+      "any",
+      "some",
+      "a"
+     ],
+     "ans": 0,
+     "why": "some في الإثبات، وany في السؤال والنفي."
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "n": 19,
+   "title": "الدرس 19: أقدر (can / can't)",
+   "titleEn": "Lesson 19 · I can / I can't",
+   "goal": "في آخر الدرس تقدر تقول بتعرف تعمل إيه ومش بتعرف، وتسأل حد «تقدر…؟»، وتطلب طلب بأدب.",
+   "video": "media/lesson-19.mp4",
+   "videoNote": "المقطع 4:47. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "can",
+     "أقدر / يعرف",
+     "I can swim.",
+     "أنا أعرف أعوم."
+    ],
+    [
+     "can't",
+     "مش قادر / مش بعرف",
+     "I can't drive.",
+     "أنا مش بعرف أسوق."
+    ],
+    [
+     "swim",
+     "أعوم",
+     "Can you swim?",
+     "تعرف تعوم؟"
+    ],
+    [
+     "cook",
+     "أطبخ",
+     "Can she cook?",
+     "هي تعرف تطبخ؟"
+    ],
+    [
+     "sing",
+     "أغني",
+     "I can't sing.",
+     "أنا مش بعرف أغني."
+    ],
+    [
+     "ride a bike",
+     "أركب عجلة",
+     "I can ride a bike.",
+     "أنا أعرف أركب عجلة."
+    ],
+    [
+     "Can you help me, please?",
+     "ممكن تساعدني لو سمحت؟",
+     "Can you help me, please?",
+     "ممكن تساعدني لو سمحت؟"
+    ],
+    [
+     "Of course",
+     "أكيد (موافقة)",
+     "Of course. Here you are.",
+     "أكيد. اتفضل."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "«أنا أعرف أعوم» بالإنجليزي؟",
+     "opts": [
+      "I can swim.",
+      "I can to swim.",
+      "I can swimming."
+     ],
+     "ans": 0,
+     "why": "بعد can بنحط الفعل زي ما هو: can swim."
+    },
+    {
+     "q": "«هي مش بتعرف تسوق» بالإنجليزي؟",
+     "opts": [
+      "She can't drive.",
+      "She can't drives.",
+      "She don't can drive."
+     ],
+     "ans": 0,
+     "why": "can't + الفعل زي ما هو، ومابتتغيرش مع she."
+    },
+    {
+     "q": "عايز تطلب من حد يساعدك بأدب. تقول إيه؟",
+     "opts": [
+      "Can you help me, please?",
+      "You help me.",
+      "Can you helping me?"
+     ],
+     "ans": 0,
+     "why": "الطلب المؤدب: Can you + الفعل + please."
+    },
+    {
+     "q": "«Can you swim?» ومش بعرف أعوم. الرد إيه؟",
+     "opts": [
+      "No, I can't.",
+      "No, I don't.",
+      "No, I'm not."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Can، فالرد: No, I can't."
+    },
+    {
+     "q": "can مع he و she بتتغير؟",
+     "opts": [
+      "لأ، بتفضل can زي ما هي",
+      "أيوه، بتبقى cans",
+      "بتبقى can't"
+     ],
+     "ans": 0,
+     "why": "can مابتاخدش s مع he و she: He can swim."
     }
    ]
   }
