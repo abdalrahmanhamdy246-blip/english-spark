@@ -499,8 +499,12 @@
       var h = _epRowVid(ep);
       if (LESSON_VIDEO[ep.id]) {
         h = h.replace('<span class="badge soon">الفيديو لسه</span>', "");
-        h = h.replace(/<a class="btn btn-yt"[^>]*>[^<]*<\/a>/, "");
-        h = h.replace(/<span class="btn btn-yt"[^>]*>[^<]*<\/span>/, "");
+        /* الفيديو بيلعب جوه التطبيق، بس لو ليه لينك يوتيوب لازم يفضل زرار المشاهدة */
+        var _ym = (typeof YOUTUBE !== "undefined") ? YOUTUBE : {};
+        if (!String(_ym[ep.id] || "").trim()) {
+          h = h.replace(/<a class="btn btn-yt"[^>]*>[^<]*<\/a>/, "");
+          h = h.replace(/<span class="btn btn-yt"[^>]*>[^<]*<\/span>/, "");
+        }
       }
       return h;
     };
@@ -528,6 +532,8 @@
         else el.insertAdjacentHTML("beforeend", html);
         /* الدرس اللي بقى ليه فيديو جوه التطبيق مش محتاج زرار «شاهد هنا» بتاع يوتيوب */
         for (var q = 0; q < eps.length; q++) {
+          var _ym2 = (typeof YOUTUBE !== "undefined") ? YOUTUBE : {};
+          if (String(_ym2[eps[q]] || "").trim()) continue; /* ليه لينك يوتيوب: سيب زرار المشاهدة */
           var yb = el.querySelector('[data-prplay="' + eps[q] + '"]');
           if (yb) yb.parentNode.removeChild(yb);
         }
