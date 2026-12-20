@@ -1606,13 +1606,29 @@
      ونقط حساب تاني على نفس الجهاز بتترمي ونقرا اللي على السيرفر. */
   function pullPoints() {
     var u = authUser();
-    if (!authReady() || !u) return;
+    if (!authReady() || !u) return Promise.resolve(false);
     var cached = ptsUidGet(), p = pointsState();
     /* نقط حساب تاني على نفس الجهاز ما بتنتقلش */
     if (cached && cached !== u.id) p.pending = 0;
     /* نقط الضيف محفوظة أصلاً في pending من award()، فمفيش داعي نضيفها تاني */
-    syncPoints();
+    return syncPoints().then(function (ok) { try { backfillPoints(); } catch (e) {} return ok; });
   }
+  /* التوحيد: XP من الإجابات ونقط الحساب بقوا نفس المقياس (10 لكل إجابة).
+     لو الحساب لسه أقل من XP (نقط اتحسبت قبل التوحيد)، بنرفع الفرق مرة واحدة. */
+  function backfillPoints() {
+    try {
+      var u = authUser();
+      if (!authReady() || !u || !SESSION || !SESSION.at) return;
+      if (typeof window.qulhaQuizXP !== "function") return;
+      var p = pointsState();
+      if (p.pending) return;
+      var xp = window.qulhaQuizXP() || 0;
+      var total = p.total || 0;
+      if (xp <= total) return;
+      award(xp - total);
+    } catch (e) {}
+  }
+  window.qulhaBackfillPoints = backfillPoints;
   /* ---------- التقدم كله معاك على أي جهاز ---------- */
   /* النقط ليها جدولها لوحده. ده بيزامن باقي التقدم: الحلقات وأفضل النتايج والكلمات
      والسلسلة والتحدي. الدمج بياخد أحسن اللي على الجهاز وأحسن اللي على الحساب،
@@ -2044,6 +2060,7 @@
         pullPoints();
         /* تقدم الجهاز بينضم لتقدم الحساب، واللي على الحساب بيرجع للجهاز */
         pullState().then(function (changed) {
+          try { backfillPoints(); } catch (e3) {}
           try { if (changed) toast(L("تقدمك رجع من حسابك", "Your progress came back from your account")); } catch (e3) {}
           try { renderAccount(); renderHub(); } catch (e3) {}
         });
@@ -2227,7 +2244,8 @@
       if (!c) return;
       schedule(c.id, a === "k");
       bumpToday();
-      award(a === "k" ? 2 : 1);
+      /* نفس مقياس الإجابة الصح: 10 للكارت اللي عرفته، وصفر للي لسه */
+      if (a === "k") award(10);
       save();
       if (a === "k") CARD.known++; else CARD.again++;
       CARD.i++; CARD.flipped = false;
@@ -2345,6 +2363,7 @@
     pullPoints();
     /* التقدم اللي على الحساب بينزل هنا أول ما التطبيق يفتح */
     pullState().then(function (changed) {
+      try { backfillPoints(); } catch (e) {}
       if (!changed) return;
       try { renderHub(); } catch (e) {}
       try { if (document.querySelector('[data-pr=account]')) renderHub(); } catch (e) {}

@@ -1404,7 +1404,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "115";
+window.__QV = "116";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1765,17 +1765,32 @@ function totalXP() {
   }, 0);
   return base + (store.xpBonus || 0);
 }
+/* النقط من الإجابات بس (من غير مكافأة جملة اليوم): هي نفسها XP وهي نفسها نقط الحساب */
+function quizXP() {
+  return Object.keys(store.best).reduce(function (sum, k) {
+    const b = store.best[k]; return sum + XP_PER_CORRECT * (b && b.correct ? b.correct : 0);
+  }, 0);
+}
+window.qulhaQuizXP = quizXP;
+/* نقاط الحساب بتاخد نفس الرقم: 10 لكل إجابة صح جديدة */
+function awardAnswerXP(gained) {
+  if (!(gained > 0)) return;
+  try { if (window.qulhaAward) window.qulhaAward(gained); } catch (e) {}
+}
+window.qulhaAwardAnswerXP = awardAnswerXP;
 /* خطوات المستويات (level1..5.js) بتسجل نقطها هنا تحت المفتاح "lv:"+id */
 function qulhaAwardStep(id, right, total) {
   if (!id) return;
   const key = "lv:" + id;
   const prev = store.best[key] || null;
-  const correct = Math.max(right || 0, prev && prev.correct ? prev.correct : 0);
+  const prevCorrect = prev && prev.correct ? prev.correct : 0;
+  const correct = Math.max(right || 0, prevCorrect);
   const of = Math.max(total || 0, prev && prev.total ? prev.total : 0);
   const pass = of ? (correct / of) >= 0.7 : false;
   store.best[key] = { correct: correct, total: of, passed: pass || !!(prev && prev.passed), at: new Date().toISOString() };
   try { writeStore(); } catch (e) {}
-  try { if (window.qulhaAward) window.qulhaAward(right || 0); } catch (e) {}
+  /* الجديد بس، عشان إعادة الخطوة ما تكررش النقط */
+  awardAnswerXP(Math.max(0, correct - prevCorrect) * XP_PER_CORRECT);
   try { renderProgress(); } catch (e) {}
   try { renderLessons(); } catch (e) {}
   try { refreshHeader(); } catch (e) {}
@@ -2384,6 +2399,7 @@ function renderResult() {
   refreshHeader();
 
   const gained = Math.max(0, newCorrect - prevCorrect) * XP_PER_CORRECT;
+  awardAnswerXP(gained);
   const url = (YOUTUBE[quiz.epId] || "").trim();
   const ser = SERIES.filter(function (x) { return x.id === quiz.ep.seriesId; })[0];
   const justFinishedSeries = ser ? seriesDone(ser) : false;
@@ -3721,6 +3737,7 @@ function finishStory() {
   renderStories();
   renderWords();
   const gained = better ? Math.max(0, correct - (prev ? prev.correct : 0)) * XP_PER_CORRECT : 0;
+  awardAnswerXP(gained);
   const hasNext = st.ch + 1 < STORY.chapters.length;
   const box = document.getElementById("story");
   box.innerHTML =
