@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 19 خطوة — 14 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 20 خطوة — 15 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "19 خطوة بالترتيب",
+   "sub": "20 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -70,6 +70,10 @@
     {
      "type": "lesson",
      "id": "l12"
+    },
+    {
+     "type": "lesson",
+     "id": "l13"
     },
     {
      "type": "lesson",
@@ -1775,6 +1779,117 @@
      ],
      "ans": 0,
      "why": "usually = عادةً، وalways = كل يوم، وsometimes = ساعات، وnever = عمرى ما."
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "n": 13,
+   "title": "الدرس 13: عندي وعنده (have / has)",
+   "titleEn": "Lesson 13 · I have, He has",
+   "goal": "في آخر الدرس تقدر تقول عندك إيه بالـ have أو has حسب اللي بتتكلم عنه، وتسأل حد عنده إيه وترد.",
+   "video": "media/lesson-13.mp4",
+   "videoNote": "المقطع 4:37. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "have",
+     "عندي (مع I / you / we / they)",
+     "I have a phone.",
+     "عندي موبايل."
+    ],
+    [
+     "has",
+     "عنده / عندها (مع he / she / it)",
+     "She has a car.",
+     "هي عندها عربية."
+    ],
+    [
+     "Do you have…?",
+     "عندك…؟",
+     "Do you have a car?",
+     "عندك عربية؟"
+    ],
+    [
+     "don't have",
+     "معنديش",
+     "I don't have a car.",
+     "أنا معنديش عربية."
+    ],
+    [
+     "Does she have…?",
+     "عندها…؟ (سؤال عن حد تاني)",
+     "Does she have a car?",
+     "هي عندها عربية؟"
+    ],
+    [
+     "brother",
+     "أخ",
+     "I have one brother, Omar.",
+     "عندي أخ واحد، عمر."
+    ],
+    [
+     "sister",
+     "أخت",
+     "I have one sister, Mona.",
+     "عندي أخت واحدة، منى."
+    ],
+    [
+     "bike",
+     "عجلة (بسيكلت)",
+     "He has a bike.",
+     "هو عنده عجلة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "«أنا عندي موبايل» بالإنجليزي؟",
+     "opts": [
+      "I have a phone.",
+      "I has a phone.",
+      "I am have a phone."
+     ],
+     "ans": 0,
+     "why": "مع I بنقول have، مش has."
+    },
+    {
+     "q": "«هي عندها عربية» بالإنجليزي؟",
+     "opts": [
+      "She has a car.",
+      "She have a car.",
+      "She haves a car."
+     ],
+     "ans": 0,
+     "why": "مع she بنقول has."
+    },
+    {
+     "q": "عايز تسأل «عندك عربية؟». تقول إيه؟",
+     "opts": [
+      "Do you have a car?",
+      "Does you have a car?",
+      "Do you has a car?"
+     ],
+     "ans": 0,
+     "why": "السؤال مع you بـ Do + have."
+    },
+    {
+     "q": "«Do you have a brother?» ومفيش أخ. الرد إيه؟",
+     "opts": [
+      "No, I don't.",
+      "No, I'm not.",
+      "No, I haven't a brother."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Do، فالرد: No, I don't."
+    },
+    {
+     "q": "«Does Omar have a car?» وهو عنده عجلة بس. الرد إيه؟",
+     "opts": [
+      "No, he doesn't. He has a bike.",
+      "No, he don't. He have a bike.",
+      "Yes, he does. He has a bike."
+     ],
+     "ans": 0,
+     "why": "السؤال بـ Does، فالرد: No, he doesn't. وبعدها has مع he."
     }
    ]
   }
