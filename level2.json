@@ -1,1 +1,1062 @@
-{"level":{"title":"المستوى التاني","sub":"A2 · ٥ حلقات دلوقتي — والباقي بتنزل واحدة واحدة"},"stages":[{"id":"s1","n":1,"title":"المستوى التاني","sub":"٥ حلقات من السلسلة الجديدة","items":[{"type":"lesson","id":"a2v1"},{"type":"lesson","id":"a2ep2"},{"type":"lesson","id":"a2ep3"},{"type":"lesson","id":"a2ep4"},{"type":"lesson","id":"a2ep5"}]}],"units":[{"id":"a2v1","n":1,"title":"الحاضر البسيط: عاداتك وإيه اللي بتعمله كل يوم","titleEn":"Present Simple and Now · Episode 1","goal":"في آخر الدرس تقدر تحكي عن عاداتك بالحاضر البسيط، وتعرف إمتى تزوّد s على الفعل، وتسأل بـ do و does، وتقول بتعمل الحاجة كل قد إيه.","video":"media/a2-ep1.mp4","videoNote":"المقطع 5:28. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).","vocab":[["habit","عادة","I drink tea every morning. It's a habit.","بشرب شاي كل صباح. دي عادة."],["every morning","كل صباح","I drink tea every morning.","بشرب شاي كل صباح."],["he works","هو بيشتغل","He works in a bank.","هو بيشتغل في بنك."],["she watches TV","هي بتتفرج على التلفزيون","She watches TV after work.","هي بتتفرج على التلفزيون بعد الشغل."],["she studies","هي بتدرس","She studies English at night.","هي بتدرس إنجليزي بالليل."],["Does she work here?","هي بتشتغل هنا؟","Does she work here?","هي بتشتغل هنا؟"],["He doesn't work here.","هو مش بيشتغل هنا.","He doesn't work here.","هو مش بيشتغل هنا."],["how often","كل قد إيه","How often do you go to the gym?","بتروح الجيم كل قد إيه؟"]],"quiz":[{"q":"إزاي تقول «هو بيشتغل في بنك»؟","opts":["He work in a bank.","He works in a bank.","He is work in a bank."],"ans":1,"why":"مع he و she و it بنزوّد s على الفعل: works."},{"q":"الفعل watch مع she بيبقى إيه؟","opts":["she watchs","she watches","she watchies"],"ans":1,"why":"بعد ch بنزوّد es: watches."},{"q":"الفعل study مع she بيبقى إيه؟","opts":["she studys","she studies","she studiesy"],"ans":1,"why":"حرف ساكن + y: بنحوّل الـ y لـ ies → studies."},{"q":"إزاي تسأل «هي بتشتغل هنا؟»","opts":["Does she work here?","Do she work here?","Does she works here?"],"ans":0,"why":"مع she بنستخدم Does، والفعل بيرجع من غير s."},{"q":"How often do you go to the gym? — الرد المناسب إيه؟","opts":["I go twice a week.","I go tomorrow.","I go with my friend."],"ans":0,"why":"how often بتسأل عن التكرار: مرتين في الأسبوع."}]},{"id":"a2ep2","n":2,"title":"المضارع المستمر: اللي بيحصل دلوقتي","titleEn":"Present Continuous · Episode 2","goal":"في آخر الدرس تقدر تحكي عن اللي بيحصل دلوقتي بـ am/is/are + الفعل + ing، وتعرف إمتى تشيل الـ e وإمتى تضاعف الحرف الأخير، وتسأل What are you doing? وتجاوب.","video":"media/a2-ep2.mp4","poster":"media/a2-ep2-thumb.png","videoNote":"المقطع 5:24. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).","vocab":[["right now","دلوقتي حالاً","What are you doing right now?","بتعمل إيه دلوقتي حالاً؟"],["at the moment","في اللحظة دي","He's cooking at the moment.","هو بيطبخ في اللحظة دي."],["today","النهارده","Today I'm drinking coffee.","النهارده بشرب قهوة."],["this week","الأسبوع ده","She's working from home this week.","هي بتشتغل من البيت الأسبوع ده."],["cooking","بيطبخ","I'm cooking dinner.","أنا بطبخ العشا."],["making","بيعمل","We're making chicken and rice.","إحنا بنعمل فراخ ورز."],["running","بيجري","He is running.","هو بيجري."],["waiting","مستني","We aren't waiting.","إحنا مش مستنيين."]],"quiz":[{"q":"كمّل: She ___ cooking dinner.","opts":["is","are","am"],"ans":0,"why":"مع she بنستخدم is + الفعل + ing: She is cooking."},{"q":"أنهي جملة مكتوبة صح؟","opts":["He is runing.","He is running.","He is runinning."],"ans":1,"why":"الفعل run آخره حرف ساكن قبله حرف متحرك واحد، فبنضاعف الحرف الأخير: running."},{"q":"عايز تسأل حد عن حاجة بيعملها دلوقتي. تختار إيه؟","opts":["Do you work?","Are you working?","Does he work?"],"ans":1,"why":"للسؤال عن الوقت الحالي بنستخدم are + الفعل + ing: Are you working?"},{"q":"كمّل: They ___ playing football.","opts":["is","are","am"],"ans":1,"why":"مع they بنستخدم are + الفعل + ing: They are playing."},{"q":"الفعل make بيتحول إزاي مع ing؟","opts":["makeing","making","makking"],"ans":1,"why":"الفعل اللي آخره e بنشيل الـ e ونضيف ing: making."}]},{"id":"a2ep3","n":3,"title":"الماضي: كان و كانت (was / were)","titleEn":"Past Simple · was and were · Episode 3","goal":"في آخر الدرس تقدر تحكي عن اللي حصل في الماضي بـ was و were، وتنفي بـ wasn't و weren't، وتسأل Where were you? وتجاوب، وتستخدم كلمات الوقت زي yesterday و last week و ago.","video":"media/a2-ep3.mp4","poster":"media/a2-ep3-thumb.png","videoNote":"المقطع 5:31. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).","vocab":[["yesterday","امبارح","Where were you yesterday?","كنت فين امبارح؟"],["last night","امبارح بالليل","I was at home last night.","كنت في البيت امبارح بالليل."],["ago","من (مدة) فاتت","I was at work two days ago.","كنت في الشغل من يومين."],["was","كان / كانت","She was happy.","هي كانت مبسوطة."],["were","كانوا / كنت (مع you)","They were at school.","هما كانوا في المدرسة."],["wasn't","ما كانش","I wasn't hungry.","أنا ما كنتش جعان."],["weren't","ما كانوش","They weren't at home.","هما ما كانوش في البيت."],["wedding","فرح","I was at my cousin's wedding.","كنت في فرح ابن عمي."]],"quiz":[{"q":"كمّل: Where ___ you yesterday?","opts":["Was","Were","Are"],"ans":1,"why":"مع you بنستخدم were: Where were you yesterday?"},{"q":"أنهي جملة مكتوبة صح؟","opts":["I weren't hungry.","I wasn't hungry.","I not was hungry."],"ans":1,"why":"مع I بنستخدم wasn't: I wasn't hungry."},{"q":"اختار السؤال الصح","opts":["You were at home?","Were you at home?","Did you were at home?"],"ans":1,"why":"في السؤال بنقدّم were على الفاعل: Were you at home?"},{"q":"كمّل: They ___ at school.","opts":["was","were","is"],"ans":1,"why":"مع they بنستخدم were: They were at school."},{"q":"إزاي تقول «كنت في الشغل من يومين»؟","opts":["I was at work two days ago.","I were at work two days ago.","I am at work two days ago."],"ans":0,"why":"مع I بنستخدم was، وكلمة ago بتيجي بعد المدة: two days ago."}]},{"id":"a2ep4","n":4,"title":"الماضي: الأفعال المنتظمة (-ed)","titleEn":"Past Simple · -ed verbs · Episode 4","goal":"في آخر الدرس تقدر تحكي عن اللي عملته في الماضي بالأفعال المنتظمة، وتعرف قواعد كتابة ed (زي study ← studied و stop ← stopped)، وتنطق الـ ed بالتلات أصوات: t و d و id.","video":"media/a2-ep4.mp4","poster":"media/a2-ep4-thumb.png","videoNote":"المقطع 5:19. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).","vocab":[["worked","اشتغلت / اشتغل","I worked yesterday.","أنا اشتغلت امبارح."],["played","لعبت / لعب","He played football.","هو لعب كورة."],["watched","اتفرجت","They watched a movie.","هما اتفرجوا على فيلم."],["studied","درست","She studied English.","هي درست إنجليزي."],["stopped","وقّف / وقفت","stop ← stopped (بنضاعف الحرف الأخير)","بنضاعف الحرف الأخير: stop ← stopped."],["wanted","عايز (في الماضي)","wanted ← الصوت id بعد t أو d","بعد t أو d بننطق ed «إد»: wanted."],["visited","زرت","We visited Alexandria two years ago.","احنا زرنا إسكندرية من سنتين."],["cleaned","نظّفت","I cleaned my room yesterday.","أنا نظفت أوضتي امبارح."]],"quiz":[{"q":"كمّل: I ___ to work yesterday.","opts":["walk","walked","walking"],"ans":1,"why":"الفعل المنتظم بياخد ed في الماضي: walked."},{"q":"إيه الكتابة الصح للفعل study في الماضي؟","opts":["studyed","studied","studded"],"ans":1,"why":"لو الفعل آخره حرف ساكن + y بنحوّل الـ y لـ i ونضيف ed: studied."},{"q":"صوت الـ ed في كلمة wanted بيكون إيه؟","opts":["t","d","id"],"ans":2,"why":"بعد t أو d بننطق الـ ed «إد»: wanted."},{"q":"أنهي جملة صح في الماضي؟","opts":["She call me last night.","She called me last night.","She calling me last night."],"ans":1,"why":"الفعل المنتظم call بياخد ed في الماضي: called."},{"q":"إزاي تقول «زرنا إسكندرية من سنتين»؟","opts":["We visit Alexandria two years ago.","We visited Alexandria two years ago.","We visiting Alexandria two years ago."],"ans":1,"why":"visited ماضي منتظم، وكلمة ago بتيجي بعد المدة."}]},{"id":"a2ep5","n":5,"title":"الماضي: الأفعال الشاذة","titleEn":"Past Simple · Irregular verbs · Episode 5","goal":"في آخر الدرس تقدر تحكي عن الماضي بعشرين فعل شاذ في أربع مجموعات (go ← went، have ← had، buy ← bought، write ← wrote)، من غير ما تضيف ed.","video":"media/a2-ep5.mp4","poster":"media/a2-ep5-thumb.png","videoNote":"المقطع 5:22. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).","vocab":[["went","رحت","I went to school.","أنا رحت المدرسة. (go ← went)"],["saw","شفت","She saw a friend.","هي شافت صاحبها. (see ← saw)"],["ate","أكلت","We ate fish.","إحنا أكلنا سمك. (eat ← ate)"],["drank","شربت","We drank fresh juice.","شربنا عصير فريش. (drink ← drank)"],["had","فطرت / كان عندي","He had breakfast.","هو فطر. (have ← had)"],["made","عملت","We made a cake.","إحنا عملنا تورتة. (make ← made)"],["bought","اشتريت","I bought a new phone.","أنا اشتريت موبايل جديد. (buy ← bought)"],["left","مشيت / سبت","We left early.","إحنا مشينا بدري. (leave ← left)"]],"quiz":[{"q":"الماضي من go إيه؟","opts":["goed","went","gone"],"ans":1,"why":"go فعل شاذ وماضيه went، مش goed."},{"q":"الماضي من buy إيه؟","opts":["bought","buyed","brought"],"ans":0,"why":"buy ماضيه bought. خد بالك: brought دي ماضي bring (جاب)."},{"q":"أنهي جملة صح؟","opts":["I seen a friend.","I saw a friend.","I sawed a friend."],"ans":1,"why":"see ماضيه saw، ومفيش seen لوحدها ولا sawed."},{"q":"الماضي من eat إيه؟","opts":["ate","eated","eaten"],"ans":0,"why":"eat ماضيه ate، ومش بنضيف ed للأفعال الشاذة."},{"q":"كمّل: We ___ a cake.","opts":["maked","made","maden"],"ans":1,"why":"make ماضيه made."}]}],"reviews":[]}
+{
+  "level": {
+    "title": "المستوى التاني",
+    "sub": "A2 · ٩ حلقات دلوقتي — والباقي بتنزل واحدة واحدة"
+  },
+  "stages": [
+    {
+      "id": "s1",
+      "n": 1,
+      "title": "المستوى التاني",
+      "sub": "٩ حلقات من السلسلة الجديدة",
+      "items": [
+        {
+          "type": "lesson",
+          "id": "a2v1"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep2"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep3"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep4"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep5"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep6"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep7"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep8"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep9"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "a2v1",
+      "n": 1,
+      "title": "الحاضر البسيط: عاداتك وإيه اللي بتعمله كل يوم",
+      "titleEn": "Present Simple and Now · Episode 1",
+      "goal": "في آخر الدرس تقدر تحكي عن عاداتك بالحاضر البسيط، وتعرف إمتى تزوّد s على الفعل، وتسأل بـ do و does، وتقول بتعمل الحاجة كل قد إيه.",
+      "video": "media/a2-ep1.mp4",
+      "videoNote": "المقطع 5:28. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "habit",
+          "عادة",
+          "I drink tea every morning. It's a habit.",
+          "بشرب شاي كل صباح. دي عادة."
+        ],
+        [
+          "every morning",
+          "كل صباح",
+          "I drink tea every morning.",
+          "بشرب شاي كل صباح."
+        ],
+        [
+          "he works",
+          "هو بيشتغل",
+          "He works in a bank.",
+          "هو بيشتغل في بنك."
+        ],
+        [
+          "she watches TV",
+          "هي بتتفرج على التلفزيون",
+          "She watches TV after work.",
+          "هي بتتفرج على التلفزيون بعد الشغل."
+        ],
+        [
+          "she studies",
+          "هي بتدرس",
+          "She studies English at night.",
+          "هي بتدرس إنجليزي بالليل."
+        ],
+        [
+          "Does she work here?",
+          "هي بتشتغل هنا؟",
+          "Does she work here?",
+          "هي بتشتغل هنا؟"
+        ],
+        [
+          "He doesn't work here.",
+          "هو مش بيشتغل هنا.",
+          "He doesn't work here.",
+          "هو مش بيشتغل هنا."
+        ],
+        [
+          "how often",
+          "كل قد إيه",
+          "How often do you go to the gym?",
+          "بتروح الجيم كل قد إيه؟"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "إزاي تقول «هو بيشتغل في بنك»؟",
+          "opts": [
+            "He work in a bank.",
+            "He works in a bank.",
+            "He is work in a bank."
+          ],
+          "ans": 1,
+          "why": "مع he و she و it بنزوّد s على الفعل: works."
+        },
+        {
+          "q": "الفعل watch مع she بيبقى إيه؟",
+          "opts": [
+            "she watchs",
+            "she watches",
+            "she watchies"
+          ],
+          "ans": 1,
+          "why": "بعد ch بنزوّد es: watches."
+        },
+        {
+          "q": "الفعل study مع she بيبقى إيه؟",
+          "opts": [
+            "she studys",
+            "she studies",
+            "she studiesy"
+          ],
+          "ans": 1,
+          "why": "حرف ساكن + y: بنحوّل الـ y لـ ies → studies."
+        },
+        {
+          "q": "إزاي تسأل «هي بتشتغل هنا؟»",
+          "opts": [
+            "Does she work here?",
+            "Do she work here?",
+            "Does she works here?"
+          ],
+          "ans": 0,
+          "why": "مع she بنستخدم Does، والفعل بيرجع من غير s."
+        },
+        {
+          "q": "How often do you go to the gym? — الرد المناسب إيه؟",
+          "opts": [
+            "I go twice a week.",
+            "I go tomorrow.",
+            "I go with my friend."
+          ],
+          "ans": 0,
+          "why": "how often بتسأل عن التكرار: مرتين في الأسبوع."
+        }
+      ]
+    },
+    {
+      "id": "a2ep2",
+      "n": 2,
+      "title": "المضارع المستمر: اللي بيحصل دلوقتي",
+      "titleEn": "Present Continuous · Episode 2",
+      "goal": "في آخر الدرس تقدر تحكي عن اللي بيحصل دلوقتي بـ am/is/are + الفعل + ing، وتعرف إمتى تشيل الـ e وإمتى تضاعف الحرف الأخير، وتسأل What are you doing? وتجاوب.",
+      "video": "media/a2-ep2.mp4",
+      "poster": "media/a2-ep2-thumb.png",
+      "videoNote": "المقطع 5:24. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "right now",
+          "دلوقتي حالاً",
+          "What are you doing right now?",
+          "بتعمل إيه دلوقتي حالاً؟"
+        ],
+        [
+          "at the moment",
+          "في اللحظة دي",
+          "He's cooking at the moment.",
+          "هو بيطبخ في اللحظة دي."
+        ],
+        [
+          "today",
+          "النهارده",
+          "Today I'm drinking coffee.",
+          "النهارده بشرب قهوة."
+        ],
+        [
+          "this week",
+          "الأسبوع ده",
+          "She's working from home this week.",
+          "هي بتشتغل من البيت الأسبوع ده."
+        ],
+        [
+          "cooking",
+          "بيطبخ",
+          "I'm cooking dinner.",
+          "أنا بطبخ العشا."
+        ],
+        [
+          "making",
+          "بيعمل",
+          "We're making chicken and rice.",
+          "إحنا بنعمل فراخ ورز."
+        ],
+        [
+          "running",
+          "بيجري",
+          "He is running.",
+          "هو بيجري."
+        ],
+        [
+          "waiting",
+          "مستني",
+          "We aren't waiting.",
+          "إحنا مش مستنيين."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: She ___ cooking dinner.",
+          "opts": [
+            "is",
+            "are",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع she بنستخدم is + الفعل + ing: She is cooking."
+        },
+        {
+          "q": "أنهي جملة مكتوبة صح؟",
+          "opts": [
+            "He is runing.",
+            "He is running.",
+            "He is runinning."
+          ],
+          "ans": 1,
+          "why": "الفعل run آخره حرف ساكن قبله حرف متحرك واحد، فبنضاعف الحرف الأخير: running."
+        },
+        {
+          "q": "عايز تسأل حد عن حاجة بيعملها دلوقتي. تختار إيه؟",
+          "opts": [
+            "Do you work?",
+            "Are you working?",
+            "Does he work?"
+          ],
+          "ans": 1,
+          "why": "للسؤال عن الوقت الحالي بنستخدم are + الفعل + ing: Are you working?"
+        },
+        {
+          "q": "كمّل: They ___ playing football.",
+          "opts": [
+            "is",
+            "are",
+            "am"
+          ],
+          "ans": 1,
+          "why": "مع they بنستخدم are + الفعل + ing: They are playing."
+        },
+        {
+          "q": "الفعل make بيتحول إزاي مع ing؟",
+          "opts": [
+            "makeing",
+            "making",
+            "makking"
+          ],
+          "ans": 1,
+          "why": "الفعل اللي آخره e بنشيل الـ e ونضيف ing: making."
+        }
+      ]
+    },
+    {
+      "id": "a2ep3",
+      "n": 3,
+      "title": "الماضي: كان و كانت (was / were)",
+      "titleEn": "Past Simple · was and were · Episode 3",
+      "goal": "في آخر الدرس تقدر تحكي عن اللي حصل في الماضي بـ was و were، وتنفي بـ wasn't و weren't، وتسأل Where were you? وتجاوب، وتستخدم كلمات الوقت زي yesterday و last week و ago.",
+      "video": "media/a2-ep3.mp4",
+      "poster": "media/a2-ep3-thumb.png",
+      "videoNote": "المقطع 5:31. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "yesterday",
+          "امبارح",
+          "Where were you yesterday?",
+          "كنت فين امبارح؟"
+        ],
+        [
+          "last night",
+          "امبارح بالليل",
+          "I was at home last night.",
+          "كنت في البيت امبارح بالليل."
+        ],
+        [
+          "ago",
+          "من (مدة) فاتت",
+          "I was at work two days ago.",
+          "كنت في الشغل من يومين."
+        ],
+        [
+          "was",
+          "كان / كانت",
+          "She was happy.",
+          "هي كانت مبسوطة."
+        ],
+        [
+          "were",
+          "كانوا / كنت (مع you)",
+          "They were at school.",
+          "هما كانوا في المدرسة."
+        ],
+        [
+          "wasn't",
+          "ما كانش",
+          "I wasn't hungry.",
+          "أنا ما كنتش جعان."
+        ],
+        [
+          "weren't",
+          "ما كانوش",
+          "They weren't at home.",
+          "هما ما كانوش في البيت."
+        ],
+        [
+          "wedding",
+          "فرح",
+          "I was at my cousin's wedding.",
+          "كنت في فرح ابن عمي."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: Where ___ you yesterday?",
+          "opts": [
+            "Was",
+            "Were",
+            "Are"
+          ],
+          "ans": 1,
+          "why": "مع you بنستخدم were: Where were you yesterday?"
+        },
+        {
+          "q": "أنهي جملة مكتوبة صح؟",
+          "opts": [
+            "I weren't hungry.",
+            "I wasn't hungry.",
+            "I not was hungry."
+          ],
+          "ans": 1,
+          "why": "مع I بنستخدم wasn't: I wasn't hungry."
+        },
+        {
+          "q": "اختار السؤال الصح",
+          "opts": [
+            "You were at home?",
+            "Were you at home?",
+            "Did you were at home?"
+          ],
+          "ans": 1,
+          "why": "في السؤال بنقدّم were على الفاعل: Were you at home?"
+        },
+        {
+          "q": "كمّل: They ___ at school.",
+          "opts": [
+            "was",
+            "were",
+            "is"
+          ],
+          "ans": 1,
+          "why": "مع they بنستخدم were: They were at school."
+        },
+        {
+          "q": "إزاي تقول «كنت في الشغل من يومين»؟",
+          "opts": [
+            "I was at work two days ago.",
+            "I were at work two days ago.",
+            "I am at work two days ago."
+          ],
+          "ans": 0,
+          "why": "مع I بنستخدم was، وكلمة ago بتيجي بعد المدة: two days ago."
+        }
+      ]
+    },
+    {
+      "id": "a2ep4",
+      "n": 4,
+      "title": "الماضي: الأفعال المنتظمة (-ed)",
+      "titleEn": "Past Simple · -ed verbs · Episode 4",
+      "goal": "في آخر الدرس تقدر تحكي عن اللي عملته في الماضي بالأفعال المنتظمة، وتعرف قواعد كتابة ed (زي study ← studied و stop ← stopped)، وتنطق الـ ed بالتلات أصوات: t و d و id.",
+      "video": "media/a2-ep4.mp4",
+      "poster": "media/a2-ep4-thumb.png",
+      "videoNote": "المقطع 5:19. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "worked",
+          "اشتغلت / اشتغل",
+          "I worked yesterday.",
+          "أنا اشتغلت امبارح."
+        ],
+        [
+          "played",
+          "لعبت / لعب",
+          "He played football.",
+          "هو لعب كورة."
+        ],
+        [
+          "watched",
+          "اتفرجت",
+          "They watched a movie.",
+          "هما اتفرجوا على فيلم."
+        ],
+        [
+          "studied",
+          "درست",
+          "She studied English.",
+          "هي درست إنجليزي."
+        ],
+        [
+          "stopped",
+          "وقّف / وقفت",
+          "stop ← stopped (بنضاعف الحرف الأخير)",
+          "بنضاعف الحرف الأخير: stop ← stopped."
+        ],
+        [
+          "wanted",
+          "عايز (في الماضي)",
+          "wanted ← الصوت id بعد t أو d",
+          "بعد t أو d بننطق ed «إد»: wanted."
+        ],
+        [
+          "visited",
+          "زرت",
+          "We visited Alexandria two years ago.",
+          "احنا زرنا إسكندرية من سنتين."
+        ],
+        [
+          "cleaned",
+          "نظّفت",
+          "I cleaned my room yesterday.",
+          "أنا نظفت أوضتي امبارح."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: I ___ to work yesterday.",
+          "opts": [
+            "walk",
+            "walked",
+            "walking"
+          ],
+          "ans": 1,
+          "why": "الفعل المنتظم بياخد ed في الماضي: walked."
+        },
+        {
+          "q": "إيه الكتابة الصح للفعل study في الماضي؟",
+          "opts": [
+            "studyed",
+            "studied",
+            "studded"
+          ],
+          "ans": 1,
+          "why": "لو الفعل آخره حرف ساكن + y بنحوّل الـ y لـ i ونضيف ed: studied."
+        },
+        {
+          "q": "صوت الـ ed في كلمة wanted بيكون إيه؟",
+          "opts": [
+            "t",
+            "d",
+            "id"
+          ],
+          "ans": 2,
+          "why": "بعد t أو d بننطق الـ ed «إد»: wanted."
+        },
+        {
+          "q": "أنهي جملة صح في الماضي؟",
+          "opts": [
+            "She call me last night.",
+            "She called me last night.",
+            "She calling me last night."
+          ],
+          "ans": 1,
+          "why": "الفعل المنتظم call بياخد ed في الماضي: called."
+        },
+        {
+          "q": "إزاي تقول «زرنا إسكندرية من سنتين»؟",
+          "opts": [
+            "We visit Alexandria two years ago.",
+            "We visited Alexandria two years ago.",
+            "We visiting Alexandria two years ago."
+          ],
+          "ans": 1,
+          "why": "visited ماضي منتظم، وكلمة ago بتيجي بعد المدة."
+        }
+      ]
+    },
+    {
+      "id": "a2ep5",
+      "n": 5,
+      "title": "الماضي: الأفعال الشاذة",
+      "titleEn": "Past Simple · Irregular verbs · Episode 5",
+      "goal": "في آخر الدرس تقدر تحكي عن الماضي بعشرين فعل شاذ في أربع مجموعات (go ← went، have ← had، buy ← bought، write ← wrote)، من غير ما تضيف ed.",
+      "video": "media/a2-ep5.mp4",
+      "poster": "media/a2-ep5-thumb.png",
+      "videoNote": "المقطع 5:22. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "went",
+          "رحت",
+          "I went to school.",
+          "أنا رحت المدرسة. (go ← went)"
+        ],
+        [
+          "saw",
+          "شفت",
+          "She saw a friend.",
+          "هي شافت صاحبها. (see ← saw)"
+        ],
+        [
+          "ate",
+          "أكلت",
+          "We ate fish.",
+          "إحنا أكلنا سمك. (eat ← ate)"
+        ],
+        [
+          "drank",
+          "شربت",
+          "We drank fresh juice.",
+          "شربنا عصير فريش. (drink ← drank)"
+        ],
+        [
+          "had",
+          "فطرت / كان عندي",
+          "He had breakfast.",
+          "هو فطر. (have ← had)"
+        ],
+        [
+          "made",
+          "عملت",
+          "We made a cake.",
+          "إحنا عملنا تورتة. (make ← made)"
+        ],
+        [
+          "bought",
+          "اشتريت",
+          "I bought a new phone.",
+          "أنا اشتريت موبايل جديد. (buy ← bought)"
+        ],
+        [
+          "left",
+          "مشيت / سبت",
+          "We left early.",
+          "إحنا مشينا بدري. (leave ← left)"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "الماضي من go إيه؟",
+          "opts": [
+            "goed",
+            "went",
+            "gone"
+          ],
+          "ans": 1,
+          "why": "go فعل شاذ وماضيه went، مش goed."
+        },
+        {
+          "q": "الماضي من buy إيه؟",
+          "opts": [
+            "bought",
+            "buyed",
+            "brought"
+          ],
+          "ans": 0,
+          "why": "buy ماضيه bought. خد بالك: brought دي ماضي bring (جاب)."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "I seen a friend.",
+            "I saw a friend.",
+            "I sawed a friend."
+          ],
+          "ans": 1,
+          "why": "see ماضيه saw، ومفيش seen لوحدها ولا sawed."
+        },
+        {
+          "q": "الماضي من eat إيه؟",
+          "opts": [
+            "ate",
+            "eated",
+            "eaten"
+          ],
+          "ans": 0,
+          "why": "eat ماضيه ate، ومش بنضيف ed للأفعال الشاذة."
+        },
+        {
+          "q": "كمّل: We ___ a cake.",
+          "opts": [
+            "maked",
+            "made",
+            "maden"
+          ],
+          "ans": 1,
+          "why": "make ماضيه made."
+        }
+      ]
+    },
+    {
+      "id": "a2ep6",
+      "n": 6,
+      "title": "السؤال والنفي في الماضي (did / didn't)",
+      "titleEn": "Past Simple · Questions & Negatives · Episode 6",
+      "goal": "في آخر الدرس تقدر تسأل عن الماضي بـ did وتنفي بـ didn't، وترجّع الفعل لأصله بعدهم، وتسأل أسئلة Wh زي Where did you go؟",
+      "video": "media/a2-ep6.mp4",
+      "poster": "media/a2-ep6-thumb.png",
+      "videoNote": "المقطع 5:19. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "didn't",
+          "ما…ش (نفي في الماضي)",
+          "I didn't sleep well.",
+          "أنا مانمتش كويس. (بعد didn't الفعل بيرجع لأصله)"
+        ],
+        [
+          "did",
+          "أداة السؤال في الماضي",
+          "Did she call you?",
+          "هي كلّمتك؟ (السؤال يبدأ بـ did والفعل أصلي)"
+        ],
+        [
+          "interview",
+          "مقابلة (شغل)",
+          "How was your interview?",
+          "المقابلة كانت إزاي؟"
+        ],
+        [
+          "company",
+          "شركة",
+          "At a big company downtown.",
+          "في شركة كبيرة وسط البلد."
+        ],
+        [
+          "downtown",
+          "وسط البلد",
+          "I work downtown.",
+          "أنا بشتغل وسط البلد."
+        ],
+        [
+          "did my best",
+          "عملت اللي أقدر عليه",
+          "I didn't sleep well, but I did my best.",
+          "مانمتش كويس، بس عملت اللي أقدر عليه."
+        ],
+        [
+          "I don't know yet",
+          "لسه معرفش",
+          "I don't know yet. They didn't tell me.",
+          "لسه معرفش. هم مجاوبونيش."
+        ],
+        [
+          "market",
+          "سوق",
+          "I didn't go to the market yesterday.",
+          "أنا ماروحتش السوق امبارح."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "بعد didn't الفعل بيبقى إزاي؟",
+          "opts": [
+            "في صيغة الماضي",
+            "في شكله الأصلي (base)",
+            "بنضيف له ed"
+          ],
+          "ans": 1,
+          "why": "القاعدة: didn't + الفعل الأصلي، مش did you went ولا she didn't liked it."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "Did you went to school?",
+            "Did you go to school?",
+            "You did went to school?"
+          ],
+          "ans": 1,
+          "why": "بعد did الفعل بيرجع لأصله: did you go. علامة ماضي واحدة بس، إما did أو went."
+        },
+        {
+          "q": "إزاي تسأل عن المكان في الماضي؟",
+          "opts": [
+            "Where you went?",
+            "Where did you go?",
+            "Where did you went?"
+          ],
+          "ans": 1,
+          "why": "سؤال Wh في الماضي: Wh + did + الفاعل + الفعل الأصلي."
+        },
+        {
+          "q": "كمّل: She ___ like the film.",
+          "opts": [
+            "didn't",
+            "doesn't",
+            "not"
+          ],
+          "ans": 0,
+          "why": "الكلام عن الماضي، فالنفي بـ didn't + الفعل الأصلي like."
+        },
+        {
+          "q": "علي رد على سؤال آنا عن المقابلة بإيه؟",
+          "opts": [
+            "اتقبل في الشغل",
+            "لسه معرفش، مجاوبوهوش",
+            "المقابلة اتأجلت"
+          ],
+          "ans": 1,
+          "why": "علي قال: I don't know yet. They didn't tell me."
+        }
+      ]
+    },
+    {
+      "id": "a2ep7",
+      "n": 7,
+      "title": "الوصف: الشكل والطبع",
+      "titleEn": "Describing People · Episode 7",
+      "goal": "في آخر الدرس تقدر توصف شكل حد وطبعه: What does he look like؟ بـ is وhas، وWhat is she like؟ بكلمات زي kind وfunny وshy.",
+      "video": "media/a2-ep7.mp4",
+      "poster": "media/a2-ep7-thumb.png",
+      "videoNote": "المقطع 5:09. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "look like",
+          "شكله إيه",
+          "What does he look like?",
+          "شكله إيه؟ (سؤال عن الشكل)"
+        ],
+        [
+          "tall",
+          "طويل",
+          "He is tall and slim.",
+          "هو طويل ونحيف."
+        ],
+        [
+          "slim",
+          "نحيف / رفيع",
+          "She is tall and slim.",
+          "هي طويلة ونحيفة."
+        ],
+        [
+          "curly",
+          "مموّج (شعر)",
+          "She has long curly hair.",
+          "عندها شعر طويل مموّج."
+        ],
+        [
+          "be like",
+          "طبعه إيه",
+          "What is she like?",
+          "طبعها إيه؟ (سؤال عن الشخصية)"
+        ],
+        [
+          "kind",
+          "طيب",
+          "She is kind and very friendly.",
+          "هي طيبة وودودة جداً."
+        ],
+        [
+          "shy",
+          "خجول",
+          "He is quite shy.",
+          "هو خجول شوية."
+        ],
+        [
+          "a bit",
+          "شوية",
+          "I am a bit lazy.",
+          "أنا كسول شوية."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "إزاي تسأل عن شكل حد؟",
+          "opts": [
+            "What is she like?",
+            "What does she look like?",
+            "How is she?"
+          ],
+          "ans": 1,
+          "why": "look like للشكل، وbe like للطبع. الاتنين مختلفين."
+        },
+        {
+          "q": "كمّل: He ___ short black hair.",
+          "opts": [
+            "is",
+            "has",
+            "have"
+          ],
+          "ans": 1,
+          "why": "الشعر بنستخدم معاه has/have مش is: he has short black hair."
+        },
+        {
+          "q": "أنهي كلمة بتوصف الطبع مش الشكل؟",
+          "opts": [
+            "tall",
+            "curly",
+            "friendly"
+          ],
+          "ans": 2,
+          "why": "friendly طبع. tall وcurly شكل."
+        },
+        {
+          "q": "إزاي تسأل عن طبع حد؟",
+          "opts": [
+            "What does he look like?",
+            "What is he like?",
+            "What does he like?"
+          ],
+          "ans": 1,
+          "why": "What is he like? معناها طبعه إيه. أما What does he like? فمعناها بيحب إيه."
+        },
+        {
+          "q": "أخت آنا شكلها إيه من الحوار؟",
+          "opts": [
+            "قصيرة وشعر أسود",
+            "طويلة وشعر طويل مموّج",
+            "متوسطة الطول وشعر أصفر"
+          ],
+          "ans": 1,
+          "why": "آنا وصفتها: tall with long curly hair."
+        }
+      ]
+    },
+    {
+      "id": "a2ep8",
+      "n": 8,
+      "title": "المقارنة بين حاجتين",
+      "titleEn": "Comparatives · Episode 8",
+      "goal": "في آخر الدرس تقدر تقارن بين حاجتين بـ -er وmore وthan، وتستخدم as … as للمساواة، وتفرّق بين better وworse.",
+      "video": "media/a2-ep8.mp4",
+      "poster": "media/a2-ep8-thumb.png",
+      "videoNote": "المقطع 5:17. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "bigger",
+          "أكبر",
+          "My house is bigger than your house.",
+          "بيتي أكبر من بيتك. (big ← bigger)"
+        ],
+        [
+          "cheaper",
+          "أرخص",
+          "This one is cheaper.",
+          "ده أرخص."
+        ],
+        [
+          "easier",
+          "أسهل",
+          "This exercise is easier.",
+          "التمرين ده أسهل. (easy ← easier)"
+        ],
+        [
+          "more expensive",
+          "أغلى",
+          "This phone is more expensive than that phone.",
+          "الموبايل ده أغلى من ده."
+        ],
+        [
+          "better",
+          "أحسن",
+          "That one is better.",
+          "ده أحسن. (good ← better)"
+        ],
+        [
+          "worse",
+          "أوحش",
+          "This one is worse.",
+          "ده أوحش. (bad ← worse)"
+        ],
+        [
+          "as tall as",
+          "بطول … زي",
+          "Ali is as tall as Omar.",
+          "علي بطول عمر."
+        ],
+        [
+          "worth it",
+          "يستاهل",
+          "It is more expensive but it is worth it.",
+          "أغلى بس يستاهل."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "المقارنة من big إيه؟",
+          "opts": [
+            "biger",
+            "bigger",
+            "more big"
+          ],
+          "ans": 1,
+          "why": "حرف متحرك واحد + حرف ساكن، فبنضاعف الحرف: big ← bigger."
+        },
+        {
+          "q": "المقارنة من happy إيه؟",
+          "opts": [
+            "happyer",
+            "happier",
+            "more happy"
+          ],
+          "ans": 1,
+          "why": "الصفة اللي بتخلص بـ y بنحوّل الـ y لـ i ونضيف er: happy ← happier."
+        },
+        {
+          "q": "المقارنة من expensive إيه؟",
+          "opts": [
+            "expensiver",
+            "more expensive",
+            "most expensive"
+          ],
+          "ans": 1,
+          "why": "الصفات الطويلة (تلات مقاطع أو أكتر) بنستخدم معاها more."
+        },
+        {
+          "q": "المقارنة من good إيه؟",
+          "opts": [
+            "gooder",
+            "better",
+            "best"
+          ],
+          "ans": 1,
+          "why": "good شاذة: good ← better. وbest دي تفضيل (الأحسن) مش مقارنة بين اتنين."
+        },
+        {
+          "q": "أنهي جملة بتقول إن الاتنين بنفس الطول؟",
+          "opts": [
+            "Ali is taller than Omar.",
+            "Ali is as tall as Omar.",
+            "Ali is the tallest."
+          ],
+          "ans": 1,
+          "why": "as … as معناها مساواة: علي بطول عمر بالظبط."
+        }
+      ]
+    },
+    {
+      "id": "a2ep9",
+      "n": 9,
+      "title": "الأكبر والأفضل: التفضيل (superlative)",
+      "titleEn": "Superlatives · Episode 9",
+      "goal": "في آخر الدرس تقدر تقول الأكبر والأفضل في مجموعة بـ the -est وthe most، وتستخدم one of the + اسم جمع زي Cairo is one of the biggest cities in Africa.",
+      "video": "media/a2-ep9.mp4",
+      "poster": "media/a2-ep9-thumb.png",
+      "videoNote": "المقطع 5:22. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "the tallest",
+          "الأطول",
+          "Ali is the tallest in the class.",
+          "علي أطول واحد في الفصل. (tall ← the tallest)"
+        ],
+        [
+          "the biggest",
+          "الأكبر",
+          "Cairo is one of the biggest cities in Africa.",
+          "القاهرة واحدة من أكبر مدن أفريقيا. (big ← the biggest)"
+        ],
+        [
+          "the most expensive",
+          "الأغلى",
+          "It is the most expensive restaurant.",
+          "ده أغلى مطعم."
+        ],
+        [
+          "the best",
+          "الأحسن",
+          "What is the best restaurant in this city?",
+          "إيه أحسن مطعم في المدينة دي؟ (good ← the best)"
+        ],
+        [
+          "the worst",
+          "الأوحش",
+          "This is the worst film.",
+          "ده أوحش فيلم. (bad ← the worst)"
+        ],
+        [
+          "one of the",
+          "واحد من …",
+          "The Nile is one of the longest rivers in the world.",
+          "النيل واحد من أطول أنهار العالم. (بعدها اسم جمع)"
+        ],
+        [
+          "the freshest",
+          "الأطز / الأحدث",
+          "It has the freshest fish.",
+          "عنده أطز سمك. (fresh ← the freshest)"
+        ],
+        [
+          "the friendliest",
+          "الأكتر ودّ",
+          "The waiters are the friendliest.",
+          "الويترز أكتر ناس ودودة. (friendly ← the friendliest)"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "التفضيل من expensive إيه؟",
+          "opts": [
+            "expensiver",
+            "the most expensive",
+            "more expensive"
+          ],
+          "ans": 1,
+          "why": "الصفات الطويلة بنستخدم معاها the most في التفضيل، مش -er ولا more لوحدها."
+        },
+        {
+          "q": "كمّل: Mount Everest is ___ mountain in the world.",
+          "opts": [
+            "the highest",
+            "higher",
+            "high"
+          ],
+          "ans": 0,
+          "why": "التفضيل من high هو the highest، وبنحط the قبل التفضيل."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "Cairo is one of the biggest cities in Africa.",
+            "Cairo is one of the biggest city in Africa.",
+            "Cairo is the biggest cities in Africa."
+          ],
+          "ans": 0,
+          "why": "بعد one of the بنستخدم تفضيل + اسم جمع: biggest cities."
+        },
+        {
+          "q": "التفضيل من good إيه؟",
+          "opts": [
+            "the goodest",
+            "the best",
+            "the better"
+          ],
+          "ans": 1,
+          "why": "good شاذة: good ← the best. وthe better دي مقارنة بين اتنين مش تفضيل."
+        },
+        {
+          "q": "في الحوار، علي قال أحسن مطعم إيه وليه؟",
+          "opts": [
+            "مطعم حسن، لأن السمك عنده أطز",
+            "مطعم آنا، لأنه أرخص",
+            "مطعم عمر، لأنه أقرب"
+          ],
+          "ans": 0,
+          "why": "علي: Hassan's restaurant. It has the freshest fish."
+        }
+      ]
+    }
+  ],
+  "reviews": []
+}
