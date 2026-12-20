@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 23 خطوة — 18 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 24 خطوة — 19 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "23 خطوة بالترتيب",
+   "sub": "24 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -98,6 +98,10 @@
     {
      "type": "lesson",
      "id": "l19"
+    },
+    {
+     "type": "lesson",
+     "id": "l20"
     },
     {
      "type": "review",
@@ -2236,6 +2240,117 @@
      ],
      "ans": 0,
      "why": "can مابتاخدش s مع he و she: He can swim."
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "n": 20,
+   "title": "الدرس 20: مراجعة واختبار",
+   "titleEn": "Lesson 20 · Review and Test",
+   "goal": "آخر حلقة في A1. هتراجع كل اللي اتعلمته، وتاخد اختبار ١٥ سؤال، وتعرف نتيجتك.",
+   "video": "media/lesson-20.mp4",
+   "videoNote": "المقطع 6:41. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). خد الاختبار في الفيديو الأول، وبعدين حل الأسئلة هنا.",
+   "vocab": [
+    [
+     "What is your name?",
+     "اسمك إيه؟",
+     "What is your name?",
+     "اسمك إيه؟"
+    ],
+    [
+     "Where are you from?",
+     "إنت منين؟",
+     "Where are you from?",
+     "إنت منين؟"
+    ],
+    [
+     "How old are you?",
+     "عندك كام سنة؟",
+     "How old are you?",
+     "عندك كام سنة؟"
+    ],
+    [
+     "What time do you wake up?",
+     "بتصحى الساعة كام؟",
+     "What time do you wake up?",
+     "بتصحى الساعة كام؟"
+    ],
+    [
+     "What do you like?",
+     "بتحب إيه؟",
+     "What do you like?",
+     "بتحب إيه؟"
+    ],
+    [
+     "Is there a bank near your home?",
+     "فيه بنك قريب من بيتك؟",
+     "Is there a bank near your home?",
+     "فيه بنك قريب من بيتك؟"
+    ],
+    [
+     "How do I get to…?",
+     "أروح… إزاي؟",
+     "How do I get to the supermarket?",
+     "أروح السوبر ماركت إزاي؟"
+    ],
+    [
+     "Can you cook?",
+     "تعرف تطبخ؟",
+     "Can you cook?",
+     "تعرف تطبخ؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تعرّف بنفسك: اسمك إيه؟",
+     "opts": [
+      "What is your name?",
+      "How old are you?",
+      "Where are you from?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن الاسم: What is your name?"
+    },
+    {
+     "q": "«بتصحى الساعة كام؟» بالإنجليزي؟",
+     "opts": [
+      "What time do you wake up?",
+      "What time you wake up?",
+      "How time do you wake up?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن الوقت: What time do you + الفعل."
+    },
+    {
+     "q": "«فيه بنك قريب من بيتك؟» بالإنجليزي؟",
+     "opts": [
+      "Is there a bank near your home?",
+      "Is there bank near your home?",
+      "Are there a bank near your home?"
+     ],
+     "ans": 0,
+     "why": "حاجة واحدة: Is there a…؟"
+    },
+    {
+     "q": "«أروح السوبر ماركت إزاي؟» بالإنجليزي؟",
+     "opts": [
+      "How do I get to the supermarket?",
+      "How I get to the supermarket?",
+      "Where do I get the supermarket?"
+     ],
+     "ans": 0,
+     "why": "طلب الطريق: How do I get to…?"
+    },
+    {
+     "q": "«تعرف تطبخ؟» بالإنجليزي؟",
+     "opts": [
+      "Can you cook?",
+      "Do you can cook?",
+      "Can you cooking?"
+     ],
+     "ans": 0,
+     "why": "بعد can الفعل زي ما هو: Can you cook?"
     }
    ]
   }
