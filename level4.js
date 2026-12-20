@@ -77,6 +77,21 @@
     D.stages.forEach(function (st) { st.items.forEach(function (it) { out.push(it); }); });
     return out;
   }
+  /* الخطوة مقفولة لحد ما اللي قبلها يعدّي اختباره (70%) */
+  function lockOf(D, id) {
+    var steps = stepList(D), p = prog(), prevLessonOpen = false, blocker = "";
+    for (var i = 0; i < steps.length; i++) {
+      var it = steps[i];
+      if (it.id === id) return { locked: prevLessonOpen, title: blocker };
+      var done = passedStep(p[it.id]);
+      if (it.type === "lesson" && !done) {
+        prevLessonOpen = true;
+        var u = unitById(D, it.id);
+        blocker = u ? u.title : "";
+      }
+    }
+    return { locked: false, title: "" };
+  }
   function list() {
     return load().then(function (D) {
       var p = prog(), el = view();
@@ -137,7 +152,7 @@
       var html = top(D.level.title + " · " + st.title, 'data-l1-back="list"') +
         "<h2 class=\"section-title\">" + esc(st.title) + " · " + esc(st.sub) + "</h2>";
       if (locked) {
-        html += '<div class="hintline" style="margin-bottom:12px">المرحلة دي بعد «' + esc(prev.title) + '». لسه ما خلصتهاش، بس تقدر تفتحها وتشوفها براحتك.</div>';
+        html += '<div class="hintline" style="margin-bottom:12px">المرحلة دي بعد «' + esc(prev.title) + '». الحلقات هنا بتفتح واحدة ورا التانية: كل حلقة تفتح بعد ما تعدّي اختبار اللي قبلها.</div>';
       }
       st.items.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
@@ -179,6 +194,11 @@
     return load().then(function (D) {
       var u = unitById(D, id);
       if (!u) return list();
+      var lk = lockOf(D, id);
+      if (lk.locked) {
+        try { toast("الحلقة دي مقفولة. عدّي اختبار «" + lk.title + "» الأول عشان تفتح."); } catch (e) {}
+        return list();
+      }
       CUR = u;
       var el = view();
       el.removeAttribute("data-qz-checked");
@@ -382,6 +402,11 @@
     return load().then(function (D) {
       var r = reviewById(D, id);
       if (!r) return list();
+      var lk2 = lockOf(D, id);
+      if (lk2.locked) {
+        try { toast("المراجعة دي مقفولة. عدّي اختبار «" + lk2.title + "» الأول عشان تفتح."); } catch (e) {}
+        return list();
+      }
       var el = view(), answers = {};
       var html = top(D.level.title + " · " + r.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(r.title) + " · " + esc(r.sub) + "</h2>" +
