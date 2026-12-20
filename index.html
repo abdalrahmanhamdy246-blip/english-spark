@@ -1450,7 +1450,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "132";
+window.__QV = "133";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -4083,7 +4083,7 @@ renderLessons();
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (reloading) return;
     if (!hadCtrl) { hadCtrl = true; return; }
-    showUpdate();
+    if (window.__qulhaCheckVersion) window.__qulhaCheckVersion();
   });
   function canReset() {
     try {
@@ -4110,13 +4110,14 @@ renderLessons();
     } catch (e) { go(); }
   }
   window.__qulhaHardReset = hardReset;
+  window.__qulhaCheckVersion = function () { checkVersion(); };
   function checkVersion() {
     if (!window.fetch) return;
     fetch("sw.js?cb=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = /qulha-v(\d+)/.exec(t);
       if (!m) return;
       var remote = parseInt(m[1], 10), local = parseInt(window.__QV || "0", 10);
-      if (remote > local && canReset()) hardReset();
+      if (remote > local) { if (canReset()) hardReset(); else showUpdate(); }
     }).catch(function () {});
   }
   window.addEventListener("load", function () { setTimeout(checkVersion, 900); });
@@ -4124,12 +4125,12 @@ renderLessons();
   window.addEventListener("online", checkVersion);
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
-      if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+      if (reg.waiting && navigator.serviceWorker.controller && window.__qulhaCheckVersion) window.__qulhaCheckVersion();
       reg.addEventListener("updatefound", function () {
         const nw = reg.installing;
         if (!nw) return;
         nw.addEventListener("statechange", function () {
-          if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+          if (nw.state === "installed" && navigator.serviceWorker.controller && window.__qulhaCheckVersion) window.__qulhaCheckVersion();
         });
       });
       if (reg.update) { try { reg.update(); } catch (e) {} }
