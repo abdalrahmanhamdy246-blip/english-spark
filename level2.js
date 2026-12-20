@@ -1,4 +1,4 @@
-/* Qulha — المستوى التاني (A2): 11 خطوة، كل حلقة ومراجعة لوحدها.
+/* Qulha — المستوى التاني (A2): 12 خطوة، كل حلقة ومراجعة لوحدها.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level2.json?v=" + (window.__QV || "76"), KEY = "qulha.a2";
