@@ -110,7 +110,7 @@
         } else {
           var r = reviewById(D, it.id);
           if (!r) return;
-          kind = "rev"; title = r.title; glyph = ICOH;
+          kind = "rev"; title = r.title; glyph = r.video ? ICOV : ICOH;
         }
         if (!done && !locked && !nextTitle) nextTitle = title;
         var cls = done ? "done" : (locked ? "locked" : "open");
@@ -170,9 +170,9 @@
           var r = reviewById(D, it.id);
           if (!r) return;
           html += '<div class="card series-tile" data-l1-rev="' + esc(r.id) + '" style="margin-bottom:12px">' +
-            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : "🎧") + "</div>" +
+            '<div class="series-head"><div class="series-icon">' + (done ? "✅" : (r.video ? "🎬" : "🎧")) + "</div>" +
             '<div style="flex:1;min-width:0"><div class="series-title">' + esc(r.title) + "</div>" +
-            '<div class="series-sub">' + esc(r.sub) + " · " + r.phrases.length + " جمل و" + r.q.length + " أسئلة</div></div>" +
+            '<div class="series-sub">' + esc(r.sub) + " · " + ((r.phrases && r.phrases.length) ? (r.phrases.length + " جمل و") : ((r.vocab && r.vocab.length) ? (r.vocab.length + " كلمات و") : "")) + r.q.length + " أسئلة</div></div>" +
             '<div class="tile-arrow">‹</div></div></div>';
         }
       });
@@ -442,7 +442,7 @@
       html += '<h2 class="section-title">أسئلة</h2>';
       r.q.forEach(function (q, i) {
         html += '<div class="card" style="margin-bottom:10px">' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-l1-clip="' + esc(q.clip) + '">اسمع تاني</button>' +
+          (q.clip ? '<button class="btn btn-ghost btn-sm" type="button" data-l1-clip="' + esc(q.clip) + '">اسمع تاني</button>' : "") +
           '<div class="pr-sub" style="margin-top:8px">' + esc(q.q) + "</div>" +
           '<div class="pr-btns" style="flex-wrap:wrap;margin-top:8px">' +
           q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-rq="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
@@ -462,7 +462,7 @@
           : "كلمات المراجعة دي موجودة في مراجعة الكلمات بالفعل.";
       }
       var files = {};
-      r.phrases.forEach(function (ph) { files[ph.id] = ph; });
+      (r.phrases || []).forEach(function (ph) { files[ph.id] = ph; });
       el.querySelectorAll("[data-l1-clip]").forEach(function (b) {
         b.addEventListener("click", function () {
           var cid = b.getAttribute("data-l1-clip"), ph = files[cid];
