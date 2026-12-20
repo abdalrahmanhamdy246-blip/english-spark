@@ -432,12 +432,14 @@
       "</div>" +
 
       '<div class="hintline" style="margin-top:14px;line-height:1.9">ده مش شهادة ولا امتحان رسمي. ده تقدير من إجاباتك عشان تعرف تبدأ منين، وفيه هامش خطأ. لو حاسس إنه أقل منك، ابدأ بالمستوى اللي بعده وجرب.</div>' +
-      '<button class="btn btn-gold btn-block" type="button" data-pl-go="1" style="margin-top:14px">ابدأ من المستوى الأول</button>' +
+      '<button class="btn btn-gold btn-block" type="button" data-pl-go="1" style="margin-top:14px">ابدأ من مستوى ' + esc(key) + '</button>' +
       '<button class="btn btn-ghost btn-block" type="button" data-pl-again="1" style="margin-top:10px">أعد الاختبار بأسئلة تانية</button>';
     el.innerHTML = html;
     show(el);
     bindBack(el);
     el.querySelector('[data-pl-go]').addEventListener("click", function () {
+      /* يفتح المستوى اللي النتيجة رشّحته، مش المستوى الأول دايمًا */
+      try { var fn = window["openLevel" + lv]; if (typeof fn === "function") { fn(); return; } } catch (e) {}
       try { if (typeof window.openLevel1 === "function") { window.openLevel1(); return; } } catch (e) {}
       try { showTab("lessons"); } catch (e) {}
     });

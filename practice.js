@@ -291,6 +291,11 @@
     var av = (u && u.avatar) ? String(u.avatar) : "";
     var nm = u ? (u.name || u.email || "?") : "?";
     var initial = (nm.trim().charAt(0) || "?").toUpperCase();
+    if (!u) {
+      /* من غير حساب: أيقونة شخص بدل علامة استفهام */
+      return '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:#3b5b8c;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;flex:0 0 auto">' +
+        '<svg viewBox="0 0 24 24" width="' + Math.round(size * 0.6) + '" height="' + Math.round(size * 0.6) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>';
+    }
     var cols = ["#3b5b8c", "#4a7a5f", "#8c6a3b", "#6b4a7a", "#7a4a4a", "#3b6b7a"];
     var bg = cols[(initial.charCodeAt(0) || 0) % cols.length];
     var fs = Math.round(size * 0.42);

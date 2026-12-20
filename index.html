@@ -1404,7 +1404,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "113";
+window.__QV = "114";
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -1953,38 +1953,43 @@ function tileRow(icon, title, sub, attrs) {
     (sub ? '<div class="series-sub">' + sub + "</div>" : "") + "</div>" +
     '<div class="tile-arrow">' + (document.documentElement.dir === "ltr" ? "›" : "‹") + "</div></div></div>";
 }
+function lvStepPassed(e) {
+  if (!e || !e.done) return false;
+  if (!e.of) return true;
+  return ((e.score || 0) / e.of) >= 0.7;
+}
 function level1Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.a1") || "{}") || {}, n = 0;
-    ["v1", "r1", "l2", "r2", "l3", "r3", "l4", "l5", "l6", "rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    ["v1", "r1", "l2", "r2", "l3", "r3", "l4", "l5", "l6", "rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
 function level2Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.a2") || "{}") || {}, n = 0;
-    ["a2l1","a2r1","a2l2","a2r2","a2l3","a2r3","a2l4","a2l5","a2r4","a2l6","a2rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    ["a2l1","a2r1","a2l2","a2r2","a2l3","a2r3","a2l4","a2l5","a2r4","a2l6","a2rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
 function level3Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.b1") || "{}") || {}, n = 0;
-    ["b1l1","b1r1","b1l2","b1r2","b1l3","b1r3","b1l4","b1l5","b1r4","b1l6","b1rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    ["b1l1","b1r1","b1l2","b1r2","b1l3","b1r3","b1l4","b1l5","b1r4","b1l6","b1rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
 function level4Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.b2") || "{}") || {}, n = 0;
-    ["b2l1","b2r1","b2l2","b2r2","b2l3","b2r3","b2l4","b2l5","b2r4","b2l6","b2rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    ["b2l1","b2r1","b2l2","b2r2","b2l3","b2r3","b2l4","b2l5","b2r4","b2l6","b2rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
 function level5Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.c1") || "{}") || {}, n = 0;
-    ["c1l1","c1r1","c1l2","c1r2","c1l3","c1r3","c1l4","c1l5","c1r4","c1l6","c1rv"].forEach(function (id) { if (p[id] && p[id].done) n++; });
+    ["c1l1","c1r1","c1l2","c1r2","c1l3","c1r3","c1l4","c1l5","c1r4","c1l6","c1rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
@@ -3231,7 +3236,9 @@ function paintCert() {
     x.fillText(L("اسمك هنا", "Your name"), W / 2, 782);
     x.fillStyle = "rgba(227,182,75,.35)"; x.fillRect(W / 2 - 280, 846, 560, 3);
   }
-  x.fillStyle = "#c8d6e6"; x.font = "30px " + F; x.fillText(L("أكمل كل حلقات", "completed every episode of"), W / 2, 928);
+  x.fillStyle = "#c8d6e6"; x.font = "30px " + F;
+  const isLvCert = String(certSeriesId || "").indexOf("lv:") === 0;
+  x.fillText(isLvCert ? L("أكمل كل خطوات", "completed every step of") : L("أكمل كل حلقات", "completed every episode of"), W / 2, 928);
   x.fillStyle = "#ffffff";
   fitFont(x, s.name, W - 200, 56, "bold", F);
   x.fillText(s.name, W / 2, 1004);

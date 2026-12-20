@@ -476,7 +476,7 @@
 
   function errorScreen() {
     var el = view();
-    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l1-back="lessons">‹ رجوع</button><div class="pr-h">المستوى الأول</div></div>' +
+    el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l1-back="lessons">‹ رجوع</button><div class="pr-h">المستوى التاني</div></div>' +
       '<div class="empty-state"><h4>مش قادر أحمل المنهج</h4><p>يمكن النت قطع في النص. اضغط تحديث وجرب تاني.</p></div>' +
       '<button class="btn btn-gold btn-block" type="button" onclick="location.reload()" style="margin-top:12px">حدّث الصفحة</button>';
     show(el);
