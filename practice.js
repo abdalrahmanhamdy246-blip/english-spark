@@ -452,7 +452,7 @@
   /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */
   /* ضيف هنا أي درس ليه فيديو: المفتاح = id الحلقة، والقيمة = مسار الملف + العنوان */
   var LESSON_VIDEO = {
-    g5: { src: "media/g5-plural.mp4", title: "الدرس ٥: المفرد والجمع", sub: "الجرامر ببساطة · ٢٠ مقطع" },
+    g5: { src: "media/g5-plural.mp4", title: "الدرس ٥: المفرد والجمع", sub: "Grammar Bites · ٢٠ مقطع" },
     p7: { src: "clothes-ep7.mp4", title: "حلقة ٧: في محل الملابس", sub: "إنجليزي ينفعك في موقف · size / fitting room / exchange" },
     kAp: { src: "bonny-leo-ap.mp4", title: "حلقة ٨: عيلة ap", sub: "بوني وليو · cap, map, tap, nap" }
   };
