@@ -96,6 +96,14 @@
     return load().then(function (D) {
       var p = prog(), el = view();
       var steps = stepList(D);
+      if (!steps.length) {
+        el.innerHTML = top(D.level.title, 'data-l1-back="lessons"') +
+          '<div class="empty-state"><h4>' + esc("الحلقات هنا لسه بتتسجل") + '</h4><p>' + esc("أول ما حلقة تنزل هتلاقيها في مكانها هنا بالترتيب. لحد ساعتها المستوى ده فاضي.") + '</p></div>';
+        show(el);
+        var bback = el.querySelector("[data-l1-back]");
+        if (bback) bback.addEventListener("click", function () { try { showTab("lessons"); } catch (e) {} });
+        return;
+      }
       var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
