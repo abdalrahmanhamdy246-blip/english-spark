@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 10 خطوات — 6 حلقات و4 مراجعات صوتية"
+  "sub": "A1 · 12 خطوات — 8 حلقات و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "10 خطوات بالترتيب",
+   "sub": "12 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -46,6 +46,14 @@
     {
      "type": "lesson",
      "id": "l6"
+    },
+    {
+     "type": "lesson",
+     "id": "l7"
+    },
+    {
+     "type": "lesson",
+     "id": "l8"
     },
     {
      "type": "review",
@@ -183,1934 +191,6 @@
      ],
      "ans": 0,
      "why": "التعريف بالنفس: I'm + الاسم."
-    }
-   ]
-  },
-  {
-   "id": "u1",
-   "n": 2,
-   "title": "التحيات",
-   "goal": "في آخر الوحدة تقدر تعرّف نفسك بثلاث جمل: اسمك، إنت منين، وبتشتغل إيه.",
-   "vocab": [
-    [
-     "name",
-     "اسم",
-     "My name is Sara.",
-     "اسمي سارة."
-    ],
-    [
-     "from",
-     "من",
-     "I am from Egypt.",
-     "أنا من مصر."
-    ],
-    [
-     "live",
-     "يعيش / يسكن",
-     "I live in Cairo.",
-     "أنا ساكن في القاهرة."
-    ],
-    [
-     "work",
-     "يشتغل / شغل",
-     "I work in a bank.",
-     "أنا بشتغل في بنك."
-    ],
-    [
-     "student",
-     "طالب",
-     "She is a student.",
-     "هي طالبة."
-    ],
-    [
-     "teacher",
-     "مدرس",
-     "He is a teacher.",
-     "هو مدرس."
-    ],
-    [
-     "engineer",
-     "مهندس",
-     "I am an engineer.",
-     "أنا مهندس."
-    ],
-    [
-     "age",
-     "سن",
-     "My age is twenty.",
-     "سني عشرين."
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "am / is / are — فعل الكينونة",
-     "body": [
-      "الإنجليزي مش بيقول «أنا طالب» من غير فعل. لازم تحط am أو is أو are.",
-      "I معاها am، وhe/she/it معاها is، وyou/we/they معاها are.",
-      "النفي: بتحط not بعد الفعل. السؤال: بتقدّم الفعل قبل الاسم."
-     ],
-     "table": [
-      [
-       "I",
-       "am",
-       "أنا"
-      ],
-      [
-       "he / she / it",
-       "is",
-       "هو / هي"
-      ],
-      [
-       "you / we / they",
-       "are",
-       "إنت / إحنا / هم"
-      ]
-     ],
-     "examples": [
-      [
-       "I am a student.",
-       "أنا طالب."
-      ],
-      [
-       "She is from Egypt.",
-       "هي من مصر."
-      ],
-      [
-       "They are teachers.",
-       "هم مدرسين."
-      ],
-      [
-       "I am not a doctor.",
-       "أنا مش دكتور."
-      ],
-      [
-       "Are you from Cairo?",
-       "إنت من القاهرة؟"
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "Hi, I'm Omar. I'm from Egypt and I live in Cairo. I'm a student.",
-     "q": "عمر بيسكن فين؟",
-     "opts": [
-      "القاهرة",
-      "الإسكندرية",
-      "أسوان"
-     ],
-     "ans": 0,
-     "ar": "أهلاً، أنا عمر. أنا من مصر وساكن في القاهرة. أنا طالب."
-    },
-    {
-     "say": "This is my friend Sara. She is a teacher. She is from Alexandria.",
-     "q": "سارة بتشتغل إيه؟",
-     "opts": [
-      "مدرسة",
-      "طالبة",
-      "مهندسة"
-     ],
-     "ans": 0,
-     "ar": "دي صاحبتي سارة. هي مدرسة. هي من الإسكندرية."
-    }
-   ],
-   "read": {
-    "title": "A short introduction",
-    "text": "Hello. My name is Mostafa. I am twenty years old. I am from Assiut, but I live in Cairo. I am an engineer. My sister is a student. She is nineteen.",
-    "ar": "أهلاً. اسمي مصطفى. عندي عشرين سنة. أنا من أسيوط، بس ساكن في القاهرة. أنا مهندس. أختي طالبة. عندها تسعتاشر سنة.",
-    "q": [
-     {
-      "q": "مصطفى ساكن فين؟",
-      "opts": [
-       "القاهرة",
-       "أسيوط",
-       "الإسكندرية"
-      ],
-      "ans": 0,
-      "why": "«but I live in Cairo» — ساكن في القاهرة."
-     },
-     {
-      "q": "أخته بتعمل إيه؟",
-      "opts": [
-       "طالبة",
-       "مدرسة",
-       "مهندسة"
-      ],
-      "ans": 0,
-      "why": "«My sister is a student» — أختي طالبة."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "اختار الصح: I ___ a student.",
-     "opts": [
-      "am",
-      "is",
-      "are"
-     ],
-     "ans": 0,
-     "why": "مع I بنستخدم am دايماً."
-    },
-    {
-     "q": "اختار الصح: She ___ from Egypt.",
-     "opts": [
-      "is",
-      "am",
-      "are"
-     ],
-     "ans": 0,
-     "why": "مع she بنستخدم is."
-    },
-    {
-     "q": "اختار الصح: They ___ teachers.",
-     "opts": [
-      "are",
-      "is",
-      "am"
-     ],
-     "ans": 0,
-     "why": "مع they بنستخدم are."
-    },
-    {
-     "q": "إزاي تقول «أنا مش دكتور»؟",
-     "opts": [
-      "I am not a doctor.",
-      "I not am a doctor.",
-      "I no doctor.",
-      "I am no a doctor."
-     ],
-     "ans": 0,
-     "why": "النفي بيحط not بعد الفعل: am not."
-    },
-    {
-     "q": "إزاي تسأل «إنت من القاهرة؟»",
-     "opts": [
-      "Are you from Cairo?",
-      "You are from Cairo?",
-      "Is you from Cairo?",
-      "From Cairo you are?"
-     ],
-     "ans": 0,
-     "why": "السؤال بيقدّم الفعل: Are you…?"
-    }
-   ],
-   "speak": {
-    "task": "عرّف نفسك بثلاث جمل: اسمك، إنت منين، وبتعمل إيه. سجّل نفسك واسمعها.",
-    "checklist": [
-     "بدأت بـ I am… أو My name is…",
-     "قلت I am from…",
-     "قلت I am a student / I work in…"
-    ]
-   },
-   "practice": [
-    [
-     "Hello! I'm Omar.",
-     "أهلاً! أنا عمر."
-    ],
-    [
-     "My name is Sara.",
-     "اسمي سارة."
-    ],
-    [
-     "Nice to meet you.",
-     "فرصة سعيدة."
-    ],
-    [
-     "How are you?",
-     "إزيك؟"
-    ],
-    [
-     "I'm fine, thank you.",
-     "أنا كويس، شكراً."
-    ],
-    [
-     "I'm from Egypt.",
-     "أنا من مصر."
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "Hello, I ___ Sara.",
-     "opts": [
-      "am",
-      "is",
-      "are",
-      "be"
-     ],
-     "ans": 0,
-     "why": "مع I بنستخدم am."
-    },
-    {
-     "q": "Nice ___ meet you.",
-     "opts": [
-      "for",
-      "to",
-      "at",
-      "of"
-     ],
-     "ans": 1,
-     "why": "بنقول Nice to meet you."
-    },
-    {
-     "q": "___ are you?",
-     "opts": [
-      "What",
-      "Who",
-      "How",
-      "Where"
-     ],
-     "ans": 2,
-     "why": "السؤال عن الحال: How are you?"
-    },
-    {
-     "q": "He ___ from Egypt.",
-     "opts": [
-      "am",
-      "are",
-      "be",
-      "is"
-     ],
-     "ans": 3,
-     "why": "مع he بنستخدم is."
-    },
-    {
-     "q": "Good morning معناها إيه؟",
-     "opts": [
-      "مساء الخير",
-      "صباح الخير",
-      "تصبح على خير"
-     ],
-     "ans": 1,
-     "why": "Good morning = صباح الخير."
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "n": 3,
-   "title": "المعلومات الشخصية",
-   "goal": "في آخر الحلقة تقدر تقول اسمك وسنك وشغلك وجنسيتك، وتتكلم عن اللي بتحبه.",
-   "vocab": [
-    [
-     "live",
-     "يسكن",
-     "I live in Assiut.",
-     "أنا ساكن في أسيوط."
-    ],
-    [
-     "address",
-     "عنوان",
-     "What's your address?",
-     "عنوانك إيه؟"
-    ],
-    [
-     "phone number",
-     "رقم تليفون",
-     "This is my phone number.",
-     "ده رقم تليفوني."
-    ],
-    [
-     "job",
-     "شغل",
-     "I have a good job.",
-     "عندي شغل كويس."
-    ],
-    [
-     "married",
-     "متجوز",
-     "I'm not married.",
-     "أنا مش متجوز."
-    ],
-    [
-     "nationality",
-     "جنسية",
-     "My nationality is Egyptian.",
-     "جنسيتي مصرية."
-    ],
-    [
-     "hobby",
-     "هواية",
-     "My hobby is football.",
-     "هوايتي الكورة."
-    ],
-    [
-     "enjoy",
-     "يستمتع بـ",
-     "I enjoy reading.",
-     "أنا بستمتع بالقراية."
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "like / love / hate / enjoy + الفعل + ing",
-     "body": [
-      "بعد like و love و hate و enjoy بنحط الفعل + ing: I like reading.",
-      "مش بنقول I like read. لازم الفعل يبقى reading.",
-      "مع he / she / it الفعل الأول بياخد s: she likes، he enjoys.",
-      "النفي: I don't like cooking. / She doesn't like cooking.",
-      "السؤال: Do you like music? / Does he like football?"
-     ],
-     "table": [
-      [
-       "I like",
-       "reading",
-       "الفعل + ing"
-      ],
-      [
-       "She likes",
-       "cooking",
-       "like بياخد s"
-      ],
-      [
-       "He enjoys",
-       "playing football",
-       "enjoy + ing"
-      ],
-      [
-       "I don't like",
-       "watching TV",
-       "نفي"
-      ]
-     ],
-     "examples": [
-      [
-       "I like playing football.",
-       "بحب ألعب كورة."
-      ],
-      [
-       "She loves cooking.",
-       "هي بتحب الطبخ جداً."
-      ],
-      [
-       "Do you enjoy reading?",
-       "بتستمتع بالقراية؟"
-      ],
-      [
-       "He doesn't like coffee.",
-       "هو مش بيحب القهوة."
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "Hi, I'm Ahmed. I'm twenty-eight years old. I live in Cairo and I work in a bank. I like playing football and I enjoy reading.",
-     "q": "عنده كام سنة؟",
-     "opts": [
-      "تمانية وعشرين",
-      "خمسة وعشرين",
-      "تلاتين"
-     ],
-     "ans": 0,
-     "ar": "أهلاً، أنا أحمد. عندي تمانية وعشرين سنة. ساكن في القاهرة وبشتغل في بنك. بحب ألعب كورة وبستمتع بالقراية."
-    },
-    {
-     "say": "My name is Sara. I'm from Alexandria. I'm a nurse and I'm married. I love cooking but I don't like getting up early.",
-     "q": "بتشتغل إيه؟",
-     "opts": [
-      "ممرضة",
-      "مدرسة",
-      "محاسبة"
-     ],
-     "ans": 0,
-     "ar": "اسمي سارة. أنا من الإسكندرية. أنا ممرضة ومتجوزة. بحب الطبخ جداً بس مش بحب أصحى بدري."
-    }
-   ],
-   "read": {
-    "title": "A new friend",
-    "text": "This is Karim. He is twenty-four years old. He lives in Assiut with his family. He is a student at the university, and he works in a shop on Fridays. He likes playing football and he enjoys watching films. He doesn't like getting up early.",
-    "ar": "ده كريم. عنده أربعة وعشرين سنة. ساكن في أسيوط مع عيلته. هو طالب في الجامعة، وبيشتغل في محل يوم الجمعة. بيحب يلعب كورة وبستمتع بمشاهدة الأفلام. مش بيحب يصحى بدري.",
-    "q": [
-     {
-      "q": "كريم عنده كام سنة؟",
-      "opts": [
-       "أربعة وعشرين",
-       "تمانية وعشرين",
-       "تلاتين"
-      ],
-      "ans": 0,
-      "why": "النص بيقول: He is twenty-four years old."
-     },
-     {
-      "q": "بيشتغل إمتى؟",
-      "opts": [
-       "يوم الجمعة",
-       "كل يوم",
-       "بالليل"
-      ],
-      "ans": 0,
-      "why": "النص بيقول: he works in a shop on Fridays."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "I like ___ football.",
-     "opts": [
-      "playing",
-      "play",
-      "played",
-      "plays"
-     ],
-     "ans": 0,
-     "why": "بعد like بنحط الفعل + ing."
-    },
-    {
-     "q": "She ___ reading.",
-     "opts": [
-      "like",
-      "likes",
-      "liking",
-      "is like"
-     ],
-     "ans": 1,
-     "why": "مع she الفعل بياخد s."
-    },
-    {
-     "q": "He doesn't like ___ TV.",
-     "opts": [
-      "watch",
-      "watching",
-      "watched",
-      "watches"
-     ],
-     "ans": 1,
-     "why": "بعد doesn't like الفعل + ing."
-    },
-    {
-     "q": "___ you enjoy reading?",
-     "opts": [
-      "Do",
-      "Does",
-      "Are",
-      "Is"
-     ],
-     "ans": 0,
-     "why": "السؤال مع you بـ Do."
-    },
-    {
-     "q": "I'm twenty-five ___ old.",
-     "opts": [
-      "years",
-      "year",
-      "age",
-      "old"
-     ],
-     "ans": 0,
-     "why": "بنقول twenty-five years old."
-    }
-   ],
-   "speak": {
-    "task": "عرّف نفسك في 6 جمل: اسمك، سنك، ساكن فين، شغلك، جنسيتك، وحاجة بتحبها.",
-    "checklist": [
-     "قولت اسمك وسنك",
-     "قولت ساكن فين",
-     "قولت شغلك",
-     "استخدمت I like / I enjoy + فعل + ing",
-     "قولت جنسيتك"
-    ]
-   },
-   "practice": [
-    [
-     "I'm twenty-five years old.",
-     "عندي خمسة وعشرين سنة."
-    ],
-    [
-     "I live in Assiut.",
-     "ساكن في أسيوط."
-    ],
-    [
-     "I'm a teacher.",
-     "أنا مدرس."
-    ],
-    [
-     "I'm married.",
-     "أنا متجوز."
-    ],
-    [
-     "I like playing football.",
-     "بحب ألعب كورة."
-    ],
-    [
-     "I don't like getting up early.",
-     "مش بحب أصحى بدري."
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "She ___ playing football.",
-     "opts": [
-      "likes",
-      "like",
-      "liking",
-      "is like"
-     ],
-     "ans": 0,
-     "why": "مع she الفعل بياخد s."
-    },
-    {
-     "q": "I enjoy ___ books.",
-     "opts": [
-      "read",
-      "reading",
-      "to read",
-      "reads"
-     ],
-     "ans": 1,
-     "why": "بعد enjoy الفعل + ing."
-    },
-    {
-     "q": "___ old are you?",
-     "opts": [
-      "What",
-      "Who",
-      "How",
-      "Where"
-     ],
-     "ans": 2,
-     "why": "بنقول How old are you?"
-    },
-    {
-     "q": "I'm twenty-five ___ old.",
-     "opts": [
-      "year",
-      "age",
-      "old",
-      "years"
-     ],
-     "ans": 3,
-     "why": "twenty-five years old."
-    },
-    {
-     "q": "He ___ like coffee.",
-     "opts": [
-      "doesn't",
-      "don't",
-      "isn't",
-      "not"
-     ],
-     "ans": 0,
-     "why": "النفي مع he بـ doesn't."
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "n": 4,
-   "title": "العائلة",
-   "goal": "في آخر الوحدة تقدر تتكلم عن عيلتك: مين فيهم، وبتشتغل إيه، ومين متجوز.",
-   "vocab": [
-    [
-     "family",
-     "عيلة",
-     "My family is small.",
-     "عيلتي صغيرة."
-    ],
-    [
-     "mother",
-     "أم",
-     "My mother is a nurse.",
-     "أمي ممرضة."
-    ],
-    [
-     "father",
-     "أب",
-     "My father works in a factory.",
-     "أبويا بيشتغل في مصنع."
-    ],
-    [
-     "brother",
-     "أخ",
-     "I have one brother.",
-     "عندي أخ واحد."
-    ],
-    [
-     "sister",
-     "أخت",
-     "She has two sisters.",
-     "عندها أختين."
-    ],
-    [
-     "married",
-     "متجوز",
-     "My brother is married.",
-     "أخويا متجوز."
-    ],
-    [
-     "son",
-     "ابن",
-     "Their son is five.",
-     "ابنهم عنده خمس سنين."
-    ],
-    [
-     "daughter",
-     "بنت (ابنة)",
-     "My daughter is at school.",
-     "بنتي في المدرسة."
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "my / your / his / her و«الـ s» الملكية",
-     "body": [
-      "عشان تقول إن حاجة ملك حد، بتحط my أو your أو his أو her قبل الاسم.",
-      "المعنى: my = ملكي، your = ملكك، his = ملكه، her = ملكها، our = ملكنا، their = ملكهم.",
-      "مع الأسماء (مش الضمائر) بتضيف 's: Omar's father = أبو عمر.",
-      "خد بالك: his للولد و her للبنت، ومش بنقول his لو بنتكلم عن بنت."
-     ],
-     "table": [
-      [
-       "I",
-       "my",
-       "ملكي"
-      ],
-      [
-       "you",
-       "your",
-       "ملكك"
-      ],
-      [
-       "he",
-       "his",
-       "ملكه"
-      ],
-      [
-       "she",
-       "her",
-       "ملكها"
-      ],
-      [
-       "we",
-       "our",
-       "ملكنا"
-      ],
-      [
-       "they",
-       "their",
-       "ملكهم"
-      ]
-     ],
-     "examples": [
-      [
-       "This is my sister.",
-       "دي أختي."
-      ],
-      [
-       "His father is a doctor.",
-       "أبوه دكتور."
-      ],
-      [
-       "Her mother works in a school.",
-       "أمها بتشتغل في مدرسة."
-      ],
-      [
-       "Omar's brother is married.",
-       "أخو عمر متجوز."
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "My family is small. My father is a teacher and my mother is a nurse. I have one brother and two sisters.",
-     "q": "أمه بتشتغل إيه؟",
-     "opts": [
-      "ممرضة",
-      "مدرسة",
-      "ربة منزل"
-     ],
-     "ans": 0,
-     "ar": "عيلتي صغيرة. أبويا مدرس وأمي ممرضة. عندي أخ واحد وأختين."
-    }
-   ],
-   "read": {
-    "title": "Sara's family",
-    "text": "Sara is married. Her husband is a doctor. They have one son and two daughters. Her son is seven and her daughters are at school. Her mother lives with them.",
-    "ar": "سارة متجوزة. جوزها دكتور. عندهم ابن واحد وبنتين. ابنها عنده سبع سنين وبناتها في المدرسة. أمها ساكنة معاهم.",
-    "q": [
-     {
-      "q": "جوز سارة بيشتغل إيه؟",
-      "opts": [
-       "دكتور",
-       "مدرس",
-       "مهندس"
-      ],
-      "ans": 0,
-      "why": "«Her husband is a doctor»."
-     },
-     {
-      "q": "عندها كام بنت؟",
-      "opts": [
-       "اتنين",
-       "واحدة",
-       "تلاتة"
-      ],
-      "ans": 0,
-      "why": "«two daughters» — بنتين."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "اختار الصح: This is ___ sister. (بتتكلم عن نفسك)",
-     "opts": [
-      "my",
-      "his",
-      "her"
-     ],
-     "ans": 0,
-     "why": "لو بتتكلم عن نفسك تقول my."
-    },
-    {
-     "q": "اختار الصح: Omar ___ father is a teacher.",
-     "opts": [
-      "'s",
-      "is",
-      "his"
-     ],
-     "ans": 0,
-     "why": "الملكية مع الاسم بتاخد 's: Omar's father."
-    },
-    {
-     "q": "اختار الصح: ___ mother works in a school. (بتتكلم عن بنت)",
-     "opts": [
-      "Her",
-      "His",
-      "My"
-     ],
-     "ans": 0,
-     "why": "للبنت بنستخدم her."
-    },
-    {
-     "q": "إزاي تقول «عندي أخ واحد»؟",
-     "opts": [
-      "I have one brother.",
-      "I has one brother.",
-      "I am one brother.",
-      "I have a brother one."
-     ],
-     "ans": 0,
-     "why": "مع I بنقول have."
-    },
-    {
-     "q": "«Their son is five» معناها إيه؟",
-     "opts": [
-      "ابنهم عنده خمس سنين",
-      "ابنهم في المدرسة",
-      "عندهم خمس ولاد",
-      "ابنهم عنده خمسة كتب"
-     ],
-     "ans": 0,
-     "why": "son = ابن، وfive = خمس سنين في السياق ده."
-    }
-   ],
-   "speak": {
-    "task": "اتكلم عن عيلتك في ثلاث أو أربع جمل: مين فيهم، وبتشتغل إيه.",
-    "checklist": [
-     "استخدمت my mother / my father",
-     "قلت I have… ",
-     "قلت شغل كل واحد فيهم"
-    ]
-   },
-   "practice": [
-    [
-     "I have two brothers.",
-     "عندي أخين."
-    ],
-    [
-     "This is my sister.",
-     "دي أختي."
-    ],
-    [
-     "My father works in a school.",
-     "أبويا بيشتغل في مدرسة."
-    ],
-    [
-     "Her name is Mona.",
-     "اسمها منى."
-    ],
-    [
-     "My family is small.",
-     "عيلتي صغيرة."
-    ],
-    [
-     "My brother is married.",
-     "أخويا متجوز."
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "This is my sister. ___ name is Mona.",
-     "opts": [
-      "Her",
-      "His",
-      "She",
-      "Hers"
-     ],
-     "ans": 0,
-     "why": "sister = she، والملكية her."
-    },
-    {
-     "q": "Omar is my brother. ___ father is a doctor.",
-     "opts": [
-      "Her",
-      "His",
-      "He",
-      "Him"
-     ],
-     "ans": 1,
-     "why": "Omar = he، والملكية his."
-    },
-    {
-     "q": "This is ___ book. (ملكي)",
-     "opts": [
-      "me",
-      "I",
-      "my",
-      "mine"
-     ],
-     "ans": 2,
-     "why": "قبل الاسم بنستخدم my."
-    },
-    {
-     "q": "They are my parents. ___ house is big.",
-     "opts": [
-      "They",
-      "Them",
-      "There",
-      "Their"
-     ],
-     "ans": 3,
-     "why": "parents = they، والملكية their."
-    },
-    {
-     "q": "Omar's father معناها إيه؟",
-     "opts": [
-      "عمر أبو",
-      "أبو عمر",
-      "أبويا"
-     ],
-     "ans": 1,
-     "why": "الـ 's بتضيف الملكية: Omar's father = أبو عمر."
-    }
-   ]
-  },
-  {
-   "id": "u5",
-   "n": 5,
-   "title": "الأماكن والاتجاهات",
-   "goal": "في آخر الحلقة تقدر تسأل عن مكان، وتسأل عن الاتجاه، وتفهم الرد.",
-   "vocab": [
-    [
-     "bank",
-     "بنك",
-     "The bank is next to the pharmacy.",
-     "البنك جنب الصيدلية."
-    ],
-    [
-     "pharmacy",
-     "صيدلية",
-     "Is there a pharmacy near here?",
-     "فيه صيدلية قريبة من هنا؟"
-    ],
-    [
-     "mosque",
-     "جامع",
-     "The mosque is behind the school.",
-     "الجامع ورا المدرسة."
-    ],
-    [
-     "street",
-     "شارع",
-     "Go straight on this street.",
-     "امشي على طول في الشارع ده."
-    ],
-    [
-     "turn left",
-     "خد شمال",
-     "Turn left at the bank.",
-     "خد شمال عند البنك."
-    ],
-    [
-     "turn right",
-     "خد يمين",
-     "Turn right after the mosque.",
-     "خد يمين بعد الجامع."
-    ],
-    [
-     "opposite",
-     "قصاد",
-     "The café is opposite the school.",
-     "الكافيه قصاد المدرسة."
-    ],
-    [
-     "near",
-     "قريب من",
-     "Is the market near here?",
-     "السوق قريب من هنا؟"
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "there is / there are وحروف المكان والاتجاهات",
-     "body": [
-      "there is للمفرد، و there are للجمع: There is a bank. / There are two banks.",
-      "النفي: There isn't a bank. / There aren't any shops.",
-      "السؤال: Is there a pharmacy near here? / Are there any cafés?",
-      "حروف المكان: in, on, under, next to, between, behind, opposite, near.",
-      "الاتجاهات: Go straight، turn left، turn right، it's on your right."
-     ],
-     "table": [
-      [
-       "There is",
-       "a bank",
-       "مفرد"
-      ],
-      [
-       "There are",
-       "two banks",
-       "جمع"
-      ],
-      [
-       "Is there",
-       "a pharmacy?",
-       "سؤال"
-      ],
-      [
-       "Turn left",
-       "at the bank",
-       "اتجاه"
-      ]
-     ],
-     "examples": [
-      [
-       "There is a mosque near my house.",
-       "فيه جامع قريب من بيتي."
-      ],
-      [
-       "The bank is between the pharmacy and the café.",
-       "البنك بين الصيدلية والكافيه."
-      ],
-      [
-       "Go straight and turn right.",
-       "امشي على طول وخد يمين."
-      ],
-      [
-       "It's opposite the school.",
-       "ده قصاد المدرسة."
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "Excuse me, is there a pharmacy near here? Yes, go straight and turn left at the bank. It's next to the mosque.",
-     "q": "الصيدلية جنب إيه؟",
-     "opts": [
-      "الجامع",
-      "البنك",
-      "المدرسة"
-     ],
-     "ans": 0,
-     "ar": "لو سمحت، فيه صيدلية قريبة من هنا؟ أيوه، امشي على طول وخد شمال عند البنك. هي جنب الجامع."
-    },
-    {
-     "say": "The market is opposite the school, between the café and the bank.",
-     "q": "السوق فين؟",
-     "opts": [
-      "قصاد المدرسة",
-      "ورا الجامع",
-      "جنب البيت"
-     ],
-     "ans": 0,
-     "ar": "السوق قصاد المدرسة، بين الكافيه والبنك."
-    }
-   ],
-   "read": {
-    "title": "Asking the way",
-    "text": "Omar is in a new city. He wants the bank. He asks a man in the street: \"Excuse me, is there a bank near here?\" The man says: \"Yes, go straight, then turn right at the mosque. The bank is opposite the café.\" Omar says thank you and walks there.",
-    "ar": "عمر في مدينة جديدة. عايز يروح البنك. سأل راجل في الشارع: لو سمحت، فيه بنك قريب من هنا؟ الراجل قال: أيوه، امشي على طول، وبعدين خد يمين عند الجامع. البنك قصاد الكافيه. عمر شكره وراح.",
-    "q": [
-     {
-      "q": "عمر عايز يروح فين؟",
-      "opts": [
-       "البنك",
-       "الصيدلية",
-       "السوق"
-      ],
-      "ans": 0,
-      "why": "النص بيقول: He wants the bank."
-     },
-     {
-      "q": "البنك فين؟",
-      "opts": [
-       "قصاد الكافيه",
-       "جنب الجامع",
-       "ورا المدرسة"
-      ],
-      "ans": 0,
-      "why": "الراجل قال: The bank is opposite the café."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "There ___ a pharmacy on this street.",
-     "opts": [
-      "are",
-      "is",
-      "be",
-      "am"
-     ],
-     "ans": 1,
-     "why": "a pharmacy مفرد، فبنستخدم there is."
-    },
-    {
-     "q": "There ___ two cafés near the school.",
-     "opts": [
-      "is",
-      "are",
-      "be",
-      "it"
-     ],
-     "ans": 1,
-     "why": "two cafés جمع، فبنستخدم there are."
-    },
-    {
-     "q": "The bank is ___ the pharmacy and the café.",
-     "opts": [
-      "between",
-      "under",
-      "on",
-      "in"
-     ],
-     "ans": 0,
-     "why": "بين حاجتين = between."
-    },
-    {
-     "q": "___ left at the mosque.",
-     "opts": [
-      "Turn",
-      "Go",
-      "Take",
-      "Put"
-     ],
-     "ans": 0,
-     "why": "الاتجاه: Turn left."
-    },
-    {
-     "q": "Is there a market ___ here?",
-     "opts": [
-      "near",
-      "next",
-      "between",
-      "opposite"
-     ],
-     "ans": 0,
-     "why": "بنقول near here بمعنى قريب من هنا."
-    }
-   ],
-   "speak": {
-    "task": "اسأل عن مكانين: اسأل لو فيه صيدلية قريبة، واسأل إزاي توصل للبنك، وكرر الرد.",
-    "checklist": [
-     "سألت بـ Is there ...?",
-     "استخدمت near / next to / opposite",
-     "استخدمت turn left أو turn right",
-     "قولت Go straight"
-    ]
-   },
-   "practice": [
-    [
-     "Is there a pharmacy near here?",
-     "فيه صيدلية قريبة من هنا؟"
-    ],
-    [
-     "Yes, there is a bank on this street.",
-     "أيوه، فيه بنك في الشارع ده."
-    ],
-    [
-     "Go straight and turn left.",
-     "امشي على طول وخد شمال."
-    ],
-    [
-     "The bank is next to the mosque.",
-     "البنك جنب الجامع."
-    ],
-    [
-     "It's opposite the café.",
-     "ده قصاد الكافيه."
-    ],
-    [
-     "How can I get to the market?",
-     "أوصل للسوق إزاي؟"
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "There ___ a mosque near my house.",
-     "opts": [
-      "is",
-      "are",
-      "be",
-      "am"
-     ],
-     "ans": 0,
-     "why": "مفرد، فبنستخدم there is."
-    },
-    {
-     "q": "The café is ___ the bank. (قصاد)",
-     "opts": [
-      "under",
-      "opposite",
-      "in",
-      "on"
-     ],
-     "ans": 1,
-     "why": "قصاد = opposite."
-    },
-    {
-     "q": "___ straight and turn right.",
-     "opts": [
-      "Take",
-      "Put",
-      "Go",
-      "Make"
-     ],
-     "ans": 2,
-     "why": "الاتجاه: Go straight."
-    },
-    {
-     "q": "Are there ___ shops here?",
-     "opts": [
-      "some",
-      "much",
-      "a",
-      "any"
-     ],
-     "ans": 3,
-     "why": "في السؤال بنستخدم any."
-    },
-    {
-     "q": "Turn ___ at the mosque. (شمال)",
-     "opts": [
-      "left",
-      "right",
-      "straight",
-      "near"
-     ],
-     "ans": 0,
-     "why": "شمال = left."
-    }
-   ]
-  },
-  {
-   "id": "u3",
-   "n": 6,
-   "title": "الروتين اليومي",
-   "goal": "في آخر الوحدة تقدر تحكي يومك من الصبح للمسا، وتقول بتعمل إيه كل يوم.",
-   "vocab": [
-    [
-     "wake up",
-     "يصحى",
-     "I wake up at seven.",
-     "أنا بصحى الساعة سبعة."
-    ],
-    [
-     "breakfast",
-     "فطار",
-     "I have breakfast at home.",
-     "بفطر في البيت."
-    ],
-    [
-     "work",
-     "يشتغل",
-     "I work from nine to five.",
-     "بشتغل من تسعة لخمسة."
-    ],
-    [
-     "study",
-     "يدرس",
-     "She studies English every day.",
-     "هي بتدرس إنجليزي كل يوم."
-    ],
-    [
-     "sleep",
-     "ينام",
-     "I sleep at eleven.",
-     "أنا بنام الساعة حداشر."
-    ],
-    [
-     "morning",
-     "الصبح",
-     "In the morning I drink tea.",
-     "الصبح بشرب شاي."
-    ],
-    [
-     "evening",
-     "بالليل (بدرى)",
-     "In the evening I study.",
-     "بالليل بدرس."
-    ],
-    [
-     "always",
-     "دايماً",
-     "He always wakes up early.",
-     "هو دايماً بيصحى بدري."
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "المضارع البسيط: الفعل + s مع he / she / it",
-     "body": [
-      "لما بتتكلم عن حاجة بتعملها كل يوم، بنستخدم المضارع البسيط.",
-      "مع I / you / we / they الفعل بيفضل زي ما هو: I work.",
-      "مع he / she / it بنضيف s للفعل: he works، she studies.",
-      "لو الفعل خالص بـ o أو ch أو sh أو ss بنضيف es: he goes، she watches.",
-      "النفي والسؤال بـ do/does: I don't work / Does he work?"
-     ],
-     "table": [
-      [
-       "I / you / we / they",
-       "work",
-       "من غير s"
-      ],
-      [
-       "he / she / it",
-       "works",
-       "بـ s"
-      ],
-      [
-       "he / she / it (بـ o)",
-       "goes",
-       "بـ es"
-      ]
-     ],
-     "examples": [
-      [
-       "I wake up at seven.",
-       "بصحى الساعة سبعة."
-      ],
-      [
-       "She works in a hospital.",
-       "هي بتشتغل في مستشفى."
-      ],
-      [
-       "He goes to school by bus.",
-       "هو بيروح المدرسة بالأتوبيس."
-      ],
-      [
-       "Do you study every day?",
-       "إنت بتدرس كل يوم؟"
-      ]
-     ]
-    },
-    {
-     "title": "الماضي البسيط: امبارح",
-     "body": [
-      "was مع I / he / she / it، و were مع you / we / they.",
-      "الأفعال العادية بنضيف ed: watch ← watched، play ← played.",
-      "أفعال شاذة بتتغير خالص: go ← went، eat ← ate، see ← saw، buy ← bought.",
-      "النفي بـ didn't + الفعل الأصلي: I didn't go.",
-      "كلمات بتقولك إن الجملة في الماضي: yesterday، last night، last week."
-     ],
-     "table": [
-      [
-       "I / he / she / it",
-       "was",
-       "كنت / كان"
-      ],
-      [
-       "you / we / they",
-       "were",
-       "كانوا"
-      ],
-      [
-       "go",
-       "went",
-       "شاذ"
-      ],
-      [
-       "watch",
-       "watched",
-       "بـ ed"
-      ]
-     ],
-     "examples": [
-      [
-       "Yesterday I went to the market.",
-       "امبارح رحت السوق."
-      ],
-      [
-       "I was at home last night.",
-       "كنت في البيت امبارح بالليل."
-      ],
-      [
-       "She didn't come.",
-       "هي مجتش."
-      ],
-      [
-       "Did you see him?",
-       "شوفته؟"
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "I wake up at six. I have breakfast and then I go to work. I work from nine to five. In the evening I study English.",
-     "q": "بيصحى الساعة كام؟",
-     "opts": [
-      "ستة",
-      "سبعة",
-      "تسعة"
-     ],
-     "ans": 0,
-     "ar": "بصحى الساعة ستة. بفطر وبعدين بروح الشغل. بشتغل من تسعة لخمسة. بالليل بدرس إنجليزي."
-    }
-   ],
-   "read": {
-    "title": "Hoda's day",
-    "text": "Hoda is a nurse. She wakes up at five in the morning. She has breakfast with her family, then she goes to the hospital. She works from seven to three. In the evening she studies English and watches TV. She sleeps at ten.",
-    "ar": "هدى ممرضة. بتصحى الساعة خمسة الصبح. بتفطر مع عيلتها وبعدين بتروح المستشفى. بتشتغل من سبعة لتلاتة. بالليل بتدرس إنجليزي وتتفرج على التلفزيون. بتنام الساعة عشرة.",
-    "q": [
-     {
-      "q": "هدى بتشتغل من كام لكام؟",
-      "opts": [
-       "من سبعة لتلاتة",
-       "من تسعة لخمسة",
-       "من خمسة لسبعة"
-      ],
-      "ans": 0,
-      "why": "«She works from seven to three»."
-     },
-     {
-      "q": "بتعمل إيه بالليل؟",
-      "opts": [
-       "بتدرس إنجليزي",
-       "بتروح الشغل",
-       "بتصحى"
-      ],
-      "ans": 0,
-      "why": "«In the evening she studies English»."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "اختار الصح: She ___ in a hospital.",
-     "opts": [
-      "works",
-      "work",
-      "working"
-     ],
-     "ans": 0,
-     "why": "مع she بنضيف s: works."
-    },
-    {
-     "q": "اختار الصح: I ___ up at seven.",
-     "opts": [
-      "wake",
-      "wakes",
-      "waking"
-     ],
-     "ans": 0,
-     "why": "مع I الفعل بيفضل زي ما هو: wake."
-    },
-    {
-     "q": "اختار الصح: He ___ to school by bus.",
-     "opts": [
-      "goes",
-      "go",
-      "going"
-     ],
-     "ans": 0,
-     "why": "الفعل go مع he بياخد es: goes."
-    },
-    {
-     "q": "إزاي تسأل «إنت بتدرس كل يوم؟»",
-     "opts": [
-      "Do you study every day?",
-      "You study every day?",
-      "Does you study every day?",
-      "Are you study every day?"
-     ],
-     "ans": 0,
-     "why": "مع you بنستخدم Do في السؤال."
-    },
-    {
-     "q": "«She doesn't work on Friday» معناها إيه؟",
-     "opts": [
-      "هي مش بتشتغل يوم الجمعة",
-      "هي بتشتغل يوم الجمعة",
-      "هي مش هتشتغل بكرة",
-      "هي بتشتغل كل يوم"
-     ],
-     "ans": 0,
-     "why": "doesn't = doesn't work، ونفي المضارع البسيط بـ doesn't مع she."
-    },
-    {
-     "q": "Yesterday I ___ to the market.",
-     "opts": [
-      "go",
-      "went",
-      "goed",
-      "gone"
-     ],
-     "ans": 1,
-     "why": "go فعل شاذ وماضيه went."
-    },
-    {
-     "q": "They ___ at home last night.",
-     "opts": [
-      "was",
-      "were",
-      "are",
-      "is"
-     ],
-     "ans": 1,
-     "why": "مع they في الماضي بنستخدم were."
-    }
-   ],
-   "speak": {
-    "task": "احكي يومك في أربع جمل: بتصحى امتى، بتفطر فين، بتعمل إيه، وبتنام امتى.",
-    "checklist": [
-     "قلت I wake up at…",
-     "قلت I have breakfast…",
-     "قلت I work / I study…",
-     "قلت I sleep at…"
-    ]
-   },
-   "practice": [
-    [
-     "I wake up at seven.",
-     "بصحى الساعة سبعة."
-    ],
-    [
-     "I have breakfast at home.",
-     "بفطر في البيت."
-    ],
-    [
-     "I go to work by bus.",
-     "بروح الشغل بالأتوبيس."
-    ],
-    [
-     "I usually study in the evening.",
-     "عادةً بذاكر بالليل."
-    ],
-    [
-     "Yesterday I went to the market.",
-     "امبارح رحت السوق."
-    ],
-    [
-     "I was at home last night.",
-     "كنت في البيت امبارح بالليل."
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "She ___ up at seven every day.",
-     "opts": [
-      "wakes",
-      "wake",
-      "waking",
-      "woke"
-     ],
-     "ans": 0,
-     "why": "مع she بنضيف s: wakes."
-    },
-    {
-     "q": "I go to work ___ bus.",
-     "opts": [
-      "with",
-      "by",
-      "in",
-      "on"
-     ],
-     "ans": 1,
-     "why": "وسيلة المواصلات بـ by."
-    },
-    {
-     "q": "Yesterday I ___ to the market.",
-     "opts": [
-      "go",
-      "goed",
-      "went",
-      "gone"
-     ],
-     "ans": 2,
-     "why": "go فعل شاذ وماضيه went."
-    },
-    {
-     "q": "They ___ at home last night.",
-     "opts": [
-      "was",
-      "are",
-      "is",
-      "were"
-     ],
-     "ans": 3,
-     "why": "مع they في الماضي were."
-    },
-    {
-     "q": "I didn't ___ breakfast.",
-     "opts": [
-      "have",
-      "had",
-      "having",
-      "has"
-     ],
-     "ans": 0,
-     "why": "بعد didn't الفعل بيرجع لأصله."
-    }
-   ]
-  },
-  {
-   "id": "u6",
-   "n": 7,
-   "title": "التسوق والطلب",
-   "goal": "في آخر الحلقة تقدر تشتري حاجة وتطلب أكل، وتقول هتعمل إيه بعدين.",
-   "vocab": [
-    [
-     "price",
-     "السعر",
-     "What's the price of this bag?",
-     "سعر الشنطة دي كام؟"
-    ],
-    [
-     "cheap",
-     "رخيص",
-     "This shirt is cheap.",
-     "القميص ده رخيص."
-    ],
-    [
-     "expensive",
-     "غالي",
-     "That phone is expensive.",
-     "التليفون ده غالي."
-    ],
-    [
-     "size",
-     "مقاس",
-     "Do you have a bigger size?",
-     "عندك مقاس أكبر؟"
-    ],
-    [
-     "order",
-     "يطلب",
-     "I'd like to order now.",
-     "عايز أطلب دلوقتي."
-    ],
-    [
-     "menu",
-     "المنيو",
-     "Can I see the menu?",
-     "ممكن أشوف المنيو؟"
-    ],
-    [
-     "bill",
-     "الحساب",
-     "Can I have the bill, please?",
-     "ممكن الحساب لو سمحت؟"
-    ],
-    [
-     "take",
-     "ياخد",
-     "I'll take this one.",
-     "هاخد ده."
-    ]
-   ],
-   "grammar": [
-    {
-     "title": "this / that / these / those والسعر والطلب",
-     "body": [
-      "this و that للمفرد: this قريب منك، that بعيد عنك.",
-      "these و those للجمع: these قريب، those بعيد.",
-      "السعر: How much is this? للمفرد، و How much are these? للجمع.",
-      "الطلب: I'd like a tea, please. / Can I have the menu? / I'll take this one.",
-      "المقاس: Do you have this in a bigger size?"
-     ],
-     "table": [
-      [
-       "this / these",
-       "قريب منك",
-       "this bag / these bags"
-      ],
-      [
-       "that / those",
-       "بعيد عنك",
-       "that bag / those bags"
-      ],
-      [
-       "How much is",
-       "this bag?",
-       "مفرد"
-      ],
-      [
-       "How much are",
-       "these shoes?",
-       "جمع"
-      ]
-     ],
-     "examples": [
-      [
-       "How much is this shirt?",
-       "القميص ده بكام؟"
-      ],
-      [
-       "I'll take these two, please.",
-       "هاخد الاتنين دول لو سمحت."
-      ],
-      [
-       "Can I have the menu, please?",
-       "ممكن المنيو لو سمحت؟"
-      ],
-      [
-       "Do you have this in a bigger size?",
-       "عندك ده بمقاس أكبر؟"
-      ]
-     ]
-    },
-    {
-     "title": "going to و will",
-     "body": [
-      "going to للخطة اللي قررت فيها قبل ما تتكلم: I'm going to buy a phone.",
-      "will للقرار اللي بتاخده في نفس اللحظة أو للعرض: OK, I'll take it. / I'll help you.",
-      "التكوين: am / is / are + going to + الفعل الأصلي.",
-      "النفي: I'm not going to buy it. / I won't take it.",
-      "السؤال: Are you going to come with me?"
-     ],
-     "table": [
-      [
-       "I'm going to",
-       "buy a phone",
-       "خطة"
-      ],
-      [
-       "I'll",
-       "take it",
-       "قرار لحظي"
-      ],
-      [
-       "won't",
-       "buy it",
-       "نفي will"
-      ]
-     ],
-     "examples": [
-      [
-       "I'm going to buy a new bag next week.",
-       "هشتري شنطة جديدة الأسبوع الجاي."
-      ],
-      [
-       "I'll take the blue one.",
-       "هاخد الأزرق."
-      ],
-      [
-       "Are you going to come with me?",
-       "إنت جاي معايا؟"
-      ]
-     ]
-    }
-   ],
-   "listen": [
-    {
-     "say": "I'd like a chicken sandwich and a bottle of water, please. That's sixty pounds.",
-     "q": "طلب إيه؟",
-     "opts": [
-      "ساندوتش فراخ وميّة",
-      "ساندوتش جبنة وشاي",
-      "رز وفراخ"
-     ],
-     "ans": 0,
-     "ar": "عايز ساندوتش فراخ وأزازة ميّة لو سمحت. الحساب ستين جنيه."
-    },
-    {
-     "say": "I'm going to buy a new phone next week. It's expensive, but I need it.",
-     "q": "هيشتري إيه؟",
-     "opts": [
-      "تليفون جديد",
-      "شنطة",
-      "جزمة"
-     ],
-     "ans": 0,
-     "ar": "هشتري تليفون جديد الأسبوع الجاي. غالي، بس محتاجه."
-    }
-   ],
-   "read": {
-    "title": "At the shop",
-    "text": "Salma wants a new bag. She sees a black bag for four hundred pounds and a brown bag for one hundred and fifty. The brown one is cheap and nice. She says: \"I'll take the brown one.\" Next week she is going to buy shoes with the rest of the money.",
-    "ar": "سلمى عايزة شنطة جديدة. شافت شنطة سودا بأربعمية جنيه وشنطة بني بمية وخمسين. البني رخيصة وحلوة. قالت: هاخد البني. الأسبوع الجاي هتشتري جزمة بباقي الفلوس.",
-    "q": [
-     {
-      "q": "خدت أنهي شنطة؟",
-      "opts": [
-       "البني",
-       "السودا",
-       "الاتنين"
-      ],
-      "ans": 0,
-      "why": "هي قالت: I'll take the brown one."
-     },
-     {
-      "q": "هتشتري إيه الأسبوع الجاي؟",
-      "opts": [
-       "جزمة",
-       "شنطة",
-       "تليفون"
-      ],
-      "ans": 0,
-      "why": "النص بيقول: she is going to buy shoes."
-     }
-    ]
-   },
-   "exercises": [
-    {
-     "q": "How much ___ this bag?",
-     "opts": [
-      "is",
-      "are",
-      "do",
-      "does"
-     ],
-     "ans": 0,
-     "why": "this bag مفرد، فبنستخدم is."
-    },
-    {
-     "q": "How much ___ these shoes?",
-     "opts": [
-      "is",
-      "are",
-      "do",
-      "does"
-     ],
-     "ans": 1,
-     "why": "these shoes جمع، فبنستخدم are."
-    },
-    {
-     "q": "___ shoes are very nice. (قريبين مني)",
-     "opts": [
-      "This",
-      "These",
-      "That",
-      "It"
-     ],
-     "ans": 1,
-     "why": "جمع وقريب، فبنستخدم these."
-    },
-    {
-     "q": "Don't worry, I ___ help you.",
-     "opts": [
-      "am going",
-      "will",
-      "going",
-      "am"
-     ],
-     "ans": 1,
-     "why": "عرض في نفس اللحظة، فبنستخدم will."
-    },
-    {
-     "q": "I'm going to ___ a new phone.",
-     "opts": [
-      "buy",
-      "buying",
-      "bought",
-      "buys"
-     ],
-     "ans": 0,
-     "why": "بعد going to بييجي الفعل الأصلي."
-    }
-   ],
-   "speak": {
-    "task": "اطلب أكل في مطعم واسأل عن السعر، وبعدين قول هتشتري إيه الأسبوع الجاي.",
-    "checklist": [
-     "طلبت بـ I'd like أو Can I have",
-     "سألت عن السعر بـ How much is / are",
-     "استخدمت I'll take",
-     "استخدمت I'm going to لخطة"
-    ]
-   },
-   "practice": [
-    [
-     "How much is this bag?",
-     "الشنطة دي بكام؟"
-    ],
-    [
-     "That's too expensive.",
-     "ده غالي أوي."
-    ],
-    [
-     "Do you have a bigger size?",
-     "عندك مقاس أكبر؟"
-    ],
-    [
-     "I'll take it, please.",
-     "هاخدها لو سمحت."
-    ],
-    [
-     "Can I have the menu, please?",
-     "ممكن المنيو لو سمحت؟"
-    ],
-    [
-     "I'm going to buy a phone next week.",
-     "هشتري تليفون الأسبوع الجاي."
-    ]
-   ],
-   "quiz": [
-    {
-     "q": "How much ___ these shoes?",
-     "opts": [
-      "are",
-      "is",
-      "do",
-      "does"
-     ],
-     "ans": 0,
-     "why": "these shoes جمع، فبنستخدم are."
-    },
-    {
-     "q": "___ bag is very nice. (بعيدة عني)",
-     "opts": [
-      "This",
-      "That",
-      "These",
-      "Them"
-     ],
-     "ans": 1,
-     "why": "مفرد وبعيد = that."
-    },
-    {
-     "q": "I ___ take it, please.",
-     "opts": [
-      "am",
-      "do",
-      "will",
-      "did"
-     ],
-     "ans": 2,
-     "why": "قرار في نفس اللحظة: I'll take it."
-    },
-    {
-     "q": "I'm going to ___ a new phone.",
-     "opts": [
-      "buying",
-      "bought",
-      "buys",
-      "buy"
-     ],
-     "ans": 3,
-     "why": "بعد going to الفعل الأصلي."
-    },
-    {
-     "q": "Can I have the ___ , please? (الحساب)",
-     "opts": [
-      "bill",
-      "menu",
-      "price",
-      "size"
-     ],
-     "ans": 0,
-     "why": "الحساب = the bill."
     }
    ]
   },
@@ -2666,6 +746,228 @@
      ],
      "ans": 1,
      "why": "pounds = جنيه، و It's 50 = بـ 50."
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "n": 10,
+   "title": "الدرس 7: this و that",
+   "titleEn": "Lesson 7 · This and That",
+   "goal": "في آخر الدرس تقدر تشاور على أي حاجة حواليك: قريبة أو بعيدة، واحدة أو أكتر، وتسأل «ده إيه؟» وتجاوب.",
+   "video": "media/lesson-7.mp4",
+   "videoNote": "المقطع 4:04. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "this",
+     "ده / دي (قريب، واحد)",
+     "This is a book.",
+     "ده كتاب."
+    ],
+    [
+     "that",
+     "ده / دي (بعيد، واحد)",
+     "That is a door.",
+     "ده باب (بعيد)."
+    ],
+    [
+     "these",
+     "دول (قريبين، أكتر من واحد)",
+     "These are books.",
+     "دول كتب."
+    ],
+    [
+     "those",
+     "دول (بعيدين، أكتر من واحد)",
+     "Those are chairs.",
+     "دول كراسي (بعيد)."
+    ],
+    [
+     "What is this?",
+     "ده إيه؟",
+     "What is this? It is a pen.",
+     "ده إيه؟ ده قلم."
+    ],
+    [
+     "What is that?",
+     "ده إيه (بعيد)؟",
+     "What is that? It is a table.",
+     "ده إيه (بعيد)؟ دي ترابيزة."
+    ],
+    [
+     "near",
+     "قريب",
+     "The phone is near me.",
+     "الموبايل قريب مني."
+    ],
+    [
+     "far",
+     "بعيد",
+     "The window is far.",
+     "الشباك بعيد."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "الكتاب في إيدك وقريب منك. تقول إيه؟",
+     "opts": [
+      "This is a book.",
+      "That is a book.",
+      "These are books."
+     ],
+     "ans": 0,
+     "why": "حاجة واحدة قريبة = this، والفعل is."
+    },
+    {
+     "q": "الباب بعيد عنك. تقول إيه؟",
+     "opts": [
+      "That is a door.",
+      "This is a door.",
+      "Those is a door."
+     ],
+     "ans": 0,
+     "why": "حاجة واحدة بعيدة = that، والفعل is."
+    },
+    {
+     "q": "أكتر من كتاب وقريبين منك. تقول إيه؟",
+     "opts": [
+      "These are books.",
+      "This is books.",
+      "Those are books."
+     ],
+     "ans": 0,
+     "why": "جمع قريب = these، والفعل are."
+    },
+    {
+     "q": "الكراسي بعيدة. تقول إيه؟",
+     "opts": [
+      "Those are chairs.",
+      "These are chairs.",
+      "That are chairs."
+     ],
+     "ans": 0,
+     "why": "جمع بعيد = those، والفعل are."
+    },
+    {
+     "q": "حد سألك What is this? واللي قدامك قلم. الرد الصح إيه؟",
+     "opts": [
+      "It is a pen.",
+      "They are pens.",
+      "Those are pens."
+     ],
+     "ans": 0,
+     "why": "السؤال عن حاجة واحدة قريبة، فالرد It is + اسم مفرد."
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "n": 11,
+   "title": "الدرس 8: الأرقام من 11 لـ 100 والسن",
+   "titleEn": "Lesson 8 · Numbers 11-100 & Age",
+   "goal": "في آخر الدرس تقدر تقول الأرقام لحد 100، وتقول سنك وسن أي حد حواليك بالإنجليزي.",
+   "video": "media/lesson-8.mp4",
+   "videoNote": "المقطع 4:39. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "eleven",
+     "11",
+     "Eleven players are here.",
+     "فيه حداشر لاعب هنا."
+    ],
+    [
+     "thirteen",
+     "13",
+     "She is thirteen.",
+     "هي عندها تلاتاشر سنة."
+    ],
+    [
+     "thirty",
+     "30",
+     "My father is thirty years old.",
+     "بابا عنده تلاتين سنة."
+    ],
+    [
+     "twenty-one",
+     "21",
+     "He is twenty-one.",
+     "هو عنده واحد وعشرين."
+    ],
+    [
+     "a hundred",
+     "مية",
+     "I have a hundred pounds.",
+     "معايا مية جنيه."
+    ],
+    [
+     "How old are you?",
+     "عندك كام سنة؟",
+     "How old are you?",
+     "عندك كام سنة؟"
+    ],
+    [
+     "years old",
+     "سنة (في العمر)",
+     "I am 25 years old.",
+     "عندي 25 سنة."
+    ],
+    [
+     "birthday",
+     "عيد ميلاد",
+     "Happy birthday!",
+     "عيد ميلاد سعيد!"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "إيه الفرق بين thirteen و thirty؟",
+     "opts": [
+      "thirteen = 13، و thirty = 30",
+      "الاتنين 13",
+      "thirteen = 30"
+     ],
+     "ans": 0,
+     "why": "اللي في آخرها teen تبقى 13، واللي في آخرها ty تبقى 30."
+    },
+    {
+     "q": "إزاي تقول 48؟",
+     "opts": [
+      "forty-eight",
+      "fourty-eight",
+      "forty-eighty"
+     ],
+     "ans": 0,
+     "why": "40 = forty من غير u، وبنحط شرطة بين العشرات والآحاد."
+    },
+    {
+     "q": "إزاي تسأل حد عن سنه؟",
+     "opts": [
+      "How old are you?",
+      "How much are you?",
+      "What old are you?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن السن بـ How old are you?"
+    },
+    {
+     "q": "إزاي تقول «عندي 25 سنة»؟",
+     "opts": [
+      "I am 25 years old.",
+      "I have 25 years.",
+      "I am 25 years."
+     ],
+     "ans": 0,
+     "why": "السن بـ I am + الرقم + years old."
+    },
+    {
+     "q": "الأرقام من 13 لـ 19 بتنتهي بإيه؟",
+     "opts": [
+      "teen",
+      "ty",
+      "ten"
+     ],
+     "ans": 0,
+     "why": "thirteen, fourteen, fifteen… nineteen كلها بتنتهي بـ teen."
     }
    ]
   }
@@ -3231,86 +1533,6 @@
      ],
      "ans": 0,
      "why": "mom = ماما، و dad = بابا."
-    }
-   ]
-  },
-  {
-   "id": "r4",
-   "n": 4,
-   "title": "مراجعة شاملة",
-   "sub": "الروتين، الماضي، التسوق، والخطط",
-   "intro": "مراجعة أخيرة للمستوى كله: 6 جمل فيها الروتين والماضي والتسوق والخطط.",
-   "phrases": [
-    {
-     "id": "r4-c1",
-     "en": "I wake up at seven every day.",
-     "ar": "بصحى الساعة سبعة كل يوم.",
-     "file": "audio/r4-c1.mp3"
-    },
-    {
-     "id": "r4-c2",
-     "en": "Yesterday I went to the market.",
-     "ar": "امبارح رحت السوق.",
-     "file": "audio/r4-c2.mp3"
-    },
-    {
-     "id": "r4-c3",
-     "en": "I bought some bread and milk.",
-     "ar": "اشتريت عيش ولبن.",
-     "file": "audio/r4-c3.mp3"
-    },
-    {
-     "id": "r4-c4",
-     "en": "How much is this bag?",
-     "ar": "الشنطة دي بكام؟",
-     "file": "audio/r4-c4.mp3"
-    },
-    {
-     "id": "r4-c5",
-     "en": "I'll take it, please.",
-     "ar": "هاخدها لو سمحت.",
-     "file": "audio/r4-c5.mp3"
-    },
-    {
-     "id": "r4-c6",
-     "en": "Tomorrow I'm going to study English.",
-     "ar": "بكرة هدرس إنجليزي.",
-     "file": "audio/r4-c6.mp3"
-    }
-   ],
-   "q": [
-    {
-     "clip": "r4-c1",
-     "q": "اللي بيقول: I wake up at seven — بيصحى الساعة كام؟",
-     "opts": [
-      "سبعة",
-      "ستة",
-      "تمانية"
-     ],
-     "ans": 0,
-     "why": "قال at seven."
-    },
-    {
-     "clip": "r4-c2",
-     "q": "اللي بيقول: Yesterday I went to the market — راح فين؟",
-     "opts": [
-      "الشغل",
-      "السوق",
-      "المدرسة"
-     ],
-     "ans": 1,
-     "why": "قال went to the market."
-    },
-    {
-     "clip": "r4-c6",
-     "q": "اللي بيقول: Tomorrow I'm going to study English — هيعمل إيه بكرة؟",
-     "opts": [
-      "هيشتري حاجة",
-      "هيسافر",
-      "هيذاكر إنجليزي"
-     ],
-     "ans": 2,
-     "why": "قال study English."
     }
    ]
   },
