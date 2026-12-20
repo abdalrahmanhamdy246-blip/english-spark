@@ -2,14 +2,14 @@
  "level": {
   "id": "a1",
   "title": "المستوى الأول",
-  "sub": "A1 · 16 خطوة — 11 حلقة و4 مراجعات صوتية"
+  "sub": "A1 · 17 خطوة — 12 حلقة و4 مراجعات صوتية"
  },
  "stages": [
   {
    "id": "s1",
    "n": 1,
    "title": "المستوى الأول",
-   "sub": "16 خطوة بالترتيب",
+   "sub": "17 خطوة بالترتيب",
    "items": [
     {
      "type": "lesson",
@@ -70,6 +70,10 @@
     {
      "type": "lesson",
      "id": "l12"
+    },
+    {
+     "type": "lesson",
+     "id": "l16"
     },
     {
      "type": "review",
@@ -1429,6 +1433,117 @@
      ],
      "ans": 0,
      "why": "Enjoy your meal = بالهنا والشفا، بتتقال قبل ما حد ياكل."
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "n": 16,
+   "title": "الدرس 16: بيتي",
+   "titleEn": "Lesson 16 · My House",
+   "goal": "في آخر الدرس تقدر تسمّي أوض البيت والأثاث اللي فيه، وتقول الحاجة فين بـ in و on و under.",
+   "video": "media/lesson-16.mp4",
+   "videoNote": "المقطع 4:13. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز). اتفرج الأول، وبعدين بص على الكلمات وحل الأسئلة.",
+   "vocab": [
+    [
+     "living room",
+     "الصالة (أوضة الجلوس)",
+     "The sofa is in the living room.",
+     "الكنبة في الصالة."
+    ],
+    [
+     "bedroom",
+     "أوضة النوم",
+     "There is a bed in the bedroom.",
+     "فيه سرير في أوضة النوم."
+    ],
+    [
+     "kitchen",
+     "المطبخ",
+     "The fridge is in the kitchen.",
+     "التلاجة في المطبخ."
+    ],
+    [
+     "bathroom",
+     "الحمام",
+     "Where is the bathroom?",
+     "الحمام فين؟"
+    ],
+    [
+     "fridge",
+     "التلاجة",
+     "The milk is in the fridge.",
+     "اللبن في التلاجة."
+    ],
+    [
+     "in",
+     "جوّه",
+     "The ball is in the box.",
+     "الكورة جوّه الصندوق."
+    ],
+    [
+     "on",
+     "على",
+     "The phone is on the table.",
+     "الموبايل على الترابيزة."
+    ],
+    [
+     "under",
+     "تحت",
+     "The bag is under the chair.",
+     "الشنطة تحت الكرسي."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "عايز تسأل الحمام فين. تقول إيه؟",
+     "opts": [
+      "Where is the bathroom?",
+      "What is the bathroom?",
+      "Where are the bathroom?"
+     ],
+     "ans": 0,
+     "why": "السؤال عن المكان بـ Where is…؟، والحاجة الواحدة بنقول is."
+    },
+    {
+     "q": "اللبن في التلاجة. تقول إيه؟",
+     "opts": [
+      "The milk is in the fridge.",
+      "The milk is on the fridge.",
+      "The milk is under the fridge."
+     ],
+     "ans": 0,
+     "why": "حاجة جوّه حاجة = in: اللبن جوّه التلاجة."
+    },
+    {
+     "q": "الكورة تحت الصندوق. تقول إيه؟",
+     "opts": [
+      "The ball is under the box.",
+      "The ball is on the box.",
+      "The ball is in the box."
+     ],
+     "ans": 0,
+     "why": "under = تحت، و on = على، و in = جوّه."
+    },
+    {
+     "q": "Where are the keys؟ الرد الصح إيه؟",
+     "opts": [
+      "They are in the bag.",
+      "It is in the bag.",
+      "They is in the bag."
+     ],
+     "ans": 0,
+     "why": "keys جمع، فبنرد بـ They are، مش It is."
+    },
+    {
+     "q": "الموبايل على الترابيزة. تقول إيه؟",
+     "opts": [
+      "The phone is on the table.",
+      "The phone is in the table.",
+      "The phone is under the table."
+     ],
+     "ans": 0,
+     "why": "فوق سطح الترابيزة = on the table."
     }
    ]
   }
