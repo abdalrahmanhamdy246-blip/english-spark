@@ -525,10 +525,12 @@
           }
         }
         if (!eps.length) return;
-        var first = el.querySelector(".card");
+        var cards = el.querySelectorAll(".card");
+        var lastCard = cards.length ? cards[cards.length - 1] : null;
         var html = "";
         for (var n = 0; n < eps.length; n++) html += vidCard(eps[n]);
-        if (first) first.insertAdjacentHTML("beforebegin", html);
+        /* الفيديو بيتحط تحت قايمة الحلقات: أول حاجة المستخدم يشوفها هي القايمة */
+        if (lastCard) lastCard.insertAdjacentHTML("afterend", html);
         else el.insertAdjacentHTML("beforeend", html);
         /* الدرس اللي بقى ليه فيديو جوه التطبيق مش محتاج زرار «شاهد هنا» بتاع يوتيوب */
         for (var q = 0; q < eps.length; q++) {
