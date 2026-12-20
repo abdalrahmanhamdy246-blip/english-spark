@@ -79,6 +79,7 @@
   }
   /* الخطوة مقفولة لحد ما اللي قبلها يعدّي اختباره (70%) */
   function lockOf(D, id) {
+    if (window.__OPEN_ALL) return { locked: false, title: "" };
     var steps = stepList(D), p = prog(), prevLessonOpen = false, blocker = "";
     for (var i = 0; i < steps.length; i++) {
       var it = steps[i];
@@ -100,7 +101,7 @@
       steps.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
         if (done) doneCount++;
-        var locked = prevLessonOpen;
+        var locked = window.__OPEN_ALL ? false : prevLessonOpen;
         if (it.type === "lesson" && !done) prevLessonOpen = true;
         var title = "", kind = "unit", glyph = "";
         if (it.type === "lesson") {
@@ -148,7 +149,7 @@
       D.stages.forEach(function (s, i) { if (s.id === id) { st = s; idx = i; } });
       if (!st) return list();
       var prev = idx > 0 ? D.stages[idx - 1] : null;
-      var locked = prev && !stageDone(D, prev, p);
+      var locked = window.__OPEN_ALL ? false : (prev && !stageDone(D, prev, p));
       var html = top(D.level.title + " · " + st.title, 'data-l1-back="list"') +
         "<h2 class=\"section-title\">" + esc(st.title) + " · " + esc(st.sub) + "</h2>";
       if (locked) {
