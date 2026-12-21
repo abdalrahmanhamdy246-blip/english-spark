@@ -89,7 +89,10 @@
     var steps = stepList(D), p = prog(), prevLessonOpen = false, blocker = "";
     for (var i = 0; i < steps.length; i++) {
       var it = steps[i];
-      if (it.id === id) return { locked: prevLessonOpen, title: blocker };
+      if (it.id === id) {
+        var tu = unitById(D, id), isFree = !!(tu && tu.free);
+        return { locked: isFree ? false : prevLessonOpen, title: blocker };
+      }
       var done = passedStep(p[it.id]);
       if (!done) {
         var fu = unitById(D, it.id);
