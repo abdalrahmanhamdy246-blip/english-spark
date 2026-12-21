@@ -924,11 +924,94 @@
   {
    "id": "b1ep10",
    "n": 10,
-   "title": "Used to: زمان كنت",
+   "title": "Used to: كان زمان ومبقاش دلوقتي",
    "titleEn": "Used to",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "used to + الفعل الأساسي لعادة أو حالة كانت في الماضي ومش موجودة دلوقتي، والنفي والسؤال بـ didn't و Did مع use to من غير d.",
+   "vocab": [
+    [
+     "used to play",
+     "كنت بلعب (زمان)",
+     "I used to play football every day.",
+     "كنت بلعب كورة كل يوم."
+    ],
+    [
+     "used to live",
+     "كنت عايش",
+     "I used to live in Alexandria.",
+     "كنت عايش في إسكندرية."
+    ],
+    [
+     "used to be",
+     "كان (طبع أو حالة)",
+     "She used to be shy.",
+     "كانت بتكسف."
+    ],
+    [
+     "didn't use to",
+     "ما كنتش (من غير d بعد didn't)",
+     "I didn't use to like coffee.",
+     "ما كنتش بحب القهوة."
+    ],
+    [
+     "Did you use to...?",
+     "كنت بتعمل... زمان؟",
+     "Did you use to play outside?",
+     "كنت بتلعب بره زمان؟"
+    ],
+    [
+     "not anymore",
+     "مبقاش / مش بعد كده",
+     "No, not anymore.",
+     "لأ، مبقاش."
+    ],
+    [
+     "there used to be",
+     "كان فيه (زمان)",
+     "There used to be a small park here.",
+     "كان فيه حديقة صغيرة هنا."
+    ],
+    [
+     "I'm used to",
+     "أنا متعوّد على (حاجة تانية خالص)",
+     "I am used to the traffic in Cairo.",
+     "أنا متعوّد على زحمة القاهرة."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I ___ play football every day when I was young.",
+     "opts": [
+      "used to",
+      "use to",
+      "am used to"
+     ],
+     "ans": 0,
+     "why": "عادة في الماضي: used to + الفعل الأساسي. I used to play football."
+    },
+    {
+     "q": "I didn't ___ like coffee.",
+     "opts": [
+      "use to",
+      "used to",
+      "using to"
+     ],
+     "ans": 0,
+     "why": "بعد didn't بنقول use to من غير d: I didn't use to like coffee."
+    },
+    {
+     "q": "___ you use to play outside?",
+     "opts": [
+      "Did",
+      "Do",
+      "Were"
+     ],
+     "ans": 0,
+     "why": "السؤال عن الماضي بـ Did + use to: Did you use to play outside?"
+    }
+   ],
+   "video": "media/b1-ep10.mp4",
+   "poster": "media/b1-ep10-thumb.png",
+   "videoNote": "المقطع ٥:١٣. مراجعة سريعة، وبعدها used to للعادات والحالات اللي انتهت، والنفي والسؤال، والفرق بينها وبين I'm used to، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep11",
