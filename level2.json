@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٥ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٦ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٥ حلقة من السلسلة الجديدة",
+      "sub": "١٦ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -69,6 +69,10 @@
         {
           "type": "lesson",
           "id": "a2ep15"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep16"
         }
       ]
     }
@@ -1750,6 +1754,118 @@
           ],
           "ans": 0,
           "why": "الموظف قال: 10:15 from platform three."
+        }
+      ]
+    },
+    {
+      "id": "a2ep16",
+      "n": 16,
+      "title": "المطار والفندق",
+      "titleEn": "Airport & Hotel · Episode 16",
+      "goal": "في آخر الدرس تقدر تعمل check-in في المطار والفندق، وتسأل طلباتك بأدب بـ Could I…؟ زي Could I have an extra towel, please?",
+      "video": "media/a2-ep16.mp4",
+      "poster": "media/a2-ep16-thumb.png",
+      "videoNote": "المقطع 5:14. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "passport",
+          "جواز السفر",
+          "May I see your passport?",
+          "ممكن أشوف جواز سفرك؟"
+        ],
+        [
+          "luggage",
+          "الشنط / العفش",
+          "Do you have any luggage?",
+          "عندك شنط؟"
+        ],
+        [
+          "boarding pass",
+          "بطاقة الصعود للطيارة",
+          "Here is your boarding pass.",
+          "اتفضل بطاقة الصعود."
+        ],
+        [
+          "gate",
+          "بوابة (في المطار)",
+          "Your flight is from gate 12.",
+          "طيارتك من بوابة ١٢."
+        ],
+        [
+          "reservation",
+          "حجز",
+          "I have a reservation under the name Ali.",
+          "عندي حجز باسم علي."
+        ],
+        [
+          "check-out",
+          "وقت الخروج من الأوضة",
+          "What time is check-out?",
+          "معاد الخروج إمتى؟"
+        ],
+        [
+          "included",
+          "شامل / داخل في السعر",
+          "Breakfast is included.",
+          "الفطار شامل."
+        ],
+        [
+          "Could I…?",
+          "ممكن …؟ (بأدب)",
+          "Could I have an extra towel, please?",
+          "ممكن فوطة زيادة، لو سمحت؟"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: May I ___ your passport?",
+          "opts": [
+            "see",
+            "look",
+            "watch"
+          ],
+          "ans": 0,
+          "why": "التعبير الصح: May I see your passport?"
+        },
+        {
+          "q": "كمّل: I have a ___ under the name Ali.",
+          "opts": [
+            "reservation",
+            "reserved",
+            "reserving"
+          ],
+          "ans": 0,
+          "why": "بعد a بنستخدم الاسم reservation: I have a reservation."
+        },
+        {
+          "q": "إزاي تطلب حاجة بأدب في الفندق؟",
+          "opts": [
+            "Could I have an extra towel, please?",
+            "Am I have an extra towel?",
+            "Do I an extra towel?"
+          ],
+          "ans": 0,
+          "why": "الطلب المهذب: Could I have …؟"
+        },
+        {
+          "q": "الفطار في الفندق كان من الساعة كام لكام؟",
+          "opts": [
+            "من ٧ لـ١٠",
+            "من ٦ لـ٩",
+            "من ٨ لـ١١"
+          ],
+          "ans": 0,
+          "why": "الموظف قال: from 7:00 to 10:00."
+        },
+        {
+          "q": "رقم أوضة علي كانت كام؟",
+          "opts": [
+            "٣٠٥",
+            "٥٠٣",
+            "٣٥٠"
+          ],
+          "ans": 0,
+          "why": "الموظف قال: Your room is 305."
         }
       ]
     }
