@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٤ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٥ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٤ حلقة من السلسلة الجديدة",
+      "sub": "١٥ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -65,6 +65,10 @@
         {
           "type": "lesson",
           "id": "a2ep14"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep15"
         }
       ]
     }
@@ -1634,6 +1638,118 @@
           ],
           "ans": 0,
           "why": "علي: It's freezing. It is -5° and it is snowing."
+        }
+      ]
+    },
+    {
+      "id": "a2ep15",
+      "n": 15,
+      "title": "السفر والمواصلات",
+      "titleEn": "Travel & Transport · Episode 15",
+      "goal": "في آخر الدرس تقدر تطلب تذكرة وتسأل عن القطر: One return ticket to Alexandria، What time does the train leave?، How long does it take?، وتقول بتروح إزاي بـ by bus وon foot.",
+      "video": "media/a2-ep15.mp4",
+      "poster": "media/a2-ep15-thumb.png",
+      "videoNote": "المقطع 5:15. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "by bus",
+          "بالأتوبيس",
+          "I go to work by bus.",
+          "بروح الشغل بالأتوبيس. (by + وسيلة المواصلات)"
+        ],
+        [
+          "on foot",
+          "على رجليّا",
+          "I go to school on foot.",
+          "بروح المدرسة على رجليّا. (مش by foot)"
+        ],
+        [
+          "single or return",
+          "ذهاب بس ولا رايح جاي",
+          "Single or return? Return, please.",
+          "ذهاب بس ولا رايح جاي؟ رايح جاي، لو سمحت."
+        ],
+        [
+          "platform",
+          "رصيف / بلاتفورم",
+          "10:15 from platform three.",
+          "١٠:١٥ من الرصيف التلاتة."
+        ],
+        [
+          "How long does it take?",
+          "بياخد وقت قد إيه؟",
+          "How long does it take? About two hours.",
+          "بياخد وقت قد إيه؟ حوالي ساعتين."
+        ],
+        [
+          "How far is it?",
+          "المسافة قد إيه؟",
+          "How far is it? It's about 200 km.",
+          "المسافة قد إيه؟ حوالي ٢٠٠ كيلو."
+        ],
+        [
+          "get on",
+          "تركب (أتوبيس / قطر)",
+          "Get on the bus.",
+          "اركب الأتوبيس. (للعربية والتاكسي: get in)"
+        ],
+        [
+          "get off",
+          "تنزل (من الأتوبيس / القطر)",
+          "I get off the bus at the station.",
+          "بنزل من الأتوبيس عند المحطة."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: I go to work ___ bus.",
+          "opts": [
+            "by",
+            "on",
+            "in"
+          ],
+          "ans": 0,
+          "why": "وسيلة المواصلات بـ by: by bus، by train. بس بنقول on foot."
+        },
+        {
+          "q": "كمّل: How long ___ it take?",
+          "opts": [
+            "does",
+            "do",
+            "is"
+          ],
+          "ans": 0,
+          "why": "مع it بنقول does: how long does it take?"
+        },
+        {
+          "q": "كمّل: Get ___ the bus.",
+          "opts": [
+            "on",
+            "in",
+            "at"
+          ],
+          "ans": 0,
+          "why": "بنقول get on the bus، وget in للعربية والتاكسي."
+        },
+        {
+          "q": "عايز تذكرة رايح جاي، تقول إيه؟",
+          "opts": [
+            "Return, please.",
+            "Single, please.",
+            "One way, please."
+          ],
+          "ans": 0,
+          "why": "return معناها رايح جاي، وsingle ذهاب بس."
+        },
+        {
+          "q": "القطر في الحوار بيقوم الساعة كام ومن رصيف كام؟",
+          "opts": [
+            "١٠:١٥ من الرصيف التلاتة",
+            "١٠:٥٠ من الرصيف التلاتة",
+            "١١:١٥ من الرصيف التاني"
+          ],
+          "ans": 0,
+          "why": "الموظف قال: 10:15 from platform three."
         }
       ]
     }
