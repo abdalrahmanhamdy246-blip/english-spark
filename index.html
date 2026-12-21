@@ -264,6 +264,10 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .lvl-tile .lvl-c{font-size:10.5px;color:var(--muted);direction:ltr}
 .lvl-tile.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.16)}
 .lvl-tile.on .lvl-n{color:var(--navy)}
+.lvl-tile.locked{opacity:.45}
+.lvl-tile{position:relative}
+.lvl-tile .lvl-lock{position:absolute;top:4px;inset-inline-end:5px;width:12px;height:12px;opacity:.85}
+.lvl-tile .lvl-lock svg{width:12px;height:12px;display:block}
 .lvl-tile.soon{opacity:.5}
 .lvl-tile.prep{opacity:.95;border:1.5px dashed var(--gold);color:var(--gold)}
 .l1-chip .st svg{width:14px;height:14px;display:block}
@@ -1452,8 +1456,8 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "181";
-window.__OPEN_ALL = true; /* كل الخطوات مفتوحة: عشان المستخدم يفتح أي حلقة. رجّع القفل بـ false */
+window.__QV = "182";
+window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
   const v = VOCAB.filter(function (x) { return x[0] === w; })[0];
@@ -2058,7 +2062,7 @@ function lvStepPassed(e) {
 function level1Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.a1") || "{}") || {}, n = 0;
-    ["v1", "r1", "a1ep3", "r2", "a1ep5", "r3", "a1ep7", "a1ep8", "a1ep9", "a1ep10", "a1ep11", "a1ep13", "a1ep12", "a1ep14", "a1ep15", "a1ep16", "a1ep17", "a1ep18", "a1ep19", "a1ep20", "a1ep21", "a1ep22", "a1ep23", "r4"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
+    ["v1", "r1", "a1ep3", "r2", "a1ep5", "r3", "a1ep7", "a1ep8", "a1ep9", "a1ep10", "a1ep11", "a1ep13", "a1ep12", "a1ep14", "a1ep15", "a1ep16", "a1ep17", "a1ep18", "a1ep19", "a1ep20", "a1ep21", "a1ep22", "a1ep23", "r4", "a1final"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
@@ -2090,17 +2094,42 @@ function level5Done() {
     return n;
   } catch (e) { return 0; }
 }
+/* خطوة عدّت؟ (اختبار الحلقة لازم 70% على الأقل) */
+function stepPassedIn(key, id) {
+  try {
+    var p = JSON.parse(localStorage.getItem(key) || "{}") || {}, e = p[id];
+    if (!e || !e.done) return false;
+    if (!e.of) return true;
+    return ((e.score || 0) / e.of) >= 0.7;
+  } catch (err) { return false; }
+}
+/* المستوى بيفتح بعد ما تعدّي الاختبار النهائي بتاع المستوى اللي قبله */
+function levelUnlocked(n) {
+  if (n <= 1) return true;
+  if (n === 2) return stepPassedIn("qulha.a1", "a1final");
+  if (n === 3) return stepPassedIn("qulha.a2", "a2ep20");
+  if (n === 4) return stepPassedIn("qulha.b1", "b1rv");
+  if (n === 5) return stepPassedIn("qulha.b2", "b2rv");
+  return true;
+}
+function levelLockMsg(n) {
+  var prev = n === 2 ? "المستوى الأول" : (n === 3 ? "المستوى التاني" : "المستوى اللي قبله");
+  return "المستوى ده مقفول. عدّي الاختبار النهائي في " + prev + " الأول، وبعدها يفتح.";
+}
 function levelsHtml() {
   var d1 = level1Done(), d2 = level2Done(), b1 = level3Done(), b2 = level4Done(), c1 = level5Done();
   var lv = [
-    { n: 1, c: "A1", attr: ' data-l1="1"', cls: d1 > 0 ? "on done" : "on" },
-    { n: 2, c: "A2", attr: ' data-l2="1"', cls: d2 > 0 ? "on done" : "on" },
-    { n: 3, c: "B1", attr: ' data-l3="1"', cls: b1 > 0 ? "on done" : "on" },
-    { n: 4, c: "B2", attr: ' data-l4="1"', cls: b2 > 0 ? "on done" : "on" },
-    { n: 5, c: "C1", attr: ' data-l5="1"', cls: c1 > 0 ? "on done" : "on" }
+    { n: 1, c: "A1", attr: ' data-l1="1"', done: d1 > 0 },
+    { n: 2, c: "A2", attr: ' data-l2="1"', done: d2 > 0 },
+    { n: 3, c: "B1", attr: ' data-l3="1"', done: b1 > 0 },
+    { n: 4, c: "B2", attr: ' data-l4="1"', done: b2 > 0 },
+    { n: 5, c: "C1", attr: ' data-l5="1"', done: c1 > 0 }
   ];
   return '<div class="lvl-row">' + lv.map(function (x) {
-    return '<button class="lvl-tile ' + x.cls + '" type="button"' + x.attr + '>' +
+    var open = levelUnlocked(x.n);
+    var cls = !open ? "locked" : (x.done ? "on done" : "on");
+    return '<button class="lvl-tile ' + cls + '" type="button"' + x.attr + '>' +
+      (open ? "" : '<span class="lvl-lock">' + ICO.lock + "</span>") +
       '<span class="lvl-n">' + x.n + "</span>" +
       '<span class="lvl-c">' + x.c + "</span></button>";
   }).join("") + "</div>";
@@ -2119,7 +2148,7 @@ function qulhaCardHtml() {
 }
 function levelBigHtml() {
   const d = level1Done();
-  const A1_STEPS = 24, A1_LESSONS = 20;
+  const A1_STEPS = 25, A1_LESSONS = 20;
   const pct = A1_STEPS ? Math.round(d / A1_STEPS * 100) : 0;
   const step = A1_STEPS ? Math.min(d + 1, A1_STEPS) : 0;
   return '<div class="card lvl-big">' +
@@ -3948,10 +3977,10 @@ function init() {
     }
     if (t.hasAttribute("data-place")) { openPlacement(); return; }
     if (t.hasAttribute("data-l1")) { openLevel1(); return; }
-    if (t.hasAttribute("data-l2")) { openLevel2(); return; }
-    if (t.hasAttribute("data-l3")) { openLevel3(); return; }
-    if (t.hasAttribute("data-l4")) { openLevel4(); return; }
-    if (t.hasAttribute("data-l5")) { openLevel5(); return; }
+    if (t.hasAttribute("data-l2")) { if (!levelUnlocked(2)) { toast(levelLockMsg(2)); return; } openLevel2(); return; }
+    if (t.hasAttribute("data-l3")) { if (!levelUnlocked(3)) { toast(levelLockMsg(3)); return; } openLevel3(); return; }
+    if (t.hasAttribute("data-l4")) { if (!levelUnlocked(4)) { toast(levelLockMsg(4)); return; } openLevel4(); return; }
+    if (t.hasAttribute("data-l5")) { if (!levelUnlocked(5)) { toast(levelLockMsg(5)); return; } openLevel5(); return; }
     if (t.hasAttribute("data-phonics")) { openPhonics(); return; }
     if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
     if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }

@@ -85,10 +85,10 @@
       var it = steps[i];
       if (it.id === id) return { locked: prevLessonOpen, title: blocker };
       var done = passedStep(p[it.id]);
-      if (it.type === "lesson" && !done) {
+      if (!done) {
         prevLessonOpen = true;
-        var u = unitById(D, it.id);
-        blocker = u ? u.title : "";
+        var u = unitById(D, it.id), rv = u ? null : reviewById(D, it.id);
+        blocker = u ? u.title : (rv ? rv.title : "");
       }
     }
     return { locked: false, title: "" };
@@ -102,7 +102,7 @@
         var done = passedStep(p[it.id]);
         if (done) doneCount++;
         var locked = window.__OPEN_ALL ? false : prevLessonOpen;
-        if (it.type === "lesson" && !done) prevLessonOpen = true;
+        if (!done) prevLessonOpen = true;
         var title = "", kind = "unit", glyph = "";
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
