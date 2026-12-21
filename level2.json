@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٧ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٨ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٧ حلقة من السلسلة الجديدة",
+      "sub": "١٨ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -77,6 +77,10 @@
         {
           "type": "lesson",
           "id": "a2ep17"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep18"
         }
       ]
     }
@@ -1982,6 +1986,118 @@
           ],
           "ans": 0,
           "why": "علي عايز يعزم آنا، وسأل اللي رد: Would you like to come too?"
+        }
+      ]
+    },
+    {
+      "id": "a2ep18",
+      "n": 18,
+      "title": "الواجب والنصيحة: should / must / have to",
+      "titleEn": "Must · Should · Have to · Episode 18",
+      "goal": "في آخر الدرس تقدر تفرّق بين النصيحة should والواجب must وhave to، وتفهم الفرق المهم بين mustn't (ممنوع) وdon't have to (مش لازم).",
+      "video": "media/a2-ep18.mp4",
+      "poster": "media/a2-ep18-thumb.png",
+      "videoNote": "المقطع 5:25. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "should",
+          "يفضل إنك / المفروض",
+          "You should sleep early.",
+          "يفضل تنام بدري. (نصيحة، مش قاعدة)"
+        ],
+        [
+          "shouldn't",
+          "الأفضل إنك متـ",
+          "You shouldn't eat too much sugar.",
+          "الأفضل متاكل سكر كتير."
+        ],
+        [
+          "must",
+          "لازم (بإحساس قوي)",
+          "You must stop at a red light.",
+          "لازم تقف عند الإشارة الحمرا."
+        ],
+        [
+          "have to",
+          "مضطر / عليّا",
+          "I have to work on Sunday.",
+          "أنا مضطر أشتغل يوم الحد. (قاعدة من برا)"
+        ],
+        [
+          "has to",
+          "مضطر (مع he / she / it)",
+          "She has to wear a uniform.",
+          "هي لازم تلبس يونيفورم. (مع he/she/it بنقول has to)"
+        ],
+        [
+          "mustn't",
+          "ممنوع",
+          "You mustn't park here.",
+          "ممنوع تركن هنا."
+        ],
+        [
+          "don't have to",
+          "مش لازم",
+          "You don't have to come on Friday.",
+          "مش لازم تيجي يوم الجمعة. (مسموح، بس مش واجب)"
+        ],
+        [
+          "advice",
+          "نصيحة",
+          "Do you have any advice?",
+          "عندك نصيحة؟"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "عايز تنصح حد بحاجة كويسة، تستخدم إيه؟",
+          "opts": [
+            "should",
+            "must",
+            "have to"
+          ],
+          "ans": 0,
+          "why": "should للنصيحة: you should sleep early."
+        },
+        {
+          "q": "كمّل: She ___ wear a uniform.",
+          "opts": [
+            "has to",
+            "have to",
+            "having to"
+          ],
+          "ans": 0,
+          "why": "مع he / she / it بنقول has to."
+        },
+        {
+          "q": "كمّل: You ___ park here. It's forbidden.",
+          "opts": [
+            "mustn't",
+            "don't have to",
+            "shouldn't"
+          ],
+          "ans": 0,
+          "why": "الممنوع = mustn't. أما don't have to فمعناها مش لازم."
+        },
+        {
+          "q": "إيه الفرق بين mustn't وdon't have to؟",
+          "opts": [
+            "mustn't ممنوع، وdon't have to مش لازم",
+            "الاتنين نفس المعنى",
+            "mustn't مش لازم، وdon't have to ممنوع"
+          ],
+          "ans": 0,
+          "why": "الفرق اللي في الفيديو: mustn't = ممنوع، don't have to = مش ضروري."
+        },
+        {
+          "q": "المدير قال لمونا إيه عن الشغل يوم السبت؟",
+          "opts": [
+            "مش لازم تشتغل السبت",
+            "لازم تشتغل السبت",
+            "ممنوع تشتغل السبت"
+          ],
+          "ans": 0,
+          "why": "قال: No, you don't have to."
         }
       ]
     }
