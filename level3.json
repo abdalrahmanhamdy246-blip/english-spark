@@ -1752,11 +1752,94 @@
   {
    "id": "b1ep19",
    "n": 19,
-   "title": "الإيميلات واللغة الرسمية",
-   "titleEn": "Emails and Formal Language",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "title": "الإيميل الرسمي واللغة المؤدبة",
+   "titleEn": "Emails and Formal English",
+   "goal": "إزاي تكتب إيميل واضح ومؤدب للشغل أو الدراسة: التحية، سبب الإيميل، الطلب، الخاتمة، ومن غير اختصارات زي can't.",
+   "vocab": [
+    [
+     "Dear Sir or Madam",
+     "تحية رسمية لما متعرفش الاسم",
+     "Dear Sir or Madam, I am writing to ask about the course.",
+     "تحية طيبة، بكتب أسأل عن الكورس."
+    ],
+    [
+     "I am writing to ask about",
+     "بكتب أسأل عن",
+     "I am writing to ask about the English course.",
+     "بكتب أسأل عن كورس الإنجليزي."
+    ],
+    [
+     "I would like to apply for",
+     "أنا حابب أقدم على",
+     "I would like to apply for the job.",
+     "أنا حابب أقدم على الوظيفة."
+    ],
+    [
+     "Could you please send me...?",
+     "ممكن تبعتلي...؟",
+     "Could you please send me more information?",
+     "ممكن تبعتلي معلومات أكتر؟"
+    ],
+    [
+     "I look forward to hearing from you",
+     "مستني ردك",
+     "I look forward to hearing from you.",
+     "مستني ردك."
+    ],
+    [
+     "Thank you for your time",
+     "شكرًا على وقتك",
+     "Thank you for your time.",
+     "شكرًا على وقتك."
+    ],
+    [
+     "Best regards",
+     "مع أطيب التحيات",
+     "Best regards, Anna.",
+     "مع أطيب التحيات، آنا."
+    ],
+    [
+     "cannot",
+     "لا يقدر (بدل can't في الرسمي)",
+     "We cannot accept this.",
+     "مش نقدر نقبل ده."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "___ Sir or Madam, I am writing to ask about the course.",
+     "opts": [
+      "Dear",
+      "Hi",
+      "Hello"
+     ],
+     "ans": 0,
+     "why": "التحية الرسمية: Dear Sir or Madam."
+    },
+    {
+     "q": "I look forward to ___ from you.",
+     "opts": [
+      "hearing",
+      "hear",
+      "heard"
+     ],
+     "ans": 0,
+     "why": "بعد look forward to بنستخدم الفعل + ing: hearing from you."
+    },
+    {
+     "q": "In formal English we write \"___\" not \"can't\".",
+     "opts": [
+      "cannot",
+      "can not to",
+      "cannt"
+     ],
+     "ans": 0,
+     "why": "في الرسمي بنكتب cannot من غير اختصار."
+    }
+   ],
+   "video": "media/b1-ep19.mp4",
+   "poster": "media/b1-ep19-thumb.png",
+   "videoNote": "المقطع ٥:١٨. أجزاء الإيميل، والتحيات والخواتيم الرسمية والودية، وجمل جاهزة، وتجنّب الاختصارات، وحوارين (إيميل المدير وإيميل الجامعة)، والتمرين. الفيديو يتشغّل بالنت (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep20",
