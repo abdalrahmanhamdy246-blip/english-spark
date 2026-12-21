@@ -1660,11 +1660,94 @@
   {
    "id": "b1ep18",
    "n": 18,
-   "title": "مشاكل السفر والشكاوى",
+   "title": "مشاكل السفر والشكاوى بأدب",
    "titleEn": "Travel Problems and Complaints",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "لما يحصل مشكل في السفر (رحلة متأخرة، شنطة ضايعة، أوضة وحشة): تشتكي بأدب بـ Excuse me / I'm afraid / Could you please، وتطلب طلب واضح.",
+   "vocab": [
+    [
+     "delayed",
+     "متأخر",
+     "My flight is delayed.",
+     "رحلتي متأخرة."
+    ],
+    [
+     "lost luggage",
+     "شنط ضايعة",
+     "My suitcase didn't arrive.",
+     "شنطتي مجتش."
+    ],
+    [
+     "refund",
+     "استرداد الفلوس",
+     "We will give you a refund.",
+     "هنرجعلك فلوسك."
+    ],
+    [
+     "I'm afraid there is a problem",
+     "للأسف فيه مشكلة",
+     "I'm afraid there is a problem with my room.",
+     "للأسف فيه مشكلة في أوضتي."
+    ],
+    [
+     "Could you please...?",
+     "ممكن لو سمحت...؟",
+     "Could you please fix it?",
+     "ممكن تصلحها لو سمحت؟"
+    ],
+    [
+     "Would it be possible to...?",
+     "ممكن يكون في إمكانية إن...؟",
+     "Would it be possible to change my room?",
+     "ممكن أغيّر أوضتي؟"
+    ],
+    [
+     "broken",
+     "بايظ",
+     "The air conditioner is broken.",
+     "التكييف بايظ."
+    ],
+    [
+     "inconvenience",
+     "الإزعاج",
+     "I'm very sorry for the inconvenience.",
+     "أنا آسف جدًا على الإزعاج."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I'm afraid there ___ a problem with my room.",
+     "opts": [
+      "is",
+      "are",
+      "be"
+     ],
+     "ans": 0,
+     "why": "a problem مفرد، فبنقول there is: I'm afraid there is a problem."
+    },
+    {
+     "q": "___ you please fix the air conditioner?",
+     "opts": [
+      "Could",
+      "Are",
+      "Do"
+     ],
+     "ans": 0,
+     "why": "الطلب بأدب بـ Could you please: Could you please fix it?"
+    },
+    {
+     "q": "My flight is ___.",
+     "opts": [
+      "delayed",
+      "delay",
+      "delaying"
+     ],
+     "ans": 0,
+     "why": "الوصف بياخد الصفة delayed: My flight is delayed."
+    }
+   ],
+   "video": "media/b1-ep18.mp4",
+   "poster": "media/b1-ep18-thumb.png",
+   "videoNote": "المقطع ٥:١٤. كلمات المشاكل (delayed / canceled / lost luggage / refund)، والشكوى بأدب، ورد الموظفين، وحوارين (الشنطة الضايعة والأوضة)، والتمرين. الفيديو يتشغّل بالنت (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep19",
