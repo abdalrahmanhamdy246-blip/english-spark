@@ -220,7 +220,7 @@
       var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
         (u.titleEn ? '<div class="pr-sub" dir="ltr" style="text-align:left;margin:-4px 0 8px;opacity:.85">' + esc(u.titleEn) + "</div>" : "") +
-        '<div class="pr-sub" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
+        '<div class="pr-sub pr-goal" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
 
       if (u.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
