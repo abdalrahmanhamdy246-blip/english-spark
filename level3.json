@@ -1108,11 +1108,94 @@
   {
    "id": "b1ep12",
    "n": 12,
-   "title": "الكلام المنقول: Reported Speech",
+   "title": "الكلام المنقول: ننقل كلام الناس",
    "titleEn": "Reported Speech",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "لما تنقل كلام حد: الفعل بيرجع خطوة لورا (is → was، will → would، can → could)، والضمائر وكلمات الوقت بتتغير، والسؤال بـ if أو أداة السؤال بترتيب الجملة العادي.",
+   "vocab": [
+    [
+     "said that",
+     "قال إن",
+     "He said that he was busy.",
+     "قال إنه كان مشغول."
+    ],
+    [
+     "asked if",
+     "سأل إذا كان",
+     "She asked if I could help.",
+     "سألت إذا كنت أقدر أساعد."
+    ],
+    [
+     "told me that",
+     "قالّي إن",
+     "She told me that she was moving to Alexandria.",
+     "قالتلي إنها هتنقل إسكندرية."
+    ],
+    [
+     "would",
+     "كان هـ (will بترجع خطوة)",
+     "He said that he would call me.",
+     "قال إنه هيكلمني."
+    ],
+    [
+     "could",
+     "كان يقدر (can بترجع خطوة)",
+     "She asked if I could come next month.",
+     "سألت إذا كنت أقدر أجي الشهر الجاي."
+    ],
+    [
+     "the next day",
+     "تاني يوم (بدل tomorrow)",
+     "He said he would come the next day.",
+     "قال إنه هيجي تاني يوم."
+    ],
+    [
+     "the day before",
+     "اليوم اللي قبله (بدل yesterday)",
+     "She said she had seen him the day before.",
+     "قالت إنها شافته اليوم اللي قبله."
+    ],
+    [
+     "What did he say?",
+     "قال إيه؟",
+     "What did the manager say?",
+     "المدير قال إيه؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "He said that he ___ tired.",
+     "opts": [
+      "was",
+      "is",
+      "will be"
+     ],
+     "ans": 0,
+     "why": "لما ننقل الكلام بنرجع الفعل خطوة: am/is بتبقى was. He said that he was tired."
+    },
+    {
+     "q": "He said he ___ help me.",
+     "opts": [
+      "would",
+      "will",
+      "can"
+     ],
+     "ans": 0,
+     "why": "will بترجع would في الكلام المنقول: He said he would help me."
+    },
+    {
+     "q": "She asked ___ I liked tea.",
+     "opts": [
+      "if",
+      "that",
+      "what"
+     ],
+     "ans": 0,
+     "why": "سؤال نعم أو لا بننقله بـ if: She asked if I liked tea."
+    }
+   ],
+   "video": "media/b1-ep12.mp4",
+   "poster": "media/b1-ep12-thumb.png",
+   "videoNote": "المقطع ٥:١٨. مراجعة سريعة، وبعدها إزاي الفعل يرجع خطوة، وتغيير الضمائر وكلمات الوقت، ونقل السؤال، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep13",
