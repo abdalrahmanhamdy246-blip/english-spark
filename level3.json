@@ -1568,11 +1568,94 @@
   {
    "id": "b1ep17",
    "n": 17,
-   "title": "إزاي تقول رأيك",
+   "title": "إزاي تقول رأيك وتختلف بأدب",
    "titleEn": "Giving Opinions",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "تقول رأيك (I think / In my opinion / I believe)، توافق، وتختلف بأدب من غير you're wrong، وتدّي سبب.",
+   "vocab": [
+    [
+     "In my opinion",
+     "في رأيي",
+     "In my opinion, it's a good idea.",
+     "في رأيي، دي فكرة حلوة."
+    ],
+    [
+     "I think that",
+     "أنا شايف إن",
+     "I think that homework is useful.",
+     "أنا شايف إن الواجب مفيد."
+    ],
+    [
+     "I agree with you",
+     "أنا معاك",
+     "I agree with you.",
+     "أنا معاك."
+    ],
+    [
+     "Exactly",
+     "بالظبط",
+     "Exactly. Maybe a mix of both is best.",
+     "بالظبط، يمكن الخلط بين الاتنين أحسن."
+    ],
+    [
+     "I see your point",
+     "فاهم وجهة نظرك",
+     "I see your point, but I disagree.",
+     "فاهم وجهة نظرك، بس أنا مش موافق."
+    ],
+    [
+     "That's true, but...",
+     "ده صح، بس...",
+     "That's true, but online classes save time.",
+     "ده صح، بس الكلاسات الأونلاين بتوفر وقت."
+    ],
+    [
+     "That's a good point",
+     "دي نقطة حلوة",
+     "That's a good point.",
+     "دي نقطة حلوة."
+    ],
+    [
+     "That's why",
+     "علشان كده",
+     "That's why I prefer it.",
+     "علشان كده أنا بفضّله."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "___ my opinion, online classes are better.",
+     "opts": [
+      "In",
+      "On",
+      "At"
+     ],
+     "ans": 0,
+     "why": "بنقول In my opinion: In my opinion, online classes are better."
+    },
+    {
+     "q": "I see your ___, but I disagree.",
+     "opts": [
+      "point",
+      "opinion",
+      "think"
+     ],
+     "ans": 0,
+     "why": "التعبير I see your point: فاهم وجهة نظرك."
+    },
+    {
+     "q": "___ you're wrong is not polite. Say: I'm not sure I agree.",
+     "opts": [
+      "Saying",
+      "Say",
+      "Said"
+     ],
+     "ans": 0,
+     "why": "هنا محتاجين اسم فعل، فبنقول Saying you're wrong مش بأدب، والأحسن I'm not sure I agree."
+    }
+   ],
+   "video": "media/b1-ep17.mp4",
+   "poster": "media/b1-ep17-thumb.png",
+   "videoNote": "المقطع ٥:١١. عبارات الرأي، والموافقة، والاختلاف بأدب، وتدّي سبب، وحوارين (الكلاسات الأونلاين والعربيات الكهربا)، والتمرين. الفيديو يتشغّل بالنت (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep18",
