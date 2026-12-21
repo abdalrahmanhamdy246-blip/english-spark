@@ -1200,11 +1200,94 @@
   {
    "id": "b1ep13",
    "n": 13,
-   "title": "الأفعال المركبة: Phrasal Verbs",
+   "title": "الأفعال المركبة: get up و turn off",
    "titleEn": "Phrasal Verbs",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "فعل + كلمة صغيرة (up/down/out/off) بيدي معنى جديد. بعضها بينفصل (turn the TV off) وبعضها لأ (look for)، ولو المفعول ضمير لازم ييجي في النص: turn it off.",
+   "vocab": [
+    [
+     "get up",
+     "تصحى / تقوم من السرير",
+     "I get up at 6:00.",
+     "بصحى الساعة ٦."
+    ],
+    [
+     "turn off",
+     "تقفل (نور أو جهاز)",
+     "Please turn off the light.",
+     "اقفل النور لو سمحت."
+    ],
+    [
+     "turn down",
+     "توطّي الصوت",
+     "Please turn down the music.",
+     "وطّي الموسيقى لو سمحت."
+    ],
+    [
+     "look for",
+     "تدوّر على",
+     "I'm looking for my keys.",
+     "بدوّر على مفاتيحي."
+    ],
+    [
+     "give up",
+     "تستسلم / تسيب",
+     "Don't give up.",
+     "متستسلمش."
+    ],
+    [
+     "pick up",
+     "تشيل من الأرض / تروح تجيب حد",
+     "Can you pick me up at 8:00?",
+     "تقدر تجيبني الساعة ٨؟"
+    ],
+    [
+     "find out",
+     "تعرف / تكتشف",
+     "You'll find out how fun it is.",
+     "هتعرف قد إيه هي ممتعة."
+    ],
+    [
+     "Turn it off",
+     "اقفله (الضمير في النص)",
+     "Turn it off.",
+     "اقفله."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Please ___ the music. It's too loud.",
+     "opts": [
+      "turn down",
+      "get up",
+      "find out"
+     ],
+     "ans": 0,
+     "why": "توطية الصوت = turn down: Please turn down the music."
+    },
+    {
+     "q": "I'm ___ a new job.",
+     "opts": [
+      "looking for",
+      "giving up",
+      "turning off"
+     ],
+     "ans": 0,
+     "why": "بتدوّر على شغل = look for، ودي مش بتنفصل: I'm looking for a new job."
+    },
+    {
+     "q": "Turn the light off. → Turn ___ off.",
+     "opts": [
+      "it",
+      "them",
+      "off it"
+     ],
+     "ans": 0,
+     "why": "لو المفعول ضمير بييجي في النص: Turn it off، مش turn off it."
+    }
+   ],
+   "video": "media/b1-ep13.mp4",
+   "poster": "media/b1-ep13-thumb.png",
+   "videoNote": "المقطع ٥:١٦. مراجعة سريعة، وبعدها يعني إيه phrasal verb، وأمثلة (get up / turn off / look for / give up / pick up / find out)، والفصل وعدم الفصل، ومكان الضمير، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep14",
