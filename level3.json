@@ -372,11 +372,94 @@
   {
    "id": "b1ep4",
    "n": 4,
-   "title": "For و since",
+   "title": "For و since: إمتى وإلى إمتى",
    "titleEn": "For and Since",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "for مع المدة، وsince مع نقطة البداية، والسؤال How long...؟ — وكله مع الـ present perfect مش المضارع البسيط.",
+   "vocab": [
+    [
+     "for",
+     "لمدة (مع فترة زمنية)",
+     "I have lived here for 10 years.",
+     "عايش هنا من ١٠ سنين."
+    ],
+    [
+     "since",
+     "من (مع نقطة بداية)",
+     "I have lived here since 2016.",
+     "عايش هنا من ٢٠١٦."
+    ],
+    [
+     "for two years",
+     "لمدة سنتين",
+     "I have studied English for two years.",
+     "بدرس إنجليزي من سنتين."
+    ],
+    [
+     "since Monday",
+     "من يوم الاتنين",
+     "She has been sick since Monday.",
+     "هي تعبانة من يوم الاتنين."
+    ],
+    [
+     "How long...?",
+     "بقالك قد إيه...؟",
+     "How long have you lived here?",
+     "بقالك قد إيه عايش هنا؟"
+    ],
+    [
+     "a long time",
+     "مدة طويلة",
+     "I have known him for a long time.",
+     "أعرفه من مدة طويلة."
+    ],
+    [
+     "since I was a child",
+     "من وأنا طفل",
+     "I have known her since I was a child.",
+     "أعرفها من وأنا طفل."
+    ],
+    [
+     "known",
+     "عارف (التصريف التالت من know)",
+     "How long have you known Ali?",
+     "بقالك قد إيه تعرف علي؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I have studied English ___ two years.",
+     "opts": [
+      "for",
+      "since",
+      "from"
+     ],
+     "ans": 0,
+     "why": "two years مدة، فبنستخدم for: for two years."
+    },
+    {
+     "q": "She has been sick ___ Sunday.",
+     "opts": [
+      "for",
+      "since",
+      "in"
+     ],
+     "ans": 1,
+     "why": "Sunday نقطة بداية، فبنستخدم since: since Sunday."
+    },
+    {
+     "q": "They have lived here ___ 2019.",
+     "opts": [
+      "for",
+      "since",
+      "at"
+     ],
+     "ans": 1,
+     "why": "2019 نقطة بداية، فبنستخدم since: since 2019."
+    }
+   ],
+   "video": "media/b1-ep4.mp4",
+   "poster": "media/b1-ep4-thumb.png",
+   "videoNote": "المقطع ٥:١٦. مراجعة سريعة، وبعدها for وsince، والتايم لاين، والغلط الشائع (I live here for ten years ✗)، وحوارين، وتمرين ٤ جمل. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep5",
