@@ -92,9 +92,11 @@
       if (it.id === id) return { locked: prevLessonOpen, title: blocker };
       var done = passedStep(p[it.id]);
       if (!done) {
+        var fu = unitById(D, it.id);
+        if (fu && fu.free) continue; /* الاختبار النهائي مفتوح دايمًا ومش بيقفل اللي بعده */
         prevLessonOpen = true;
-        var u = unitById(D, it.id), rv = u ? null : reviewById(D, it.id);
-        blocker = u ? u.title : (rv ? rv.title : "");
+        var rv = fu ? null : reviewById(D, it.id);
+        blocker = fu ? fu.title : (rv ? rv.title : "");
       }
     }
     return { locked: false, title: "" };
@@ -107,8 +109,10 @@
       steps.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
         if (done) doneCount++;
-        var locked = window.__OPEN_ALL ? false : prevLessonOpen;
-        if (!done) prevLessonOpen = true;
+        var fu0 = it.type === "lesson" ? unitById(D, it.id) : null;
+        var freeStep = !!(fu0 && fu0.free);
+        var locked = window.__OPEN_ALL ? false : (prevLessonOpen && !freeStep);
+        if (!done && !freeStep) prevLessonOpen = true;
         var title = "", kind = "unit", glyph = "";
         if (it.type === "lesson") {
           var u = unitById(D, it.id);

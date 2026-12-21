@@ -2513,7 +2513,8 @@
           "ans": 0,
           "why": "النفي مع can بيبقى can't: No, I can't."
         }
-      ]
+      ],
+      "free": true
     }
   ],
   "reviews": [
