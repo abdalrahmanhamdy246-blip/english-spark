@@ -1016,11 +1016,94 @@
   {
    "id": "b1ep11",
    "n": 11,
-   "title": "جمل الوصل: Relative Clauses",
+   "title": "جمل الوصل: who و which و where",
    "titleEn": "Relative Clauses",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "who للناس، which للحاجات، that للاتنين، where للأماكن، وبنشيلها لما تبقى مفعول بس مش لما تبقى فاعل.",
+   "vocab": [
+    [
+     "who",
+     "اللي (للناس)",
+     "The man who lives next door is a doctor.",
+     "الراجل اللي ساكن جنبنا دكتور."
+    ],
+    [
+     "which",
+     "اللي (للحاجات)",
+     "The book which I bought is interesting.",
+     "الكتاب اللي اشتريته مشوّق."
+    ],
+    [
+     "that",
+     "اللي (للناس والحاجات)",
+     "The woman that called you is my sister.",
+     "الست اللي كلمتك دي أختي."
+    ],
+    [
+     "where",
+     "اللي (للأماكن)",
+     "This is the cafe where we met.",
+     "ده الكافيه اللي اتقابلنا فيه."
+    ],
+    [
+     "the one which",
+     "اللي (بدل الاسم)",
+     "Is it the one which serves seafood?",
+     "هو اللي بيقدم سمك؟"
+    ],
+    [
+     "the guy who",
+     "الشخص اللي",
+     "He's the guy who fixed my computer.",
+     "ده الشخص اللي صلّح الكمبيوتر بتاعي."
+    ],
+    [
+     "leave it out",
+     "نشيلها (who/which/that)",
+     "The film we watched was great.",
+     "الفيلم اللي اتفرجنا عليه كان حلو."
+    ],
+    [
+     "the shop where",
+     "المحل اللي",
+     "That's the shop where I work.",
+     "ده المحل اللي بشتغل فيه."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "The man ___ lives next door is a doctor.",
+     "opts": [
+      "who",
+      "which",
+      "where"
+     ],
+     "ans": 0,
+     "why": "للناس بنستخدم who: The man who lives next door."
+    },
+    {
+     "q": "The book ___ I bought is interesting.",
+     "opts": [
+      "which",
+      "who",
+      "where"
+     ],
+     "ans": 0,
+     "why": "للحاجات بنستخدم which: The book which I bought."
+    },
+    {
+     "q": "This is the cafe ___ we met.",
+     "opts": [
+      "where",
+      "which",
+      "who"
+     ],
+     "ans": 0,
+     "why": "للأماكن بنستخدم where: the cafe where we met."
+    }
+   ],
+   "video": "media/b1-ep11.mp4",
+   "poster": "media/b1-ep11-thumb.png",
+   "videoNote": "المقطع ٥:٠٩. مراجعة سريعة، وبعدها who للناس وwhich للحاجات وthat للاتنين وwhere للأماكن، وإمتى نشيل الكلمة، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep12",
