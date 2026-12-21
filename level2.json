@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٨ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٩ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٨ حلقة من السلسلة الجديدة",
+      "sub": "١٩ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -81,6 +81,10 @@
         {
           "type": "lesson",
           "id": "a2ep18"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep19"
         }
       ]
     }
@@ -2098,6 +2102,98 @@
           ],
           "ans": 0,
           "why": "قال: No, you don't have to."
+        }
+      ]
+    },
+    {
+      "id": "a2ep19",
+      "n": 19,
+      "title": "احكي حكاية بالماضي",
+      "titleEn": "Telling a Story · Episode 19",
+      "goal": "في آخر الدرس تقدر تحكي حكاية بالماضي: ترتّب بـ first / then / after that / finally، وتربط بـ so وbecause، وتستخدم was/were + ing مع الماضي البسيط: I was cooking when the phone rang.",
+      "video": "media/a2-ep19.mp4",
+      "poster": "media/a2-ep19-thumb.png",
+      "videoNote": "المقطع 5:25. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "first",
+          "أول حاجة",
+          "First, I woke up.",
+          "أول حاجة، صحيت."
+        ],
+        [
+          "then",
+          "بعدين",
+          "Then, I had breakfast.",
+          "بعدين فطرت."
+        ],
+        [
+          "after that",
+          "بعد كده",
+          "After that, I went to work.",
+          "بعد كده روحت الشغل."
+        ],
+        [
+          "finally",
+          "وفي الآخر",
+          "Finally, the owner came and said thank you.",
+          "وفي الآخر صاحب المحفظة جه وقال شكرًا."
+        ],
+        [
+          "so",
+          "فـ / علشان كده (نتيجة)",
+          "I was tired, so I went to bed early.",
+          "كنت تعبان، فنمت بدري."
+        ],
+        [
+          "because",
+          "لأن (سبب)",
+          "I stayed home because I was sick.",
+          "قعدت في البيت لأني كنت تعبان."
+        ],
+        [
+          "wallet",
+          "محفظة",
+          "I saw a wallet on the street.",
+          "شفت محفظة في الشارع."
+        ],
+        [
+          "owner",
+          "صاحب الحاجة",
+          "The owner came and said thank you.",
+          "صاحب المحفظة جه وقال شكرًا."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "I ___ cooking when the phone rang.",
+          "opts": [
+            "was",
+            "were",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع I في الماضي المستمر بنقول was: I was cooking."
+        },
+        {
+          "q": "___ I was walking, I saw Ali.",
+          "opts": [
+            "While",
+            "When",
+            "During"
+          ],
+          "ans": 0,
+          "why": "while بتيجي مع الماضي المستمر: While I was walking, I saw Ali."
+        },
+        {
+          "q": "I was tired, ___ I went to bed early.",
+          "opts": [
+            "so",
+            "because",
+            "but"
+          ],
+          "ans": 0,
+          "why": "so بتيجي مع النتيجة: كنت تعبان، فنمت بدري."
         }
       ]
     }
