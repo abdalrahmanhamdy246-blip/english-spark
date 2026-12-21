@@ -1,13 +1,13 @@
 {
   "level": {
     "title": "المستوى التالت",
-    "sub": "B1 · ٢٠ حلقة — الحلقات بتنزل واحدة واحدة"
+    "sub": "B1 · ٢٠ حلقة — حلقة ١ نزلت والباقي بيتسجل"
   },
   "stages": [
     {
       "id": "s1",
       "title": "المستوى التالت",
-      "sub": "٢٠ حلقة — الحلقات بتنزل واحدة واحدة",
+      "sub": "٢٠ حلقة — حلقة ١ نزلت والباقي بيتسجل",
       "items": [
         {
           "type": "lesson",
@@ -98,9 +98,92 @@
       "n": 1,
       "title": "الـ Present Perfect: خبرات في حياتك",
       "titleEn": "Present Perfect — Experiences",
-      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-      "vocab": [],
-      "quiz": []
+      "goal": "بنحكي عن تجارب في حياتنا من غير ما نحدد إمتى: have / has + التصريف التالت. الحلقة فيها الأفعال الشاذة، النفي والسؤال، وحوارين وتمرين.",
+      "vocab": [
+        [
+          "have visited",
+          "زُرت (خبرة في حياتك)",
+          "I have visited Alexandria.",
+          "زرت إسكندرية."
+        ],
+        [
+          "has seen",
+          "شاف (هو أو هي)",
+          "She has seen that movie.",
+          "هي شافت الفيلم ده."
+        ],
+        [
+          "gone",
+          "راح (التصريف التالت من go)",
+          "He has gone to Aswan.",
+          "هو راح أسوان."
+        ],
+        [
+          "seen",
+          "شاف (التصريف التالت من see)",
+          "I have seen Abu Simbel.",
+          "شفت أبو سمبل."
+        ],
+        [
+          "eaten",
+          "أكل (التصريف التالت من eat)",
+          "Have you eaten sushi?",
+          "أكلت سوشي قبل كده؟"
+        ],
+        [
+          "been",
+          "كان أو راح (التصريف التالت من be)",
+          "I have been there twice.",
+          "رحت هناك مرتين."
+        ],
+        [
+          "done",
+          "عمل (التصريف التالت من do)",
+          "What have you done today?",
+          "عملت إيه النهاردة؟"
+        ],
+        [
+          "yet",
+          "لسه (في النفي والسؤال)",
+          "I haven't been there yet.",
+          "لسه ما رحتش هناك."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "I ___ visited Alexandria.",
+          "opts": [
+            "have",
+            "has",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع I بنقول have + التصريف التالت: I have visited."
+        },
+        {
+          "q": "She ___ seen that movie.",
+          "opts": [
+            "have",
+            "has",
+            "had"
+          ],
+          "ans": 1,
+          "why": "مع she بنقول has: She has seen."
+        },
+        {
+          "q": "___ you ever been to Aswan?",
+          "opts": [
+            "Have",
+            "Has",
+            "Did"
+          ],
+          "ans": 0,
+          "why": "السؤال بـ Have مع you: Have you ever been to Aswan?"
+        }
+      ],
+      "video": "media/b1-ep1.mp4",
+      "poster": "media/b1-ep1-thumb.png",
+      "videoNote": "المقطع ٥:١٤. بتبدأ بسؤال مراجعة من A2، وبعدها التكوين والنفي والسؤال والأفعال الشاذة وحوارين وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
     },
     {
       "id": "b1ep2",
