@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٩ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ٢٠ حلقة — المستوى كامل"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٩ حلقة من السلسلة الجديدة",
+      "sub": "٢٠ حلقة — المستوى كامل",
       "items": [
         {
           "type": "lesson",
@@ -85,6 +85,10 @@
         {
           "type": "lesson",
           "id": "a2ep19"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep20"
         }
       ]
     }
@@ -2194,6 +2198,118 @@
           ],
           "ans": 0,
           "why": "so بتيجي مع النتيجة: كنت تعبان، فنمت بدري."
+        }
+      ]
+    },
+    {
+      "id": "a2ep20",
+      "n": 20,
+      "title": "مراجعة واختبار المستوى",
+      "titleEn": "Review & Test · Episode 20",
+      "goal": "ده اختبار المستوى التاني: ١٥ سؤال في الفيديو (قواعد، حياة يومية، مواقف) وعدّاد ٦ ثواني لكل سؤال. ١٣ لـ١٥ إجابة صح يعني مستواك ممتاز، وأقل من ٩ راجع الحلقات تاني.",
+      "video": "media/a2-ep20.mp4",
+      "poster": "media/a2-ep20-thumb.png",
+      "videoNote": "المقطع 5:18. الفيديو ده مراجعة واختبار: جاوب بصوت عالي قبل ما الوقت يخلص. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "What do you do every morning?",
+          "بتعمل إيه كل صباح؟",
+          "What do you do every morning?",
+          "حاضر بسيط للعادات."
+        ],
+        [
+          "What are you doing right now?",
+          "بتعمل إيه دلوقتي؟",
+          "What are you doing right now?",
+          "حاضر مستمر للي بيحصل دلوقتي."
+        ],
+        [
+          "Where were you yesterday?",
+          "كنت فين امبارح؟",
+          "Where were you yesterday?",
+          "was / were للماضي."
+        ],
+        [
+          "What did you do last weekend?",
+          "عملت إيه الويكند اللي فات؟",
+          "What did you do last weekend?",
+          "الماضي البسيط بـ did."
+        ],
+        [
+          "What is the best food in your country?",
+          "إيه أحسن أكل في بلدك؟",
+          "What is the best food in your country?",
+          "التفضيل بـ the best."
+        ],
+        [
+          "Compare two cities.",
+          "قارن بين مدينتين.",
+          "Cairo is bigger than Alexandria.",
+          "المقارنة بـ -er + than."
+        ],
+        [
+          "What's the weather like today?",
+          "الجو عامل إيه النهاردة؟",
+          "What's the weather like today?",
+          "سؤال الطقس."
+        ],
+        [
+          "What are you going to do next weekend?",
+          "هتعمل إيه الويكند الجاي؟",
+          "What are you going to do next weekend?",
+          "الخطط بـ going to."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "إزاي تسأل حد عن اللي بيعمله كل يوم؟",
+          "opts": [
+            "What do you do every morning?",
+            "What are you doing right now?",
+            "What did you do last weekend?"
+          ],
+          "ans": 0,
+          "why": "العادة اليومية بحاضر بسيط: what do you do every morning?"
+        },
+        {
+          "q": "إزاي تسأل عن اللي بيحصل دلوقتي؟",
+          "opts": [
+            "What do you do now?",
+            "What are you doing right now?",
+            "What were you doing?"
+          ],
+          "ans": 1,
+          "why": "اللي بيحصل دلوقتي بحاضر مستمر: what are you doing right now?"
+        },
+        {
+          "q": "كمّل: Where ___ you yesterday?",
+          "opts": [
+            "was",
+            "were",
+            "did"
+          ],
+          "ans": 1,
+          "why": "مع you بنقول were: where were you yesterday?"
+        },
+        {
+          "q": "عايز تقارن بين مدينتين، تستخدم إيه؟",
+          "opts": [
+            "the best",
+            "bigger than",
+            "one of the"
+          ],
+          "ans": 1,
+          "why": "المقارنة بـ -er + than: Cairo is bigger than Alexandria."
+        },
+        {
+          "q": "في المحل، إزاي تطلب مقاس أصغر؟",
+          "opts": [
+            "Do you have a smaller size?",
+            "Do you have the smallest size?",
+            "You have small size?"
+          ],
+          "ans": 0,
+          "why": "الطلب: Do you have a smaller size?"
         }
       ]
     }
