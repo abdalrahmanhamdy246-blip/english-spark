@@ -537,6 +537,25 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .wd{cursor:pointer;border-radius:6px;padding:0 1px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(227,182,75,.35)}
 .wd.on{background:var(--chip)}
 .story-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+/* القصص المتدرجة (فيديو) */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:560px){.story-grid{grid-template-columns:1fr}}
+.story-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);font-family:inherit;text-align:right;cursor:pointer}
+.story-card.locked{opacity:.6;cursor:default}
+.story-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--navy2))}
+.story-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.story-play{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#e6eef8}
+.story-play i{width:44px;height:44px;border-radius:50%;background:rgba(227,182,75,.94);color:#0d2340;display:grid;place-items:center;font-style:normal;font-size:15px;padding-right:3px}
+.story-badge{position:absolute;top:8px;left:8px;background:rgba(13,35,64,.85);color:#f6d98a;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.4px;direction:ltr}
+.story-meta{display:block;padding:9px 11px 11px}
+.story-meta .sm-t{display:block;font-size:14px;font-weight:800;line-height:1.35}
+.story-meta .sm-s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.sp-overlay{position:fixed;inset:0;z-index:900;background:rgba(6,15,26,.84);display:flex;align-items:center;justify-content:center;padding:14px}
+.sp-box{width:100%;max-width:860px;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sp-top b{font-size:14px;color:var(--ink)}
+.sp-top small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sp-close{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:32px;height:32px;font-size:14px;cursor:pointer;font-family:inherit;flex:0 0 auto}
 .word-sheet{position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(13,35,64,.25);padding:14px;z-index:130}
 .ws-word{font-size:22px;font-weight:800;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .ws-ar{font-size:15px;color:var(--ink);margin-top:4px;unicode-bidi:plaintext}
@@ -1466,7 +1485,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "253";
+window.__QV = "254";
 window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
@@ -3638,6 +3657,62 @@ function speakChunks(text, rate) {
   } catch (e) { toast("النطق مش شغال على الجهاز ده"); }
 }
 
+/* القصص المتدرجة: فيديو + ثمبنيل، من A1 لـC1 */
+const STORY_SERIES = [
+  { lvl: "A1", title: "The Lost Key", ar: "المفتاح المفقود", dur: "٢:٠٥", video: "media/stories-s1.mp4", poster: "media/stories-s1-thumb.png" },
+  { lvl: "A2" }, { lvl: "B1" }, { lvl: "B2" }, { lvl: "C1" }
+];
+const AR_NUM = ["١", "٢", "٣", "٤", "٥"];
+function renderStorySeries() {
+  const cards = STORY_SERIES.map(function (s, i) {
+    if (s.video) {
+      return '<button class="story-card" type="button" data-sstory="' + i + '">' +
+        '<span class="story-thumb"><img src="' + esc(s.poster) + '" alt="">' +
+        '<span class="story-badge">' + s.lvl + '</span>' +
+        '<span class="story-play"><i>▶</i></span></span>' +
+        '<span class="story-meta"><span class="sm-t" dir="auto">' + esc(s.title) + '</span>' +
+        '<span class="sm-s">' + esc(s.ar) + " · " + s.dur + '</span></span>' +
+      '</button>';
+    }
+    return '<div class="story-card locked">' +
+      '<span class="story-thumb"><span class="story-badge">' + s.lvl + '</span>' +
+      '<span class="story-play">🔒</span></span>' +
+      '<span class="story-meta"><span class="sm-t">' + L("قصة " + AR_NUM[i], "Story " + (i + 1)) + '</span>' +
+      '<span class="sm-s">' + L("هتنزل قريب", "Coming soon") + '</span></span>' +
+    '</div>';
+  }).join("");
+  return '<h2 class="section-title">' + L("قصص متدرجة · A1 → C1", "Graded stories · A1 → C1") + '</h2>' +
+    '<div class="story-grid">' + cards + '</div>';
+}
+function openStorySeries(i) {
+  const s = STORY_SERIES[i];
+  if (!s || !s.video) return;
+  closeStorySeries();
+  const box = document.createElement("div");
+  box.id = "storyPlayer";
+  box.className = "sp-overlay";
+  box.innerHTML = '<div class="sp-box" role="dialog" aria-modal="true">' +
+    '<div class="sp-top"><div><b dir="auto">' + esc(s.title) + '</b><small>' + esc(s.ar) + " · " + s.lvl + " · " + s.dur + '</small></div>' +
+    '<button class="sp-close" type="button" id="spClose">✕</button></div>' +
+    '<video controls playsinline preload="metadata" poster="' + esc(s.poster) + '" src="' + esc(s.video) + "?v=" + (window.__QV || "112") + '" style="display:block;width:100%;height:auto;background:#000"></video>' +
+  '</div>';
+  document.body.appendChild(box);
+  box.addEventListener("click", function (e) {
+    if (e.target === box || (e.target.id && e.target.id === "spClose")) closeStorySeries();
+  });
+  document.addEventListener("keydown", spStoryKey);
+}
+function spStoryKey(e) { if (e.key === "Escape") closeStorySeries(); }
+function closeStorySeries() {
+  const b = document.getElementById("storyPlayer");
+  if (b) { const v = b.querySelector("video"); if (v) { try { v.pause(); } catch (e) {} } b.remove(); }
+  document.removeEventListener("keydown", spStoryKey);
+}
+document.addEventListener("click", function (e) {
+  const c = e.target.closest ? e.target.closest("[data-sstory]") : null;
+  if (!c) return;
+  openStorySeries(parseInt(c.getAttribute("data-sstory"), 10));
+});
 function renderStories() {
   const el = document.getElementById("view-stories");
   if (!el) return;
@@ -3663,7 +3738,7 @@ function renderStories() {
       '<div class="s-sub" dir="auto">' + esc(STORY.titleAr) + "</div>" +
       '<div class="s-sub" style="margin-top:8px">' + done + L(" من 3 فصول", " of 3 chapters") + "</div>" +
     "</div>" +
-    '<div class="card">' + rows + "</div>";
+    '<div class="card">' + rows + "</div>" + renderStorySeries();
 }
 
 function openChapter(i) {
@@ -4236,6 +4311,7 @@ renderLessons();
 </script>
 </body>
   </html>
+
 
 
 
