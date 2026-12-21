@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٣ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٤ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٣ حلقة من السلسلة الجديدة",
+      "sub": "١٤ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -61,6 +61,10 @@
         {
           "type": "lesson",
           "id": "a2ep13"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep14"
         }
       ]
     }
@@ -1518,6 +1522,118 @@
           ],
           "ans": 0,
           "why": "آنا قالت: I'm going to travel to Aswan with Mona."
+        }
+      ]
+    },
+    {
+      "id": "a2ep14",
+      "n": 14,
+      "title": "الطقس والفصول",
+      "titleEn": "Weather & Seasons · Episode 14",
+      "goal": "في آخر الدرس تقدر تتكلم عن الطقس: What's the weather like today? It's hot and sunny، وتعرف الفصول الأربعة وإن بنقول in summer وin winter.",
+      "video": "media/a2-ep14.mp4",
+      "poster": "media/a2-ep14-thumb.png",
+      "videoNote": "المقطع 5:15. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "sunny",
+          "مشمس",
+          "It is sunny today.",
+          "النهاردة شمس."
+        ],
+        [
+          "cloudy",
+          "مغيّم",
+          "It is cloudy and windy.",
+          "الجو مغيّم وفيه هوا."
+        ],
+        [
+          "rainy",
+          "ممطر",
+          "It's a rainy day.",
+          "يوم ممطر."
+        ],
+        [
+          "windy",
+          "فيه هوا",
+          "It is cloudy and windy.",
+          "الجو مغيّم وفيه هوا."
+        ],
+        [
+          "snowy",
+          "مثلج",
+          "It is snowy in winter.",
+          "بيتلج في الشتا."
+        ],
+        [
+          "What's the weather like?",
+          "الجو عامل إيه؟",
+          "What's the weather like today?",
+          "الجو عامل إيه النهاردة؟"
+        ],
+        [
+          "temperature",
+          "درجة الحرارة",
+          "What's the temperature?",
+          "درجة الحرارة كام؟"
+        ],
+        [
+          "forecast",
+          "توقعات الجو",
+          "What is the forecast for tomorrow?",
+          "توقعات بكرة إيه؟"
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: It ___ sunny today.",
+          "opts": [
+            "is",
+            "are",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع it بنستخدم is: it is sunny today."
+        },
+        {
+          "q": "إزاي تسأل عن الطقس؟",
+          "opts": [
+            "What's the weather like?",
+            "What's the weather as?",
+            "What's the weather look?"
+          ],
+          "ans": 0,
+          "why": "التعبير الثابت: What's the weather like?"
+        },
+        {
+          "q": "كمّل: ___ summer, it is hot.",
+          "opts": [
+            "in",
+            "on",
+            "at"
+          ],
+          "ans": 0,
+          "why": "مع الفصول بنقول in: in summer، in winter."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "Summer is hotter than spring.",
+            "Summer is more hot than spring.",
+            "Summer is hoter than spring."
+          ],
+          "ans": 0,
+          "why": "hot بتضاعف الحرف: hot ← hotter، فبنقول hotter than."
+        },
+        {
+          "q": "علي قال الجو في موسكو إيه؟",
+          "opts": [
+            "متجمد، ٥ تحت الصفر وبتتلج",
+            "حار وشمس، ٣٠ درجة",
+            "ممطر وبارد شوية"
+          ],
+          "ans": 0,
+          "why": "علي: It's freezing. It is -5° and it is snowing."
         }
       ]
     }
