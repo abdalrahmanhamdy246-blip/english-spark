@@ -1466,7 +1466,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "252";
+window.__QV = "253";
 window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
@@ -2100,7 +2100,7 @@ function level4Done() {
 function level5Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.c1") || "{}") || {}, n = 0;
-    ["c1l1","c1r1","c1l2","c1r2","c1l3","c1r3","c1l4","c1l5","c1r4","c1l6","c1rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
+    ["c1l1","c1l2","c1l3","c1l4","c1l5","c1l6","c1l7","c1l8","c1l9","c1l10","c1l11","c1l12","c1l13","c1l14","c1l15","c1l16","c1l17","c1l18","c1l19","c1l20"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
@@ -4236,6 +4236,7 @@ renderLessons();
 </script>
 </body>
   </html>
+
 
 
 
