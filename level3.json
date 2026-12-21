@@ -740,11 +740,94 @@
   {
    "id": "b1ep8",
    "n": 8,
-   "title": "الشرط التاني: Second Conditional",
+   "title": "الشرط التاني: لو كان عندي، كنت عملت",
    "titleEn": "Second Conditional",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "if + الماضي البسيط و would + الفعل الأساسي للحالات الخيالية أو اللي مش متوقعة، وwere مع كل الضمائر، وIf I were you للنصيحة.",
+   "vocab": [
+    [
+     "If I had...",
+     "لو كان عندي...",
+     "If I had a lot of money, I would travel.",
+     "لو كان عندي فلوس كتير، كنت سافرت."
+    ],
+    [
+     "would travel",
+     "كنت سافرت",
+     "I would travel the world.",
+     "كنت لفيت العالم."
+    ],
+    [
+     "If I were you",
+     "لو كنت مكانك",
+     "If I were you, I would see a doctor.",
+     "لو كنت مكانك، كنت رحت لدكتور."
+    ],
+    [
+     "wouldn't",
+     "مش كنت هـ (would not)",
+     "I wouldn't do that if I were you.",
+     "مش كنت هعمل كده لو كنت مكانك."
+    ],
+    [
+     "If I were rich",
+     "لو كنت غني",
+     "If I were rich, I would buy a house.",
+     "لو كنت غني، كنت اشتريت بيت."
+    ],
+    [
+     "What would you do if...?",
+     "كنت هتعمل إيه لو...؟",
+     "What would you do if you won the lottery?",
+     "كنت هتعمل إيه لو كسبت اللوتري؟"
+    ],
+    [
+     "won",
+     "كسب (الماضي من win)",
+     "If you won a million pounds...",
+     "لو كسبت مليون جنيه..."
+    ],
+    [
+     "politely",
+     "بأدب",
+     "I would talk to him politely.",
+     "كنت هكلمه بأدب."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "If I ___ a lot of money, I would travel.",
+     "opts": [
+      "had",
+      "have",
+      "will have"
+     ],
+     "ans": 0,
+     "why": "الشرط التاني: if + الماضي البسيط، والنتيجة would + الفعل: If I had a lot of money, I would travel."
+    },
+    {
+     "q": "If I ___ you, I would see a doctor.",
+     "opts": [
+      "were",
+      "am",
+      "will be"
+     ],
+     "ans": 0,
+     "why": "بنقول If I were you للنصيحة: If I were you, I would see a doctor."
+    },
+    {
+     "q": "I wouldn't do that if I ___ you.",
+     "opts": [
+      "were",
+      "was being",
+      "am"
+     ],
+     "ans": 0,
+     "why": "were مع كل الضمائر في الشرط التاني: if I were you."
+    }
+   ],
+   "video": "media/b1-ep8.mp4",
+   "poster": "media/b1-ep8-thumb.png",
+   "videoNote": "المقطع ٥:٢٦. مراجعة سريعة، وبعدها الشرط التاني، وإن had هنا معناها الحاضر مش الماضي، وwere مع كل الضمائر، وIf I were you، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep9",
