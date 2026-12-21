@@ -556,11 +556,94 @@
   {
    "id": "b1ep6",
    "n": 6,
-   "title": "Might و may و could",
+   "title": "Might و may و could: ممكن ومش متأكد",
    "titleEn": "Might, May, Could",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "might وmay وcould + الفعل الأساسي لما تكون الحاجة ممكنة بس مش أكيدة، وmight not للنفي، والمقارنة: will ١٠٠٪، going to ٩٠٪، might/may/could ٥٠٪.",
+   "vocab": [
+    [
+     "might",
+     "ممكن (احتمال)",
+     "It might rain tomorrow.",
+     "ممكن تمطر بكرة."
+    ],
+    [
+     "may",
+     "ممكن (أكتر رسمية)",
+     "She may come.",
+     "ممكن تيجي."
+    ],
+    [
+     "could",
+     "ممكن (أو ممكن يكون)",
+     "We could be late.",
+     "ممكن نتأخر."
+    ],
+    [
+     "might not",
+     "ممكن ما...ش",
+     "She might not come.",
+     "ممكن ما تيجيش."
+    ],
+    [
+     "I'm not sure",
+     "مش متأكد",
+     "I'm not sure. I might stay at home.",
+     "مش متأكد، ممكن أفضل في البيت."
+    ],
+    [
+     "It depends",
+     "على حسب",
+     "I might. It depends on my work.",
+     "ممكن، على حسب شغلي."
+    ],
+    [
+     "maybe",
+     "يمكن",
+     "Maybe it will rain. = It might rain.",
+     "يمكن تمطر = It might rain."
+    ],
+    [
+     "forecast",
+     "توقعات الجو",
+     "The weather forecast says it may be cloudy.",
+     "توقعات الجو بتقول ممكن يكون مغيم."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "It ___ rain tomorrow.",
+     "opts": [
+      "might",
+      "must",
+      "should"
+     ],
+     "ans": 0,
+     "why": "احتمال مش متأكد، فبنستخدم might: It might rain tomorrow."
+    },
+    {
+     "q": "She ___ not come today.",
+     "opts": [
+      "might",
+      "will",
+      "is"
+     ],
+     "ans": 0,
+     "why": "النفي مع الاحتمال بـ might not: She might not come."
+    },
+    {
+     "q": "We ___ be late.",
+     "opts": [
+      "could",
+      "must",
+      "have"
+     ],
+     "ans": 0,
+     "why": "could + الفعل الأساسي للاحتمال: We could be late."
+    }
+   ],
+   "video": "media/b1-ep6.mp4",
+   "poster": "media/b1-ep6-thumb.png",
+   "videoNote": "المقطع ٥:٢٠. مراجعة سريعة، وبعدها might وmay وcould للاحتمال، وmight not، ومقارنة النسب (will ١٠٠٪، going to ٩٠٪، might/may/could ٥٠٪)، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep7",
