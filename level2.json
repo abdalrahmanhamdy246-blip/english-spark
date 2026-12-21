@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٦ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٧ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٦ حلقة من السلسلة الجديدة",
+      "sub": "١٧ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -73,6 +73,10 @@
         {
           "type": "lesson",
           "id": "a2ep16"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep17"
         }
       ]
     }
@@ -1866,6 +1870,118 @@
           ],
           "ans": 0,
           "why": "الموظف قال: Your room is 305."
+        }
+      ]
+    },
+    {
+      "id": "a2ep17",
+      "n": 17,
+      "title": "التليفون والعزومات",
+      "titleEn": "Phone Calls & Invitations · Episode 17",
+      "goal": "في آخر الدرس تقدر تبدأ مكالمة وتاخد رسالة: This is Ali، Can I take a message?، وتعزم حد بـ Would you like to come…? وترفض بأدب: I'd love to, but I'm busy.",
+      "video": "media/a2-ep17.mp4",
+      "poster": "media/a2-ep17-thumb.png",
+      "videoNote": "المقطع 5:12. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "This is Ali.",
+          "أنا علي (في التليفون)",
+          "Hello, this is Ali.",
+          "ألو، أنا علي. (في التليفون بنقول this is مش I am)"
+        ],
+        [
+          "Can I speak to…?",
+          "ممكن أكلم …؟",
+          "Can I speak to Anna, please?",
+          "ممكن أكلم آنا، لو سمحت؟"
+        ],
+        [
+          "hold on",
+          "استنى لحظة",
+          "Hold on, please.",
+          "استنى لحظة، لو سمحت."
+        ],
+        [
+          "take a message",
+          "ياخد رسالة",
+          "Can I take a message?",
+          "أخد رسالة؟ (لما اللي بيتكلم عنه مش موجود)"
+        ],
+        [
+          "call back",
+          "يتصل تاني",
+          "Could you ask her to call me back?",
+          "ممكن تقولها تتصل بيّا تاني؟"
+        ],
+        [
+          "Would you like to…?",
+          "تحب …؟ (عزومة)",
+          "Would you like to come to dinner?",
+          "تحب تيجي على العشا؟"
+        ],
+        [
+          "I'd love to.",
+          "نفسي آجي (قبول)",
+          "Yes, I'd love to.",
+          "أيوه، نفسي آجي."
+        ],
+        [
+          "I'd love to, but…",
+          "نفسي، بس … (رفض بأدب)",
+          "I'd love to, but I'm busy.",
+          "نفسي آجي، بس أنا مشغول."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: Hello. ___ is Ali.",
+          "opts": [
+            "This",
+            "That",
+            "Here"
+          ],
+          "ans": 0,
+          "why": "في التليفون بنقول This is Ali، مش I am Ali."
+        },
+        {
+          "q": "كمّل: Would you like ___ come to dinner?",
+          "opts": [
+            "to",
+            "for",
+            "at"
+          ],
+          "ans": 0,
+          "why": "بعد Would you like بنحط to + الفعل: would you like to come."
+        },
+        {
+          "q": "كمّل: Sorry, I ___ . I have a class.",
+          "opts": [
+            "can't",
+            "don't",
+            "not"
+          ],
+          "ans": 0,
+          "why": "الرفض المهذب: Sorry, I can't. I have a class."
+        },
+        {
+          "q": "اللي رد على التليفون قال إيه عن آنا؟",
+          "opts": [
+            "مش موجودة دلوقتي، وأخد رسالة",
+            "هي في الشغل وهترجع بكرة",
+            "مش عارف هي فين"
+          ],
+          "ans": 0,
+          "why": "قال: She isn't here right now. Can I take a message?"
+        },
+        {
+          "q": "علي عزم مين على العشا يوم الجمعة؟",
+          "opts": [
+            "آنا وصاحبها اللي رد",
+            "آنا بس",
+            "عمر ومريم"
+          ],
+          "ans": 0,
+          "why": "علي عايز يعزم آنا، وسأل اللي رد: Would you like to come too?"
         }
       ]
     }
