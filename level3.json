@@ -1,1 +1,430 @@
-{"level":{"title":"المستوى التالت","sub":"B1 · الحلقات لسه بتتسجل"},"stages":[{"id":"s1","n":1,"title":"المستوى التالت","sub":"الحلقات لسه بتتسجل","items":[]}],"units":[],"reviews":[]}
+{
+  "level": {
+    "title": "المستوى التالت",
+    "sub": "B1 · ٢٠ حلقة — الحلقات بتنزل واحدة واحدة"
+  },
+  "stages": [
+    {
+      "id": "s1",
+      "title": "المستوى التالت",
+      "sub": "٢٠ حلقة — الحلقات بتنزل واحدة واحدة",
+      "items": [
+        {
+          "type": "lesson",
+          "id": "b1ep1"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep2"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep3"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep4"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep5"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep6"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep7"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep8"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep9"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep10"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep11"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep12"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep13"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep14"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep15"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep16"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep17"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep18"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep19"
+        },
+        {
+          "type": "lesson",
+          "id": "b1ep20"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "b1ep1",
+      "n": 1,
+      "title": "الـ Present Perfect: خبرات في حياتك",
+      "titleEn": "Present Perfect — Experiences",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep2",
+      "n": 2,
+      "title": "Ever و never و already و yet و just",
+      "titleEn": "Ever, Never, Already, Yet, Just",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep3",
+      "n": 3,
+      "title": "Present Perfect ولا Past Simple؟",
+      "titleEn": "Present Perfect vs Past Simple",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep4",
+      "n": 4,
+      "title": "For و since",
+      "titleEn": "For and Since",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep5",
+      "n": 5,
+      "title": "Will و going to",
+      "titleEn": "Will and Going to",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep6",
+      "n": 6,
+      "title": "Might و may و could",
+      "titleEn": "Might, May, Could",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep7",
+      "n": 7,
+      "title": "الشرط الأول: First Conditional",
+      "titleEn": "First Conditional",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep8",
+      "n": 8,
+      "title": "الشرط التاني: Second Conditional",
+      "titleEn": "Second Conditional",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep9",
+      "n": 9,
+      "title": "المبني للمجهول: Passive Voice",
+      "titleEn": "Passive Voice",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep10",
+      "n": 10,
+      "title": "Used to: زمان كنت",
+      "titleEn": "Used to",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep11",
+      "n": 11,
+      "title": "جمل الوصل: Relative Clauses",
+      "titleEn": "Relative Clauses",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep12",
+      "n": 12,
+      "title": "الكلام المنقول: Reported Speech",
+      "titleEn": "Reported Speech",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep13",
+      "n": 13,
+      "title": "الأفعال المركبة: Phrasal Verbs",
+      "titleEn": "Phrasal Verbs",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep14",
+      "n": 14,
+      "title": "الاستنتاج: must / might / can't",
+      "titleEn": "Must, Might, Can't (Deduction)",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep15",
+      "n": 15,
+      "title": "الشغل والانترفيو",
+      "titleEn": "Jobs and Interviews",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep16",
+      "n": 16,
+      "title": "التكنولوجيا والسوشيال ميديا",
+      "titleEn": "Technology and Social Media",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep17",
+      "n": 17,
+      "title": "إزاي تقول رأيك",
+      "titleEn": "Giving Opinions",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep18",
+      "n": 18,
+      "title": "مشاكل السفر والشكاوى",
+      "titleEn": "Travel Problems and Complaints",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep19",
+      "n": 19,
+      "title": "الإيميلات واللغة الرسمية",
+      "titleEn": "Emails and Formal Language",
+      "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
+      "vocab": [],
+      "quiz": []
+    },
+    {
+      "id": "b1ep20",
+      "n": 20,
+      "title": "مراجعة واختبار المستوى",
+      "titleEn": "Review and Test",
+      "goal": "ده الاختبار النهائي للمستوى التالت: ١٥ سؤال (قواعد، حياة يومية، مواقف) من كل اللي هتتعلمه في B1. جاوب ١١ من ١٥ (٧٠٪) على الأقل والمستوى اللي بعده يفتح.",
+      "vocab": [],
+      "free": true,
+      "quiz": [
+        {
+          "q": "I ___ never been to London.",
+          "opts": [
+            "have",
+            "has",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع I بنقول have: I have never been to London."
+        },
+        {
+          "q": "She has ___ finished her homework.",
+          "opts": [
+            "yet",
+            "already",
+            "ever"
+          ],
+          "ans": 1,
+          "why": "already مع الإثبات: خلصت واجبها بالفعل."
+        },
+        {
+          "q": "We have lived here ___ 2019.",
+          "opts": [
+            "for",
+            "since",
+            "from"
+          ],
+          "ans": 1,
+          "why": "since مع نقطة بداية في الزمن: since 2019."
+        },
+        {
+          "q": "They ___ married for ten years.",
+          "opts": [
+            "have been",
+            "are being",
+            "were"
+          ],
+          "ans": 0,
+          "why": "for ten years مع المضارع التام: have been married."
+        },
+        {
+          "q": "If it rains, I ___ at home.",
+          "opts": [
+            "would stay",
+            "will stay",
+            "stayed"
+          ],
+          "ans": 1,
+          "why": "الشرط الأول: if + حاضر بسيط، والنتيجة will + فعل."
+        },
+        {
+          "q": "If I had more money, I ___ a new phone.",
+          "opts": [
+            "will buy",
+            "bought",
+            "would buy"
+          ],
+          "ans": 2,
+          "why": "الشرط التاني: if + past simple، والنتيجة would + فعل."
+        },
+        {
+          "q": "The letter ___ yesterday.",
+          "opts": [
+            "was sent",
+            "is sent",
+            "sent"
+          ],
+          "ans": 0,
+          "why": "المبني للمجهول في الماضي: was + التصريف التالت sent."
+        },
+        {
+          "q": "I ___ live in Cairo when I was a child.",
+          "opts": [
+            "use to",
+            "used to",
+            "am used to"
+          ],
+          "ans": 1,
+          "why": "used to + الفعل للعادات القديمة: I used to live."
+        },
+        {
+          "q": "The man ___ car was stolen called the police.",
+          "opts": [
+            "who",
+            "which",
+            "whose"
+          ],
+          "ans": 2,
+          "why": "الملكية بـ whose: الراجل اللي عربيته اتسرقت."
+        },
+        {
+          "q": "She said she ___ tired.",
+          "opts": [
+            "is",
+            "was",
+            "were"
+          ],
+          "ans": 1,
+          "why": "الكلام المنقول بيرجع زمّنه خطوة: is ← was."
+        },
+        {
+          "q": "You've been driving all day. You ___ be tired.",
+          "opts": [
+            "must",
+            "can't",
+            "might not"
+          ],
+          "ans": 0,
+          "why": "استنتاج قوي إنه أكيد تعبان: must be."
+        },
+        {
+          "q": "His car isn't outside, so he ___ be at home.",
+          "opts": [
+            "must",
+            "can't",
+            "should"
+          ],
+          "ans": 1,
+          "why": "استنتاج إن ده مستحيل: can't be."
+        },
+        {
+          "q": "You are in a job interview. Tell them about your experience.",
+          "opts": [
+            "I work as a teacher five years ago.",
+            "I've worked as a teacher for five years.",
+            "I am working as a teacher since five years."
+          ],
+          "ans": 1,
+          "why": "الخبرة اللي بدأت في الماضي ولسه مستمرة: I've worked ... for five years."
+        },
+        {
+          "q": "Your flight is cancelled. Complain politely at the desk.",
+          "opts": [
+            "You cancelled my flight. Fix it now.",
+            "My flight cancel. Give me another.",
+            "Excuse me, my flight has been cancelled. What can I do?"
+          ],
+          "ans": 2,
+          "why": "الشكوى المؤدبة: Excuse me + المشكلة + سؤال عن الحل."
+        },
+        {
+          "q": "Start a formal email to a company.",
+          "opts": [
+            "Hey guys,",
+            "Dear Sir or Madam,",
+            "Hi company,"
+          ],
+          "ans": 1,
+          "why": "بداية الإيميل الرسمي: Dear Sir or Madam,"
+        }
+      ]
+    }
+  ],
+  "reviews": []
+}

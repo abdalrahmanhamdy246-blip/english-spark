@@ -1463,7 +1463,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "188";
+window.__QV = "189";
 window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
@@ -2083,7 +2083,7 @@ function level2Done() {
 function level3Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.b1") || "{}") || {}, n = 0;
-    ["b1l1","b1r1","b1l2","b1r2","b1l3","b1r3","b1l4","b1l5","b1r4","b1l6","b1rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
+    ["b1ep1","b1ep2","b1ep3","b1ep4","b1ep5","b1ep6","b1ep7","b1ep8","b1ep9","b1ep10","b1ep11","b1ep12","b1ep13","b1ep14","b1ep15","b1ep16","b1ep17","b1ep18","b1ep19","b1ep20"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
@@ -2115,7 +2115,7 @@ function levelUnlocked(n) {
   if (n <= 1) return true;
   if (n === 2) return stepPassedIn("qulha.a1", "a1final");
   if (n === 3) return stepPassedIn("qulha.a2", "a2ep20");
-  if (n === 4) return stepPassedIn("qulha.b1", "b1rv");
+  if (n === 4) return stepPassedIn("qulha.b1", "b1ep20");
   if (n === 5) return stepPassedIn("qulha.b2", "b2rv");
   return true;
 }
@@ -2132,7 +2132,7 @@ function levelsHtml() {
     { n: 4, c: "B2", attr: ' data-l4="1"', done: b2 > 0 },
     { n: 5, c: "C1", attr: ' data-l5="1"', done: c1 > 0 }
   ];
-  var doneMap = { 1: d1, 2: d2, 3: b1, 4: b2, 5: c1 }, totMap = { 1: 25, 2: 20, 3: 11, 4: 11, 5: 11 }, curN = 1;
+  var doneMap = { 1: d1, 2: d2, 3: b1, 4: b2, 5: c1 }, totMap = { 1: 25, 2: 20, 3: 20, 4: 11, 5: 11 }, curN = 1;
   for (var ci = 1; ci <= 5; ci++) { if (levelUnlocked(ci) && (doneMap[ci] || 0) < (totMap[ci] || 1)) { curN = ci; break; } }
   return '<div class="lvl-row">' + lv.map(function (x) {
     var open = levelUnlocked(x.n);

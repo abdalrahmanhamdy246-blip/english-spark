@@ -1,7 +1,13 @@
-/* Qulha — المستوى التالت (B1): 11 خطوة، كل حلقة ومراجعة لوحدها.
+/* Qulha — المستوى التالت (B1): ٢٠ حلقة، كل حلقة لوحدها.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level3.json?v=" + (window.__QV || "76"), KEY = "qulha.b1";
+  function shufIdx(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    for (var j = a.length - 1; j > 0; j--) { var t = Math.floor(Math.random() * (j + 1)), x = a[j]; a[j] = a[t]; a[t] = x; }
+    return a;
+  }
   var CUR = null, ANSW = {};
   var ICOLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>';
   var ICOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>';
@@ -79,15 +85,21 @@
   }
   /* الخطوة مقفولة لحد ما اللي قبلها يعدّي اختباره (70%) */
   function lockOf(D, id) {
+    if (window.__OPEN_ALL) return { locked: false, title: "" };
     var steps = stepList(D), p = prog(), prevLessonOpen = false, blocker = "";
     for (var i = 0; i < steps.length; i++) {
       var it = steps[i];
-      if (it.id === id) return { locked: prevLessonOpen, title: blocker };
+      if (it.id === id) {
+        var tu = unitById(D, id), isFree = !!(tu && tu.free);
+        return { locked: isFree ? false : prevLessonOpen, title: blocker };
+      }
       var done = passedStep(p[it.id]);
-      if (it.type === "lesson" && !done) {
+      if (!done) {
+        var fu = unitById(D, it.id);
+        if (fu && fu.free) continue; /* الاختبار النهائي مفتوح دايمًا ومش بيقفل اللي بعده */
         prevLessonOpen = true;
-        var u = unitById(D, it.id);
-        blocker = u ? u.title : "";
+        var rv = fu ? null : reviewById(D, it.id);
+        blocker = fu ? fu.title : (rv ? rv.title : "");
       }
     }
     return { locked: false, title: "" };
@@ -96,20 +108,14 @@
     return load().then(function (D) {
       var p = prog(), el = view();
       var steps = stepList(D);
-      if (!steps.length) {
-        el.innerHTML = top(D.level.title, 'data-l1-back="lessons"') +
-          '<div class="empty-state"><h4>' + esc("الحلقات هنا لسه بتتسجل") + '</h4><p>' + esc("أول ما حلقة تنزل هتلاقيها في مكانها هنا بالترتيب. لحد ساعتها المستوى ده فاضي.") + '</p></div>';
-        show(el);
-        var bback = el.querySelector("[data-l1-back]");
-        if (bback) bback.addEventListener("click", function () { try { showTab("lessons"); } catch (e) {} });
-        return;
-      }
       var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
         if (done) doneCount++;
-        var locked = prevLessonOpen;
-        if (it.type === "lesson" && !done) prevLessonOpen = true;
+        var fu0 = it.type === "lesson" ? unitById(D, it.id) : null;
+        var freeStep = !!(fu0 && fu0.free);
+        var locked = window.__OPEN_ALL ? false : (prevLessonOpen && !freeStep);
+        if (!done && !freeStep) prevLessonOpen = true;
         var title = "", kind = "unit", glyph = "";
         if (it.type === "lesson") {
           var u = unitById(D, it.id);
@@ -156,7 +162,7 @@
       D.stages.forEach(function (s, i) { if (s.id === id) { st = s; idx = i; } });
       if (!st) return list();
       var prev = idx > 0 ? D.stages[idx - 1] : null;
-      var locked = prev && !stageDone(D, prev, p);
+      var locked = window.__OPEN_ALL ? false : (prev && !stageDone(D, prev, p));
       var html = top(D.level.title + " · " + st.title, 'data-l1-back="list"') +
         "<h2 class=\"section-title\">" + esc(st.title) + " · " + esc(st.sub) + "</h2>";
       if (locked) {
@@ -214,11 +220,11 @@
       var html = top(D.level.title + " · " + u.title, 'data-l1-back="stage"') +
         "<h2 class=\"section-title\">" + esc(u.title) + "</h2>" +
         (u.titleEn ? '<div class="pr-sub" dir="ltr" style="text-align:left;margin:-4px 0 8px;opacity:.85">' + esc(u.titleEn) + "</div>" : "") +
-        '<div class="pr-sub" style="margin-bottom:12px">' + esc(u.goal) + "</div>";
+        '<div class="pr-sub pr-goal" style="margin-bottom:12px;font-size:15px;line-height:1.95;font-weight:600;color:var(--ink);opacity:1">' + esc(u.goal) + "</div>";
 
       if (u.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata"' + (u.poster ? ' poster="' + esc(u.poster) + '"' : "") + ' src="' + esc(u.video) + (u.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
       }
@@ -312,7 +318,7 @@
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
             '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap">' +
-            q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            shufIdx(q.opts.length).map(function (k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(q.opts[k]) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-qzfb2="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
         }).join("") + "</div>" +
         '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
@@ -388,6 +394,7 @@
           if (fb) fb.innerHTML = "فاضل " + missing + " سؤال من غير إجابة. جاوبهم كلهم وبعدين صحّح.";
           return;
         }
+        if (!total) { if (fb) fb.innerHTML = "اختبار الحلقة دي هيظهر أول ما الحلقة تنزل."; return; }
         el.setAttribute("data-qz-checked", "1");
         if (qzCheck) { qzCheck.disabled = true; qzCheck.style.opacity = ".5"; }
         var p = prog();
@@ -421,7 +428,7 @@
         '<div class="pr-sub" style="margin-bottom:12px;line-height:1.9">' + esc(r.intro) + "</div>";
       if (r.video) {
         html += '<div class="card" style="padding:0;overflow:hidden;margin-bottom:10px">' +
-          '<video controls playsinline preload="metadata" src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
+          '<video controls playsinline preload="metadata"' + (r.poster ? ' poster="' + esc(r.poster) + '"' : "") + ' src="' + esc(r.video) + (r.video.indexOf("?") < 0 ? "?v=" + (window.__QV || "76") : "") + '" style="display:block;width:100%;height:auto;max-width:100%;background:#000"></video>' +
           "</div>" +
           (r.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(r.videoNote) + "</div>" : "");
       }
