@@ -648,11 +648,94 @@
   {
    "id": "b1ep7",
    "n": 7,
-   "title": "الشرط الأول: First Conditional",
+   "title": "الشرط الأول: لو حصل كذا، هيحصل كذا",
    "titleEn": "First Conditional",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "if + المضارع البسيط في شرط حقيقي في المستقبل، وwill + الفعل الأساسي في النتيجة. ممنوع will بعد if، والفاصلة بتتشال لما الشرط ييجي في آخر الجملة.",
+   "vocab": [
+    [
+     "If it rains",
+     "لو مطرت",
+     "If it rains, we will stay home.",
+     "لو مطرت، هنقعد في البيت."
+    ],
+    [
+     "will stay",
+     "هنقعد / هيفضل",
+     "We will stay home.",
+     "هنقعد في البيت."
+    ],
+    [
+     "If you don't hurry",
+     "لو ما استعجلتش",
+     "If you don't hurry, you will miss the train.",
+     "لو ما استعجلتش، هتفوتك القطر."
+    ],
+    [
+     "will miss",
+     "هتفوت / هتوه منك",
+     "You will miss the train.",
+     "هتفوتك القطر."
+    ],
+    [
+     "take an umbrella",
+     "خد شمسية",
+     "I will take an umbrella if it rains.",
+     "هاخد شمسية لو مطرت."
+    ],
+    [
+     "If I have time",
+     "لو عندي وقت",
+     "If I have time, I will call you.",
+     "لو عندي وقت هكلمك."
+    ],
+    [
+     "pass",
+     "تنجح (في امتحان)",
+     "If she studies, she will pass.",
+     "لو درست هتنجح."
+    ],
+    [
+     "What will you do if...?",
+     "هتعمل إيه لو...؟",
+     "What will you do if you fail the exam?",
+     "هتعمل إيه لو سقطت في الامتحان؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "If it ___ tomorrow, we will stay home.",
+     "opts": [
+      "rains",
+      "will rain",
+      "rained"
+     ],
+     "ans": 0,
+     "why": "بعد if بنستخدم المضارع البسيط: If it rains, we will stay home."
+    },
+    {
+     "q": "If you don't hurry, you ___ the train.",
+     "opts": [
+      "will miss",
+      "miss",
+      "missed"
+     ],
+     "ans": 0,
+     "why": "النتيجة بـ will + الفعل الأساسي: you will miss the train."
+    },
+    {
+     "q": "I will call you ___ I have time.",
+     "opts": [
+      "if",
+      "when will",
+      "if will"
+     ],
+     "ans": 0,
+     "why": "بعد if ممنوع will: I will call you if I have time."
+    }
+   ],
+   "video": "media/b1-ep7.mp4",
+   "poster": "media/b1-ep7-thumb.png",
+   "videoNote": "المقطع ٥:٢٢. مراجعة سريعة، وبعدها شكل الشرط الأول، والغلط الشائع (If it will rain ✗)، وترتيب الجملة والفاصلة، والنفي والسؤال، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep8",
