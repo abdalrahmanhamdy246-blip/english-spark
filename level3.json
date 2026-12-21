@@ -280,11 +280,94 @@
   {
    "id": "b1ep3",
    "n": 3,
-   "title": "Present Perfect ولا Past Simple؟",
-   "titleEn": "Present Perfect vs Past Simple",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "title": "إمتى Past Simple وإمتى Present Perfect؟",
+   "titleEn": "Past Simple vs Present Perfect",
+   "goal": "القاعدة اللي بتحل الحيرة: لو قلنا إمتى حصلت → past simple، ولو الوقت مش مهم أو مش مذكور → present perfect.",
+   "vocab": [
+    [
+     "last summer",
+     "الصيف اللي فات",
+     "I visited Dahab last summer.",
+     "زرت دهب الصيف اللي فات."
+    ],
+    [
+     "yesterday",
+     "إمبارح",
+     "She called me yesterday.",
+     "هي كلمتني إمبارح."
+    ],
+    [
+     "ago",
+     "قبل (كذا وقت)",
+     "I met him two years ago.",
+     "قابلته من سنتين."
+    ],
+    [
+     "this morning",
+     "النهاردة الصبح",
+     "I lost them this morning.",
+     "ضيّعتهم النهاردة الصبح."
+    ],
+    [
+     "so far",
+     "لحد دلوقتي",
+     "I have visited three cities so far.",
+     "زرت تلات مدن لحد دلوقتي."
+    ],
+    [
+     "have lost",
+     "ضيّعت (وعندي حاجة ضايعة دلوقتي)",
+     "I have lost my keys.",
+     "ضيّعت مفاتيحي."
+    ],
+    [
+     "met",
+     "قابل (التصريف التاني والتالت من meet)",
+     "Have you ever met a famous person?",
+     "قابلت حد مشهور قبل كده؟"
+    ],
+    [
+     "When did you...?",
+     "إمتى عملت...؟ (سؤال بوقت محدد)",
+     "When did you meet him?",
+     "قابلته إمتى؟"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I ___ to Spain in 2022.",
+     "opts": [
+      "went",
+      "have been",
+      "go"
+     ],
+     "ans": 0,
+     "why": "في وقت محدد (2022) بنستخدم past simple: I went to Spain in 2022."
+    },
+    {
+     "q": "She has ___ eaten sushi.",
+     "opts": [
+      "never",
+      "ever",
+      "yet"
+     ],
+     "ans": 0,
+     "why": "never بين have والتصريف التالت: She has never eaten sushi."
+    },
+    {
+     "q": "We ___ that movie last week.",
+     "opts": [
+      "have seen",
+      "saw",
+      "see"
+     ],
+     "ans": 1,
+     "why": "last week وقت محدد، فالـ past simple: We saw that movie last week."
+    }
+   ],
+   "video": "media/b1-ep3.mp4",
+   "poster": "media/b1-ep3-thumb.png",
+   "videoNote": "المقطع ٥:١٦. بتبدأ بمراجعة، وبعدها القاعدتين، وقايمتين بكلمات كل زمن، وحوارين (حد مشهور، ومفقودات)، وتمرين تلات جمل. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep4",
