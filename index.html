@@ -1485,7 +1485,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "254";
+window.__QV = "255";
 window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
@@ -3660,7 +3660,9 @@ function speakChunks(text, rate) {
 /* القصص المتدرجة: فيديو + ثمبنيل، من A1 لـC1 */
 const STORY_SERIES = [
   { lvl: "A1", title: "The Lost Key", ar: "المفتاح المفقود", dur: "٢:٠٥", video: "media/stories-s1.mp4", poster: "media/stories-s1-thumb.png" },
-  { lvl: "A2" }, { lvl: "B1" }, { lvl: "B2" }, { lvl: "C1" }
+  { lvl: "A2", title: "The Surprise Trip", ar: "الرحلة المفاجأة", dur: "٢:٤٢", video: "media/stories-s2.mp4", poster: "media/stories-s2-thumb.png" },
+  { lvl: "B1", title: "The Job Interview", ar: "مقابلة العمل", dur: "٣:٠٥", video: "media/stories-s3.mp4", poster: "media/stories-s3-thumb.png" },
+  { lvl: "B2" }, { lvl: "C1" }
 ];
 const AR_NUM = ["١", "٢", "٣", "٤", "٥"];
 function renderStorySeries() {
