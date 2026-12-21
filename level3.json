@@ -1292,11 +1292,94 @@
   {
    "id": "b1ep14",
    "n": 14,
-   "title": "الاستنتاج: must / might / can't",
-   "titleEn": "Must, Might, Can't (Deduction)",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "title": "الاستنتاج: must و might و can't",
+   "titleEn": "Must, Might, Can't",
+   "goal": "بنستنتج من الأدلة: must لما نكون شبه متأكدين، might أو could لما يكون ممكن، وcan't لما نكون شبه متأكدين إنه مش صح. وعكس must هنا can't مش mustn't، وللماضي must have + التصريف التالت.",
+   "vocab": [
+    [
+     "must be",
+     "لازم يكون (شبه متأكد)",
+     "He must be rich.",
+     "لازم يكون غني."
+    ],
+    [
+     "might be",
+     "ممكن يكون",
+     "She might be sleeping.",
+     "ممكن تكون نايمة."
+    ],
+    [
+     "can't be",
+     "مستحيل يكون (شبه متأكد إنه مش صح)",
+     "He can't be hungry. He just ate.",
+     "مستحيل يكون جعان، هو لسه أكل."
+    ],
+    [
+     "must have",
+     "لازم يكون حصل (للماضي)",
+     "It must have rained.",
+     "لازم تكون مطرت."
+    ],
+    [
+     "can't have",
+     "مستحيل يكون حصل",
+     "He can't have forgotten.",
+     "مستحيل يكون نسي."
+    ],
+    [
+     "might have",
+     "ممكن يكون حصل",
+     "She might have gone home.",
+     "ممكن تكون راحت البيت."
+    ],
+    [
+     "mustn't",
+     "ممنوع (للقواعد)",
+     "You mustn't park here.",
+     "ممنوع تقف هنا."
+    ],
+    [
+     "I'm not sure",
+     "مش متأكد",
+     "I'm not sure. It might be Tom's bag.",
+     "مش متأكد، ممكن تكون شنطة توم."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "She's working twelve hours a day. She ___ be tired.",
+     "opts": [
+      "must",
+      "can't",
+      "might not"
+     ],
+     "ans": 0,
+     "why": "دليل قوي إنها تعبانة، فبنستخدم must be: She must be tired."
+    },
+    {
+     "q": "He's a baby. He ___ drive a car.",
+     "opts": [
+      "can't",
+      "must",
+      "might"
+     ],
+     "ans": 0,
+     "why": "مستحيل بيبي يسوق، فبنستخدم can't: He can't drive a car."
+    },
+    {
+     "q": "The street is wet. It ___ have rained.",
+     "opts": [
+      "must",
+      "can't",
+      "mustn't"
+     ],
+     "ans": 0,
+     "why": "دليل قوي على الماضي: must have + التصريف التالت. It must have rained."
+    }
+   ],
+   "video": "media/b1-ep14.mp4",
+   "poster": "media/b1-ep14-thumb.png",
+   "videoNote": "المقطع ٥:١٣. مراجعة سريعة، وبعدها must للشبه متأكد وmight للممكن وcan't للمستحيل، والفرق بين can't وmustn't، والماضي بـ must have، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep15",
