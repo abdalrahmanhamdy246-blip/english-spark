@@ -126,6 +126,7 @@
         chips.push('<button class="l1-chip ' + cls + '" type="button" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '">' +
           (state ? '<span class="st">' + state + "</span>" : "") +
           '<span class="n">' + (i + 1) + "</span>" +
+          '<span class="tt">' + esc(title || "") + "</span>" +
           '<span class="k">' + glyph + "</span></button>");
       });
       var html = top(D.level.title, 'data-l1-back="lessons"') +
