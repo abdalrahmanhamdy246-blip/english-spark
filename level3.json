@@ -1844,163 +1844,166 @@
   {
    "id": "b1ep20",
    "n": 20,
-   "title": "مراجعة واختبار المستوى",
+   "title": "مراجعة واختبار المستوى B1",
    "titleEn": "Review and Test",
-   "goal": "ده الاختبار النهائي للمستوى التالت: ١٥ سؤال (قواعد، حياة يومية، مواقف) من كل اللي هتتعلمه في B1. جاوب ١١ من ١٥ (٧٠٪) على الأقل والمستوى اللي بعده يفتح.",
+   "goal": "١٥ سؤال على كل اللي أخدناه في B1: الـ present perfect وsince، will وgoing to، might، الشرطين، المبني للمجهول، used to، who، الكلام المنقول، الـ phrasal verbs، must، والطلب بأدب.",
    "vocab": [],
    "free": true,
    "quiz": [
     {
-     "q": "I ___ never been to London.",
+     "q": "I ___ visit Paris twice.",
      "opts": [
-      "have",
-      "has",
-      "am"
+      "have visited",
+      "visited",
+      "visit"
      ],
      "ans": 0,
-     "why": "مع I بنقول have: I have never been to London."
+     "why": "مرتين في حياتي من غير وقت محدد، فـ present perfect: I have visited."
     },
     {
-     "q": "She has ___ finished her homework.",
+     "q": "She has lived here ___ 2018.",
      "opts": [
-      "yet",
-      "already",
-      "ever"
-     ],
-     "ans": 1,
-     "why": "already مع الإثبات: خلصت واجبها بالفعل."
-    },
-    {
-     "q": "We have lived here ___ 2019.",
-     "opts": [
-      "for",
       "since",
+      "for",
       "from"
      ],
-     "ans": 1,
-     "why": "since مع نقطة بداية في الزمن: since 2019."
+     "ans": 0,
+     "why": "2018 نقطة بداية، فبنستخدم since."
     },
     {
-     "q": "They ___ married for ten years.",
+     "q": "I ___ to Spain last year.",
      "opts": [
+      "went",
       "have been",
-      "are being",
-      "were"
+      "go"
      ],
      "ans": 0,
-     "why": "for ten years مع المضارع التام: have been married."
+     "why": "last year وقت محدد، فـ past simple: I went."
     },
     {
-     "q": "If it rains, I ___ at home.",
+     "q": "Look at the clouds. It ___ rain.",
      "opts": [
-      "would stay",
-      "will stay",
-      "stayed"
-     ],
-     "ans": 1,
-     "why": "الشرط الأول: if + حاضر بسيط، والنتيجة will + فعل."
-    },
-    {
-     "q": "If I had more money, I ___ a new phone.",
-     "opts": [
-      "will buy",
-      "bought",
-      "would buy"
-     ],
-     "ans": 2,
-     "why": "الشرط التاني: if + past simple، والنتيجة would + فعل."
-    },
-    {
-     "q": "The letter ___ yesterday.",
-     "opts": [
-      "was sent",
-      "is sent",
-      "sent"
+      "is going to",
+      "will",
+      "might"
      ],
      "ans": 0,
-     "why": "المبني للمجهول في الماضي: was + التصريف التالت sent."
+     "why": "توقع فيه دليل قدامنا، فـ going to: It is going to rain."
     },
     {
-     "q": "I ___ live in Cairo when I was a child.",
+     "q": "I ___ be late, but I'm not sure.",
      "opts": [
-      "use to",
+      "might",
+      "will",
+      "must"
+     ],
+     "ans": 0,
+     "why": "مش متأكد، فبنستخدم might."
+    },
+    {
+     "q": "If it rains, we ___ stay home.",
+     "opts": [
+      "will",
+      "would",
+      "are"
+     ],
+     "ans": 0,
+     "why": "الشرط الأول: if + مضارع بسيط، والنتيجة will."
+    },
+    {
+     "q": "If I ___ rich, I would buy a boat.",
+     "opts": [
+      "were",
+      "am",
+      "will be"
+     ],
+     "ans": 0,
+     "why": "الشرط التاني: were مع كل الضمائر، والنتيجة would."
+    },
+    {
+     "q": "English ___ in many countries.",
+     "opts": [
+      "is spoken",
+      "speaks",
+      "spoken"
+     ],
+     "ans": 0,
+     "why": "المبني للمجهول في المضارع: is + التصريف التالت."
+    },
+    {
+     "q": "I ___ play football every day when I was young.",
+     "opts": [
       "used to",
+      "use to",
       "am used to"
      ],
-     "ans": 1,
-     "why": "used to + الفعل للعادات القديمة: I used to live."
+     "ans": 0,
+     "why": "عادة في الماضي انتهت: used to + الفعل الأساسي."
     },
     {
-     "q": "The man ___ car was stolen called the police.",
+     "q": "The man ___ lives next door is a doctor.",
      "opts": [
       "who",
       "which",
-      "whose"
-     ],
-     "ans": 2,
-     "why": "الملكية بـ whose: الراجل اللي عربيته اتسرقت."
-    },
-    {
-     "q": "She said she ___ tired.",
-     "opts": [
-      "is",
-      "was",
-      "were"
-     ],
-     "ans": 1,
-     "why": "الكلام المنقول بيرجع زمّنه خطوة: is ← was."
-    },
-    {
-     "q": "You've been driving all day. You ___ be tired.",
-     "opts": [
-      "must",
-      "can't",
-      "might not"
+      "where"
      ],
      "ans": 0,
-     "why": "استنتاج قوي إنه أكيد تعبان: must be."
+     "why": "للناس بنستخدم who."
     },
     {
-     "q": "His car isn't outside, so he ___ be at home.",
+     "q": "He said that he ___ tired.",
+     "opts": [
+      "was",
+      "is",
+      "will be"
+     ],
+     "ans": 0,
+     "why": "في الكلام المنقول الفعل بيرجع خطوة: is ← was."
+    },
+    {
+     "q": "Turn ___ the light.",
+     "opts": [
+      "off",
+      "at",
+      "up"
+     ],
+     "ans": 0,
+     "why": "turn off يعني تقفل: Turn off the light."
+    },
+    {
+     "q": "He has a big house. He ___ be rich.",
      "opts": [
       "must",
-      "can't",
-      "should"
+      "can",
+      "might"
      ],
-     "ans": 1,
-     "why": "استنتاج إن ده مستحيل: can't be."
+     "ans": 0,
+     "why": "دليل قوي، فبنستخدم must be."
     },
     {
-     "q": "You are in a job interview. Tell them about your experience.",
+     "q": "Make it polite: \"Fix it.\"",
      "opts": [
-      "I work as a teacher five years ago.",
-      "I've worked as a teacher for five years.",
-      "I am working as a teacher since five years."
+      "Could you please fix it?",
+      "Fix it now.",
+      "You must fix it."
      ],
-     "ans": 1,
-     "why": "الخبرة اللي بدأت في الماضي ولسه مستمرة: I've worked ... for five years."
+     "ans": 0,
+     "why": "الطلب بأدب بـ Could you please."
     },
     {
-     "q": "Your flight is cancelled. Complain politely at the desk.",
+     "q": "___ my opinion, social media is useful because we can connect with people.",
      "opts": [
-      "You cancelled my flight. Fix it now.",
-      "My flight cancel. Give me another.",
-      "Excuse me, my flight has been cancelled. What can I do?"
+      "In",
+      "On",
+      "At"
      ],
-     "ans": 2,
-     "why": "الشكوى المؤدبة: Excuse me + المشكلة + سؤال عن الحل."
-    },
-    {
-     "q": "Start a formal email to a company.",
-     "opts": [
-      "Hey guys,",
-      "Dear Sir or Madam,",
-      "Hi company,"
-     ],
-     "ans": 1,
-     "why": "بداية الإيميل الرسمي: Dear Sir or Madam,"
+     "ans": 0,
+     "why": "بنقول In my opinion، وبعدها السبب بـ because."
     }
-   ]
+   ],
+   "video": "media/b1-ep20.mp4",
+   "poster": "media/b1-ep20-thumb.png",
+   "videoNote": "المقطع ٦:٤٥. مراجعة سريعة لكل حاجة في B1، وبعدها ١٥ سؤال والفيديو بيسيب وقت للإجابة وبعدها بيقول الصح، وفي الآخر بيقول لك تقيّم نفسك: ١٣–١٥ تمام، ٩–١٢ راجع اللي فاتك، وأقل من ٩ شوف المستوى تاني. الفيديو يتشغّل بالنت (مش بيتخزن على الجهاز)."
   }
  ],
  "reviews": []
