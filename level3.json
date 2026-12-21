@@ -1384,11 +1384,94 @@
   {
    "id": "b1ep15",
    "n": 15,
-   "title": "الشغل والانترفيو",
+   "title": "مقابلة شغل بالإنجليزي",
    "titleEn": "Jobs and Interviews",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "كلمات الشغل والمقابلة، وأسئلة بتتكرر في كل انترفيو، وإزاي تجاوب: present perfect للخبرة، وpast simple للتفاصيل، وI would like to بأدب.",
+   "vocab": [
+    [
+     "CV",
+     "السيرة الذاتية",
+     "Send me your CV.",
+     "ابعتلي السيرة الذاتية بتاعتك."
+    ],
+    [
+     "experience",
+     "خبرة",
+     "I have three years of experience.",
+     "عندي تلات سنين خبرة."
+    ],
+    [
+     "skills",
+     "مهارات",
+     "What are your strengths and skills?",
+     "إيه نقاط قوتك ومهاراتك؟"
+    ],
+    [
+     "salary",
+     "الراتب",
+     "What salary do you expect?",
+     "بتتوقع راتب قد إيه؟"
+    ],
+    [
+     "apply for a job",
+     "تقدم لوظيفة",
+     "I applied for a job in marketing.",
+     "قدمت على وظيفة في التسويق."
+    ],
+    [
+     "Tell me about yourself",
+     "احكيلي عن نفسك",
+     "Tell me about yourself.",
+     "احكيلي عن نفسك."
+    ],
+    [
+     "I would like to",
+     "أنا حابب (بأدب)",
+     "I would like to grow in a bigger company.",
+     "أنا حابب أكبر في شركة أكبر."
+    ],
+    [
+     "work well in a team",
+     "بتشتغل كويس في فريق",
+     "I work well in a team.",
+     "بشتغل كويس في فريق."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I ___ in customer service for four years.",
+     "opts": [
+      "have worked",
+      "worked",
+      "work"
+     ],
+     "ans": 0,
+     "why": "الخبرة اللي لسه مستمرة بـ present perfect: I have worked in customer service for four years."
+    },
+    {
+     "q": "Why ___ you want this job?",
+     "opts": [
+      "do",
+      "does",
+      "are"
+     ],
+     "ans": 0,
+     "why": "سؤال في المضارع البسيط مع you بنستخدم do: Why do you want this job?"
+    },
+    {
+     "q": "I ___ like to grow in a bigger company.",
+     "opts": [
+      "would",
+      "will",
+      "am"
+     ],
+     "ans": 0,
+     "why": "بأدب في المقابلة بنقول I would like to: I would like to grow."
+    }
+   ],
+   "video": "media/b1-ep15.mp4",
+   "poster": "media/b1-ep15-thumb.png",
+   "videoNote": "المقطع ٥:١٣. كلمات الشغل، وأسئلة الانترفيو الشائعة، وإزاي تجاوب (present perfect للخبرة وpast simple للتفاصيل)، وحوارين (انترفيو آنا وانترفيو عمر)، والتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep16",
