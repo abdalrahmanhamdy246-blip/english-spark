@@ -2262,54 +2262,154 @@
       ],
       "quiz": [
         {
-          "q": "إزاي تسأل حد عن اللي بيعمله كل يوم؟",
+          "q": "What do you do every morning?",
           "opts": [
-            "What do you do every morning?",
-            "What are you doing right now?",
-            "What did you do last weekend?"
+            "I'm drinking coffee now.",
+            "I drink coffee and go to work.",
+            "I drank coffee yesterday."
+          ],
+          "ans": 1,
+          "why": "السؤال بحاضر بسيط عن عادة كل يوم، فالرد بنفس الصيغة: I drink coffee and go to work."
+        },
+        {
+          "q": "What are you doing right now?",
+          "opts": [
+            "I study English every day.",
+            "I studied English last year.",
+            "I'm studying English right now."
+          ],
+          "ans": 2,
+          "why": "right now معناها دلوقتي، فالرد بالمضارع المستمر: I'm studying."
+        },
+        {
+          "q": "Where were you yesterday?",
+          "opts": [
+            "I was at home.",
+            "I am at home.",
+            "I will be at home."
           ],
           "ans": 0,
-          "why": "العادة اليومية بحاضر بسيط: what do you do every morning?"
+          "why": "yesterday ماضي، فبنستخدم was: I was at home."
         },
         {
-          "q": "إزاي تسأل عن اللي بيحصل دلوقتي؟",
+          "q": "What did you do last weekend?",
           "opts": [
-            "What do you do now?",
-            "What are you doing right now?",
-            "What were you doing?"
+            "I visit my family.",
+            "I visited my family.",
+            "I am visiting my family."
           ],
           "ans": 1,
-          "why": "اللي بيحصل دلوقتي بحاضر مستمر: what are you doing right now?"
+          "why": "last weekend ماضي، والفعل المنتظم بياخد ed: visited."
         },
         {
-          "q": "كمّل: Where ___ you yesterday?",
+          "q": "What is the best food in your country?",
           "opts": [
-            "was",
-            "were",
-            "did"
+            "Koshary is best food in Egypt.",
+            "Koshary is the bestest food in Egypt.",
+            "Koshary is the best food in Egypt."
+          ],
+          "ans": 2,
+          "why": "أعلى درجة تفضيل = the best. مفيش كلمة bestest."
+        },
+        {
+          "q": "Describe your best friend.",
+          "opts": [
+            "He tall and kind, and he always helps me.",
+            "He's tall and kind, and he always helps me.",
+            "He's tall and kind, and he always help me."
           ],
           "ans": 1,
-          "why": "مع you بنقول were: where were you yesterday?"
+          "why": "لازم فعل is: He's tall. ومع he بنقول helps."
         },
         {
-          "q": "عايز تقارن بين مدينتين، تستخدم إيه؟",
+          "q": "Compare two cities.",
           "opts": [
-            "the best",
-            "bigger than",
-            "one of the"
+            "Cairo is more big and more busy than Assiut.",
+            "Cairo is biggest than Assiut.",
+            "Cairo is bigger and busier than Assiut."
+          ],
+          "ans": 2,
+          "why": "big و busy بياخدوا er: bigger / busier، وبعدها than."
+        },
+        {
+          "q": "How much water do you drink every day?",
+          "opts": [
+            "Many water, maybe two litres.",
+            "A lot of water, maybe two litres.",
+            "A lot of waters, maybe two litres."
           ],
           "ans": 1,
-          "why": "المقارنة بـ -er + than: Cairo is bigger than Alexandria."
+          "why": "water غير معدودة، فبنقول a lot of water مش many water ولا waters."
         },
         {
-          "q": "في المحل، إزاي تطلب مقاس أصغر؟",
+          "q": "What's the weather like today?",
           "opts": [
-            "Do you have a smaller size?",
-            "Do you have the smallest size?",
-            "You have small size?"
+            "It's hot and sunny.",
+            "It has hot and sunny.",
+            "It's hot and sun."
           ],
           "ans": 0,
-          "why": "الطلب: Do you have a smaller size?"
+          "why": "عن الجو بنقول It's + وصف: It's hot and sunny."
+        },
+        {
+          "q": "What are you going to do next weekend?",
+          "opts": [
+            "I'm go to visit my grandmother.",
+            "I will going to visit my grandmother.",
+            "I'm going to visit my grandmother."
+          ],
+          "ans": 2,
+          "why": "الخطة للمستقبل: am / is / are going to + الفعل الأساسي."
+        },
+        {
+          "q": "You are at a shop. Ask for a smaller size.",
+          "opts": [
+            "Give me smaller size now.",
+            "Do you have this in a smaller size?",
+            "I want small size you have?"
+          ],
+          "ans": 1,
+          "why": "الطلب المؤدب في المحل: Do you have this in a smaller size?"
+        },
+        {
+          "q": "You feel ill. Tell the doctor.",
+          "opts": [
+            "I don't feel well. I have a headache.",
+            "I am fine, thank you, doctor.",
+            "Give me medicine quick."
+          ],
+          "ans": 0,
+          "why": "بتقول للدكتور إيه اللي حاسس بيه: I don't feel well. I have a headache."
+        },
+        {
+          "q": "Ask for a train ticket to Cairo.",
+          "opts": [
+            "One ticket Cairo please give.",
+            "I go Cairo train now please.",
+            "One ticket to Cairo, please."
+          ],
+          "ans": 2,
+          "why": "الصيغة اللي بتتقال في المحطة: One ticket to Cairo, please."
+        },
+        {
+          "q": "Invite a friend to dinner on Friday.",
+          "opts": [
+            "You must come to dinner on Friday.",
+            "Would you like to have dinner with me on Friday?",
+            "You will have dinner with me on Friday."
+          ],
+          "ans": 1,
+          "why": "الدعوة المؤدبة بـ Would you like to...؟ أما must فبتبقى أمر."
+        },
+        {
+          "q": "Tell me a short story about your last trip.",
+          "opts": [
+            "Next year I will go to Alexandria and swim.",
+            "Last year I went to Alexandria. I swam and ate fish.",
+            "I go to Alexandria every year and swim."
+          ],
+          "ans": 1,
+          "why": "الحكاية عن رحلة فاتت بتبقى في الماضي: went / swam / ate."
         }
       ]
     }
