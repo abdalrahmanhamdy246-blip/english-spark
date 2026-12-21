@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٠ حلقات دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٢ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٠ حلقات من السلسلة الجديدة",
+      "sub": "١٢ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -49,6 +49,14 @@
         {
           "type": "lesson",
           "id": "a2ep10"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep11"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep12"
         }
       ]
     }
@@ -1170,6 +1178,230 @@
           ],
           "ans": 0,
           "why": "قال: There is too much salt in this soup."
+        }
+      ]
+    },
+    {
+      "id": "a2ep11",
+      "n": 11,
+      "title": "الملابس والتسوّق",
+      "titleEn": "Shopping & Clothes · Episode 11",
+      "goal": "في آخر الدرس تقدر تسأل عن المقاس والسعر في المحل: What size are you? Can I try it on? How much are these shoes?، وتعرف إن trousers وjeans وshoes جمع دايمًا.",
+      "video": "media/a2-ep11.mp4",
+      "poster": "media/a2-ep11-thumb.png",
+      "videoNote": "المقطع 5:12. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "shirt",
+          "قميص",
+          "How much is this shirt?",
+          "القميص ده بكام؟"
+        ],
+        [
+          "jeans",
+          "جينز",
+          "These jeans are nice.",
+          "الجينز ده حلو. (jeans جمع دايمًا، فبنقول are)"
+        ],
+        [
+          "try it on",
+          "يقيسه / يجربه",
+          "Can I try it on?",
+          "أقدر أقيسه؟"
+        ],
+        [
+          "size",
+          "مقاس",
+          "What size are you?",
+          "مقاسك إيه؟"
+        ],
+        [
+          "fitting room",
+          "غرفة القياس",
+          "Where is the fitting room?",
+          "فين غرفة القياس؟"
+        ],
+        [
+          "on sale",
+          "عليه تخفيض",
+          "This one is on sale, 20% off.",
+          "ده عليه تخفيض ٢٠٪."
+        ],
+        [
+          "it fits me",
+          "بيجي على مقاسي",
+          "It fits me.",
+          "بيجي على مقاسي."
+        ],
+        [
+          "I'll take it",
+          "هاخده",
+          "Perfect, I'll take it.",
+          "تمام، هاخده."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "إزاي تسأل عن سعر جزمة؟",
+          "opts": [
+            "How much is these shoes?",
+            "How much are these shoes?",
+            "How much these shoes?"
+          ],
+          "ans": 1,
+          "why": "shoes جمع، فبنستخدم are: how much are these shoes."
+        },
+        {
+          "q": "عايز تقيس قميص في المحل، تقول إيه؟",
+          "opts": [
+            "Can I try it on?",
+            "Can I test it?",
+            "Can I put it?"
+          ],
+          "ans": 0,
+          "why": "try on معناها يقيس، وبنحط it في النص: try it on."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "These jeans is nice.",
+            "These jeans are nice.",
+            "This jeans are nice."
+          ],
+          "ans": 1,
+          "why": "jeans دايمًا جمع، فبنقول these jeans are."
+        },
+        {
+          "q": "في المحل، البياع بيسألك على المقاس بإيه؟",
+          "opts": [
+            "What size are you?",
+            "How much are you?",
+            "What is your size number?"
+          ],
+          "ans": 0,
+          "why": "السؤال الطبيعي: What size are you?"
+        },
+        {
+          "q": "في الحوار، الجاكيت كان إيه؟",
+          "opts": [
+            "كبير شوية فطلب مقاس أصغر",
+            "صغير شوية فطلب مقاس أكبر",
+            "على المقاس بالظبط"
+          ],
+          "ans": 0,
+          "why": "قال: It is a bit too big. Do you have a smaller size?"
+        }
+      ]
+    },
+    {
+      "id": "a2ep12",
+      "n": 12,
+      "title": "الصحة والدكتور",
+      "titleEn": "Health & the Doctor · Episode 12",
+      "goal": "في آخر الدرس تقدر تقول تعبان فين: I have a headache، My back hurts، وتفهم أسئلة الدكتور وتاخد نصيحة بـ should وTake this medicine.",
+      "video": "media/a2-ep12.mp4",
+      "poster": "media/a2-ep12-thumb.png",
+      "videoNote": "المقطع 5:06. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "headache",
+          "صداع",
+          "I have a headache.",
+          "عندي صداع."
+        ],
+        [
+          "sore throat",
+          "زور ملتهب",
+          "I have a sore throat.",
+          "زوري ملتهب."
+        ],
+        [
+          "fever",
+          "سخونية",
+          "Do you have a fever?",
+          "عندك سخونية؟"
+        ],
+        [
+          "cough",
+          "كحة",
+          "I also have a cough.",
+          "عندي كحة كمان."
+        ],
+        [
+          "My back hurts.",
+          "ضهري بيوجعني",
+          "My back hurts.",
+          "ضهري بيوجعني. (مش my back is hurt)"
+        ],
+        [
+          "what's the matter?",
+          "في إيه؟ / مالك؟",
+          "What's the matter?",
+          "في إيه؟ (سؤال الدكتور)"
+        ],
+        [
+          "should",
+          "لازم / المفروض",
+          "You should rest.",
+          "لازم ترتاح."
+        ],
+        [
+          "medicine",
+          "دوا",
+          "Take this medicine twice a day.",
+          "خد الدوا ده مرتين في اليوم."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: I have a ___.",
+          "opts": [
+            "headache",
+            "head",
+            "hurt"
+          ],
+          "ans": 0,
+          "why": "I have a headache معناها عندي صداع. أما head لوحدها فمعناها الراس."
+        },
+        {
+          "q": "كمّل: My legs ___.",
+          "opts": [
+            "hurt",
+            "hurts",
+            "hurting"
+          ],
+          "ans": 0,
+          "why": "مع الجمع (legs) بنقول hurt من غير s. لو مفرد: my leg hurts."
+        },
+        {
+          "q": "إزاي تنصح صاحبك يرتاح؟",
+          "opts": [
+            "You should rest.",
+            "You are rest.",
+            "You have rest."
+          ],
+          "ans": 0,
+          "why": "النصيحة بـ should + الفعل الأصلي: you should rest."
+        },
+        {
+          "q": "الدكتور سأل علي إيه في الحوار؟",
+          "opts": [
+            "What's the matter?",
+            "What do you do?",
+            "Where do you live?"
+          ],
+          "ans": 0,
+          "why": "الدكتور بدأ بـ What's the matter؟ وبعدها How long have you felt like this?"
+        },
+        {
+          "q": "الدكتور قال له ياخد الدوا إمتى؟",
+          "opts": [
+            "مرتين في اليوم بعد الأكل",
+            "مرة قبل النوم",
+            "تلات مرات قبل الأكل"
+          ],
+          "ans": 0,
+          "why": "قال: Take this twice a day after food."
         }
       ]
     }
