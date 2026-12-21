@@ -464,11 +464,94 @@
   {
    "id": "b1ep5",
    "n": 5,
-   "title": "Will و going to",
+   "title": "Will و going to: خطة ولا قرار؟",
    "titleEn": "Will and Going to",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "going to للخطة اللي قررتها قبل ما تتكلم وللتوقع اللي فيه دليل، وwill للقرار اللحظي والوعد والتوقع العام، وwon't يعني will not.",
+   "vocab": [
+    [
+     "going to",
+     "ناوي (خطة متقررة)",
+     "I am going to visit my aunt on Friday.",
+     "ناوي أزور خالتي يوم الجمعة."
+    ],
+    [
+     "will",
+     "هـ (قرار لحظي أو وعد)",
+     "I'll help you.",
+     "هساعدك."
+    ],
+    [
+     "won't",
+     "مش هـ (will not)",
+     "I won't be late.",
+     "مش هتأخر."
+    ],
+    [
+     "It is going to rain",
+     "الدنيا هتمطر (بدليل)",
+     "Look at those clouds. It is going to rain.",
+     "بص على السحاب ده، الدنيا هتمطر."
+    ],
+    [
+     "I'll answer it",
+     "هرد عليه (قرار في اللحظة)",
+     "The phone is ringing. I'll answer it.",
+     "التليفون بيرن، هرد عليه."
+    ],
+    [
+     "I think it will...",
+     "أتوقع إنه هـ...",
+     "I think the weather will be nice there.",
+     "أتوقع الجو هيكون حلو هناك."
+    ],
+    [
+     "We booked",
+     "حجزنا (خطة بقت مؤكدة)",
+     "We booked the tickets yesterday.",
+     "حجزنا التذاكر إمبارح."
+    ],
+    [
+     "I promise",
+     "أوعدك",
+     "I'll pay next time. I promise.",
+     "هدفع المرة الجاية، أوعدك."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I bought the tickets. I ___ travel next week.",
+     "opts": [
+      "am going to",
+      "will",
+      "would"
+     ],
+     "ans": 0,
+     "why": "خطة متقررة ودليلها إنك اشتريت التذاكر، فبنستخدم going to: I am going to travel."
+    },
+    {
+     "q": "The phone is ringing. I ___ answer it.",
+     "opts": [
+      "am going to",
+      "will",
+      "am answering"
+     ],
+     "ans": 1,
+     "why": "قرار في لحظة الكلام، فبنستخدم will: I'll answer it."
+    },
+    {
+     "q": "Look at those clouds! It ___ rain.",
+     "opts": [
+      "will",
+      "is going to",
+      "might not"
+     ],
+     "ans": 1,
+     "why": "توقع فيه دليل قدامنا (السحاب)، فبنستخدم going to: It is going to rain."
+    }
+   ],
+   "video": "media/b1-ep5.mp4",
+   "poster": "media/b1-ep5-thumb.png",
+   "videoNote": "المقطع ٥:٢٥. مراجعة سريعة، وبعدها going to للخطط والأدلة وwill للقرارات والوعود، وwon't، وحوارين، وتمرين تلات جمل. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep6",
