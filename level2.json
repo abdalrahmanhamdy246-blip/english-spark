@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ٩ حلقات دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٠ حلقات دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "٩ حلقات من السلسلة الجديدة",
+      "sub": "١٠ حلقات من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -45,6 +45,10 @@
         {
           "type": "lesson",
           "id": "a2ep9"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep10"
         }
       ]
     }
@@ -1054,6 +1058,118 @@
           ],
           "ans": 0,
           "why": "علي: Hassan's restaurant. It has the freshest fish."
+        }
+      ]
+    },
+    {
+      "id": "a2ep10",
+      "n": 10,
+      "title": "الكمية: much / many / a lot of",
+      "titleEn": "Much · Many · A lot of · Episode 10",
+      "goal": "في آخر الدرس تقدر تفرّق بين المعدود وغير المعدود، وتسأل How many وHow much، وتستخدم a lot of وa few وa little في مكانهم الصح.",
+      "video": "media/a2-ep10.mp4",
+      "poster": "media/a2-ep10-thumb.png",
+      "videoNote": "المقطع 5:10. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "much",
+          "قد إيه / كتير (لغير المعدود)",
+          "How much water do you drink?",
+          "بتشرب مية قد إيه؟ (مع الحاجات اللي مش بتتعد)"
+        ],
+        [
+          "many",
+          "كام / كتير (للمعدود)",
+          "How many books do you have?",
+          "عندك كام كتاب؟ (مع الحاجات اللي بتتعد)"
+        ],
+        [
+          "a lot of",
+          "كتير من (للاتنين)",
+          "I have a lot of books.",
+          "عندي كتب كتير. (بتيجي في الجمل المثبتة مع المعدود وغير المعدود)"
+        ],
+        [
+          "a few",
+          "شوية (معدود)",
+          "I have a few friends.",
+          "عندي شوية أصحاب. (عدد صغير من حاجة معدودة)"
+        ],
+        [
+          "a little",
+          "شوية (غير معدود)",
+          "I have a little money.",
+          "معايا شوية فلوس. (كمية صغيرة من حاجة مش معدودة)"
+        ],
+        [
+          "too much",
+          "أكتر من اللازم",
+          "There is too much salt in this soup.",
+          "في ملح أكتر من اللازم في الشوربة."
+        ],
+        [
+          "enough",
+          "يكفي",
+          "A little is enough.",
+          "شوية يكفّوا."
+        ],
+        [
+          "vegetables",
+          "خضار",
+          "We need a lot of vegetables.",
+          "محتاجين خضار كتير."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: How ___ books do you have?",
+          "opts": [
+            "much",
+            "many",
+            "a lot"
+          ],
+          "ans": 1,
+          "why": "books معدود، فالسؤال بـ How many."
+        },
+        {
+          "q": "كمّل: How ___ water do you drink?",
+          "opts": [
+            "many",
+            "much",
+            "few"
+          ],
+          "ans": 1,
+          "why": "water غير معدود، فبنستخدم How much."
+        },
+        {
+          "q": "أنهي جملة صح؟",
+          "opts": [
+            "I have a lot of books.",
+            "I have much books.",
+            "I have a lot books."
+          ],
+          "ans": 0,
+          "why": "في الجمل المثبتة بنقول a lot of، ومش بنحط much مع المعدود."
+        },
+        {
+          "q": "أنهي كلمة بتتستخدم مع المعدود؟",
+          "opts": [
+            "a little",
+            "a few",
+            "much"
+          ],
+          "ans": 1,
+          "why": "a few للمعدود زي a few friends، وa little وmuch لغير المعدود."
+        },
+        {
+          "q": "في الحوار، إيه اللي زايد في الشوربة؟",
+          "opts": [
+            "الملح",
+            "المية",
+            "الخضار"
+          ],
+          "ans": 0,
+          "why": "قال: There is too much salt in this soup."
         }
       ]
     }
