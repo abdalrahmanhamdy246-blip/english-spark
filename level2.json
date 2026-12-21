@@ -1,14 +1,14 @@
 {
   "level": {
     "title": "المستوى التاني",
-    "sub": "A2 · ١٢ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
+    "sub": "A2 · ١٣ حلقة دلوقتي — والباقي بتنزل واحدة واحدة"
   },
   "stages": [
     {
       "id": "s1",
       "n": 1,
       "title": "المستوى التاني",
-      "sub": "١٢ حلقة من السلسلة الجديدة",
+      "sub": "١٣ حلقة من السلسلة الجديدة",
       "items": [
         {
           "type": "lesson",
@@ -57,6 +57,10 @@
         {
           "type": "lesson",
           "id": "a2ep12"
+        },
+        {
+          "type": "lesson",
+          "id": "a2ep13"
         }
       ]
     }
@@ -1402,6 +1406,118 @@
           ],
           "ans": 0,
           "why": "قال: Take this twice a day after food."
+        }
+      ]
+    },
+    {
+      "id": "a2ep13",
+      "n": 13,
+      "title": "المستقبل: خططك بـ going to",
+      "titleEn": "Going to · Future plans · Episode 13",
+      "goal": "في آخر الدرس تقدر تحكي عن خططك الجاية بـ am/is/are going to + الفعل الأصلي، وتسأل Are you going to…؟ وتنفي I'm not going to….",
+      "video": "media/a2-ep13.mp4",
+      "poster": "media/a2-ep13-thumb.png",
+      "videoNote": "المقطع 5:16. اتفرج عليه الأول، وبعدين بص على الكلمات وحل الأسئلة اللي تحته. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز).",
+      "vocab": [
+        [
+          "going to",
+          "هـ (خطط المستقبل)",
+          "I'm going to study tonight.",
+          "هذاكر النهاردة. (am/is/are + going to + فعل أصلي)"
+        ],
+        [
+          "tomorrow",
+          "بكرة",
+          "What are you going to do tomorrow?",
+          "هتعمل إيه بكرة؟"
+        ],
+        [
+          "next week",
+          "الأسبوع الجاي",
+          "I'm going to visit my aunt next week.",
+          "هزور خالتي الأسبوع الجاي."
+        ],
+        [
+          "gonna",
+          "هـ (في الكلام السريع)",
+          "I'm gonna study.",
+          "هذاكر. (اختصار going to في الكلام، بس بنكتب going to)"
+        ],
+        [
+          "I'm not going to",
+          "مش هـ (نفي)",
+          "I'm not going to work tomorrow.",
+          "مش هروح الشغل بكرة."
+        ],
+        [
+          "Are you going to…?",
+          "هـ …؟ (سؤال)",
+          "Are you going to travel this summer?",
+          "هتسافر الصيف ده؟"
+        ],
+        [
+          "It's going to rain.",
+          "هتمطر (توقع من علامة)",
+          "Look at the clouds. It's going to rain.",
+          "بص على السحاب. هتمطر."
+        ],
+        [
+          "temple",
+          "معبد",
+          "We're going to visit the temples.",
+          "هنزور المعابد."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "كمّل: She ___ going to study.",
+          "opts": [
+            "is",
+            "are",
+            "am"
+          ],
+          "ans": 0,
+          "why": "مع she بنستخدم is: she is going to study."
+        },
+        {
+          "q": "كمّل: I'm not going to ___ tomorrow.",
+          "opts": [
+            "work",
+            "worked",
+            "working"
+          ],
+          "ans": 0,
+          "why": "بعد going to الفعل بيرجع لأصله: I'm not going to work."
+        },
+        {
+          "q": "كمّل: Look at the clouds. It ___ rain.",
+          "opts": [
+            "is going to",
+            "going to",
+            "is go to"
+          ],
+          "ans": 0,
+          "why": "لازم is + going to + فعل أصلي: it is going to rain."
+        },
+        {
+          "q": "إزاي تسأل حد عن خططه؟",
+          "opts": [
+            "Are you going to travel this summer?",
+            "Do you going to travel this summer?",
+            "Are you go to travel this summer?"
+          ],
+          "ans": 0,
+          "why": "السؤال: are + الفاعل + going to + فعل أصلي."
+        },
+        {
+          "q": "آنا هتعمل إيه في الصيف؟",
+          "opts": [
+            "هتسافر أسوان مع منى",
+            "هتقعد في البيت",
+            "هتشتغل في مكتبة"
+          ],
+          "ans": 0,
+          "why": "آنا قالت: I'm going to travel to Aswan with Mona."
         }
       ]
     }
