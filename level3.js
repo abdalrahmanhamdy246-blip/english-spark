@@ -229,7 +229,7 @@
           (u.videoNote ? '<div class="hintline" style="margin-bottom:14px;line-height:1.8">' + esc(u.videoNote) + "</div>" : "");
       }
 
-      if (u.vocab) {
+      if (u.vocab && u.vocab.length) {
         html += '<h2 class="section-title">كلمات جديدة</h2>';
         u.vocab.forEach(function (v) {
           html += '<div class="card ph-item" style="margin-bottom:10px">' +
@@ -311,6 +311,13 @@
           }).join("") + "</div></div>";
       }
 
+      if (!u.video && !(u.quiz || []).length) {
+        html += '<div class="card" style="padding:18px;text-align:center"><div style="font-size:30px;line-height:1">🎬</div>' +
+          '<h4 style="margin:8px 0 6px;font-size:16px">الحلقة دي لسه بتتسجل</h4>' +
+          '<p class="pr-sub" style="line-height:1.9">أول ما الحلقة تنزل هتلاقي هنا الفيديو والكلمات والاختبار.</p></div>';
+      }
+
+      if ((u.quiz || []).length) {
       html += '<h2 class="section-title">اختبار الحلقة</h2>' +
         '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">ده اختبار الحلقة: ' + ((u.quiz || []).length) + ' أسئلة على اللي اتعلمته فيها. مش هيبان صح ولا غلط غير لما تصحّح، والتصحيح هو اللي بيسجل إنك خلصت الحلقة.</div>' +
         '<div class="card">' +
@@ -324,6 +331,7 @@
         '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
         '<div class="pr-sub" data-l1-qzfb="1" style="margin-top:10px;min-height:20px"></div>' +
         '<button class="btn btn-ghost btn-block" type="button" data-l1-backstage="1" style="margin-top:10px;display:none">ارجع للخطوات</button>';
+      }
 
       el.innerHTML = html;
       show(el);
