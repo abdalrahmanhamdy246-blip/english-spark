@@ -1478,9 +1478,92 @@
    "n": 16,
    "title": "التكنولوجيا والسوشيال ميديا",
    "titleEn": "Technology and Social Media",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "أفعال التكنولوجيا (log in / upload / download / share / follow / update) وكلمات زي screen time وnotification وcharger، وجمل بتتقال كل يوم.",
+   "vocab": [
+    [
+     "log in",
+     "تدخل على حسابك",
+     "I can't log in to my account.",
+     "مش قادر أدخل على حسابي."
+    ],
+    [
+     "log out",
+     "تخرج من الحساب",
+     "Don't forget to log out.",
+     "متنساش تخرج من الحساب."
+    ],
+    [
+     "upload",
+     "ترفع (صورة أو فيديو)",
+     "I will upload it.",
+     "هرفعها."
+    ],
+    [
+     "download",
+     "تنزّل (تطبيق أو ملف)",
+     "I downloaded a new app.",
+     "نزّلت تطبيق جديد."
+    ],
+    [
+     "share",
+     "تشارك",
+     "Don't share your password with anyone.",
+     "متشاركش الباسورد مع حد."
+    ],
+    [
+     "follow",
+     "تتابع",
+     "I follow many pages.",
+     "بتابع صفحات كتير."
+    ],
+    [
+     "screen time",
+     "وقت الشاشة",
+     "I try to limit my screen time.",
+     "بحاول أقلل وقت الشاشة."
+    ],
+    [
+     "charger",
+     "الشاحن",
+     "My phone is dead. I need a charger.",
+     "تليفوني فصل. محتاج شاحن."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "I can't ___ to my account.",
+     "opts": [
+      "log in",
+      "log out",
+      "upload"
+     ],
+     "ans": 0,
+     "why": "الدخول على الحساب = log in: I can't log in to my account."
+    },
+    {
+     "q": "Don't ___ your password with anyone.",
+     "opts": [
+      "share",
+      "follow",
+      "update"
+     ],
+     "ans": 0,
+     "why": "مشاركة الباسورد = share: Don't share your password."
+    },
+    {
+     "q": "My phone is dead. I need a ___.",
+     "opts": [
+      "charger",
+      "battery",
+      "notification"
+     ],
+     "ans": 0,
+     "why": "لما التليفون يفصل محتاج charger (شاحن)."
+    }
+   ],
+   "video": "media/b1-ep16.mp4",
+   "poster": "media/b1-ep16-thumb.png",
+   "videoNote": "المقطع ٥:١٥. أفعال التكنولوجيا، وكلمات زي screen time وnotification وWi-Fi والبطرية والشاحن، وجمل جاهزة، وحوارين (الدخول على الحساب، والسوشيال ميديا)، والتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep17",
