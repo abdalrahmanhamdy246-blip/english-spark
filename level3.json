@@ -832,11 +832,94 @@
   {
    "id": "b1ep9",
    "n": 9,
-   "title": "المبني للمجهول: Passive Voice",
+   "title": "المبني للمجهول: be + التصريف التالت",
    "titleEn": "Passive Voice",
-   "goal": "الحلقة دي لسه بتتسجل. أول ما تنزل هتلاقي الفيديو والكلمات والاختبار هنا.",
-   "vocab": [],
-   "quiz": []
+   "goal": "لما الفعل اللي حصل يبقى أهم من اللي عمله: be + التصريف التالت. am/is/are للمضارع، was/were للماضي، وby بس لو محتاجين نقول مين عملها.",
+   "vocab": [
+    [
+     "is built",
+     "بيتبني",
+     "The bridge is built by workers.",
+     "الكوبري بيتبني على إيد العمال."
+    ],
+    [
+     "was built",
+     "اتبنى",
+     "The pyramids were built a long time ago.",
+     "الأهرامات اتبنت من زمان."
+    ],
+    [
+     "is spoken",
+     "بيتكلَّم",
+     "English is spoken in many countries.",
+     "الإنجليزي بيتكلَّم في بلاد كتير."
+    ],
+    [
+     "was painted",
+     "اترسَم",
+     "The Mona Lisa was painted by Leonardo da Vinci.",
+     "الموناليزا اترسمت على إيد ليوناردو دافنشي."
+    ],
+    [
+     "was stolen",
+     "اتسرق",
+     "My bike was stolen.",
+     "عجلي اتسرق."
+    ],
+    [
+     "isn't cleaned",
+     "مش بيتنضف",
+     "The room isn't cleaned every day.",
+     "الأوضة مش بتتنضف كل يوم."
+    ],
+    [
+     "was lost",
+     "ضاع / اتوه",
+     "My card was lost.",
+     "الكارت ضاع مني."
+    ],
+    [
+     "Where's it made?",
+     "بيتصنع فين؟",
+     "Where's it made? It's grown in Brazil.",
+     "بيتصنع فين؟ بيتزرع في البرازيل."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "This school ___ in 1990.",
+     "opts": [
+      "was built",
+      "is built",
+      "built"
+     ],
+     "ans": 0,
+     "why": "المبني للمجهول في الماضي: was + التصريف التالت. This school was built in 1990."
+    },
+    {
+     "q": "English ___ in many countries.",
+     "opts": [
+      "is spoken",
+      "speaks",
+      "spoken"
+     ],
+     "ans": 0,
+     "why": "المضارع المبني للمجهول: is + التصريف التالت. English is spoken in many countries."
+    },
+    {
+     "q": "The room ___ every day.",
+     "opts": [
+      "isn't cleaned",
+      "doesn't clean",
+      "not cleaned"
+     ],
+     "ans": 0,
+     "why": "النفي في المبني للمجهول: isn't + التصريف التالت. The room isn't cleaned every day."
+    }
+   ],
+   "video": "media/b1-ep9.mp4",
+   "poster": "media/b1-ep9-thumb.png",
+   "videoNote": "المقطع ٥:٢٦. مراجعة سريعة، وبعدها من المعلوم للمجهول، وصيغة المضارع والماضي، وby، والنفي والسؤال، وحوارين، وتمرين. الفيديو محتاج نت عشان يتشغّل (مش بيتخزن على الجهاز)."
   },
   {
    "id": "b1ep10",
