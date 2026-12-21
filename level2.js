@@ -2,6 +2,12 @@
    Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level2.json?v=" + (window.__QV || "76"), KEY = "qulha.a2";
+  function shufIdx(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    for (var j = a.length - 1; j > 0; j--) { var t = Math.floor(Math.random() * (j + 1)), x = a[j]; a[j] = a[t]; a[t] = x; }
+    return a;
+  }
   var CUR = null, ANSW = {};
   var ICOLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>';
   var ICOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/></svg>';
@@ -305,7 +311,7 @@
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
             '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap">' +
-            q.opts.map(function (o, k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(o) + "</button>"; }).join("") +
+            shufIdx(q.opts.length).map(function (k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(q.opts[k]) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-qzfb2="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
         }).join("") + "</div>" +
         '<button class="btn btn-gold btn-block" type="button" data-l1-qzcheck="1" style="margin-top:14px">صحّح الاختبار</button>' +
