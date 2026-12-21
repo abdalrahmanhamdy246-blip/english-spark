@@ -91,6 +91,9 @@
 [data-theme="dark"] .saved-item,[data-theme="dark"] .cert-card{
   background:var(--card);border-color:var(--line);color:var(--ink)}
 [data-theme="dark"] .opt .key{background:#1b2c3f;color:#cfe0f2}
+[data-theme="dark"] .lvl-tile.on .lvl-n,[data-theme="dark"] .lvl-tile.on .lvl-c{color:var(--gold)}
+[data-theme="dark"] .lvl-tile.cur{background:var(--gold);border-color:var(--gold)}
+[data-theme="dark"] .lvl-tile.cur .lvl-n,[data-theme="dark"] .lvl-tile.cur .lvl-c{color:#0d2340}
 [data-theme="dark"] .opt.correct{background:#12332a;border-color:var(--green);color:#a9e7cc}
 [data-theme="dark"] .opt.wrong{background:#3a1d1a;border-color:var(--red);color:#f3b7ae}
 [data-theme="dark"] .explain{background:#2a2412;border-color:#4a3f1d;color:#f0e2b6}
@@ -259,15 +262,18 @@ main{padding:16px 14px 96px;max-width:520px;margin:0 auto}
 .btn-go:active{transform:translateY(1px)}
 /* ---------- المستويات كأيقونات ---------- */
 .lvl-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
-.lvl-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;padding:6px 2px;font-family:inherit}
-.lvl-tile .lvl-n{font-size:19px;font-weight:800;color:var(--ink);line-height:1}
-.lvl-tile .lvl-c{font-size:10.5px;color:var(--muted);direction:ltr}
-.lvl-tile.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.16)}
+.lvl-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;padding:8px 2px;font-family:inherit}
+.lvl-tile .lvl-n{font-size:22px;font-weight:900;color:var(--ink);line-height:1}
+.lvl-tile .lvl-c{font-size:13px;font-weight:800;color:var(--ink);opacity:.9;direction:ltr;letter-spacing:.02em;line-height:1}
+.lvl-tile.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.22)}
 .lvl-tile.on .lvl-n{color:var(--navy)}
-.lvl-tile.locked{opacity:.45}
-.lvl-tile{position:relative}
-.lvl-tile .lvl-lock{position:absolute;top:4px;inset-inline-end:5px;width:12px;height:12px;opacity:.85}
-.lvl-tile .lvl-lock svg{width:12px;height:12px;display:block}
+.lvl-tile.on .lvl-c{color:var(--navy);opacity:1}
+.lvl-tile.cur{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.35)}
+.lvl-tile.cur .lvl-n,.lvl-tile.cur .lvl-c{color:#0d2340;opacity:1}
+.lvl-tile.locked{border-style:dashed;opacity:.85}
+.lvl-tile.locked .lvl-n,.lvl-tile.locked .lvl-c{color:var(--muted)}
+.lvl-tile .lvl-lock{position:absolute;top:4px;inset-inline-end:5px;width:13px;height:13px;opacity:.9}
+.lvl-tile .lvl-lock svg{width:13px;height:13px;display:block}
 .lvl-tile.soon{opacity:.5}
 .lvl-tile.prep{opacity:.95;border:1.5px dashed var(--gold);color:var(--gold)}
 .l1-chip .st svg{width:14px;height:14px;display:block}
@@ -1456,7 +1462,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "183";
+window.__QV = "184";
 window.__OPEN_ALL = false; /* القفل شغال: أول خطوة في كل مستوى مفتوحة، وكل خطوة بعدها بتفتح لما تعدّي اختبار اللي قبلها */
 const SRS_STEPS = [1, 3, 7, 21];
 function meaningOf(w) {
@@ -2125,9 +2131,12 @@ function levelsHtml() {
     { n: 4, c: "B2", attr: ' data-l4="1"', done: b2 > 0 },
     { n: 5, c: "C1", attr: ' data-l5="1"', done: c1 > 0 }
   ];
+  var doneMap = { 1: d1, 2: d2, 3: b1, 4: b2, 5: c1 }, totMap = { 1: 25, 2: 20, 3: 11, 4: 11, 5: 11 }, curN = 1;
+  for (var ci = 1; ci <= 5; ci++) { if (levelUnlocked(ci) && (doneMap[ci] || 0) < (totMap[ci] || 1)) { curN = ci; break; } }
   return '<div class="lvl-row">' + lv.map(function (x) {
     var open = levelUnlocked(x.n);
     var cls = !open ? "locked" : (x.done ? "on done" : "on");
+    if (open && x.n === curN) cls += " cur";
     return '<button class="lvl-tile ' + cls + '" type="button"' + x.attr + '>' +
       (open ? "" : '<span class="lvl-lock">' + ICO.lock + "</span>") +
       '<span class="lvl-n">' + x.n + "</span>" +
