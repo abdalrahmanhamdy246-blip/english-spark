@@ -1,4 +1,6 @@
-/* قولها v272: كلماتي كروت مضغوطة + بحث وفلتر + تفاصيل عند الضغط.
+/* قولها v273: كلماتي كروت مضغوطة + بحث وفلتر + تفاصيل عند الضغط.
+   إصلاح v272: minmax(0,1fr) عشان المعاني الطويلة (nowrap) ما توسّعش
+   عمود الشبكة وتزق العمود التاني بره الشاشة على الموبايل.
    بيشتغل فوق renderWords الأصلية من غير ما يغير البيانات أو المراجعة. */
 (function () {
   "use strict";
@@ -9,14 +11,14 @@
     ".qw-chips{display:flex;gap:6px;flex-wrap:wrap}" +
     ".qw-chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}" +
     ".qw-chip.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1e00;border-color:transparent}" +
-    ".qw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}" +
-    "@media(min-width:700px){.qw-grid{grid-template-columns:repeat(3,1fr)}}" +
-    ".qw-card{border:1px solid var(--line);background:var(--surface3);border-radius:14px;padding:10px;cursor:pointer;text-align:start;font-family:inherit;color:var(--ink);width:100%}" +
-    ".qw-card b{display:block;font-size:15px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".qw-card .qw-mean{display:block;font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".qw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px;width:100%;max-width:100%}" +
+    "@media(min-width:700px){.qw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}" +
+    ".qw-card{border:1px solid var(--line);background:var(--surface3);border-radius:14px;padding:9px 10px;cursor:pointer;text-align:start;font-family:inherit;color:var(--ink);width:100%;min-width:0;max-width:100%;overflow:hidden}" +
+    ".qw-card b{display:block;font-size:14.5px;line-height:1.35;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}" +
+    ".qw-card .qw-mean{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}" +
     ".qw-due{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;color:var(--gold);background:rgba(227,182,75,.16);border-radius:999px;padding:2px 8px}" +
-    ".qw-detail{grid-column:1/-1;border:1.5px solid var(--gold);background:var(--card);border-radius:14px;padding:12px}" +
-    ".qw-empty{color:var(--muted);font-size:13px;text-align:center;padding:14px 0}";
+    ".qw-detail{grid-column:1/-1;min-width:0;max-width:100%;border:1.5px solid var(--gold);background:var(--card);border-radius:14px;padding:12px}" +
+    ".qw-empty{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center;padding:14px 0}";
   document.head.appendChild(css);
 
   var query = "", filter = "all", openWord = "";

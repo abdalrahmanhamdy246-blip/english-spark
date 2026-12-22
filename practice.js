@@ -441,42 +441,71 @@
     } catch (e) { greetState.error = "throw"; greetFallback(item); }
   }
   function greetRemoveChip() { var c = document.getElementById("greetChip"); if (c && c.parentNode) c.parentNode.removeChild(c); }
+  /* v274: الشريحة كانت بتختفي بعد 12 ثانية ومبترجعش، و✕ كان بيقفلها
+     نهائيًا، فالمستخدم ما كانش بيلاقيها. دلوقتي: بتفضل موجودة (وبتصغر
+     لزرار 🎧 بعد 20 ثانية)، ✕ بيخفيها للجلسة دي بس، وبترجع لما التطبيق
+     يرجع للمقدمة (غلاف أندرويد ممكن ما يعيدش تحميل الصفحة)، وكل ضغطة
+     بتشغّل جملة مختلفة. القفل النهائي من «حسابك» زي ما هو. */
+  var greetSessionHide = false, greetPlayed = false;
+  try {
+    if (localStorage.getItem("qulha.greet.v274") !== "1") {
+      localStorage.removeItem("qulha.greet.off");
+      localStorage.setItem("qulha.greet.v274", "1");
+    }
+  } catch (e) {}
   function mountGreetChip() {
     greetRemoveChip();
-    if (greetOff() || !(GREET.items || []).length) return;
-    var item = greetPick();
-    if (!item) return;
+    if (greetOff() || greetSessionHide || !(GREET.items || []).length) return;
     var chip = document.createElement("div");
     chip.id = "greetChip";
     chip.setAttribute("style", "position:fixed;inset-inline-start:12px;bottom:84px;z-index:60;display:flex;align-items:center;gap:4px;background:#1b2b47;color:#f4ecdc;border:1px solid rgba(227,182,75,.45);border-radius:999px;padding:5px 6px 5px 11px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 12.5px/1.2 inherit");
-    chip.innerHTML = '<button type="button" id="greetPlay" style="background:none;border:0;color:inherit;font:inherit;display:flex;align-items:center;gap:5px;padding:3px 2px;cursor:pointer">🎧 <span>' + L("جملة تشجيع", "A cheer for you") + '</span></button>' +
-      '<button type="button" id="greetOffBtn" aria-label="' + L("اقفل صوت الترحيب", "Turn off the greeting sound") + '" style="background:rgba(255,255,255,.1);border:0;color:inherit;border-radius:999px;width:21px;height:21px;font:600 11px/1 inherit;cursor:pointer">✕</button>';
+    chip.innerHTML = '<button type="button" id="greetPlay" aria-label="' + L("جملة تشجيع", "A cheer for you") + '" style="background:none;border:0;color:inherit;font:inherit;display:flex;align-items:center;gap:5px;padding:3px 2px;cursor:pointer">🎧 <span id="greetLbl">' + L("جملة تشجيع", "A cheer for you") + '</span></button>' +
+      '<button type="button" id="greetOffBtn" aria-label="' + L("اخفي جملة التشجيع دلوقتي", "Hide the cheer for now") + '" style="background:rgba(255,255,255,.1);border:0;color:inherit;border-radius:999px;width:21px;height:21px;font:600 11px/1 inherit;cursor:pointer">✕</button>';
     document.body.appendChild(chip);
     var lastPlay = 0;
-    function play() { lastPlay = Date.now(); greetPlay(item); }
+    function play() {
+      lastPlay = Date.now(); greetPlayed = true;
+      var item = greetPick();
+      if (item) greetPlay(item);
+    }
     document.getElementById("greetPlay").addEventListener("click", function () {
       if (Date.now() - lastPlay > 700) play();
     });
     document.getElementById("greetOffBtn").addEventListener("click", function () {
-      greetSetOff(true);
+      greetSessionHide = true;
       greetRemoveChip();
-      try { toast(L("قفلنا صوت الترحيب. ترجّعه من «حسابك».", "Greeting sound off. Turn it back on in Your account.")); } catch (e) {}
+      try { toast(L("خبيناها دلوقتي، هتظهر تاني لما تفتح التطبيق. القفل النهائي من «حسابك».", "Hidden for now; it will show again next time you open the app. Turn it off for good in Your account.")); } catch (e) {}
     });
     /* المتصفح بيمنع الصوت من غير لمسة، فبنشغّله مع أول تفاعل —
        بس مش فوق ضغطة زرار تمرين/إجابة عشان ما يزاحمش صوت التمرين */
     var firstTouch = function (e) {
+      if (greetPlayed) { document.removeEventListener("pointerdown", firstTouch, true); return; }
       var t = e.target;
       if (t && t.closest && t.closest("button,a,input,select,textarea,[data-opt],[data-l1-ex],[data-qi-opt],[data-qd-opt]")) return;
       document.removeEventListener("pointerdown", firstTouch, true);
       if (Date.now() - lastPlay > 700) play();
     };
     document.addEventListener("pointerdown", firstTouch, true);
-    /* ما يفضلش عائم على الشاشة ويغطي المحتوى، والمستمع يتشال معاه */
+    /* ما تختفيش: بتصغر لزرار 🎧 بس عشان ما تغطيش المحتوى، وبتفضل قابلة للضغط */
     setTimeout(function () {
-      document.removeEventListener("pointerdown", firstTouch, true);
-      try { greetRemoveChip(); } catch (e) {}
-    }, 12000);
+      var lbl = document.getElementById("greetLbl");
+      if (lbl) lbl.style.display = "none";
+      var c = document.getElementById("greetChip");
+      if (c) c.style.padding = "5px 6px";
+    }, 20000);
   }
+  /* غلاف أندرويد ممكن يرجّع التطبيق للمقدمة من غير إعادة تحميل:
+     نرجّع الشريحة لو مش موجودة ومش مخفية في الجلسة دي */
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !document.getElementById("greetChip")) {
+      try { mountGreetChip(); } catch (e) {}
+    }
+  });
+  window.addEventListener("pageshow", function () {
+    if (!document.getElementById("greetChip")) {
+      try { mountGreetChip(); } catch (e) {}
+    }
+  });
 
   /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */
   /* ضيف هنا أي درس ليه فيديو: المفتاح = id الحلقة، والقيمة = مسار الملف + العنوان */
@@ -2059,7 +2088,8 @@
     if (a === "greet") {
       greetSetOff(!greetOff());
       renderAccount();
-      if (!greetOff()) mountGreetChip();
+      if (!greetOff()) { greetSessionHide = false; mountGreetChip(); }
+      else greetRemoveChip();
       return;
     }
     if (a === "forgot") {
