@@ -196,6 +196,7 @@
         (line ? '<div class="en">' + esc(line.t) + '</div><div class="ar">' + esc(line.ar || "") + "</div>" : "") + "</div>" +
         '<div class="qnote">' + L("اسمع الجملة وكررها بصوت عالي مع المتكلم مرتين. دي دقيقة واحدة من الحلقة، وتقدر تفتح الحلقة كاملة لو عايز.", "Listen and repeat out loud along with the speaker twice. One minute from the episode; open the full episode if you like.") + "</div>" +
         '<div class="qctl"><button class="qbtn gold" type="button" id="qdPlayLine">▶ ' + L("اسمع وكرر", "Listen & repeat") + '</button>' +
+        '<button class="qbtn ghost" type="button" id="qdStopLine" style="display:none">⏹ ' + L("إيقاف", "Stop") + '</button>' +
         (ep ? '<button class="qbtn ghost" type="button" id="qdOpenEp">' + L("افتح الحلقة كاملة", "Open full episode") + "</button>" : "") + "</div>" +
         '<div class="qctl"><button class="qbtn gold" type="button" id="qdShadowDone">✓ ' + L("كررتها، كمّل", "Repeated it, continue") + "</button></div>";
     } else if (step === "quiz") {
@@ -232,13 +233,59 @@
       });
     }
     if (step === "shadow") {
+      /* v271: زر إيقاف جنب «اسمع وكرر» بيوقف الجملة ويلغي الإعادة التانية */
+      var stopBtn = view.querySelector("#qdStopLine");
+      var playToken = 0, repeatTimer = null, curAudio = null, watchTimer = null;
+      function showStop(v) { if (stopBtn) stopBtn.style.display = v ? "" : "none"; }
+      function stopLine() {
+        playToken++;
+        if (repeatTimer) { clearTimeout(repeatTimer); repeatTimer = null; }
+        if (watchTimer) { clearInterval(watchTimer); watchTimer = null; }
+        if (curAudio) { try { curAudio.pause(); curAudio.currentTime = 0; } catch (e) {} curAudio = null; }
+        try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+        showStop(false);
+      }
+      window.addEventListener("qulha-stop-audio", stopLine);
+      if (stopBtn) stopBtn.addEventListener("click", stopLine);
       view.querySelector("#qdPlayLine").addEventListener("click", function () {
+        stopLine();
+        var token = ++playToken;
         var line2 = plan.line;
+        showStop(true);
         if (line2 && line2.audio) {
           var a = new Audio(line2.audio);
-          a.play().then(function () { a.onended = function () { setTimeout(function () { try { a.currentTime = 0; a.play(); } catch (e) {} }, 1200); }; })
-            .catch(function () { speak(line2.t, 0.85); });
-        } else if (line2) speak(line2.t, 0.85);
+          curAudio = a;
+          var plays = 0;
+          a.onended = function () {
+            plays++;
+            if (token !== playToken) return;
+            if (plays < 2) {
+              repeatTimer = setTimeout(function () {
+                if (token !== playToken) return;
+                try { a.currentTime = 0; a.play(); } catch (e) {}
+              }, 1200);
+            } else showStop(false);
+          };
+          a.play().catch(function () {
+            if (token !== playToken) return;
+            speak(line2.t, 0.85);
+            watchTimer = setInterval(function () {
+              var sp = false;
+              try { sp = !!(window.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
+              if (!sp && token === playToken) { clearInterval(watchTimer); watchTimer = null; showStop(false); }
+            }, 500);
+          });
+        } else if (line2) {
+          speak(line2.t, 0.85);
+          var started = Date.now();
+          watchTimer = setInterval(function () {
+            var sp = false;
+            try { sp = !!(window.speechSynthesis && speechSynthesis.speaking); } catch (e) {}
+            if (!sp && Date.now() - started > 900 && token === playToken) {
+              clearInterval(watchTimer); watchTimer = null; showStop(false);
+            }
+          }, 500);
+        } else showStop(false);
       });
       var oe = view.querySelector("#qdOpenEp");
       if (oe) oe.addEventListener("click", function () { closeDaily(); if (window.qulhaOpenShadowing) window.qulhaOpenShadowing(null, plan.ep.id); });
