@@ -1,6 +1,6 @@
 /* ============================================================
-   Qulha Plus layer (preview v263)
-   - Shadowing series (A1 Ep2-5 + A2/B1/B2, 19 episodes, 6 stages, recorded audio)
+   Qulha Plus layer (preview v264)
+   - Shadowing series (A1/A2/B1/B2, 20 episodes, 6 stages, recorded audio)
    - Install prompt (PWA) + iOS instructions, share, deep links
    - Analytics event layer (no new tracker; forwards to existing GA if present)
    - Monetization-ready gate: everything FREE now; Plus can switch on later
@@ -240,7 +240,6 @@
 
 
   /* v263: YouTube video inside the episode (real IDs only; null = coming soon) */
-  var A1_EP1_YT = "PeBDtaFrCiY";
   function ytEmbed(id, title) {
     return '<div class="qvidwrap"><iframe src="https://www.youtube-nocookie.com/embed/' + id +
       '?rel=0" title="' + esc(title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' +
@@ -309,9 +308,6 @@
           "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + (e.introAudio ? " · 🎙 " + L("صوت مسجل", "recorded voice") : "") + (e.youtubeId ? " · 🎬 " + L("فيه فيديو", "video inside") : "") + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
           '<span aria-hidden="true">‹</span></button>';
       }).join("") +
-      (level === "A1" ? '<div class="qnote">' + L("الحلقة الأولى من A1 (التحيات: أول ٥ كلمات تحية) موجودة على يوتيوب دلوقتي، وهنضيفها هنا بصوتها المسجل قريب. ابدأ من الحلقة التانية «العيلة والبيت».",
-        "A1 Episode 1 (greetings) is on YouTube for now; it will join here with recorded audio soon. Start with Episode 2.") +
-        "</div>" + ytEmbed(A1_EP1_YT, "A1 Episode 1") : "") +
       '<div class="qnote">' + L("مش عارف تبدأ من أي مستوى؟ A1 أبطأ وأبسط حاجة للمبتدئين، A2 هادية وواضحة، B1 قريبة من الطبيعي، B2 طبيعية مع ربط الكلمات. كل الحلقات بصوت الشخصيات المسجل الحقيقي. جرّب حلقة، ولو سهلة عليك اطلع للمستوى اللي بعده.",
         "Not sure where to start? A1 is slowest and simplest, A2 slow and clear, B1 near-natural, B2 natural with connected speech. Every episode uses the characters' real recorded voices.") + "</div></div>";
     ovl.querySelector("#qShClose").addEventListener("click", closeShadowing);
@@ -619,9 +615,9 @@
     var done = shDone(), n = Object.keys(done).length;
     return '<div class="qplus-card" id="qShadowHome" role="button" tabindex="0" aria-label="' + L("افتح سلسلة الشادوينج", "Open shadowing series") + '">' +
       "<h3>🎧 " + L("الشادوينج — اتكلم مع الشخصيات", "Shadowing — speak with the characters") + "</h3>" +
-      "<p>" + L("١٩ حلقة بمستويات A1 وA2 وB1 وB2 بصوت الشخصيات المسجل: اسمع، كرر، واتكلم في نفس الوقت. مفتوحة على طول لكل المستويات.",
-        "19 episodes at A1, A2, B1 and B2 with the characters' recorded voices: listen, repeat, speak along. Open for every level.") +
-      (n ? " " + L("خلصت " + n + " من ١٩.", "Done " + n + " of 19.") : "") + "</p>" +
+      "<p>" + L("٢٠ حلقة بمستويات A1 وA2 وB1 وB2 بصوت الشخصيات المسجل: اسمع، كرر، واتكلم في نفس الوقت. مفتوحة على طول لكل المستويات.",
+        "20 episodes at A1, A2, B1 and B2 with the characters' recorded voices: listen, repeat, speak along. Open for every level.") +
+      (n ? " " + L("خلصت " + n + " من ٢٠.", "Done " + n + " of 20.") : "") + "</p>" +
       '<div class="qplus-chips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>🎙 ' + L("صوت مسجل", "recorded voice") + "</span><span>" + L("حوالي ٥ دقايق للحلقة", "~5 min each") + "</span></div></div>";
   }
   function injectHomeCard() {

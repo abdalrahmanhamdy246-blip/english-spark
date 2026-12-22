@@ -1,5 +1,108 @@
-/* Qulha Shadowing series data v263 — 19 episodes A1(Ep2-5)/A2/B1/B2. Dialogue = final video scripts; every line + intro carries recorded MP3 (lazy-loaded) with device-TTS fallback. A1 Ep1 (greetings) is YouTube-only: no script/audio assets exist yet. */
+/* Qulha Shadowing series data v264 — 20 episodes A1/A2/B1/B2 (5 each). Dialogue = final video scripts (A1 Ep1 aligned to produced video lines.json: intro + line01-14, Omar/Mona); every line + intro carries recorded MP3 (lazy-loaded) with device-TTS fallback. */
 window.QULHA_SHADOWING=[
+ {
+  "id": "a1-1",
+  "youtubeId": null,
+  "level": "A1",
+  "num": 1,
+  "title": "Greetings and Introductions",
+  "arTitle": "التحيات والتعارف",
+  "focus": "Hello! / My name is... / How are you?",
+  "speakers": [
+   "Omar",
+   "Mona"
+  ],
+  "lines": [
+   {
+    "s": "Omar",
+    "t": "Hello! Good morning.",
+    "ar": "أهلًا! صباح الخير.",
+    "audio": "audio/shadow/a1-1/line01.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Hi! Good morning.",
+    "ar": "أهلًا! صباح الخير.",
+    "audio": "audio/shadow/a1-1/line02.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "My name is Omar. What's your name?",
+    "ar": "اسمي عمر. اسمك إيه؟",
+    "audio": "audio/shadow/a1-1/line03.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "My name is Mona. Nice to meet you.",
+    "ar": "اسمي منى. مبسوطة إني قابلتك.",
+    "audio": "audio/shadow/a1-1/line04.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "Nice to meet you too, Mona.",
+    "ar": "وأنا كمان مبسوط إني قابلتك يا منى.",
+    "audio": "audio/shadow/a1-1/line05.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "How are you, Omar?",
+    "ar": "عامل إيه يا عمر؟",
+    "audio": "audio/shadow/a1-1/line06.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "I'm fine, thank you. And you?",
+    "ar": "أنا كويس، شكرًا. وإنتي؟",
+    "audio": "audio/shadow/a1-1/line07.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "I'm very well, thank you.",
+    "ar": "أنا كويسة جدًا، شكرًا.",
+    "audio": "audio/shadow/a1-1/line08.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "Where are you from, Mona?",
+    "ar": "إنتي منين يا منى؟",
+    "audio": "audio/shadow/a1-1/line09.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "I'm from Egypt. And you?",
+    "ar": "أنا من مصر. وإنت؟",
+    "audio": "audio/shadow/a1-1/line10.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "I'm from Egypt too!",
+    "ar": "أنا من مصر كمان!",
+    "audio": "audio/shadow/a1-1/line11.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Great! See you in the evening.",
+    "ar": "جميل! أشوفك في المسا.",
+    "audio": "audio/shadow/a1-1/line12.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "OK. Goodbye, Mona!",
+    "ar": "تمام. مع السلامة يا منى!",
+    "audio": "audio/shadow/a1-1/line13.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Goodbye! See you soon!",
+    "ar": "مع السلامة! أشوفك قريب!",
+    "audio": "audio/shadow/a1-1/line14.mp3"
+   }
+  ],
+  "note": "Nice to meet you بتتقال مترابطة: نايس-تُ-ميت-يو، وHello أولها h خفيفة طالعة من الحلق",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Omar meets Mona in the park. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/a1-1/intro.mp3",
+  "img": "img/shadow/a1-1.jpg"
+ },
  {
   "id": "a1-2",
   "youtubeId": "quHb8dvcwJk",
