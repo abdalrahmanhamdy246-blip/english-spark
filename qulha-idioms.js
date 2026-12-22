@@ -318,6 +318,7 @@
         var oi = +b.getAttribute("data-qi-opt");
         quiz.answered = oi;
         if (quiz.qs[quiz.at].opts[oi].ok) quiz.score++;
+        try{window.__qulhaSfx&&window.__qulhaSfx(quiz.qs[quiz.at].opts[oi].ok?"ok":"bad");}catch(e){}
         renderQuiz();
       });
     });

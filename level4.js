@@ -359,7 +359,7 @@
         b.addEventListener("click", function () {
           var parts = b.getAttribute("data-l1-l").split(":"), i = +parts[0], k = +parts[1];
           var fb = el.querySelector('[data-l1-lfb="' + i + '"]');
-          var ok = k === u.listen[i].ans;
+          var ok = k === u.listen[i].ans; try{window.__qulhaSfx&&window.__qulhaSfx(ok?"ok":"bad");}catch(e){}
           if (fb) fb.innerHTML = (ok ? "✅ صح. " : "❌ لأ. ") + esc(u.listen[i].ar);
         });
       });
@@ -367,7 +367,7 @@
         b.addEventListener("click", function () {
           var parts = b.getAttribute("data-l1-r").split(":"), i = +parts[0], k = +parts[1];
           var q = u.read.q[i], fb = el.querySelector('[data-l1-rfb="' + i + '"]');
-          var ok = k === q.ans;
+          var ok = k === q.ans; try{window.__qulhaSfx&&window.__qulhaSfx(ok?"ok":"bad");}catch(e){}
           if (fb) fb.innerHTML = (ok ? "✅ صح. " : "❌ لأ. ") + esc(q.why || "");
         });
       });
@@ -375,7 +375,7 @@
         b.addEventListener("click", function () {
           var parts = b.getAttribute("data-l1-ex").split(":"), i = +parts[0], k = +parts[1];
           var q = u.exercises[i], fb = el.querySelector('[data-l1-exfb="' + i + '"]');
-          var ok = k === q.ans;
+          var ok = k === q.ans; try{window.__qulhaSfx&&window.__qulhaSfx(ok?"ok":"bad");}catch(e){}
           ANSW[i] = ok;
           if (fb) fb.innerHTML = (ok ? "✅ صح. " : "❌ لأ. ") + esc(q.why || "");
         });
@@ -410,7 +410,7 @@
           return;
         }
         if (!total) { if (fb) fb.innerHTML = "اختبار الحلقة دي هيظهر أول ما الحلقة تنزل."; return; }
-        el.setAttribute("data-qz-checked", "1");
+        try{window.__qulhaSfx&&window.__qulhaSfx(right>=Math.ceil(total*0.7)?"ok":"bad");}catch(e){} el.setAttribute("data-qz-checked", "1");
         if (qzCheck) { qzCheck.disabled = true; qzCheck.style.opacity = ".5"; }
         var p = prog();
         p[u.id] = { done: true, score: right, of: total, quiz: true, at: Date.now() };
@@ -510,7 +510,7 @@
         b.addEventListener("click", function () {
           var parts = b.getAttribute("data-l1-rq").split(":"), i = +parts[0], k = +parts[1];
           var q = r.q[i], fb = el.querySelector('[data-l1-rqfb="' + i + '"]');
-          var ok = k === q.ans;
+          var ok = k === q.ans; try{window.__qulhaSfx&&window.__qulhaSfx(ok?"ok":"bad");}catch(e){}
           answers[i] = ok;
           if (fb) fb.innerHTML = (ok ? "✅ صح. " : "❌ لأ. ") + esc(q.why || "");
         });

@@ -407,15 +407,38 @@
     if (!pool.length) pool = it;
     return pool[Math.floor(Math.random() * pool.length)];
   }
+  var greetAudio = null, greetState = { last: null, via: null, error: null };
+  window.__qulhaGreetState = function () { return greetState; };
+  function greetFallback(item) {
+    /* لو ملف الصوت ما وصلش (أوفلاين/مش موجود) ما نسكتش: جملة تشجيع بصوت الجهاز */
+    greetState = { last: item && item.id, via: "tts-fallback", error: greetState.error };
+    try { if (typeof speak === "function") speak("You can do it. One small step today is enough. Keep going!", 0.9); } catch (e) {}
+  }
   function greetPlay(item) {
+    if (!item) return;
+    greetState = { last: item.id, via: null, error: null };
     try {
+      if (greetAudio) { try { greetAudio.pause(); } catch (e) {} }
       var a = new Audio();
-      a.preload = "none";
+      greetAudio = a;
+      a.preload = "auto";
+      a.volume = 1;
       a.src = item.src;
+      var settled = false;
+      a.addEventListener("error", function () {
+        if (settled) return; settled = true;
+        greetState.error = "media-error"; greetFallback(item);
+      });
       var pr = a.play();
-      if (pr && pr.then) pr.then(function () { try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {} }).catch(function () {});
-      else { try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {} }
-    } catch (e) {}
+      if (pr && pr.then) pr.then(function () {
+        settled = true; greetState.via = "file";
+        try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {}
+      }).catch(function (err) {
+        if (settled) return; settled = true;
+        greetState.error = (err && err.name) || "play-rejected"; greetFallback(item);
+      });
+      else { settled = true; greetState.via = "file"; try { localStorage.setItem("qulha.greet.last", item.id); } catch (e) {} }
+    } catch (e) { greetState.error = "throw"; greetFallback(item); }
   }
   function greetRemoveChip() { var c = document.getElementById("greetChip"); if (c && c.parentNode) c.parentNode.removeChild(c); }
   function mountGreetChip() {
@@ -439,14 +462,20 @@
       greetRemoveChip();
       try { toast(L("قفلنا صوت الترحيب. ترجّعه من «حسابك».", "Greeting sound off. Turn it back on in Your account.")); } catch (e) {}
     });
-    /* المتصفح بيمنع الصوت من غير لمسة، فبنشغّله مع أول تفاعل */
-    var firstTouch = function () {
+    /* المتصفح بيمنع الصوت من غير لمسة، فبنشغّله مع أول تفاعل —
+       بس مش فوق ضغطة زرار تمرين/إجابة عشان ما يزاحمش صوت التمرين */
+    var firstTouch = function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("button,a,input,select,textarea,[data-opt],[data-l1-ex],[data-qi-opt],[data-qd-opt]")) return;
       document.removeEventListener("pointerdown", firstTouch, true);
       if (Date.now() - lastPlay > 700) play();
     };
     document.addEventListener("pointerdown", firstTouch, true);
-    /* ما يفضلش عائم على الشاشة ويغطي المحتوى */
-    setTimeout(function () { try { greetRemoveChip(); } catch (e) {} }, 12000);
+    /* ما يفضلش عائم على الشاشة ويغطي المحتوى، والمستمع يتشال معاه */
+    setTimeout(function () {
+      document.removeEventListener("pointerdown", firstTouch, true);
+      try { greetRemoveChip(); } catch (e) {}
+    }, 12000);
   }
 
   /* ---------- فيديو الدرس جوه التطبيق (بيتشغّل من ملف MP4 مستضاف مع الموقع) ---------- */

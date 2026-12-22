@@ -248,6 +248,7 @@
       view.querySelectorAll("[data-qd-opt]").forEach(function (b) {
         b.addEventListener("click", function () {
           var pickIdx = parseInt(b.getAttribute("data-qd-opt"), 10), right = pickIdx === plan.q.ans;
+          try{window.__qulhaSfx&&window.__qulhaSfx(right?"ok":"bad");}catch(e){}
           view.querySelectorAll("[data-qd-opt]").forEach(function (x, i) {
             x.disabled = true;
             if (i === plan.q.ans) x.classList.add("correct"); else if (i === pickIdx) x.classList.add("wrong");
@@ -285,6 +286,7 @@
     root.querySelectorAll("[data-qd-rev]").forEach(function (b) {
       b.addEventListener("click", function () {
         var pickOi = order[parseInt(b.getAttribute("data-qd-rev"), 10)], right = pickOi === m.ans;
+        try{window.__qulhaSfx&&window.__qulhaSfx(right?"ok":"bad");}catch(e){}
         root.querySelectorAll("[data-qd-rev]").forEach(function (x, i) {
           x.disabled = true;
           if (order[i] === m.ans) x.classList.add("correct"); else if (order[i] === pickOi) x.classList.add("wrong");

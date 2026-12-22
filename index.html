@@ -1488,7 +1488,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "269";
+window.__QV = "270";
 /* منع تنزيل الفيديو من قائمة المشغّل (ده إخفاء للزرار مش حماية للملف) */
 (function () {
   function noDl(v) {
@@ -2660,9 +2660,11 @@ function speak(text, rate, tries) {
   const v = pickVoice();
   if (!v && (tries || 0) < 5) { setTimeout(function () { speak(text, rate, (tries || 0) + 1); }, 250); return; }
   try {
-    synth.cancel();
+    if (synth.speaking || synth.pending) synth.cancel();
     if (synth.paused) synth.resume();
     const u = new SpeechSynthesisUtterance(text);
+    window.__qulhaUtterance = u;
+    u.volume = 1;
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
     u.rate = rate || 0.95;
     let started = false;
@@ -4337,9 +4339,40 @@ QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟
   var SRC={ok:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAACQAAAzwATU1NTU1NTU1NTU1kZGRkZGRkZGRkZHp6enp6enp6enp6kJCQkJCQkJCQkJCmpqampqampqampr29vb29vb29vb2909PT09PT09PT09Pp6enp6enp6enp6f//////////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQEQAAAAAAAAAM8RKSsEgAAAAAAAAAAAAAA//MoxAAKwALiOUAYArY26Dal8Tg+D58EAQBAEFg+D/B8H3+DgIAgCAYB8H8ufwQB8/5z+CAIBi8CBOAQCAAAAV/9Qh8mhygv//MoxBARIS6gv4egAPfgQAgBfAMmEFIj8BmwhHSyDZk1iURcpSJ5//SLwrwXVESNsRRRrqEiGy1ZqoJhL+DX/9ql/4AI6A5b//MoxAYOIR48AYCoAJIAY/QEA8DMDRBw1h+wGASwCwD//9MgAGBSAAUfSeRc0EFgLBUkmrETLps7//V7f//+pQk8sl/gLzL5//MoxAgPMXK0yYGYAJGKWuuxFiIjjFTzExdDgZKASoMQWWOYDVwMCUj998pFk4XjF//5seJ8Y8d5cVrI0eG+Fgql/cxKpDRm//MoxAYOkW5kAcCoAEXQAoKAwyKgMio4Dl52AxaHgMLhQDAQBC6kcJwvJP////rMTUojKi5QMGDUAYKhqkgqBeRV7etRJ8WE//MoxAYM+WYwAAapBAyDBiI2/M52w2idFxfheowAERYrIu3///8yMTInhzQFwwGVoAWPjAJc0Ps//9b///66xjH/4X8Z55GJ//MoxA0OWgIkAA7bBBiCKdc2hAYy9rcQWsiYIIXQavtTfs2r69ZuMKBhiYF9k//////523//T3/9Vfn//8whwhDFa28PnyeU//MoxA4K0VogAAvLBOjAC4IM5SWYgM6lKWUpaGM9DG1K2pdDGoHhoAuklU7ZWssclZQQME4GlK0wzP//BqqgxMDVRByKqqpf//MoxB0I+IjsCABGgZVf////lVRMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",bad:"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//NYwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAAvQAVVVVVVVVVVVVVVVVbW1tbW1tbW1tbW1thoaGhoaGhoaGhoaGhp6enp6enp6enp6enra2tra2tra2tra2trbPz8/Pz8/Pz8/Pz8/n5+fn5+fn5+fn5+fn////////////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQDQAAAAAAAAAL0tBkoIgAAAAAAAAAAAAAA//MoxAANQGqEWVgAAAwDoDO2dsPWHVOqdp6+DEY85O8TWNDeB6kYjD+OW77/xuX09Pmaid8HwfB8//lwcDHBDlAQSJAlsAgE//MoxAYOwKq+WZo4AgIBAABKh4NQqwVHpC5IBVhCHcILAWanBRGNAApK3yMEXJCoAb8dKA+Hf8iPDoS+Co0NfrOrZkAQDDAf//MoxAYOWFYoAd4AAAPDBZHSMOEG4wSQZjA3HrMCl9A1dT4DIuIBMYQJ8OD9MBcCYwJQGBIA5aKmshmo1fKP/WqEr3MMYNHp//MoxAcMKEYkANd0IDSDjq9TOv+z2pszE4djYPD6xhUepg+8or4BcEW/Qm3CNnLf//////+rXSFeSaMsSTBm4BCgD0nDPGkR//MoxBEMWDooTsb0AKAhYicRbGEXwycJS+j1J/qeS19Pu9X/fv///uXv/T19qrVEATifZk6p3+BxGiQ65GMCsS+1tIqsUV/d//MoxBoMKEYcANYSINaJJX6N1jlvilVs19Ho5HXo62W2/q9FGpONNvhZOstFDzQNloxNlDlwixBuy8jzdP787IyT/V2ez0M///MoxCQLcC4oXn4YAO/SGv/nf9PTvlkxwLCUEip2GM7LYXcjA2CVnAllSzAoMJAyCakpo04qwyZBYXDJmpmoX//////////q//MoxDEMgHXIAMPMKBdMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"};
   var SFX={},on=true;
   try{on=localStorage.getItem("qulha.sfx")!=="0";}catch(e){}
-  for(var k in SRC){if(!SRC.hasOwnProperty(k))continue;var a=new Audio(SRC[k]);a.preload="auto";a.volume=0.45;try{a.load();}catch(e){}SFX[k]=a;}
-  function play(n){if(!on)return;var a=SFX[n];if(!a)return;try{a.pause();a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  for(var k in SRC){if(!SRC.hasOwnProperty(k))continue;var a=new Audio(SRC[k]);a.preload="auto";a.volume=1;try{a.load();}catch(e){}SFX[k]=a;}
+  /* v270: النغمة القديمة كانت ملف MP3 قصير وهادي (0.2 ثانية، volume 0.45)
+     فما كانتش بتتسمع على سماعة الموبايل. بنولّد النغمة بـ WebAudio جوه
+     ضغطة المستخدم نفسها (أوضح وأضمن في المتصفح وغلاف Uptodown)،
+     والملف القديم احتياطي لو WebAudio مش متاح. */
+  var actx=null,lastSfx=null;
+  function tone(freqs){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    try{
+      if(!actx)actx=new AC();
+      if(actx.state==="suspended")actx.resume();
+      var t=actx.currentTime;
+      freqs.forEach(function(f,i){
+        var o=actx.createOscillator(),g=actx.createGain();
+        o.type="sine";o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,t+i*0.13);
+        g.gain.exponentialRampToValueAtTime(0.28,t+i*0.13+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.13+0.22);
+        o.connect(g);g.connect(actx.destination);
+        o.start(t+i*0.13);o.stop(t+i*0.13+0.24);
+      });
+      return true;
+    }catch(e){return false;}
+  }
+  function play(n){
+    if(!on)return;
+    lastSfx={name:n,at:Date.now(),via:null};
+    if(tone(n==="ok"?[880,1318]:[220,165])){lastSfx.via="webaudio";return;}
+    var a=SFX[n];if(!a)return;
+    try{a.pause();a.currentTime=0;a.volume=1;var p=a.play();lastSfx.via="audio";if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
   window.__qulhaSfx=play;
+  window.__qulhaSfxState=function(){return{on:on,last:lastSfx,ctx:actx?actx.state:null};};
   function hook(fn){return function(){try{var st=(fn===answerStory)?storyState:(fn===answerReview)?srs:quiz;var q=(st&&st.qs)?st.qs[(fn===answerStory)?st.qi:st.i]:null;if(q&&st&&!st.answered)play(arguments[0]===q.ans?"ok":"bad");}catch(e){}return fn.apply(null,arguments);};}
   answer=hook(answer);answerStory=hook(answerStory);answerReview=hook(answerReview);
   var _rp=renderProgress;
