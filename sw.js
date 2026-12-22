@@ -1,8 +1,8 @@
 /* Qulha service worker: keeps the app shell available offline.
    Navigations go to the network first so a new deploy lands, and fall back
    to the cached shell when there is no connection. */
-const CACHE = "qulha-v271";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-32.png", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./practice.js", "./qulha-plus.js", "./qulha-stop.js", "./qulha-daily.js", "./reading-data.js", "./qulha-next.js", "./qulha-assess.js", "./qulha-idioms.js", "./qulha-back.js", "./qulha-photo.js", "./shadowing-data.js", "./placement.js", "./placement.json", "./level1.js", "./level1.json", "./level2.js", "./level2.json", "./level3.js", "./level3.json", "./level4.js", "./level4.json", "./level5.js", "./level5.json", "./content.json", "./shadow.json", "./situations.json", "./stories.json", "./accents.json", "./b32/a0.b64", "./b32/h0.b64", "./b32/h1.b64", "./b32/s0.b64", "./b32/s1.b64", "./b32/g0.b64", "./b32/g1.b64", "./b32/g2.b64", "./b32/g3.b64", "./audio/pl-l1.mp3", "./audio/pl-l2.mp3", "./audio/pl-l3.mp3", "./audio/r1-c1.mp3", "./audio/r1-c2.mp3", "./audio/r1-c3.mp3", "./audio/r1-c4.mp3", "./audio/r1-c5.mp3", "./audio/r1-c6.mp3", "./audio/r2-c1.mp3", "./audio/r2-c2.mp3", "./audio/r2-c3.mp3", "./audio/r2-c4.mp3", "./audio/r2-c5.mp3", "./audio/r2-c6.mp3", "./audio/r3-c1.mp3", "./audio/r3-c2.mp3", "./audio/r3-c3.mp3", "./audio/r3-c4.mp3", "./audio/r3-c5.mp3", "./audio/r3-c6.mp3", "./audio/r4-c1.mp3", "./audio/r4-c2.mp3", "./audio/r4-c3.mp3", "./audio/r4-c4.mp3", "./audio/r4-c5.mp3", "./audio/r4-c6.mp3"];
+const CACHE = "qulha-v272";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-32.png", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./practice.js", "./qulha-plus.js", "./qulha-stop.js", "./qulha-daily.js", "./reading-data.js", "./qulha-next.js", "./qulha-assess.js", "./qulha-idioms.js", "./qulha-back.js", "./qulha-photo.js", "./qulha-words.js", "./shadowing-data.js", "./placement.js", "./phonics.js", "./phonics.json", "./placement.json", "./level1.js", "./level1.json", "./level2.js", "./level2.json", "./level3.js", "./level3.json", "./level4.js", "./level4.json", "./level5.js", "./level5.json", "./content.json", "./shadow.json", "./situations.json", "./stories.json", "./accents.json", "./b32/a0.b64", "./b32/h0.b64", "./b32/h1.b64", "./b32/s0.b64", "./b32/s1.b64", "./b32/g0.b64", "./b32/g1.b64", "./b32/g2.b64", "./b32/g3.b64", "./audio/pl-l1.mp3", "./audio/pl-l2.mp3", "./audio/pl-l3.mp3", "./audio/r1-c1.mp3", "./audio/r1-c2.mp3", "./audio/r1-c3.mp3", "./audio/r1-c4.mp3", "./audio/r1-c5.mp3", "./audio/r1-c6.mp3", "./audio/r2-c1.mp3", "./audio/r2-c2.mp3", "./audio/r2-c3.mp3", "./audio/r2-c4.mp3", "./audio/r2-c5.mp3", "./audio/r2-c6.mp3", "./audio/r3-c1.mp3", "./audio/r3-c2.mp3", "./audio/r3-c3.mp3", "./audio/r3-c4.mp3", "./audio/r3-c5.mp3", "./audio/r3-c6.mp3", "./audio/r4-c1.mp3", "./audio/r4-c2.mp3", "./audio/r4-c3.mp3", "./audio/r4-c4.mp3", "./audio/r4-c5.mp3", "./audio/r4-c6.mp3"];
 
 /* بنحاول النت الأول، بس لو اتأخر بنقدم الكاش: النت البطيء مايخليش الدرس المحفوظ يفشل */
 function netFirst(req, ms, opts) {
@@ -45,7 +45,17 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
   /* الفيديوهات ما تتخزنش في الكاش: حجمها كبير ومحتاجة range requests */
   if (url.pathname.indexOf("/media/") > -1) return;
-  if (/\.(mp4|webm|mp3|m4a)$/i.test(url.pathname)) return;
+  if (/\.(mp4|webm|m4a)$/i.test(url.pathname)) return;
+  if (/\.mp3$/i.test(url.pathname)) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
+        return res;
+      });
+    }));
+    return;
+  }
 
   if (req.mode === "navigate") {
     e.respondWith(
