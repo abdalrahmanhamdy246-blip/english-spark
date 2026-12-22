@@ -316,6 +316,7 @@
       '<div class="card" style="border:1px solid var(--line)">' +
         '<div class="pr-name">' + esc(sp.title) + "</div>" +
         '<div class="pr-sub" style="margin-top:8px;line-height:1.9">' + esc(sp.prompt) + "</div>" +
+        '<div class="pr-sub" style="margin-top:8px">هنطلب إذن الميكروفون عشان تسجل صوتك، والتسجيل على جهازك بس</div>' +
         '<div class="pr-btns" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
           '<button class="btn btn-gold btn-sm" type="button" data-pl-rec="1">ابدأ التسجيل</button>' +
           '<button class="btn btn-ghost btn-sm" type="button" data-pl-recstop="1" style="display:none">وقف التسجيل</button>' +
@@ -369,7 +370,7 @@
           fb.innerHTML = "بسجل… فاضل " + recLeft + " ثانية";
         }, 1000);
       }).catch(function () {
-        fb.innerHTML = "مش قادر أوصل للمايك. لازم تسمح للمتصفح بالمايك، أو تتخطى الجزء ده.";
+        fb.innerHTML = "مش قادر أوصل للمايك. لو رفضت الإذن أو ما ظهرش: دوس علامة القفل جنب لينك الموقع، اختار الأذونات، فعّل الميكروفون «سماح»، وبعدين حدّث الصفحة وجرّب تاني. أو تتخطى الجزء ده.";
       });
     });
     stopBtn.addEventListener("click", function () { stopRec(); });

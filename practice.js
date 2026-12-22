@@ -1314,6 +1314,7 @@
       try { toast(L("المتصفح ده مش بيسجل صوت", "This browser cannot record")); } catch (e) {}
       return;
     }
+    try { toast(L("هنطلب إذن الميكروفون عشان تسجل صوتك، والتسجيل على جهازك بس", "We will ask for microphone permission; recording stays on your device only.")); } catch (e) {}
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
       recStream = s;
       try { recObj = new MediaRecorder(s); } catch (e) { try { toast(L("التسجيل مش مدعوم", "Recording is not supported")); } catch (e2) {} return; }
@@ -1331,7 +1332,7 @@
       try { toast(L("بيسجل… اتكلم دلوقتي", "Recording… speak now")); } catch (e) {}
       setTimeout(function () { try { recObj.stop(); } catch (e) {} }, 12000);
     }).catch(function () {
-      try { toast(L("محتاج إذن المايك من المتصفح", "The browser needs microphone permission")); } catch (e) {}
+      try { toast(L("محتاج إذن الميكروفون. لو رفضت الإذن أو ما ظهرش: دوس علامة القفل جنب لينك الموقع، اختار الأذونات، فعّل الميكروفون «سماح»، وبعدين حدّث الصفحة وجرّب تاني.", "Microphone permission needed. Allow it in site settings, reload, and try again.")); } catch (e) {}
     });
   }
 

@@ -217,6 +217,7 @@
       if (box) box.innerHTML = '<div class="qn-sub">' + L("المتصفح ده مش بيدعم التسجيل. جرّب كروم.", "Recording is not supported here. Try Chrome.") + "</div>";
       return;
     }
+    if (box) box.innerHTML = '<div class="qn-sub">' + L("هنطلب إذن الميكروفون عشان تسجل صوتك، والتسجيل على جهازك بس", "We will ask for microphone permission; recording stays on your device only.") + "</div>";
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       var chunks = [], rec = new MediaRecorder(stream);
       recState = rec;
@@ -233,7 +234,7 @@
       btn.textContent = "⏹ " + L("وقف التسجيل", "Stop recording");
       if (box) box.innerHTML = '<div class="qn-sub">🔴 ' + L("بيسجّل… قول الجملة وبعدين وقف.", "Recording… say the sentence, then stop.") + "</div>";
     }).catch(function () {
-      if (box) box.innerHTML = '<div class="qn-sub">' + L("مش قادر أوصل للمايك. اسمح للمتصفح بالمايك من إعدادات الموقع وجرّب تاني.",
+      if (box) box.innerHTML = '<div class="qn-sub">' + L("مش قادر أوصل للمايك. لو رفضت الإذن أو ما ظهرش: دوس علامة القفل جنب لينك الموقع، اختار الأذونات، فعّل الميكروفون «سماح»، وبعدين حدّث الصفحة وجرّب تاني.",
         "Microphone blocked. Allow it in site settings and try again.") + "</div>";
     });
   }
