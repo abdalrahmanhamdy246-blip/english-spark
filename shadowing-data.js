@@ -1,5 +1,413 @@
-/* Qulha Shadowing series data — 15 episodes A2/B1/B2. Lines may carry "audio" (recorded MP3, lazy-loaded) with device-TTS fallback; episode may carry "introAudio". A2 Ep1 uses final polished dialogue + recorded voices. */
+/* Qulha Shadowing series data v262 — 19 episodes A1(Ep2-5)/A2/B1/B2. Dialogue = final video scripts; every line + intro carries recorded MP3 (lazy-loaded) with device-TTS fallback. A1 Ep1 (greetings) is YouTube-only: no script/audio assets exist yet. */
 window.QULHA_SHADOWING=[
+ {
+  "id": "a1-2",
+  "level": "A1",
+  "num": 2,
+  "title": "Family and Home",
+  "arTitle": "العيلة والبيت",
+  "focus": "This is... / I have... / Where is...?",
+  "speakers": [
+   "Mona",
+   "Anna"
+  ],
+  "lines": [
+   {
+    "s": "Mona",
+    "t": "Welcome to my home, Anna.",
+    "ar": "أهلًا بيكي في بيتي يا آنا.",
+    "audio": "audio/shadow/a1-2/line01.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Thank you. Your home is beautiful.",
+    "ar": "شكرًا. بيتك جميل.",
+    "audio": "audio/shadow/a1-2/line02.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "This is the living room.",
+    "ar": "دي أوضة المعيشة (الصالون).",
+    "audio": "audio/shadow/a1-2/line03.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "I like the blue sofa.",
+    "ar": "عاجباني الكنبة الزرقا.",
+    "audio": "audio/shadow/a1-2/line04.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "My family is small.",
+    "ar": "عيلتي صغيرة.",
+    "audio": "audio/shadow/a1-2/line05.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "How many people are in your family?",
+    "ar": "عيلتك كام فرد؟",
+    "audio": "audio/shadow/a1-2/line06.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Four people: my mother, father, brother, and me.",
+    "ar": "أربعة: ماما وبابا وأخويا وأنا.",
+    "audio": "audio/shadow/a1-2/line07.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Do you have a sister?",
+    "ar": "عندك أخت؟",
+    "audio": "audio/shadow/a1-2/line08.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "No, I don't. I have one brother.",
+    "ar": "لا، معنديش. عندي أخ واحد.",
+    "audio": "audio/shadow/a1-2/line09.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Is this his room?",
+    "ar": "دي أوضته؟",
+    "audio": "audio/shadow/a1-2/line10.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Yes, it is. My room is here.",
+    "ar": "أيوه. أوضتي هنا.",
+    "audio": "audio/shadow/a1-2/line11.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "And where is the kitchen?",
+    "ar": "والمطبخ فين؟",
+    "audio": "audio/shadow/a1-2/line12.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "The kitchen is next to the bathroom.",
+    "ar": "المطبخ جنب الحمام.",
+    "audio": "audio/shadow/a1-2/line13.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Great. I love your home!",
+    "ar": "جميل. أنا حبيت بيتك!",
+    "audio": "audio/shadow/a1-2/line14.mp3"
+   }
+  ],
+  "note": "This is بتتنطق /ðɪs ɪz/ — الـ th مهتزة، طرف لسانك بين سنانك",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we are at home with Mona and Anna. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/a1-2/intro.mp3",
+  "img": "img/shadow/a1-2.jpg"
+ },
+ {
+  "id": "a1-3",
+  "level": "A1",
+  "num": 3,
+  "title": "My Day and Routine",
+  "arTitle": "يومي والروتين",
+  "focus": "What time do you...? / I get up at...",
+  "speakers": [
+   "Omar",
+   "Ali"
+  ],
+  "lines": [
+   {
+    "s": "Omar",
+    "t": "Good morning, Ali!",
+    "ar": "صباح الخير يا علي!",
+    "audio": "audio/shadow/a1-3/line01.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "Good morning, Omar.",
+    "ar": "صباح الخير يا عمر.",
+    "audio": "audio/shadow/a1-3/line02.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "What time do you get up?",
+    "ar": "بتصحى الساعة كام؟",
+    "audio": "audio/shadow/a1-3/line03.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "I get up at six o'clock.",
+    "ar": "بصحى الساعة ستة.",
+    "audio": "audio/shadow/a1-3/line04.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "Me too. I wash my face.",
+    "ar": "وأنا كمان. بغسل وشي.",
+    "audio": "audio/shadow/a1-3/line05.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "I brush my teeth at six thirty.",
+    "ar": "بغسل سناني الساعة ستة ونص.",
+    "audio": "audio/shadow/a1-3/line06.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "Then I eat breakfast at seven.",
+    "ar": "وبعدين بفطر الساعة سبعة.",
+    "audio": "audio/shadow/a1-3/line07.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "I drink tea and eat bread.",
+    "ar": "بشرب شاي وباكل عيش.",
+    "audio": "audio/shadow/a1-3/line08.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "I go to work at eight.",
+    "ar": "بروح الشغل الساعة تمانية.",
+    "audio": "audio/shadow/a1-3/line09.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "I go to school at eight thirty.",
+    "ar": "بروح المدرسة الساعة تمانية ونص.",
+    "audio": "audio/shadow/a1-3/line10.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "I come home at five.",
+    "ar": "برجع البيت الساعة خمسة.",
+    "audio": "audio/shadow/a1-3/line11.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "At seven, I study English.",
+    "ar": "الساعة سبعة بذاكر إنجليزي.",
+    "audio": "audio/shadow/a1-3/line12.mp3"
+   },
+   {
+    "s": "Omar",
+    "t": "I go to bed at ten.",
+    "ar": "بنام الساعة عشرة.",
+    "audio": "audio/shadow/a1-3/line13.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "Great! See you tomorrow morning.",
+    "ar": "تمام! أشوفك بكرة الصبح.",
+    "audio": "audio/shadow/a1-3/line14.mp3"
+   }
+  ],
+  "note": "o'clock أولها صوت قصير ضعيف /ə/، وteeth آخرها th /θ/",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, it is morning with Omar and Ali. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/a1-3/intro.mp3",
+  "img": "img/shadow/a1-3.jpg"
+ },
+ {
+  "id": "a1-4",
+  "level": "A1",
+  "num": 4,
+  "title": "Food and Drink",
+  "arTitle": "الأكل والشرب",
+  "focus": "Would you like...? / Yes, please. / I like...",
+  "speakers": [
+   "Hassan",
+   "Mona"
+  ],
+  "lines": [
+   {
+    "s": "Hassan",
+    "t": "Good morning, Mona. Are you hungry?",
+    "ar": "صباح الخير يا منى. إنتي جعانة؟",
+    "audio": "audio/shadow/a1-4/line01.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Yes, I am very hungry.",
+    "ar": "أيوه، أنا جعانة جدًا.",
+    "audio": "audio/shadow/a1-4/line02.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Would you like some eggs?",
+    "ar": "تحبي تاخدي بيض؟",
+    "audio": "audio/shadow/a1-4/line03.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Yes, please. I like eggs.",
+    "ar": "أيوه من فضلك. أنا بحب البيض.",
+    "audio": "audio/shadow/a1-4/line04.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Would you like bread and cheese?",
+    "ar": "تحبي عيش وجبنة؟",
+    "audio": "audio/shadow/a1-4/line05.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Yes, please. And some fruit.",
+    "ar": "أيوه من فضلك. وشوية فاكهة كمان.",
+    "audio": "audio/shadow/a1-4/line06.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Do you like tea or coffee?",
+    "ar": "بتحبي الشاي ولا القهوة؟",
+    "audio": "audio/shadow/a1-4/line07.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "I like tea, please.",
+    "ar": "أنا بحب الشاي، من فضلك.",
+    "audio": "audio/shadow/a1-4/line08.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Would you like some milk?",
+    "ar": "تحبي لبن؟",
+    "audio": "audio/shadow/a1-4/line09.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "No, thanks. I don't like milk.",
+    "ar": "لأ شكرًا. أنا مش بحب اللبن.",
+    "audio": "audio/shadow/a1-4/line10.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Do you like honey?",
+    "ar": "بتحبي العسل؟",
+    "audio": "audio/shadow/a1-4/line11.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Yes! I love honey.",
+    "ar": "أيوه! أنا بعشق العسل.",
+    "audio": "audio/shadow/a1-4/line12.mp3"
+   },
+   {
+    "s": "Hassan",
+    "t": "Great. Breakfast is ready.",
+    "ar": "تمام. الفطار جاهز.",
+    "audio": "audio/shadow/a1-4/line13.mp3"
+   },
+   {
+    "s": "Mona",
+    "t": "Thank you! It looks very good.",
+    "ar": "شكرًا! شكله حلو جدًا.",
+    "audio": "audio/shadow/a1-4/line14.mp3"
+   }
+  ],
+  "note": "Would you: الـ l في would صامتة، وbreakfast النبرة على أولها BREAK-fast",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, food and drink. Listen first, then repeat and speak with Hassan and Mona.",
+  "introAudio": "audio/shadow/a1-4/intro.mp3",
+  "img": "img/shadow/a1-4.jpg"
+ },
+ {
+  "id": "a1-5",
+  "level": "A1",
+  "num": 5,
+  "title": "At the Market",
+  "arTitle": "في السوق: الأرقام والأسعار",
+  "focus": "How many...? / How much is it in total?",
+  "speakers": [
+   "Ali",
+   "Anna"
+  ],
+  "lines": [
+   {
+    "s": "Ali",
+    "t": "Good morning! Can I help you?",
+    "ar": "صباح الخير! أقدر أساعدك؟",
+    "audio": "audio/shadow/a1-5/line01.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Yes, please. I want some apples.",
+    "ar": "أيوه من فضلك. أنا عايزة تفاح.",
+    "audio": "audio/shadow/a1-5/line02.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "How many apples do you want?",
+    "ar": "عايزة كام تفاحة؟",
+    "audio": "audio/shadow/a1-5/line03.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Six apples, please.",
+    "ar": "ست تفاحات من فضلك.",
+    "audio": "audio/shadow/a1-5/line04.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "Six apples are three dollars.",
+    "ar": "الست تفاحات بتلاتة دولار.",
+    "audio": "audio/shadow/a1-5/line05.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "And ten oranges, please.",
+    "ar": "وعشر برتقانات من فضلك.",
+    "audio": "audio/shadow/a1-5/line06.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "Ten oranges are five dollars.",
+    "ar": "العشر برتقانات بخمسة دولار.",
+    "audio": "audio/shadow/a1-5/line07.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "How much is one banana?",
+    "ar": "الموزة الواحدة بكام؟",
+    "audio": "audio/shadow/a1-5/line08.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "It's one dollar.",
+    "ar": "بدولار واحد.",
+    "audio": "audio/shadow/a1-5/line09.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Four bananas, please.",
+    "ar": "أربع موزات من فضلك.",
+    "audio": "audio/shadow/a1-5/line10.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "Four bananas are four dollars.",
+    "ar": "الأربع موزات بأربعة دولار.",
+    "audio": "audio/shadow/a1-5/line11.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "How much is it in total?",
+    "ar": "بكام كله على بعضه؟",
+    "audio": "audio/shadow/a1-5/line12.mp3"
+   },
+   {
+    "s": "Ali",
+    "t": "It's twelve dollars, please.",
+    "ar": "اتناشر دولار من فضلك.",
+    "audio": "audio/shadow/a1-5/line13.mp3"
+   },
+   {
+    "s": "Anna",
+    "t": "Here you are. Thank you very much!",
+    "ar": "اتفضل. شكرًا جدًا!",
+    "audio": "audio/shadow/a1-5/line14.mp3"
+   }
+  ],
+  "note": "twelve آخرها صوت v واضح /twelv/",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, at the market: numbers and prices. Listen first, then repeat and speak with Ali and Anna.",
+  "introAudio": "audio/shadow/a1-5/intro.mp3",
+  "img": "img/shadow/a1-5.jpg"
+ },
  {
   "id": "a2-1",
   "level": "A2",
@@ -98,7 +506,9 @@ window.QULHA_SHADOWING=[
    }
   ],
   "note": "Can I بتتنطق ملزوقة: /kənaɪ/",
-  "introAudio": "audio/shadow/a2-1/intro.mp3"
+  "introAudio": "audio/shadow/a2-1/intro.mp3",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're at the coffee shop. Listen first, then repeat and speak with Omar and Mona.",
+  "img": "img/shadow/a2-1.jpg"
  },
  {
   "id": "a2-2",
@@ -114,62 +524,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Anna",
-    "t": "Excuse me, can you help me?"
+    "t": "Excuse me, could you help me, please?",
+    "audio": "audio/shadow/a2-2/line01.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Of course. What are you looking for?"
+    "t": "Of course. What are you looking for?",
+    "audio": "audio/shadow/a2-2/line02.mp3"
    },
    {
     "s": "Anna",
-    "t": "How do I get to the train station?"
+    "t": "How do I get to the train station?",
+    "audio": "audio/shadow/a2-2/line03.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Go straight and turn left at the bank."
+    "t": "Go straight, then turn left at the bank.",
+    "audio": "audio/shadow/a2-2/line04.mp3"
    },
    {
     "s": "Anna",
-    "t": "Turn left at the bank. Is it far?"
+    "t": "Turn left at the bank. Is it far?",
+    "audio": "audio/shadow/a2-2/line05.mp3"
    },
    {
     "s": "Hassan",
-    "t": "No, it's about ten minutes on foot."
+    "t": "No, it's only about ten minutes on foot.",
+    "audio": "audio/shadow/a2-2/line06.mp3"
    },
    {
     "s": "Anna",
-    "t": "Is there a bus I can take?"
+    "t": "Is there a bus I can take?",
+    "audio": "audio/shadow/a2-2/line07.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Yes, but walking is faster today."
+    "t": "Yes, there is, but walking is faster today.",
+    "audio": "audio/shadow/a2-2/line08.mp3"
    },
    {
     "s": "Anna",
-    "t": "Why is that?"
+    "t": "Why is that?",
+    "audio": "audio/shadow/a2-2/line09.mp3"
    },
    {
     "s": "Hassan",
-    "t": "There is a lot of traffic on this road."
+    "t": "There's a lot of traffic on this road today.",
+    "audio": "audio/shadow/a2-2/line10.mp3"
    },
    {
     "s": "Anna",
-    "t": "I see. What is next to the station?"
+    "t": "I see. What's next to the station?",
+    "audio": "audio/shadow/a2-2/line11.mp3"
    },
    {
     "s": "Hassan",
-    "t": "There's a big supermarket. You can't miss it."
+    "t": "There's a big supermarket. You can't miss it.",
+    "audio": "audio/shadow/a2-2/line12.mp3"
    },
    {
     "s": "Anna",
-    "t": "Thank you for your help."
+    "t": "Thank you very much for your help.",
+    "audio": "audio/shadow/a2-2/line13.mp3"
    },
    {
     "s": "Hassan",
-    "t": "You're welcome. Have a nice trip."
+    "t": "You're welcome. Have a nice trip!",
+    "audio": "audio/shadow/a2-2/line14.mp3"
    }
   ],
-  "note": "ركّز على النبرة الصاعدة في Excuse me"
+  "note": "ركّز على النبرة الصاعدة في Excuse me",
+  "introText": "Welcome back to Ool-ha English. I'm Abdalrahman. Today, Anna is asking for directions. Listen first, then repeat and speak with Anna and Hassan.",
+  "introAudio": "audio/shadow/a2-2/intro.mp3",
+  "img": "img/shadow/a2-2.jpg"
  },
  {
   "id": "a2-3",
@@ -185,62 +612,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Ali",
-    "t": "Did you have a good weekend?"
+    "t": "Did you have a good weekend?",
+    "audio": "audio/shadow/a2-3/line01.mp3"
    },
    {
     "s": "Mona",
-    "t": "Yes, it was really nice."
+    "t": "Yes, thanks. It was really nice.",
+    "audio": "audio/shadow/a2-3/line02.mp3"
    },
    {
     "s": "Ali",
-    "t": "What did you do?"
+    "t": "What did you do?",
+    "audio": "audio/shadow/a2-3/line03.mp3"
    },
    {
     "s": "Mona",
-    "t": "I visited my grandmother on Friday."
+    "t": "I visited my grandmother on Friday.",
+    "audio": "audio/shadow/a2-3/line04.mp3"
    },
    {
     "s": "Ali",
-    "t": "That sounds lovely. Did you eat there?"
+    "t": "That sounds lovely. Did you have lunch there?",
+    "audio": "audio/shadow/a2-3/line05.mp3"
    },
    {
     "s": "Mona",
-    "t": "Of course. She cooked a big lunch for us."
+    "t": "Of course! She cooked a big lunch for us.",
+    "audio": "audio/shadow/a2-3/line06.mp3"
    },
    {
     "s": "Ali",
-    "t": "What about Saturday?"
+    "t": "And what did you do on Saturday?",
+    "audio": "audio/shadow/a2-3/line07.mp3"
    },
    {
     "s": "Mona",
-    "t": "I cleaned my room and watched a film."
+    "t": "I cleaned my room and watched a film.",
+    "audio": "audio/shadow/a2-3/line08.mp3"
    },
    {
     "s": "Ali",
-    "t": "Was the film good?"
+    "t": "Was the film good?",
+    "audio": "audio/shadow/a2-3/line09.mp3"
    },
    {
     "s": "Mona",
-    "t": "It was funny, but it was too long."
+    "t": "It was funny, but a bit too long.",
+    "audio": "audio/shadow/a2-3/line10.mp3"
    },
    {
     "s": "Mona",
-    "t": "And what did you do?"
+    "t": "And you? What did you do?",
+    "audio": "audio/shadow/a2-3/line11.mp3"
    },
    {
     "s": "Ali",
-    "t": "I played football with my friends."
+    "t": "I played football with my friends.",
+    "audio": "audio/shadow/a2-3/line12.mp3"
    },
    {
     "s": "Mona",
-    "t": "Did your team win?"
+    "t": "Did your team win?",
+    "audio": "audio/shadow/a2-3/line13.mp3"
    },
    {
     "s": "Ali",
-    "t": "No, we lost, but we had fun."
+    "t": "No, we lost, but we had fun.",
+    "audio": "audio/shadow/a2-3/line14.mp3"
    }
   ],
-  "note": "اسمع آخر الفعل في visited و watched"
+  "note": "اسمع آخر الفعل في visited و watched",
+  "introText": "Welcome back to Ool-ha English. I'm Abdalrahman. Today, Ali and Mona are talking about their weekend. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/a2-3/intro.mp3",
+  "img": "img/shadow/a2-3.jpg"
  },
  {
   "id": "a2-4",
@@ -256,62 +700,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Omar",
-    "t": "Hello, can I help you?"
+    "t": "Hello! Can I help you?",
+    "audio": "audio/shadow/a2-4/line01.mp3"
    },
    {
     "s": "Anna",
-    "t": "Yes, I'm looking for a jacket."
+    "t": "Yes, please. I'm looking for a jacket.",
+    "audio": "audio/shadow/a2-4/line02.mp3"
    },
    {
     "s": "Omar",
-    "t": "What color would you like?"
+    "t": "What color would you like?",
+    "audio": "audio/shadow/a2-4/line03.mp3"
    },
    {
     "s": "Anna",
-    "t": "Something dark, maybe black or blue."
+    "t": "Something dark, maybe black or blue.",
+    "audio": "audio/shadow/a2-4/line04.mp3"
    },
    {
     "s": "Omar",
-    "t": "How about this blue one?"
+    "t": "How about this blue one?",
+    "audio": "audio/shadow/a2-4/line05.mp3"
    },
    {
     "s": "Anna",
-    "t": "It looks nice. Can I try it on?"
+    "t": "It looks nice. Can I try it on?",
+    "audio": "audio/shadow/a2-4/line06.mp3"
    },
    {
     "s": "Omar",
-    "t": "Sure. The fitting room is over there."
+    "t": "Of course. The fitting room is over there.",
+    "audio": "audio/shadow/a2-4/line07.mp3"
    },
    {
     "s": "Anna",
-    "t": "It's a bit big for me."
+    "t": "It's a bit too big for me.",
+    "audio": "audio/shadow/a2-4/line08.mp3"
    },
    {
     "s": "Omar",
-    "t": "Here is a smaller size."
+    "t": "Here's a smaller size for you.",
+    "audio": "audio/shadow/a2-4/line09.mp3"
    },
    {
     "s": "Anna",
-    "t": "This one is much better. How much is it?"
+    "t": "This one is much better. How much is it?",
+    "audio": "audio/shadow/a2-4/line10.mp3"
    },
    {
     "s": "Omar",
-    "t": "It's forty dollars."
+    "t": "It's forty dollars.",
+    "audio": "audio/shadow/a2-4/line11.mp3"
    },
    {
     "s": "Anna",
-    "t": "That's a little expensive."
+    "t": "Hmm, that's a bit expensive.",
+    "audio": "audio/shadow/a2-4/line12.mp3"
    },
    {
     "s": "Omar",
-    "t": "It's on sale tomorrow for thirty."
+    "t": "Good news! It's on sale tomorrow for thirty dollars.",
+    "audio": "audio/shadow/a2-4/line13.mp3"
    },
    {
     "s": "Anna",
-    "t": "Great, I'll come back tomorrow."
+    "t": "Great! I'll come back tomorrow. Thank you!",
+    "audio": "audio/shadow/a2-4/line14.mp3"
    }
   ],
-  "note": "try it on بتتنطق كأنها كلمة واحدة"
+  "note": "try it on بتتنطق كأنها كلمة واحدة",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're shopping for clothes. Listen first, then repeat and speak with Omar and Anna.",
+  "introAudio": "audio/shadow/a2-4/intro.mp3",
+  "img": "img/shadow/a2-4.jpg"
  },
  {
   "id": "a2-5",
@@ -327,62 +788,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Hassan",
-    "t": "Are you free on Thursday evening?"
+    "t": "Are you free on Thursday evening?",
+    "audio": "audio/shadow/a2-5/line01.mp3"
    },
    {
     "s": "Ali",
-    "t": "I think so. Why?"
+    "t": "I think so. Why?",
+    "audio": "audio/shadow/a2-5/line02.mp3"
    },
    {
     "s": "Hassan",
-    "t": "There's a new restaurant near my house."
+    "t": "There's a new restaurant near my house.",
+    "audio": "audio/shadow/a2-5/line03.mp3"
    },
    {
     "s": "Ali",
-    "t": "What kind of food do they have?"
+    "t": "What kind of food do they have?",
+    "audio": "audio/shadow/a2-5/line04.mp3"
    },
    {
     "s": "Hassan",
-    "t": "They make great fish and rice."
+    "t": "They make great fish and rice.",
+    "audio": "audio/shadow/a2-5/line05.mp3"
    },
    {
     "s": "Ali",
-    "t": "I love fish. What time shall we meet?"
+    "t": "I love fish. What time shall we meet?",
+    "audio": "audio/shadow/a2-5/line06.mp3"
    },
    {
     "s": "Hassan",
-    "t": "How about seven o'clock?"
+    "t": "How about seven o'clock?",
+    "audio": "audio/shadow/a2-5/line07.mp3"
    },
    {
     "s": "Ali",
-    "t": "I finish work at seven. Is eight okay?"
+    "t": "I finish work at seven. Is eight o'clock okay?",
+    "audio": "audio/shadow/a2-5/line08.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Eight is fine. Let's meet at my place."
+    "t": "Eight o'clock is fine. Let's meet at my place.",
+    "audio": "audio/shadow/a2-5/line09.mp3"
    },
    {
     "s": "Ali",
-    "t": "Should I bring anything?"
+    "t": "Should I bring anything?",
+    "audio": "audio/shadow/a2-5/line10.mp3"
    },
    {
     "s": "Hassan",
-    "t": "No, just come hungry."
+    "t": "No, don't bring anything. Just come hungry!",
+    "audio": "audio/shadow/a2-5/line11.mp3"
    },
    {
     "s": "Ali",
-    "t": "Can Omar come with us?"
+    "t": "Can Omar come with us, too?",
+    "audio": "audio/shadow/a2-5/line12.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Sure, the more the better."
+    "t": "Of course! The more, the better.",
+    "audio": "audio/shadow/a2-5/line13.mp3"
    },
    {
     "s": "Ali",
-    "t": "Perfect. See you on Thursday."
+    "t": "Perfect! See you on Thursday at eight.",
+    "audio": "audio/shadow/a2-5/line14.mp3"
    }
   ],
-  "note": "Let's قصيرة وسريعة"
+  "note": "Let's قصيرة وسريعة",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're making plans. Listen first, then repeat and speak with Hassan and Ali.",
+  "introAudio": "audio/shadow/a2-5/intro.mp3",
+  "img": "img/shadow/a2-5.jpg"
  },
  {
   "id": "b1-1",
@@ -398,62 +876,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Mona",
-    "t": "Thanks for coming in today. Could you tell me about yourself?"
+    "t": "Thanks for coming in today. Could you tell me about yourself?",
+    "audio": "audio/shadow/b1-1/line01.mp3"
    },
    {
     "s": "Ali",
-    "t": "Sure. I studied business, and I've been working in sales for two years."
+    "t": "Sure. I studied business, and I've been working in sales for two years.",
+    "audio": "audio/shadow/b1-1/line02.mp3"
    },
    {
     "s": "Mona",
-    "t": "What made you apply for this job?"
+    "t": "What made you apply for this job?",
+    "audio": "audio/shadow/b1-1/line03.mp3"
    },
    {
     "s": "Ali",
-    "t": "I wanted a role where I could learn something new."
+    "t": "I wanted a role where I could learn something new.",
+    "audio": "audio/shadow/b1-1/line04.mp3"
    },
    {
     "s": "Mona",
-    "t": "What would you say you're good at?"
+    "t": "What would you say you're good at?",
+    "audio": "audio/shadow/b1-1/line05.mp3"
    },
    {
     "s": "Ali",
-    "t": "I'm good at listening to customers and solving their problems."
+    "t": "I'm good at listening to customers and solving their problems.",
+    "audio": "audio/shadow/b1-1/line06.mp3"
    },
    {
     "s": "Mona",
-    "t": "Can you give me an example?"
+    "t": "Can you give me an example?",
+    "audio": "audio/shadow/b1-1/line07.mp3"
    },
    {
     "s": "Ali",
-    "t": "Once, a client was upset because his order was late."
+    "t": "Once, a client was upset because his order was late.",
+    "audio": "audio/shadow/b1-1/line08.mp3"
    },
    {
     "s": "Mona",
-    "t": "What did you do about it?"
+    "t": "What did you do about it?",
+    "audio": "audio/shadow/b1-1/line09.mp3"
    },
    {
     "s": "Ali",
-    "t": "I called him, explained what had happened, and offered a discount."
+    "t": "I called him, explained what had happened, and offered a discount.",
+    "audio": "audio/shadow/b1-1/line10.mp3"
    },
    {
     "s": "Mona",
-    "t": "And how did he react?"
+    "t": "And how did he react?",
+    "audio": "audio/shadow/b1-1/line11.mp3"
    },
    {
     "s": "Ali",
-    "t": "He calmed down, and he still buys from us."
+    "t": "He calmed down, and he still buys from us.",
+    "audio": "audio/shadow/b1-1/line12.mp3"
    },
    {
     "s": "Mona",
-    "t": "That's impressive. Do you have any questions for me?"
+    "t": "That's impressive. Do you have any questions for me?",
+    "audio": "audio/shadow/b1-1/line13.mp3"
    },
    {
     "s": "Ali",
-    "t": "Yes. What does a normal day look like here?"
+    "t": "Yes. What does a normal day look like here?",
+    "audio": "audio/shadow/b1-1/line14.mp3"
    }
   ],
-  "note": "ما تبلعش الـ v والـ m في I've و I'm"
+  "note": "ما تبلعش الـ v والـ m في I've و I'm",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're at a job interview. Listen first, then repeat and speak with Mona and Ali.",
+  "introAudio": "audio/shadow/b1-1/intro.mp3",
+  "img": "img/shadow/b1-1.jpg"
  },
  {
   "id": "b1-2",
@@ -469,62 +964,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Anna",
-    "t": "Your English has improved a lot. What's your secret?"
+    "t": "Your English has improved a lot. What's your secret?",
+    "audio": "audio/shadow/b1-2/line01.mp3"
    },
    {
     "s": "Omar",
-    "t": "Honestly, I don't think there is one."
+    "t": "Honestly, I don't think there is one.",
+    "audio": "audio/shadow/b1-2/line02.mp3"
    },
    {
     "s": "Anna",
-    "t": "Come on, you must be doing something different."
+    "t": "Come on, you must be doing something different.",
+    "audio": "audio/shadow/b1-2/line03.mp3"
    },
    {
     "s": "Omar",
-    "t": "Well, I used to study grammar rules for hours."
+    "t": "Well, I used to study grammar rules for hours.",
+    "audio": "audio/shadow/b1-2/line04.mp3"
    },
    {
     "s": "Anna",
-    "t": "And did that help?"
+    "t": "And did that help?",
+    "audio": "audio/shadow/b1-2/line05.mp3"
    },
    {
     "s": "Omar",
-    "t": "A little, but I still couldn't say anything."
+    "t": "A little, but I still couldn't say anything.",
+    "audio": "audio/shadow/b1-2/line06.mp3"
    },
    {
     "s": "Anna",
-    "t": "So what changed?"
+    "t": "So what changed?",
+    "audio": "audio/shadow/b1-2/line07.mp3"
    },
    {
     "s": "Omar",
-    "t": "I started repeating short videos every morning."
+    "t": "I started repeating short videos every morning.",
+    "audio": "audio/shadow/b1-2/line08.mp3"
    },
    {
     "s": "Anna",
-    "t": "Didn't you feel silly talking to your phone?"
+    "t": "Didn't you feel silly talking to your phone?",
+    "audio": "audio/shadow/b1-2/line09.mp3"
    },
    {
     "s": "Omar",
-    "t": "At first, yes. Then I got used to it."
+    "t": "At first, yes. Then I got used to it.",
+    "audio": "audio/shadow/b1-2/line10.mp3"
    },
    {
     "s": "Anna",
-    "t": "How long do you practise each day?"
+    "t": "How long do you practise each day?",
+    "audio": "audio/shadow/b1-2/line11.mp3"
    },
    {
     "s": "Omar",
-    "t": "Only fifteen minutes, but I never skip it."
+    "t": "Only fifteen minutes, but I never skip it.",
+    "audio": "audio/shadow/b1-2/line12.mp3"
    },
    {
     "s": "Anna",
-    "t": "I suppose the more you speak, the easier it gets."
+    "t": "I suppose the more you speak, the easier it gets.",
+    "audio": "audio/shadow/b1-2/line13.mp3"
    },
    {
     "s": "Omar",
-    "t": "Exactly. You should try it with me."
+    "t": "Exactly. You should try it with me.",
+    "audio": "audio/shadow/b1-2/line14.mp3"
    }
   ],
-  "note": "used to بتتنطق /juːstə/"
+  "note": "used to بتتنطق /juːstə/",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're learning a language. Listen first, then repeat and speak with Anna and Omar.",
+  "introAudio": "audio/shadow/b1-2/intro.mp3",
+  "img": "img/shadow/b1-2.jpg"
  },
  {
   "id": "b1-3",
@@ -540,62 +1052,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Hassan",
-    "t": "You look annoyed. What's wrong?"
+    "t": "You look annoyed. What's wrong?",
+    "audio": "audio/shadow/b1-3/line01.mp3"
    },
    {
     "s": "Mona",
-    "t": "My phone keeps switching off."
+    "t": "My phone keeps switching off.",
+    "audio": "audio/shadow/b1-3/line02.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Since when?"
+    "t": "Since when?",
+    "audio": "audio/shadow/b1-3/line03.mp3"
    },
    {
     "s": "Mona",
-    "t": "It started a few days ago, after the last update."
+    "t": "It started a few days ago, after the last update.",
+    "audio": "audio/shadow/b1-3/line04.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Have you tried restarting it?"
+    "t": "Have you tried restarting it?",
+    "audio": "audio/shadow/b1-3/line05.mp3"
    },
    {
     "s": "Mona",
-    "t": "I've restarted it at least five times."
+    "t": "I've restarted it at least five times.",
+    "audio": "audio/shadow/b1-3/line06.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Maybe the battery is the problem."
+    "t": "Maybe the battery is the problem.",
+    "audio": "audio/shadow/b1-3/line07.mp3"
    },
    {
     "s": "Mona",
-    "t": "It can't be. I only changed it last month."
+    "t": "It can't be. I only changed it last month.",
+    "audio": "audio/shadow/b1-3/line08.mp3"
    },
    {
     "s": "Hassan",
-    "t": "In that case, you might need to take it to a shop."
+    "t": "In that case, you might need to take it to a shop.",
+    "audio": "audio/shadow/b1-3/line09.mp3"
    },
    {
     "s": "Mona",
-    "t": "I'd rather not. It'll cost me a fortune."
+    "t": "I'd rather not. It'll cost me a fortune.",
+    "audio": "audio/shadow/b1-3/line10.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Is it still under warranty?"
+    "t": "Is it still under warranty?",
+    "audio": "audio/shadow/b1-3/line11.mp3"
    },
    {
     "s": "Mona",
-    "t": "Actually, I'm not sure. I'd have to check the receipt."
+    "t": "Actually, I'm not sure. I'd have to check the receipt.",
+    "audio": "audio/shadow/b1-3/line12.mp3"
    },
    {
     "s": "Hassan",
-    "t": "If it is, they should fix it for free."
+    "t": "If it is, they should fix it for free.",
+    "audio": "audio/shadow/b1-3/line13.mp3"
    },
    {
     "s": "Mona",
-    "t": "You're right. I'll look for it tonight."
+    "t": "You're right. I'll look for it tonight.",
+    "audio": "audio/shadow/b1-3/line14.mp3"
    }
   ],
-  "note": "ركّز على الوقف بعد Well و Actually"
+  "note": "ركّز على الوقف بعد Well و Actually",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Mona has phone problems. Listen first, then repeat and speak with Hassan and Mona.",
+  "introAudio": "audio/shadow/b1-3/intro.mp3",
+  "img": "img/shadow/b1-3.jpg"
  },
  {
   "id": "b1-4",
@@ -611,62 +1140,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Ali",
-    "t": "Would you ever live in a village?"
+    "t": "Would you ever live in a village?",
+    "audio": "audio/shadow/b1-4/line01.mp3"
    },
    {
     "s": "Anna",
-    "t": "I'm not sure. I think I'd get bored."
+    "t": "I'm not sure. I think I'd get bored there.",
+    "audio": "audio/shadow/b1-4/line02.mp3"
    },
    {
     "s": "Ali",
-    "t": "Really? In my opinion, village life is much healthier."
+    "t": "Really? In my opinion, village life is much healthier.",
+    "audio": "audio/shadow/b1-4/line03.mp3"
    },
    {
     "s": "Anna",
-    "t": "I see your point, but what about work?"
+    "t": "I see your point, but what about work?",
+    "audio": "audio/shadow/b1-4/line04.mp3"
    },
    {
     "s": "Ali",
-    "t": "Many people can work from home nowadays."
+    "t": "Many people can work from home nowadays.",
+    "audio": "audio/shadow/b1-4/line05.mp3"
    },
    {
     "s": "Anna",
-    "t": "That depends on the job. A nurse can't do that."
+    "t": "That depends on the job. A nurse can't do that.",
+    "audio": "audio/shadow/b1-4/line06.mp3"
    },
    {
     "s": "Ali",
-    "t": "True, but think about the clean air and the quiet."
+    "t": "True, but think of the clean air and the quiet.",
+    "audio": "audio/shadow/b1-4/line07.mp3"
    },
    {
     "s": "Anna",
-    "t": "Quiet is nice for a week, not for a whole year."
+    "t": "Quiet is nice for a week, not for a whole year.",
+    "audio": "audio/shadow/b1-4/line08.mp3"
    },
    {
     "s": "Ali",
-    "t": "You'd get to know all your neighbours."
+    "t": "You'd get to know all your neighbours.",
+    "audio": "audio/shadow/b1-4/line09.mp3"
    },
    {
     "s": "Anna",
-    "t": "That's exactly what worries me!"
+    "t": "That's exactly what worries me!",
+    "audio": "audio/shadow/b1-4/line10.mp3"
    },
    {
     "s": "Ali",
-    "t": "So you prefer noise and traffic?"
+    "t": "So you prefer the noise and traffic?",
+    "audio": "audio/shadow/b1-4/line11.mp3"
    },
    {
     "s": "Anna",
-    "t": "I prefer having choices: shops, cinemas, hospitals."
+    "t": "I prefer having choices: shops, cinemas, hospitals.",
+    "audio": "audio/shadow/b1-4/line12.mp3"
    },
    {
     "s": "Ali",
-    "t": "Fair enough. Maybe a small town would suit us both."
+    "t": "Fair enough. Maybe a small town would suit us both.",
+    "audio": "audio/shadow/b1-4/line13.mp3"
    },
    {
     "s": "Anna",
-    "t": "Now that's something I can agree with."
+    "t": "Now that's something I can agree with.",
+    "audio": "audio/shadow/b1-4/line14.mp3"
    }
   ],
-  "note": "علّي صوتك على الكلمة المهمة في الرأي"
+  "note": "علّي صوتك على الكلمة المهمة في الرأي",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Ali and Anna are talking about city life and village life. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/b1-4/intro.mp3",
+  "img": "img/shadow/b1-4.jpg"
  },
  {
   "id": "b1-5",
@@ -682,62 +1228,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Omar",
-    "t": "How was your trip to the coast?"
+    "t": "How was your trip to the coast?",
+    "audio": "audio/shadow/b1-5/line01.mp3"
    },
    {
     "s": "Hassan",
-    "t": "You won't believe what happened."
+    "t": "You won't believe what happened.",
+    "audio": "audio/shadow/b1-5/line02.mp3"
    },
    {
     "s": "Omar",
-    "t": "Try me."
+    "t": "Try me.",
+    "audio": "audio/shadow/b1-5/line03.mp3"
    },
    {
     "s": "Hassan",
-    "t": "While we were driving there, the car broke down."
+    "t": "While we were driving there, the car broke down.",
+    "audio": "audio/shadow/b1-5/line04.mp3"
    },
    {
     "s": "Omar",
-    "t": "Oh no. Where were you?"
+    "t": "Oh no. Where were you?",
+    "audio": "audio/shadow/b1-5/line05.mp3"
    },
    {
     "s": "Hassan",
-    "t": "In the middle of nowhere, with no signal."
+    "t": "In the middle of nowhere, and there was no signal.",
+    "audio": "audio/shadow/b1-5/line06.mp3"
    },
    {
     "s": "Omar",
-    "t": "So what did you do?"
+    "t": "So what did you do?",
+    "audio": "audio/shadow/b1-5/line07.mp3"
    },
    {
     "s": "Hassan",
-    "t": "We waited until a farmer stopped to help us."
+    "t": "We waited until a farmer stopped to help us.",
+    "audio": "audio/shadow/b1-5/line08.mp3"
    },
    {
     "s": "Omar",
-    "t": "That was lucky."
+    "t": "That was lucky.",
+    "audio": "audio/shadow/b1-5/line09.mp3"
    },
    {
     "s": "Hassan",
-    "t": "It was, but by the time we arrived, our room had gone."
+    "t": "It was, but by the time we arrived, our room had gone.",
+    "audio": "audio/shadow/b1-5/line10.mp3"
    },
    {
     "s": "Omar",
-    "t": "They gave it to someone else?"
+    "t": "They gave it to someone else?",
+    "audio": "audio/shadow/b1-5/line11.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Yes, so we ended up staying with the farmer's cousin."
+    "t": "Yes, so we ended up staying at the farmer's cousin's house.",
+    "audio": "audio/shadow/b1-5/line12.mp3"
    },
    {
     "s": "Omar",
-    "t": "Sounds like a terrible holiday."
+    "t": "Sounds like a terrible holiday.",
+    "audio": "audio/shadow/b1-5/line13.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Funnily enough, it was the best one we've ever had."
+    "t": "Funnily enough, it was the best one we've ever had.",
+    "audio": "audio/shadow/b1-5/line14.mp3"
    }
   ],
-  "note": "انتبه لـ was و were: ضعيفين في النطق"
+  "note": "انتبه لـ was و were: ضعيفين في النطق",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Hassan tells Omar about a trip to the coast that went wrong. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/b1-5/intro.mp3",
+  "img": "img/shadow/b1-5.jpg"
  },
  {
   "id": "b2-1",
@@ -753,62 +1316,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Anna",
-    "t": "I've been working from home for a year now, and I have mixed feelings about it."
+    "t": "I've been working from home for a year now, and I have mixed feelings about it.",
+    "audio": "audio/shadow/b2-1/line01.mp3"
    },
    {
     "s": "Ali",
-    "t": "Really? I'd have thought you'd be loving every minute."
+    "t": "Really? I'd have thought you'd love every minute of it.",
+    "audio": "audio/shadow/b2-1/line02.mp3"
    },
    {
     "s": "Anna",
-    "t": "I did at first. Not having to commute felt like a gift."
+    "t": "I did at first. Not having to commute felt like a gift.",
+    "audio": "audio/shadow/b2-1/line03.mp3"
    },
    {
     "s": "Ali",
-    "t": "So what's changed?"
+    "t": "So what's changed?",
+    "audio": "audio/shadow/b2-1/line04.mp3"
    },
    {
     "s": "Anna",
-    "t": "It's not so much the work as the lack of people."
+    "t": "To be honest, it's not so much the work as the lack of people.",
+    "audio": "audio/shadow/b2-1/line05.mp3"
    },
    {
     "s": "Ali",
-    "t": "You mean you actually miss the office gossip?"
+    "t": "You mean you actually miss the office gossip?",
+    "audio": "audio/shadow/b2-1/line06.mp3"
    },
    {
     "s": "Anna",
-    "t": "Believe it or not, I do. That's how I found out what was going on."
+    "t": "Believe it or not, I do. That's how I found out what was going on.",
+    "audio": "audio/shadow/b2-1/line07.mp3"
    },
    {
     "s": "Ali",
-    "t": "I suppose you can't bump into anyone on a video call."
+    "t": "I suppose you can't bump into anyone on a video call.",
+    "audio": "audio/shadow/b2-1/line08.mp3"
    },
    {
     "s": "Anna",
-    "t": "Exactly. Every conversation has to be scheduled."
+    "t": "Exactly. Every conversation has to be scheduled.",
+    "audio": "audio/shadow/b2-1/line09.mp3"
    },
    {
     "s": "Ali",
-    "t": "On the other hand, you get to organise your own day."
+    "t": "On the other hand, you get to organise your own day.",
+    "audio": "audio/shadow/b2-1/line10.mp3"
    },
    {
     "s": "Anna",
-    "t": "In theory. In practice, I end up answering emails at midnight."
+    "t": "In theory, yes. In practice, I end up answering emails at midnight.",
+    "audio": "audio/shadow/b2-1/line11.mp3"
    },
    {
     "s": "Ali",
-    "t": "That sounds like a boundaries problem rather than a home problem."
+    "t": "That sounds like a boundaries problem rather than a home problem.",
+    "audio": "audio/shadow/b2-1/line12.mp3"
    },
    {
     "s": "Anna",
-    "t": "You've got a point. I should probably shut the laptop at six."
+    "t": "You've got a point. I should probably shut the laptop at six.",
+    "audio": "audio/shadow/b2-1/line13.mp3"
    },
    {
     "s": "Ali",
-    "t": "Easier said than done, though."
+    "t": "Easier said than done, though.",
+    "audio": "audio/shadow/b2-1/line14.mp3"
    }
   ],
-  "note": "اربط kind_of و a lot_of"
+  "note": "اربط kind_of و a lot_of",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman, and welcome to level B2. Today, Anna and Ali are talking about working from home. Listen first, then repeat and speak with them.",
+  "introAudio": "audio/shadow/b2-1/intro.mp3",
+  "img": "img/shadow/b2-1.jpg"
  },
  {
   "id": "b2-2",
@@ -824,62 +1404,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Mona",
-    "t": "I'm seriously considering deleting all my social media accounts."
+    "t": "I'm seriously considering deleting all my social media accounts.",
+    "audio": "audio/shadow/b2-2/line01.mp3"
    },
    {
     "s": "Omar",
-    "t": "That's a bit drastic, isn't it?"
+    "t": "That's a bit drastic, isn't it?",
+    "audio": "audio/shadow/b2-2/line02.mp3"
    },
    {
     "s": "Mona",
-    "t": "Maybe, but I waste hours scrolling without even noticing."
+    "t": "Maybe, but I waste a lot of time scrolling without even noticing.",
+    "audio": "audio/shadow/b2-2/line03.mp3"
    },
    {
     "s": "Omar",
-    "t": "You could just set a time limit."
+    "t": "You could just set a time limit.",
+    "audio": "audio/shadow/b2-2/line04.mp3"
    },
    {
     "s": "Mona",
-    "t": "I've tried that. I simply ignore the warning."
+    "t": "I've tried that. I simply ignore the warning.",
+    "audio": "audio/shadow/b2-2/line05.mp3"
    },
    {
     "s": "Omar",
-    "t": "Fair enough. But how would you keep in touch with people?"
+    "t": "Fair enough. But how would you keep in touch with people?",
+    "audio": "audio/shadow/b2-2/line06.mp3"
    },
    {
     "s": "Mona",
-    "t": "The ones who matter have my number."
+    "t": "The ones who matter have my number.",
+    "audio": "audio/shadow/b2-2/line07.mp3"
    },
    {
     "s": "Omar",
-    "t": "What about your business? Don't most customers find you online?"
+    "t": "What about your business? Don't most customers find you online?",
+    "audio": "audio/shadow/b2-2/line08.mp3"
    },
    {
     "s": "Mona",
-    "t": "That's the part I hadn't quite figured out."
+    "t": "That's the part I hadn't quite figured out.",
+    "audio": "audio/shadow/b2-2/line09.mp3"
    },
    {
     "s": "Omar",
-    "t": "I'm not saying it's harmless. I just think it's a useful tool."
+    "t": "I wouldn't go that far. It's a useful tool, even if it isn't harmless.",
+    "audio": "audio/shadow/b2-2/line10.mp3"
    },
    {
     "s": "Mona",
-    "t": "A tool doesn't send you notifications every five minutes."
+    "t": "A tool doesn't send you notifications every five minutes.",
+    "audio": "audio/shadow/b2-2/line11.mp3"
    },
    {
     "s": "Omar",
-    "t": "Having said that, you're the one who can turn them off."
+    "t": "Having said that, you're the one who can turn them off.",
+    "audio": "audio/shadow/b2-2/line12.mp3"
    },
    {
     "s": "Mona",
-    "t": "All right, I'll try that for a month before doing anything drastic."
+    "t": "All right, I'll try that for a month before doing anything drastic.",
+    "audio": "audio/shadow/b2-2/line13.mp3"
    },
    {
     "s": "Omar",
-    "t": "Sounds far more sensible to me."
+    "t": "Sounds far more sensible to me.",
+    "audio": "audio/shadow/b2-2/line14.mp3"
    }
   ],
-  "note": "انزل بنبرتك في آخر الاعتراض المهذب"
+  "note": "انزل بنبرتك في آخر الاعتراض المهذب",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're talking about social media. Listen first, then repeat and speak with Mona and Omar.",
+  "introAudio": "audio/shadow/b2-2/intro.mp3",
+  "img": "img/shadow/b2-2.jpg"
  },
  {
   "id": "b2-3",
@@ -895,62 +1492,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Ali",
-    "t": "Have you got a few minutes? There's something I'd like to discuss."
+    "t": "Have you got a few minutes? There's something I'd like to discuss.",
+    "audio": "audio/shadow/b2-3/line01.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Of course. Take a seat. What's on your mind?"
+    "t": "Of course. Take a seat. What's on your mind?",
+    "audio": "audio/shadow/b2-3/line02.mp3"
    },
    {
     "s": "Ali",
-    "t": "I was wondering if we could talk about my salary."
+    "t": "I was wondering if we could talk about my salary.",
+    "audio": "audio/shadow/b2-3/line03.mp3"
    },
    {
     "s": "Hassan",
-    "t": "I see. What did you have in mind?"
+    "t": "I see. What did you have in mind?",
+    "audio": "audio/shadow/b2-3/line04.mp3"
    },
    {
     "s": "Ali",
-    "t": "Well, I've taken on two extra projects since the spring."
+    "t": "Well, I've taken on two extra projects since the spring.",
+    "audio": "audio/shadow/b2-3/line05.mp3"
    },
    {
     "s": "Hassan",
-    "t": "That's true, and you've handled them well."
+    "t": "That's true, and you've handled them well.",
+    "audio": "audio/shadow/b2-3/line06.mp3"
    },
    {
     "s": "Ali",
-    "t": "Thank you. I also trained the two new members of the team."
+    "t": "Thank you. I also trained the two new members of the team.",
+    "audio": "audio/shadow/b2-3/line07.mp3"
    },
    {
     "s": "Hassan",
-    "t": "I'm aware of that. The problem is that the budget is tight this year."
+    "t": "I'm aware of that. Bearing in mind the budget is tight this year, that may be difficult.",
+    "audio": "audio/shadow/b2-3/line08.mp3"
    },
    {
     "s": "Ali",
-    "t": "I understand, but would it be possible to review it in three months?"
+    "t": "I understand, but would it be possible to review it in three months?",
+    "audio": "audio/shadow/b2-3/line09.mp3"
    },
    {
     "s": "Hassan",
-    "t": "I don't see why not, provided the sales figures hold up."
+    "t": "I don't see why not, provided the sales figures hold up.",
+    "audio": "audio/shadow/b2-3/line10.mp3"
    },
    {
     "s": "Ali",
-    "t": "Could we agree on clear targets, then?"
+    "t": "Could we agree on clear targets, then?",
+    "audio": "audio/shadow/b2-3/line11.mp3"
    },
    {
     "s": "Hassan",
-    "t": "That's a reasonable request. I'll put them in writing by Friday."
+    "t": "That's a reasonable request. I'll put them in writing by Friday.",
+    "audio": "audio/shadow/b2-3/line12.mp3"
    },
    {
     "s": "Ali",
-    "t": "I really appreciate that."
+    "t": "I really appreciate that.",
+    "audio": "audio/shadow/b2-3/line13.mp3"
    },
    {
     "s": "Hassan",
-    "t": "You've made a good case. Keep it up."
+    "t": "You've made a good case. Keep it up.",
+    "audio": "audio/shadow/b2-3/line14.mp3"
    }
   ],
-  "note": "الطلب المهذب: ابدأ بهدوء وما تستعجلش"
+  "note": "الطلب المهذب: ابدأ بهدوء وما تستعجلش",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Ali is asking for a raise. Listen first, then repeat and speak with Ali and Hassan.",
+  "introAudio": "audio/shadow/b2-3/intro.mp3",
+  "img": "img/shadow/b2-3.jpg"
  },
  {
   "id": "b2-4",
@@ -966,62 +1580,79 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Hassan",
-    "t": "I've stopped buying bottled water."
+    "t": "I've stopped buying bottled water.",
+    "audio": "audio/shadow/b2-4/line01.mp3"
    },
    {
     "s": "Anna",
-    "t": "Good for you, but what difference does one person make?"
+    "t": "Good for you, but what difference does one person make?",
+    "audio": "audio/shadow/b2-4/line02.mp3"
    },
    {
     "s": "Hassan",
-    "t": "If everyone thought like that, nothing would ever change."
+    "t": "If everyone thought like that, nothing would ever change.",
+    "audio": "audio/shadow/b2-4/line03.mp3"
    },
    {
     "s": "Anna",
-    "t": "I'm not against it. I just think companies should do more."
+    "t": "I'm not against it. I just think companies should do more.",
+    "audio": "audio/shadow/b2-4/line04.mp3"
    },
    {
     "s": "Hassan",
-    "t": "I couldn't agree more, but they respond to what we buy."
+    "t": "I couldn't agree more, but they respond to what we buy.",
+    "audio": "audio/shadow/b2-4/line05.mp3"
    },
    {
     "s": "Anna",
-    "t": "Do they, though? Plastic is still everywhere."
+    "t": "Do they, though? Plastic is still everywhere.",
+    "audio": "audio/shadow/b2-4/line06.mp3"
    },
    {
     "s": "Hassan",
-    "t": "It takes time. Some shops have already got rid of plastic bags."
+    "t": "It takes time. Some shops have already got rid of plastic bags.",
+    "audio": "audio/shadow/b2-4/line07.mp3"
    },
    {
     "s": "Anna",
-    "t": "Only because the law forced them to."
+    "t": "Only because the law forced them to.",
+    "audio": "audio/shadow/b2-4/line08.mp3"
    },
    {
     "s": "Hassan",
-    "t": "Then we need people who'll support laws like that."
+    "t": "Then we need people who'll support laws like that.",
+    "audio": "audio/shadow/b2-4/line09.mp3"
    },
    {
     "s": "Anna",
-    "t": "So it's about pressure rather than personal habits?"
+    "t": "So it's about pressure rather than personal habits?",
+    "audio": "audio/shadow/b2-4/line10.mp3"
    },
    {
     "s": "Hassan",
-    "t": "I'd say it's both. One leads to the other."
+    "t": "I'd say it's both. One leads to the other.",
+    "audio": "audio/shadow/b2-4/line11.mp3"
    },
    {
     "s": "Anna",
-    "t": "Unless people get tired of feeling guilty and give up."
+    "t": "Unless people get tired of feeling guilty and give up.",
+    "audio": "audio/shadow/b2-4/line12.mp3"
    },
    {
     "s": "Hassan",
-    "t": "That's why small, easy changes matter so much."
+    "t": "That's why small, easy changes matter so much.",
+    "audio": "audio/shadow/b2-4/line13.mp3"
    },
    {
     "s": "Anna",
-    "t": "Fine, I'll start by carrying my own bottle."
+    "t": "Fine, I'll start by carrying my own bottle.",
+    "audio": "audio/shadow/b2-4/line14.mp3"
    }
   ],
-  "note": "ركّز على الإيقاع: الكلمات المهمة بس هي العالية"
+  "note": "ركّز على الإيقاع: الكلمات المهمة بس هي العالية",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, we're protecting the environment. Listen first, then repeat and speak with Hassan and Anna.",
+  "introAudio": "audio/shadow/b2-4/intro.mp3",
+  "img": "img/shadow/b2-4.jpg"
  },
  {
   "id": "b2-5",
@@ -1037,61 +1668,78 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Omar",
-    "t": "I hear you've handed in your notice. Is that true?"
+    "t": "I hear you've handed in your notice. Is that true?",
+    "audio": "audio/shadow/b2-5/line01.mp3"
    },
    {
     "s": "Mona",
-    "t": "It is. I'm going to open a small bakery."
+    "t": "It is. I'm going to open a small bakery.",
+    "audio": "audio/shadow/b2-5/line02.mp3"
    },
    {
     "s": "Omar",
-    "t": "Wow. I didn't see that coming."
+    "t": "Wow. I didn't see that coming.",
+    "audio": "audio/shadow/b2-5/line03.mp3"
    },
    {
     "s": "Mona",
-    "t": "Neither did my parents, to put it mildly."
+    "t": "Neither did my parents, to put it mildly.",
+    "audio": "audio/shadow/b2-5/line04.mp3"
    },
    {
     "s": "Omar",
-    "t": "Aren't you worried about giving up a steady income?"
+    "t": "Aren't you worried about giving up a steady income?",
+    "audio": "audio/shadow/b2-5/line05.mp3"
    },
    {
     "s": "Mona",
-    "t": "Terrified. But I'd regret it more if I didn't try."
+    "t": "Terrified. But I'd regret it more if I didn't try.",
+    "audio": "audio/shadow/b2-5/line06.mp3"
    },
    {
     "s": "Omar",
-    "t": "What finally made you decide?"
+    "t": "What finally made you decide?",
+    "audio": "audio/shadow/b2-5/line07.mp3"
    },
    {
     "s": "Mona",
-    "t": "I realised I was spending all week waiting for the weekend."
+    "t": "I realised I was spending all week waiting for the weekend.",
+    "audio": "audio/shadow/b2-5/line08.mp3"
    },
    {
     "s": "Omar",
-    "t": "I know the feeling only too well."
+    "t": "I know the feeling only too well.",
+    "audio": "audio/shadow/b2-5/line09.mp3"
    },
    {
     "s": "Mona",
-    "t": "If I hadn't taken that baking course, I'd probably still be there."
+    "t": "If I hadn't taken that baking course, I would have stayed there for years.",
+    "audio": "audio/shadow/b2-5/line10.mp3"
    },
    {
     "s": "Omar",
-    "t": "Have you thought about what you'll do if it doesn't work out?"
+    "t": "Have you thought about what you'll do if it doesn't work out?",
+    "audio": "audio/shadow/b2-5/line11.mp3"
    },
    {
     "s": "Mona",
-    "t": "I've saved enough to give it a year. After that, I'll reassess."
+    "t": "I've saved enough to give it a year. After that, I'll reassess.",
+    "audio": "audio/shadow/b2-5/line12.mp3"
    },
    {
     "s": "Omar",
-    "t": "You've clearly thought it through."
+    "t": "You've clearly thought it through.",
+    "audio": "audio/shadow/b2-5/line13.mp3"
    },
    {
     "s": "Mona",
-    "t": "I've had three years of boring meetings to plan it."
+    "t": "I've had three years of boring meetings to plan it. I might as well give it a proper go.",
+    "audio": "audio/shadow/b2-5/line14.mp3"
    }
   ],
-  "note": "would have بتتنطق /wʊdəv/"
+  "note": "would have بتتنطق /wʊdəv/",
+  "introText": "Welcome to Ool-ha English. I'm Abdalrahman. Today, Mona is changing careers. Listen first, then repeat and speak with Omar and Mona.",
+  "introAudio": "audio/shadow/b2-5/intro.mp3",
+  "img": "img/shadow/b2-5.jpg"
  }
 ];

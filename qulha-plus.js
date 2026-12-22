@@ -1,6 +1,6 @@
 /* ============================================================
-   Qulha Plus layer (preview v260)
-   - Shadowing series (A2/B1/B2, 15 episodes, 6 stages)
+   Qulha Plus layer (preview v262)
+   - Shadowing series (A1 Ep2-5 + A2/B1/B2, 19 episodes, 6 stages, recorded audio)
    - Install prompt (PWA) + iOS instructions, share, deep links
    - Analytics event layer (no new tracker; forwards to existing GA if present)
    - Monetization-ready gate: everything FREE now; Plus can switch on later
@@ -63,6 +63,9 @@
     ".qep{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;font:inherit;cursor:pointer;color:var(--ink)}",
     ".qep-n{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--chip-ink);display:flex;align-items:center;justify-content:center;font-weight:800}",
     ".qep.done .qep-n{background:var(--ok-bg);color:var(--ok-ink)}",
+    ".qep img.qthumb{flex:0 0 auto;width:84px;height:48px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}",
+    ".qhero{width:100%;border-radius:16px;border:1px solid var(--line);display:block;margin:0 0 12px}",
+    ".qhostrow{display:flex;gap:12px;align-items:stretch;margin:0 0 12px}.qhostrow img{width:104px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.qhostrow .qline{flex:1;margin:0}",
     ".qep b{display:block;font-size:15px}.qep small{color:var(--muted);font-size:12.5px;line-height:1.6}",
     ".qstage{display:flex;gap:4px;margin:14px 0}",
     ".qstage span{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:7px 2px;border-radius:8px;background:var(--surface2)}",
@@ -162,7 +165,7 @@
   function shDone() { return LS.get(SH_DONE_KEY, {}); }
   function shMarkDone(id) { var d = shDone(); var first = !d[id]; d[id] = Date.now(); LS.set(SH_DONE_KEY, d); return first; }
   var FEMALE = { Mona: 1, Anna: 1 };
-  var RATE = { A2: 0.85, B1: 0.95, B2: 1.0 };
+  var RATE = { A1: 0.8, A2: 0.85, B1: 0.95, B2: 1.0 };
   var player = null; /* {ep, stage, idx, playing, timer, role, pass, slow, showText, showAr, rec, chunks} */
 
   function pickVoices() {
@@ -235,12 +238,12 @@
     ovl.setAttribute("role", "dialog"); ovl.setAttribute("aria-label", L("سلسلة الشادوينج", "Shadowing series"));
     document.body.appendChild(ovl);
     document.body.style.overflow = "hidden";
-    window.qTrack("shadowing_open", { level: level || "A2" });
+    window.qTrack("shadowing_open", { level: level || "A1" });
     if (epId) {
       var ep = data.filter(function (e) { return e.id === epId; })[0];
       if (ep) { renderEpisode(ovl, ep); return; }
     }
-    renderSeries(ovl, level || "A2");
+    renderSeries(ovl, level || "A1");
   }
   function closeShadowing() {
     stopPlayer();
@@ -259,19 +262,22 @@
       '<div><div class="qtitle">🎧 ' + L("الشادوينج", "Shadowing") + '</div>' +
       '<div class="qsub">' + L("اسمع، كرر، وبعدين اتكلم مع الشخصيات في نفس الوقت. كل حلقة حوالي ٥ دقايق ومن غير موسيقى — ومفتوحة لكل المستويات من غير قفل.",
         "Listen, repeat, then speak along with the characters. Each episode is about 5 minutes, no music, and open for every level.") + "</div></div></div>" +
-      '<div class="qltabs" role="tablist">' + ["A2", "B1", "B2"].map(function (lv) {
+      '<div class="qltabs" role="tablist">' + ["A1", "A2", "B1", "B2"].map(function (lv) {
         return '<button class="qltab' + (lv === level ? " on" : "") + '" type="button" data-qlv="' + lv + '">' + lv + "</button>";
       }).join("") + "</div>" +
       eps.map(function (e) {
         var d = done[e.id];
         return '<button class="qep' + (d ? " done" : "") + '" type="button" data-qep="' + e.id + '">' +
-          '<span class="qep-n">' + (d ? "✓" : e.num) + "</span>" +
+          (e.img ? '<img class="qthumb" src="' + e.img + '" alt="" loading="lazy">' : '<span class="qep-n">' + (d ? "✓" : e.num) + "</span>") +
           "<span style=\"flex:1;min-width:0\"><b>" + esc(e.arTitle) + ' · <span dir="ltr">' + esc(e.title) + "</span></b>" +
           "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + (e.introAudio ? " · 🎙 " + L("صوت مسجل", "recorded voice") : "") + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
           '<span aria-hidden="true">‹</span></button>';
       }).join("") +
-      '<div class="qnote">' + L("مش عارف تبدأ من أي مستوى؟ A2 هادية وواضحة، B1 قريبة من الطبيعي، B2 طبيعية مع ربط الكلمات. جرّب حلقة، ولو سهلة عليك اطلع للمستوى اللي بعده.",
-        "Not sure where to start? A2 is slow and clear, B1 near-natural, B2 natural with connected speech.") + "</div></div>";
+      (level === "A1" ? '<div class="qnote">' + L("الحلقة الأولى من A1 (التحيات: أول ٥ كلمات تحية) موجودة على يوتيوب دلوقتي، وهنضيفها هنا بصوتها المسجل قريب. ابدأ من الحلقة التانية «العيلة والبيت».",
+        "A1 Episode 1 (greetings) is on YouTube for now; it will join here with recorded audio soon. Start with Episode 2.") +
+        ' <a href="https://youtu.be/PeBDtaFrCiY" target="_blank" rel="noopener">' + L("شوفها على يوتيوب ↗", "Watch on YouTube ↗") + "</a></div>" : "") +
+      '<div class="qnote">' + L("مش عارف تبدأ من أي مستوى؟ A1 أبطأ وأبسط حاجة للمبتدئين، A2 هادية وواضحة، B1 قريبة من الطبيعي، B2 طبيعية مع ربط الكلمات. كل الحلقات بصوت الشخصيات المسجل الحقيقي. جرّب حلقة، ولو سهلة عليك اطلع للمستوى اللي بعده.",
+        "Not sure where to start? A1 is slowest and simplest, A2 slow and clear, B1 near-natural, B2 natural with connected speech. Every episode uses the characters' real recorded voices.") + "</div></div>";
     ovl.querySelector("#qShClose").addEventListener("click", closeShadowing);
     ovl.querySelectorAll("[data-qlv]").forEach(function (b) {
       b.addEventListener("click", function () { renderSeries(ovl, b.getAttribute("data-qlv")); });
@@ -329,7 +335,9 @@
     if (st === "intro") {
       body = '<div class="qnote">' + L("أهلاً بيك في حلقة الشادوينج. هنمشي ٦ خطوات: تسمع المشهد كله، تكرر كل جملة، تتكلم مع الشخصيات، وبعدين تاخد دور واحد منهم.",
         "Welcome. Six steps: listen to the scene, repeat each line, speak along, then take a role.") + "</div>" +
-        '<div class="qline"><div class="who">Abdalrahman</div><div class="en">Welcome back to Qulha English. Today\'s topic is: ' + esc(ep.title) + '. First, just listen.</div></div>' +
+        (ep.img ? '<img class="qhero" src="' + ep.img + '" alt="' + esc(ep.arTitle) + '">' : "") +
+        '<div class="qhostrow"><img src="img/shadow/host.jpg" alt="Abdalrahman">' +
+        '<div class="qline"><div class="who">Abdalrahman 🎙</div><div class="en">' + esc(ep.introText || ("Welcome to Qulha English. Today's topic is: " + ep.title + ". First, just listen.")) + "</div></div></div>" +
         ctl([["play", "▶ " + L("اسمع المقدمة", "Play intro"), "gold"], ["next", L("ابدأ الاستماع ›", "Start listening ›"), ""]]);
     } else if (st === "listen") {
       body = '<div class="qnote">' + L("اسمع المشهد كله من غير ما تقرا. ركّز في المعنى والإيقاع بس.", "Listen to the whole scene without reading. Focus on meaning and rhythm.") + "</div>" +
@@ -467,7 +475,7 @@
         else if (act === "play") {
           if (stage === "intro") {
             stopSpeech();
-            speakLine("Welcome back to Qulha English. Today's topic is: " + player.ep.title + ". First, just listen.", "Omar", 0.92, null, player.ep.introAudio || null);
+            speakLine(player.ep.introText || "Welcome to Ool-ha English. First, just listen.", "Omar", 0.92, null, player.ep.introAudio || null);
           } else playSequence(ovl, stage);
         }
       });
@@ -564,10 +572,10 @@
     var done = shDone(), n = Object.keys(done).length;
     return '<div class="qplus-card" id="qShadowHome" role="button" tabindex="0" aria-label="' + L("افتح سلسلة الشادوينج", "Open shadowing series") + '">' +
       "<h3>🎧 " + L("الشادوينج — اتكلم مع الشخصيات", "Shadowing — speak with the characters") + "</h3>" +
-      "<p>" + L("١٥ حلقة بمستويات A2 وB1 وB2: اسمع، كرر، واتكلم في نفس الوقت. مفتوحة على طول، من غير ما تخلص A1 الأول.",
-        "15 episodes at A2, B1 and B2: listen, repeat, speak along. Open now, no need to finish A1 first.") +
-      (n ? " " + L("خلصت " + n + " من ١٥.", "Done " + n + " of 15.") : "") + "</p>" +
-      '<div class="qplus-chips"><span>A2</span><span>B1</span><span>B2</span><span>' + L("حوالي ٥ دقايق للحلقة", "~5 min each") + "</span></div></div>";
+      "<p>" + L("١٩ حلقة بمستويات A1 وA2 وB1 وB2 بصوت الشخصيات المسجل: اسمع، كرر، واتكلم في نفس الوقت. مفتوحة على طول لكل المستويات.",
+        "19 episodes at A1, A2, B1 and B2 with the characters' recorded voices: listen, repeat, speak along. Open for every level.") +
+      (n ? " " + L("خلصت " + n + " من ١٩.", "Done " + n + " of 19.") : "") + "</p>" +
+      '<div class="qplus-chips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>🎙 ' + L("صوت مسجل", "recorded voice") + "</span><span>" + L("حوالي ٥ دقايق للحلقة", "~5 min each") + "</span></div></div>";
   }
   function injectHomeCard() {
     var view = document.getElementById("view-lessons");
@@ -579,8 +587,8 @@
     var card = wrap.firstChild;
     if (anchor && anchor.parentNode === view) view.insertBefore(card, anchor.nextSibling);
     else view.appendChild(card);
-    card.addEventListener("click", function () { openShadowing("A2"); });
-    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShadowing("A2"); } });
+    card.addEventListener("click", function () { openShadowing("A1"); });
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShadowing("A1"); } });
   }
   function injectHubCard() {
     var view = document.getElementById("view-practice");
@@ -596,7 +604,7 @@
     groups.forEach(function (g) { if (/الكلام|Speaking/.test(g.textContent)) anchor = g; });
     if (anchor) anchor.parentNode.insertBefore(card, anchor.nextSibling);
     else title.parentNode.insertBefore(card, title.nextSibling);
-    card.addEventListener("click", function () { openShadowing("A2"); });
+    card.addEventListener("click", function () { openShadowing("A1"); });
   }
   function injectPlusCard() {
     var view = document.getElementById("view-progress");
@@ -659,7 +667,7 @@
     setTimeout(function () {
       if (go === "placement") {
         if (typeof window.openPlacement === "function") window.openPlacement();
-      } else if (go === "shadowing" || go === "shadow") openShadowing("A2");
+      } else if (go === "shadowing" || go === "shadow") openShadowing("A1");
       else if (go.indexOf("shadow-") === 0) openShadowing(null, go.slice(7));
       else if (["words", "stories", "progress", "lessons", "practice"].indexOf(go) >= 0) {
         var tab = document.querySelector('.tab[data-tab="' + go + '"]');
