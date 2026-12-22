@@ -1,5 +1,5 @@
 /* ============================================================
-   Qulha Plus layer (preview v262)
+   Qulha Plus layer (preview v263)
    - Shadowing series (A1 Ep2-5 + A2/B1/B2, 19 episodes, 6 stages, recorded audio)
    - Install prompt (PWA) + iOS instructions, share, deep links
    - Analytics event layer (no new tracker; forwards to existing GA if present)
@@ -92,7 +92,15 @@
     ".qinstall .row{display:flex;gap:8px;margin-top:10px}",
     ".qgroup{font-size:13px;font-weight:800;color:var(--muted);margin:16px 2px 8px}",
     ".qguest{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}",
-    ".on-logo{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px}"
+    ".on-logo{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px}",
+    ".qvidtabs{display:flex;gap:8px;margin:12px 0 4px}",
+    ".qvidtab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}",
+    ".qvidtab.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}",
+    ".qvidwrap{position:relative;width:100%;aspect-ratio:16/9;background:#0d2340;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0}",
+    ".qvidwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}",
+    ".qvidsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;color:#fff;text-align:center;padding:20px}",
+    ".qvidsoon .big{font-size:44px}.qvidsoon b{font-size:17px}.qvidsoon span{opacity:.85;font-size:13.5px;line-height:1.7}",
+    ".qvidlink{display:inline-block;margin-top:4px;color:var(--gold2);font-weight:800}",
   ].join("\n");
   document.head.appendChild(css);
 
@@ -230,6 +238,34 @@
     { id: "outro", ar: "الختام", en: "Outro" }
   ];
 
+
+  /* v263: YouTube video inside the episode (real IDs only; null = coming soon) */
+  var A1_EP1_YT = "PeBDtaFrCiY";
+  function ytEmbed(id, title) {
+    return '<div class="qvidwrap"><iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '?rel=0" title="' + esc(title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' +
+      'allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  }
+  function videoHtml(ep) {
+    if (ep.youtubeId) {
+      return '<div class="qnote">' + L("ده فيديو الحلقة الكامل من قناة «الباشمترجم English» على يوتيوب، شغّله هنا على طول. وبعد ما تشوفه، ارجع لتبويب «التدريب» وكمل المراحل الستة بصوتك.",
+        "This is the full episode video from the channel on YouTube — play it right here, then switch back to Practice for the six steps.") + "</div>" +
+        ytEmbed(ep.youtubeId, ep.title) +
+        '<a class="qvidlink" href="https://youtu.be/' + ep.youtubeId + '" target="_blank" rel="noopener">' +
+        L("افتح على يوتيوب ↗", "Open on YouTube ↗") + "</a>";
+    }
+    return '<div class="qvidwrap"><div class="qvidsoon"><div class="big">🎬</div><b>' +
+      L("فيديو الحلقة جاي قريب", "Episode video coming soon") + "</b><span>" +
+      L("الحلقة دي لسه ما نزلتش فيديو على يوتيوب، هتظهر هنا أول ما تنزل. لحد ما تنزل، اتدرب عليها دلوقتي بالصوت المسجل في تبويب «التدريب».",
+        "This episode is not on YouTube yet; it will appear here once published. Meanwhile, practise with the recorded audio in the Practice tab.") +
+      "</span></div></div>";
+  }
+  function viewTabs() {
+    return '<div class="qvidtabs" role="tablist">' +
+      '<button class="qvidtab' + (player.view !== "video" ? " on" : "") + '" type="button" data-qview="practice">🎧 ' + L("التدريب", "Practice") + "</button>" +
+      '<button class="qvidtab' + (player.view === "video" ? " on" : "") + '" type="button" data-qview="video">🎬 ' + L("شوف الفيديو", "Watch video") + "</button></div>";
+  }
+
   function openShadowing(level, epId) {
     var data = window.QULHA_SHADOWING || [];
     closeShadowing();
@@ -270,12 +306,12 @@
         return '<button class="qep' + (d ? " done" : "") + '" type="button" data-qep="' + e.id + '">' +
           (e.img ? '<img class="qthumb" src="' + e.img + '" alt="" loading="lazy">' : '<span class="qep-n">' + (d ? "✓" : e.num) + "</span>") +
           "<span style=\"flex:1;min-width:0\"><b>" + esc(e.arTitle) + ' · <span dir="ltr">' + esc(e.title) + "</span></b>" +
-          "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + (e.introAudio ? " · 🎙 " + L("صوت مسجل", "recorded voice") : "") + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
+          "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + (e.introAudio ? " · 🎙 " + L("صوت مسجل", "recorded voice") : "") + (e.youtubeId ? " · 🎬 " + L("فيه فيديو", "video inside") : "") + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
           '<span aria-hidden="true">‹</span></button>';
       }).join("") +
       (level === "A1" ? '<div class="qnote">' + L("الحلقة الأولى من A1 (التحيات: أول ٥ كلمات تحية) موجودة على يوتيوب دلوقتي، وهنضيفها هنا بصوتها المسجل قريب. ابدأ من الحلقة التانية «العيلة والبيت».",
         "A1 Episode 1 (greetings) is on YouTube for now; it will join here with recorded audio soon. Start with Episode 2.") +
-        ' <a href="https://youtu.be/PeBDtaFrCiY" target="_blank" rel="noopener">' + L("شوفها على يوتيوب ↗", "Watch on YouTube ↗") + "</a></div>" : "") +
+        "</div>" + ytEmbed(A1_EP1_YT, "A1 Episode 1") : "") +
       '<div class="qnote">' + L("مش عارف تبدأ من أي مستوى؟ A1 أبطأ وأبسط حاجة للمبتدئين، A2 هادية وواضحة، B1 قريبة من الطبيعي، B2 طبيعية مع ربط الكلمات. كل الحلقات بصوت الشخصيات المسجل الحقيقي. جرّب حلقة، ولو سهلة عليك اطلع للمستوى اللي بعده.",
         "Not sure where to start? A1 is slowest and simplest, A2 slow and clear, B1 near-natural, B2 natural with connected speech. Every episode uses the characters' real recorded voices.") + "</div></div>";
     ovl.querySelector("#qShClose").addEventListener("click", closeShadowing);
@@ -302,7 +338,7 @@
   function renderEpisode(ovl, ep) {
     stopPlayer();
     player = { ep: ep, stage: 0, idx: -1, playing: false, timer: null, role: ep.speakers[1] || ep.speakers[0],
-      pass: 1, slow: false, showText: true, showAr: false, rec: null, chunks: [], recUrl: null };
+      pass: 1, slow: false, view: "practice", showText: true, showAr: false, rec: null, chunks: [], recUrl: null };
     window.qTrack("shadowing_episode_open", { episode: ep.id, level: ep.level });
     drawEpisode(ovl);
   }
@@ -330,8 +366,9 @@
       '<div class="qtop"><button class="qback" type="button" id="qEpBack">› ' + L("الحلقات", "Episodes") + '</button>' +
       '<div><div class="qtitle">' + ep.level + " · " + esc(ep.arTitle) + '</div>' +
       '<div class="qsub"><span dir="ltr">' + esc(ep.title) + "</span> · " + esc(ep.speakers.join(" & ")) + " · " + esc(ep.focus) + "</div></div></div>" +
-      stageBar();
+      viewTabs() + (player.view === "video" ? "" : stageBar());
     var body = "";
+    if (player.view === "video") { body = videoHtml(ep); } else 
     if (st === "intro") {
       body = '<div class="qnote">' + L("أهلاً بيك في حلقة الشادوينج. هنمشي ٦ خطوات: تسمع المشهد كله، تكرر كل جملة، تتكلم مع الشخصيات، وبعدين تاخد دور واحد منهم.",
         "Welcome. Six steps: listen to the scene, repeat each line, speak along, then take a role.") + "</div>" +
@@ -450,6 +487,15 @@
   }
   function wireEpisode(ovl) {
     ovl.querySelector("#qEpBack").addEventListener("click", function () { stopPlayer(); renderSeries(ovl, player.ep.level); });
+    ovl.querySelectorAll("[data-qview]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-qview");
+        if (v === player.view) return;
+        stopPlayer(); player.view = v;
+        if (v === "video") window.qTrack("shadowing_video_open", { episode: player.ep.id, has_video: !!player.ep.youtubeId });
+        drawEpisode(ovl);
+      });
+    });
     ovl.querySelectorAll("[data-qrole]").forEach(function (b) {
       b.addEventListener("click", function () { player.role = b.getAttribute("data-qrole"); drawEpisode(ovl); });
     });
