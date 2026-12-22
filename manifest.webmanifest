@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Qulha · قولها",
- "short_name": "Qulha",
- "description": "Qulha — Learn it. Say it. دروس إنجليزي من القناة، تمارين، ونطق الكلمات",
+ "name": "قُلها Qulha — تعلّم الإنجليزي بالمصري",
+ "short_name": "قُلها",
+ "description": "تطبيق مجاني لتعلّم الإنجليزية بالعامية المصرية: دروس مرتبة بمستوى CEFR من A1 إلى C1، تمارين، نطق، شادوينج، قصص متدرجة، واختبار تحديد مستوى. بيشتغل من غير نت.",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
@@ -29,6 +29,44 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "categories": [
+  "education"
+ ],
+ "shortcuts": [
+  {
+   "name": "اختبار تحديد المستوى",
+   "short_name": "مستواي",
+   "url": "./?go=placement",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "الشادوينج",
+   "short_name": "شادوينج",
+   "url": "./?go=shadowing",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "كلماتي",
+   "short_name": "كلماتي",
+   "url": "./?go=words",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
   }
  ]
 }

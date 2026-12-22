@@ -137,6 +137,7 @@
       });
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:10px">' + esc(D.level.sub) + " · " + doneCount + " من " + steps.length + "</div>" +
+        (D.level.canDo ? '<div class="card" style="margin-bottom:12px"><div class="series-title">هتتدرّب على إيه؟</div><div class="pr-sub" style="margin-top:6px;line-height:1.9">' + esc(D.level.canDo) + "</div></div>" : "") +
         '<div class="l1-grid">' + chips.join("") + "</div>" +
         '<div class="l1-legend"><span><i class="lg-open"></i>' + esc("مفتوحة") + '</span>' +
           '<span><i class="lg-done"></i>' + esc("خلصت") + '</span>' +

@@ -598,11 +598,14 @@
         '<div class="pr-sub">' + (qdone === QUESTS.length ? U("questsDone", "خلصت مهام النهاردة، والستريك محفوظ.") : U("questsSub", "٣ مهام صغيرة في دقيقتين.")) + '</div>' +
         '<div class="pr-sub">🧊 ' + U("freeze", "تجميد الستريك") + ": " + fz.n + " " + U("freezeShort", "متاح") + '</div></div>' +
         '<div class="pr-go">‹</div></div></div>' +
+      '<div class="qgroup">' + L("الكلام والنطق", "Speaking & pronunciation") + "</div>" +
       card("🎧", L("اسمع وكرر", "Listen and repeat"), L("مقاطع صوت حقيقية: اسمع، كرر، سجّل وقارن", "Real audio: listen, repeat, record and compare"), (SHADOW ? frac(shadowDone() + ((SIT || []).filter(function (x) { return sDone(x.id); }).length), SHADOW.length + (SIT || []).length) : "…"), "shadow") +
-      '<div class="pr-track" data-pr="board">🏆 ' + L("المتصدرين", "Leaderboard") + ': <b>' + (nickGet() ? esc(nickGet()) : L("اختار اسمك", "Pick your name")) + '</b> · ' + L("شوف ترتيبك", "See your rank") + '</div>' +
       card("🗣️", L("اللهجات", "Accents"), L("نفس الجملة بأصوات من أمريكا وبريطانيا وأستراليا", "The same sentence in American, British and Australian voices"), (ACC ? L("سمعت ", "Heard ") + frac(accHeardCount(), ACC.clips.length) : "…"), "accents") +
-      card("🃏", L("الكروت", "Flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("مستحق النهاردة ", "Due today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
+      '<div class="qgroup">' + L("ألعاب وتدريب", "Games & practice") + "</div>" +
+      card("🃏", L("كروت الكلمات", "Word flashcards"), L("كارت بكارت: شوف الكلمة، اقلبها، وقول عرفتها ولا لسه", "Card by card: see it, flip it, say whether you knew it"), L("كلمات مستحقة للمراجعة النهاردة ", "Words due for review today ") + dueCount() + ' · ' + L("خلصت ", "Done ") + frac(knownCards(), deckSize()), "cards") +
       card("📖", L("قصص بمستويات", "Stories by level"), L("قصة على مستواك، كلمات مشروحة، وأسئلة فهم", "A story at your level, glossed words, comprehension questions"), (STORY ? frac(storyDone(), STORY.stories.length) : "…"), "stories") +
+      '<div class="qgroup">' + L("اجتماعي", "Social") + "</div>" +
+      '<div class="pr-track" data-pr="board">🏆 ' + L("المتصدرين", "Leaderboard") + ': <b>' + (nickGet() ? esc(nickGet()) : L("اختار اسمك", "Pick your name")) + '</b> · ' + L("شوف ترتيبك", "See your rank") + '</div>' +
       '<div class="pr-track" data-pr="track">' + U("track", "مسارك") + ": " + '<b>' + (tr ? tr.icon + " " + esc(tr.ar) : U("pickTrack", "اختار مسارك")) + '</b> · ' + U("change", "غيّره") + '</div>' +
       order.map(function (k) { return cards[k]; }).join("");
   }
@@ -943,10 +946,10 @@
      ============================================================ */
   var TKEY = "qulha.track", FKEY = "qulha.freeze";
   var TRACKS = [
-    { id: "travel", icon: "✈️", ar: "مسافر قريب", sub: "جمل المطار والمطعم والفندق الأول", goal: { type: "minutes", value: 10 }, order: ["surv", "rp", "sb", "mist"] },
-    { id: "work", icon: "💼", ar: "شغل ومقابلات", sub: "مواقف المقابلة والأخطاء اللي بتضيّع الفرصة", goal: { type: "minutes", value: 15 }, order: ["rp", "mist", "sb", "surv"] },
-    { id: "daily", icon: "💬", ar: "محادثة يومية", sub: "مواقف يومية وجمل تستخدمها على طول", goal: { type: "minutes", value: 10 }, order: ["rp", "surv", "sb", "mist"] },
-    { id: "start", icon: "🧸", ar: "تأسيس من الصفر", sub: "ترتيب الجمل والأخطاء الشائعة قبل المواقف", goal: { type: "episodes", value: 1 }, order: ["sb", "mist", "surv", "rp"] }
+    { id: "travel", icon: "✈️", ar: "مسافر قريب", en: "Travelling soon", sub: "جمل المطار والمطعم والفندق الأول", ensub: "Airport, restaurant and hotel phrases first", goal: { type: "minutes", value: 10 }, order: ["surv", "rp", "sb", "mist"] },
+    { id: "work", icon: "💼", ar: "شغل ومقابلات", en: "Work & interviews", sub: "مواقف المقابلة والأخطاء اللي بتضيّع الفرصة", ensub: "Interview scenes and costly mistakes", goal: { type: "minutes", value: 15 }, order: ["rp", "mist", "sb", "surv"] },
+    { id: "daily", icon: "💬", ar: "محادثة يومية", en: "Everyday conversation", sub: "مواقف يومية وجمل تستخدمها على طول", ensub: "Daily scenes and ready-to-use phrases", goal: { type: "minutes", value: 10 }, order: ["rp", "surv", "sb", "mist"] },
+    { id: "start", icon: "🧸", ar: "تأسيس من الصفر", en: "Starting from zero", sub: "ترتيب الجمل والأخطاء الشائعة قبل المواقف", ensub: "Sentence order and common mistakes first", goal: { type: "episodes", value: 1 }, order: ["sb", "mist", "surv", "rp"] }
   ];
   var QUESTS = [
     { id: "q1", icon: "💬", ar: "جاوب ٣ أسئلة في أي موقف", en: "Answer 3 questions in a scene", need: 3 },
@@ -1075,13 +1078,20 @@
       '<div class="pr-sub" style="margin-bottom:10px">' + L("هنرتب المسار على حسب هدفك، وتقدر تغيّره في أي وقت.", "Your track follows your goal, and you can change it anytime.") + '</div>' +
       TRACKS.map(function (t) {
         return '<button class="pr-ovl-opt" type="button" data-prtrack="' + t.id + '"><span class="pr-ovl-ic">' + t.icon + '</span>' +
-          '<span><b>' + esc(t.ar) + '</b><small>' + esc(t.sub) + '</small></span></button>';
+          '<span><b>' + esc(L(t.ar, t.en || t.ar)) + '</b><small>' + esc(L(t.sub, t.ensub || t.sub)) + '</small></span></button>';
       }).join("") +
+      '<button class="qguest" type="button" data-prtrack-skip="1">' + L("هختار بعدين — كمّل من غير هدف", "Choose later — continue without a goal") + '</button>' +
       '</div>';
     document.body.appendChild(trackOvl);
     trackOvl.addEventListener("click", function (e) {
+      var skip = e.target.closest ? e.target.closest("[data-prtrack-skip]") : null;
+      if (skip || e.target === trackOvl) {
+        try { localStorage.setItem("qulha.track.skip", "1"); } catch (err) {}
+        if (window.qTrack) window.qTrack("goal_skip", {});
+        closeTrackPicker(); return;
+      }
       var b = e.target.closest ? e.target.closest("[data-prtrack]") : null;
-      if (!b) { if (e.target === trackOvl) closeTrackPicker(); return; }
+      if (!b) return;
       setTrack(b.getAttribute("data-prtrack"));
       closeTrackPicker();
     });
@@ -2399,6 +2409,7 @@
   /* أول فتح: شاشة الهدف تظهر بعد ما يخلص ترحيب الاسم، مش فوقه */
   function firstRunTrack() {
     if (trackNow()) return;
+    try { if (localStorage.getItem("qulha.track.skip") === "1") return; } catch (e) {}
     if (document.getElementById("onName")) { setTimeout(firstRunTrack, 700); return; }
     showTrackPicker();
   }

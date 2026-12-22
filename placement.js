@@ -79,23 +79,17 @@
     o.ans = order.indexOf(it.ans);
     return o;
   }
-  function drawGrammar(D) {
-    var per = D.grammar.perLevel || 4, seen = seenIds(), out = [];
+  function drawPools(D) {
+    var seen = seenIds(), pools = {};
     for (var lv = 1; lv <= 5; lv++) {
       var pool = D.grammar.items.filter(function (it) { return it.d === lv; });
       var fresh = shuffle(pool.filter(function (it) { return seen.indexOf(it.id) < 0; }));
-      var pick = fresh.slice(0, per);
-      if (pick.length < per) {
-        var used = pick.map(function (x) { return x.id; });
-        var rest = shuffle(pool.filter(function (it) { return used.indexOf(it.id) < 0; }));
-        pick = pick.concat(rest.slice(0, per - pick.length));
-      }
-      out = out.concat(pick);
+      var rest = shuffle(pool.filter(function (it) { return seen.indexOf(it.id) >= 0; }));
+      pools[lv] = fresh.concat(rest).slice(0, 4).map(mix);
     }
-    var drawn = shuffle(out).map(mix);
-    addSeen(drawn.map(function (it) { return it.id; }));
-    return drawn;
+    return pools;
   }
+  function drawGrammar(D) { return drawPools(D)[1]; }
   function drawVocab(D) {
     var bank = D.vocab.items, want = D.vocab.count || 20, bands = {};
     bank.forEach(function (it) { (bands[it.band] = bands[it.band] || []).push(it); });
@@ -110,7 +104,7 @@
     var passages = D.reading.passages || [];
     var pas = passages.length ? passages[rnd(passages.length)] : { title: "", text: "", q: [] };
     S = {
-      gitems: drawGrammar(D), gi: 0, ghist: [], gright: 0,
+      gpools: drawPools(D), glevel: 1, gblock: 0, gpassed: 0, gdone: false, gitems: [], gi: 0, ghist: [], gright: 0,
       lclips: clips, li: 0, lright: 0, lans: [],
       passage: pas, read: [], rright: 0,
       vitems: drawVocab(D), vi: 0, vright: 0, vans: [],
@@ -121,12 +115,12 @@
 
   /* ---------- part 1: grammar / vocabulary ---------- */
   function grammar() {
-    var D = DATA, el = view(), items = S.gitems, total = items.length;
-    if (S.gi >= total) return listenStart();
-    var it = items[S.gi];
-    var pct = Math.round((S.gi / total) * 100);
-    el.innerHTML = top(D.intro.title, "الجزء 1 من 5 · قواعد وكلمات") +
-      bar(pct, "سؤال " + (S.gi + 1) + " من " + total, pct + "%") +
+    var D = DATA, el = view();
+    if (S.gdone || S.glevel > 5) return listenStart();
+    var it = S.gpools[S.glevel][S.gblock];
+    var pct = Math.round((S.gi / 20) * 100);
+    el.innerHTML = top(D.intro.title, "الجزء 1 من 5 · قواعد وكلمات — بيبدأ سهل ويصعّب حسب إجاباتك") +
+      bar(pct, "سؤال " + (S.gi + 1) + " · أسئلة مستوى " + LNAME[S.glevel], pct + "%") +
       '<div class="card" style="margin-top:14px">' +
         '<div class="pr-en" dir="ltr" style="text-align:left;font-size:19px;line-height:1.7">' + esc(it.q) + "</div>" +
         '<div class="pr-btns" style="flex-direction:column;gap:8px;margin-top:14px">' +
@@ -139,8 +133,15 @@
       b.addEventListener("click", function () {
         var k = +b.getAttribute("data-pl-opt"), ok = k === it.ans;
         S.ghist.push({ d: it.d, ok: ok });
+        S.gitems.push(it);
+        addSeen([it.id]);
         if (ok) S.gright++;
-        S.gi++;
+        S.gi++; S.gblock++;
+        if (S.gblock >= 4) {
+          var blockRight = S.ghist.slice(-4).filter(function (h) { return h.ok; }).length;
+          if (blockRight >= 3) { S.gpassed = S.glevel; S.glevel++; S.gblock = 0; if (S.glevel > 5) S.gdone = true; }
+          else S.gdone = true;
+        }
         grammar();
       });
     });
@@ -151,14 +152,8 @@
     return by;
   }
   function grammarLevel() {
-    var by = levelRows(), est = 1;
-    for (var lv = 1; lv <= 5; lv++) {
-      var v = by[lv];
-      if (!v.length) break;
-      var acc = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
-      if (acc >= 0.5) est = lv; else break;
-    }
-    return est;
+    /* مستوى البداية = أول مستوى ما عدّيتش بلوكه (3 من 4 على الأقل للصعود) */
+    return Math.min(5, (S.gpassed || 0) + 1);
   }
   var LNAME = { 1: "A1", 2: "A2", 3: "B1", 4: "B2", 5: "C1" };
 
@@ -385,11 +380,17 @@
   /* ---------- result ---------- */
   function result() {
     var D = DATA, el = view();
-    var lv = grammarLevel(), key = LNAME[lv], LV = D.levels[key] || {};
+    var lv = grammarLevel();
     var ve = vocabEstimate(D);
     var lTotal = S.lclips.length, rTotal = (S.rqs || []).length;
+    var skillRight = S.lright + S.rright, skillTotal = lTotal + rTotal, skillNote = "";
+    if (lv >= 3 && skillTotal && skillRight <= 2) {
+      lv -= 1;
+      skillNote = "نزّلنا التوصية مستوى لأن الاستماع والقراءة كانوا أضعف من القواعد، عشان تبدأ من مكان مريح وتبني الفهم.";
+    }
+    var key = LNAME[lv], LV = D.levels[key] || {};
     var wrote = (S.wrote || "").trim().length > 0;
-    saveRes({ level: key, right: S.gright, of: S.gitems.length, listening: S.lright + "/" + lTotal, reading: S.rright + "/" + rTotal, vocab: [ve.lo, ve.hi], at: Date.now() });
+    saveRes({ level: key, right: S.gright, of: S.gitems.length, grammarPassed: S.gpassed || 0, listening: S.lright + "/" + lTotal, reading: S.rright + "/" + rTotal, vocab: [ve.lo, ve.hi], at: Date.now() });
     var by = levelRows();
 
     var html = top(D.intro.title) +
@@ -402,13 +403,14 @@
 
       '<h2 class="section-title" style="margin-top:16px">إيه اللي اتقاس</h2>' +
       '<div class="card">' +
-        row("القواعد والكلمات", S.gright + " من " + S.gitems.length, "ده اللي بيحدد مستوى البداية") +
-        [1, 2, 3, 4, 5].map(function (n) {
+        row("القواعد والكلمات", S.gright + " من " + S.gitems.length, "بدأت سهلة وصعّبت حسب إجاباتك، والصعود محتاج 3 من 4") +
+        [1, 2, 3, 4, 5].filter(function (n) { return (by[n] || []).length; }).map(function (n) {
           var v = by[n] || [];
           return row(LNAME[n], v.filter(Boolean).length + " من " + v.length, "أسئلة المستوى " + LNAME[n]);
         }).join("") +
-        row("الاستماع", S.lright + " من " + lTotal, "مش داخل في حساب المستوى") +
-        row("القراءة", S.rright + " من " + rTotal, "مش داخل في حساب المستوى") +
+        row("الاستماع", S.lright + " من " + lTotal, "مراجعة للفهم مع القراءة") +
+        row("القراءة", S.rright + " من " + rTotal, "مراجعة للفهم مع الاستماع") +
+        (skillNote ? '<div class="pr-sub" style="margin-top:8px;line-height:1.9">' + esc(skillNote) + "</div>" : "") +
       "</div>" +
 
       '<h2 class="section-title" style="margin-top:16px">تقدير حجم كلماتك</h2>' +
@@ -431,7 +433,7 @@
         (wrote ? '<div class="pr-en" dir="ltr" style="text-align:left;margin-top:10px;white-space:pre-wrap">' + esc(S.wrote) + "</div>" : "") +
       "</div>" +
 
-      '<div class="hintline" style="margin-top:14px;line-height:1.9">ده مش شهادة ولا امتحان رسمي. ده تقدير من إجاباتك عشان تعرف تبدأ منين، وفيه هامش خطأ. لو حاسس إنه أقل منك، ابدأ بالمستوى اللي بعده وجرب.</div>' +
+      '<div class="hintline" style="margin-top:14px;line-height:1.9">ده مش شهادة مستوى رسمية ولا امتحان معتمد. دي توصية تبدأ من دروس بمستوى C1 بناءً على إجاباتك، وفيها هامش خطأ. لو حاسس إنها أقل منك، جرّب دروس المستوى اللي بعده.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-pl-go="1" style="margin-top:14px">ابدأ من مستوى ' + esc(key) + '</button>' +
       '<button class="btn btn-ghost btn-block" type="button" data-pl-again="1" style="margin-top:10px">أعد الاختبار بأسئلة تانية</button>';
     el.innerHTML = html;
@@ -480,5 +482,5 @@
     });
   }
   function open() { return intro(); }
-  window.QulhaPlacement = { open: open, load: load, saved: saved, state: function () { return S; }, draw: function () { return drawGrammar(DATA || {}); } };
+  window.QulhaPlacement = { open: open, load: load, saved: saved, state: function () { return S; }, draw: function () { return drawGrammar(DATA || {}); }, pools: function () { return S ? S.gpools : null; } };
 })();

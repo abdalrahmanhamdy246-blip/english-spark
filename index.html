@@ -1207,6 +1207,8 @@ function normStore(d) {
     streak: { cur: +st.cur || 0, best: +st.best || 0, last: typeof st.last === "string" ? st.last : "" },
     quick: { best: +qk.best || 0, total: +qk.total || 0, runs: +qk.runs || 0 },
     certName: typeof d.certName === "string" ? d.certName : "",
+    cardCorrect: +d.cardCorrect > 0 ? +d.cardCorrect : 0,
+    guest: d.guest === true,
     name: typeof d.name === "string" ? d.name : "",
     lang: d.lang === "en" ? "en" : "ar",
     theme: (d.theme === "light" || d.theme === "dark") ? d.theme : "system",
@@ -1486,7 +1488,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "258";
+window.__QV = "260";
 /* منع تنزيل الفيديو من قائمة المشغّل (ده إخفاء للزرار مش حماية للملف) */
 (function () {
   function noDl(v) {
@@ -1696,7 +1698,7 @@ function startPron(target, boxId) {
     judgePron(target, said, box);
   };
   rec.onerror = function () {
-    box.innerHTML = '<div class="pron-line bad">' + L("مش سامعك، جرّب تاني.", "I could not hear you. Try again.") + "</div>";
+    box.innerHTML = '<div class="pron-line bad">' + L("مش سامعك. قرّب من المايك، واتأكد إنك سامح للمتصفح بالمايك، وجرّب تاني.", "I could not hear you. Move closer to the mic, allow microphone access, and try again.") + "</div>";
   };
   rec.onend = function () { if (pronRec === rec) pronRec = null; };
   try { rec.start(); } catch (e) {
@@ -1738,23 +1740,27 @@ function showOnboard() {
   wrap.id = "onboard";
   wrap.innerHTML =
     '<div class="on-card">' +
+      '<img class="on-logo" src="icon-192.png" alt="Qulha">' +
       '<div class="on-mark">Qulha</div>' +
       '<div class="on-ar">قولها · <bdi dir="ltr">Learn it. Say it.</bdi></div>' +
-      "<h2>" + L("اسمك إيه؟", "What is your name?") + "</h2>" +
+      "<h2>" + L("اتعلم إنجليزي بالمصري، وقولها بصوتك", "Learn English, explained in Egyptian Arabic") + "</h2>" +
+      '<div class="on-sub">' + L("دروس مرتبة بمستوى CEFR من A1 لحد C1، تمارين ونطق وشادوينج — ١٠ دقايق في اليوم تكفي تبدأ. مجاني وبيشتغل من غير نت.", "Lessons arranged by CEFR level, A1 to C1, with practice, pronunciation and shadowing — 10 minutes a day is enough to start. Free and offline.") + "</div>" +
       '<div class="on-sub">' + L(
-        "اكتب اسمك، والتطبيق هيرحب بيك بيه كل مرة. تقدر تعمل حساب بعدين عشان تقدمك يمشي معاك على أي جهاز.",
-        "Type your name and the app greets you with it every time. You can make an account later so your progress follows you to any device."
+        "اكتب اسمك عشان نرحب بيك بيه، أو كمّل كضيف على طول — تقدر تضيف اسمك وتعمل حساب بعدين.",
+        "Type your name so we can greet you, or continue as a guest — you can add your name and an account later."
       ) + "</div>" +
-      '<input id="onName" type="text" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="' + L("اسمك", "Your name") + '">' +
+      '<label for="onName" style="display:block;text-align:start;font-weight:700;margin:10px 0 6px">' + L("اسمك إيه؟", "What is your name?") + "</label>" +
+      '<input id="onName" type="text" maxlength="30" autocomplete="name" autocapitalize="words" placeholder="' + L("اسمك", "Your name") + '">' +
       '<div class="on-err" id="onErr"></div>' +
       '<button class="btn btn-gold btn-block" type="button" id="onGo">' + L("يلا نبدأ", "Let us start") + "</button>" +
+      '<button class="qguest" type="button" id="onGuest">' + L("أكمل كضيف", "Continue as guest") + "</button>" +
     "</div>";
   document.body.appendChild(wrap);
   const inp = document.getElementById("onName");
   const err = document.getElementById("onErr");
   function go() {
     const v = (inp.value || "").trim().replace(/\s+/g, " ").slice(0, 30);
-    if (!v) { err.textContent = L("اكتب اسمك الأول عشان نكمل", "Type your name to continue"); try { inp.focus(); } catch (e) {} return; }
+    if (!v) { err.textContent = L("اكتب اسمك، أو اضغط «أكمل كضيف»", "Type your name, or tap Continue as guest"); try { inp.focus(); } catch (e) {} return; }
     store.name = v;
     writeStore();
     if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
@@ -1764,6 +1770,13 @@ function showOnboard() {
     toast(L("أهلاً يا " + v, "Welcome, " + v));
   }
   document.getElementById("onGo").addEventListener("click", go);
+  document.getElementById("onGuest").addEventListener("click", function () {
+    store.guest = true; writeStore();
+    if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    refreshHeader(); renderLessons(); renderProgress();
+    if (window.qTrack) window.qTrack("onboarding_guest", {});
+    toast(L("أهلاً بيك 👋 ابدأ على طول، واسمك يتحط بعدين", "Welcome 👋 Start now, add your name later"));
+  });
   inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
   setTimeout(function () { try { inp.focus(); } catch (e) {} }, 250);
 }
@@ -2132,7 +2145,7 @@ function level3Done() {
 function level4Done() {
   try {
     var p = JSON.parse(localStorage.getItem("qulha.b2") || "{}") || {}, n = 0;
-    ["b2l1","b2r1","b2l2","b2r2","b2l3","b2r3","b2l4","b2l5","b2r4","b2l6","b2rv"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
+    ["b2l1","b2l2","b2l3","b2l4","b2l5","b2l6","b2l7","b2l8","b2l9","b2l10","b2l11","b2l12","b2l13","b2l14","b2l15","b2l16","b2l17","b2l18","b2l19","b2l20"].forEach(function (id) { if (lvStepPassed(p[id])) n++; });
     return n;
   } catch (e) { return 0; }
 }
@@ -2153,17 +2166,27 @@ function stepPassedIn(key, id) {
   } catch (err) { return false; }
 }
 /* المستوى بيفتح بعد ما تعدّي الاختبار النهائي بتاع المستوى اللي قبله */
+function placementUnlocked(n) {
+  /* اختصار تحديد المستوى: النتيجة المحفوظة تفتح مستوى البداية المقترح وكل اللي قبله */
+  try {
+    var r = JSON.parse(localStorage.getItem("qulha.placement") || "null");
+    var map = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+    return !!(r && map[r.level] && n <= map[r.level]);
+  } catch (e) { return false; }
+}
 function levelUnlocked(n) {
   if (n <= 1) return true;
+  if (placementUnlocked(n)) return true;
   if (n === 2) return stepPassedIn("qulha.a1", "a1final");
   if (n === 3) return stepPassedIn("qulha.a2", "a2ep20");
   if (n === 4) return stepPassedIn("qulha.b1", "b1ep20");
-  if (n === 5) return stepPassedIn("qulha.b2", "b2rv");
+  /* C1 بيفتح بنجاح اختبار B2 الشامل في الدرس 20 (b2rv القديمة بتتحسب للي عدّاها زمان) */
+  if (n === 5) return stepPassedIn("qulha.b2", "b2l20") || stepPassedIn("qulha.b2", "b2rv");
   return true;
 }
 function levelLockMsg(n) {
   var prev = n === 2 ? "المستوى الأول" : (n === 3 ? "المستوى التاني" : "المستوى اللي قبله");
-  return "المستوى ده مقفول. عدّي الاختبار النهائي في " + prev + " الأول، وبعدها يفتح.";
+  return "المستوى ده مقفول. عدّي الاختبار النهائي في " + prev + "، أو اعمل اختبار تحديد المستوى وهيفتح مستواك على طول.";
 }
 function levelsHtml() {
   var d1 = level1Done(), d2 = level2Done(), b1 = level3Done(), b2 = level4Done(), c1 = level5Done();
@@ -2174,7 +2197,7 @@ function levelsHtml() {
     { n: 4, c: "B2", attr: ' data-l4="1"', done: b2 > 0 },
     { n: 5, c: "C1", attr: ' data-l5="1"', done: c1 > 0 }
   ];
-  var doneMap = { 1: d1, 2: d2, 3: b1, 4: b2, 5: c1 }, totMap = { 1: 25, 2: 20, 3: 20, 4: 11, 5: 11 }, curN = 1;
+  var doneMap = { 1: d1, 2: d2, 3: b1, 4: b2, 5: c1 }, totMap = { 1: 25, 2: 20, 3: 20, 4: 20, 5: 20 }, curN = 1;
   for (var ci = 1; ci <= 5; ci++) { if (levelUnlocked(ci) && (doneMap[ci] || 0) < (totMap[ci] || 1)) { curN = ci; break; } }
   return '<div class="lvl-row">' + lv.map(function (x) {
     var open = levelUnlocked(x.n);
@@ -2196,6 +2219,7 @@ function qulhaCardHtml() {
     "</div>" +
     '<div class="q-lvlrow"><span>' + L("المستوى الحالي", "Current level") + '</span><span id="hdXpCap" dir="ltr">' + li.xp + " XP / " + top + ' XP</span></div>' +
     '<div class="q-track"><i id="hdFill" style="width:' + li.pct + '%"></i></div>' +
+    '<div class="series-sub" style="margin-top:8px">' + L("⭐ XP بيزيد مع كل إجابة صح وحلقة تخلصها · 🔥 الستريك = أيام تعلم متتالية", "⭐ XP grows with every correct answer and finished episode · 🔥 streak = learning days in a row") + "</div>" +
   "</div>";
 }
 function levelBigHtml() {
@@ -2206,7 +2230,7 @@ function levelBigHtml() {
   return '<div class="card lvl-big">' +
     '<div class="lvl-big-top"><div style="flex:1;min-width:0">' +
       '<div class="lvl-big-title">' + L("المستوى الأول • A1", "Level 1 • A1") + "</div>" +
-      '<div class="lvl-big-sub">' + (A1_STEPS ? L("المحادثة والاستماع الأساسي · " + A1_STEPS + " خطوة", "Basic speaking and listening · " + A1_STEPS + " step") : L("المحادثة والاستماع الأساسي · الحلقات بتنزل واحدة واحدة", "Basic speaking and listening · the episodes are landing one at a time")) + "</div>" +
+      '<div class="lvl-big-sub">' + (A1_STEPS ? L("المحادثة والاستماع الأساسي · " + A1_STEPS + " خطوة", "Basic speaking and listening · " + A1_STEPS + " steps") : L("المحادثة والاستماع الأساسي · الحلقات بتنزل واحدة واحدة", "Basic speaking and listening · the episodes are landing one at a time")) + "</div>" +
     '</div><div class="lvl-cap">' + ICO.cap + '</div></div>' +
     (A1_STEPS ? '<div class="lvl-big-row"><span>' + L("خطوة " + step + " من " + A1_STEPS, "Step " + step + " of " + A1_STEPS) + '</span><span dir="ltr">' + pct + "%</span></div>" + '<div class="bar"><i style="width:' + pct + '%"></i></div>' : '') +
     '<button class="btn-go" type="button" data-l1="1">' + L("ابدأ التعلم الآن", "Start learning now") + '<span class="ico">' + ICO.play + "</span></button>" +
@@ -2215,7 +2239,7 @@ function levelBigHtml() {
 function placementCardHtml() {
   return '<div class="card series-tile" data-place="1">' +
     '<div class="lvl-big-title">' + L("اختبار تحديد المستوى", "Placement test") + "</div>" +
-    '<div class="lvl-big-sub">' + L("5 أجزاء: قواعد، استماع، قراءة، وتقدير الكلمات. الأسئلة بتتغير كل مرة. حدد مستواك لتبدأ من حيث يناسبك.", "Five parts: grammar, listening, reading and word size. The questions change every time. Find where you should start.") + "</div>" +
+    '<div class="lvl-big-sub">' + L("٥ أجزاء: قواعد، استماع، قراءة، كلمات، ومحادثة اختيارية · حوالي ٢٠ دقيقة. الأسئلة بتتغير كل مرة، والنتيجة تفتح لك المستوى المناسب على طول.", "Five parts: grammar, listening, reading, vocabulary and optional speaking · about 20 minutes. Questions change every time, and your result unlocks the right level.") + "</div>" +
     '<div class="lvl-big-row" style="margin:10px 0 0"><span></span><span style="color:var(--gold);font-weight:800">' + L("ابدأ الاختبار ›", "Start the test ›") + "</span></div>" +
   "</div>";
 }
@@ -2264,10 +2288,11 @@ function renderLessons() {
   } else if (lessonsTab === "sounds") {
     body = phonicsCardHtml();
   } else {
+    var isNewUser = !level1Done() && !level2Done() && !level3Done() && !level4Done() && !level5Done();
     body = qulhaCardHtml() +
-      levelBigHtml() +
+      (isNewUser ? placementCardHtml() + levelBigHtml() : levelBigHtml()) +
       levelsHtml() +
-      placementCardHtml() +
+      (isNewUser ? "" : placementCardHtml()) +
       dailyPhraseCard() +
       quickQuizCard() +
       ytSectionHtml() +
@@ -2575,6 +2600,13 @@ function renderResult() {
       '<div class="stamp ' + (pass ? "pass" : "fail") + '">' + (pass ? "تمام، الحلقة اتقفلت" : L("محتاج ", "You need ") + Math.ceil(total * PASS_RATIO) + L(" إجابات صح عشان الحلقة تتقفل", " correct answers to complete this episode")) + "</div>" +
       '<div class="xp-chip">' + (gained > 0 ? L("كسبت ", "You earned ") + gained + L(" نقطة", " XP") : "مفيش نقاط جديدة") + L(" • إجمالي ", " · ") + totalXP() + L(" نقطة", " XP total") + "</div>" +
       nextEpCard(quiz.epId) +
+      '<div class="qnote" style="text-align:start"><b>🎙 ' + L("خطوة الكلام:", "Speaking step:") + '</b> ' +
+        L("قول جملة النهاردة بصوت عالي وسجّلها:", "Say today's sentence out loud and record it:") +
+        '<div dir="ltr" style="font-weight:700;margin:6px 0;text-align:left">' + esc(phraseOfDay().en) + '</div>' +
+        '<div class="qctl" style="margin:6px 0 0">' +
+        '<button class="qbtn ghost" type="button" id="resSay">🔊 ' + L("اسمع", "Listen") + '</button>' +
+        '<button class="qbtn gold" type="button" id="resPron">🎙 ' + L("قولها", "Say it") + '</button></div>' +
+        '<div id="resPronBox"></div></div>' +
     "</div>" +
     '<div class="quiz-actions" style="flex-direction:column">' +
       (justFinishedSeries && ser ? '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(ser.id) + '">خلصت السلسلة كلها · طلع شهادتك</button>' : "") +
@@ -2584,6 +2616,11 @@ function renderResult() {
     "</div></div>";
   document.getElementById("againBtn").addEventListener("click", function () { startQuiz(quiz.epId); });
   document.getElementById("backBtn").addEventListener("click", closeQuiz);
+  var rs = document.getElementById("resSay"), rp = document.getElementById("resPron");
+  if (rs) rs.addEventListener("click", function () { speak(phraseOfDay().en, 0.9); });
+  if (rp) rp.addEventListener("click", function () { startPron(phraseOfDay().en, "resPronBox"); });
+  if (window.qTrack) window.qTrack("lesson_complete", { lesson: quiz.epId, pct: pct });
+  if (pass && window.qulhaMaybeInstall) window.qulhaMaybeInstall("lesson_complete");
   window.scrollTo(0, 0);
 }
 
@@ -2596,29 +2633,44 @@ let wordQuery = "";
 function pickVoice() {
   try {
     const vs = window.speechSynthesis.getVoices() || [];
-    const enUS = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
-    if (enUS.length) return enUS[0];
-    const anyEn = vs.filter(function (v) { return /^en/i.test(v.lang); });
-    return anyEn.length ? anyEn[0] : null;
+    const en = vs.filter(function (v) { return /^en/i.test(v.lang); });
+    if (!en.length) return null;
+    function score(v) {
+      const n = (v.name || "").toLowerCase();
+      let s = 0;
+      if (/^en[-_]us/i.test(v.lang)) s += 4;
+      if (/natural|neural/.test(n)) s += 4;
+      if (/google/.test(n)) s += 3;
+      if (/microsoft/.test(n)) s += 2;
+      if (v.default) s += 1;
+      return s;
+    }
+    return en.slice().sort(function (a, b) { return score(b) - score(a); })[0];
   } catch (e) { return null; }
 }
+function ttsGuidance() {
+  const ua = navigator.userAgent || "";
+  if (/iphone|ipad|ipod/i.test(ua)) return L("مفيش صوت إنجليزي شغال. من إعدادات الآيفون: تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات، ونزّل صوت English.", "No English voice. In iPhone Settings: Accessibility, Spoken Content, Voices — download an English voice.");
+  if (/android/i.test(ua)) return L("مفيش صوت إنجليزي شغال. من إعدادات الموبايل: اللغة والإدخال ← تحويل النص إلى كلام، ونزّل صوت English.", "No English voice. In Android Settings: Language & input, Text-to-speech — install English voice data.");
+  return L("مفيش صوت إنجليزي على الجهاز ده. جرّب متصفح كروم، أو ضيف صوت English من إعدادات النظام.", "No English voice on this device. Try Chrome, or add an English voice in system settings.");
+}
 function speak(text, rate, tries) {
-  if (!("speechSynthesis" in window)) { toast("المتصفح ده مش بيدعم النطق الصوتي"); return; }
+  if (!("speechSynthesis" in window)) { toast(L("المتصفح ده مش بيدعم النطق الصوتي. جرّب كروم.", "This browser does not support speech. Try Chrome.")); return; }
   const synth = window.speechSynthesis;
   const v = pickVoice();
-  if (!v) {
-    if ((tries || 0) < 5) { setTimeout(function () { speak(text, rate, (tries || 0) + 1); }, 250); return; }
-    toast("مفيش صوت إنجليزي على الجهاز ده. جرّب تضيف صوت إنجليزي من إعدادات الموبايل.");
-    return;
-  }
+  if (!v && (tries || 0) < 5) { setTimeout(function () { speak(text, rate, (tries || 0) + 1); }, 250); return; }
   try {
     synth.cancel();
+    if (synth.paused) synth.resume();
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = v;
-    u.lang = v.lang;
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
     u.rate = rate || 0.95;
+    let started = false;
+    u.onstart = function () { started = true; };
+    u.onerror = function () { if (!started) toast(ttsGuidance()); };
     synth.speak(u);
-  } catch (e) { toast("النطق مش شغال على الجهاز ده"); }
+    setTimeout(function () { if (!started && !synth.speaking) toast(ttsGuidance()); }, 1600);
+  } catch (e) { toast(ttsGuidance()); }
 }
 function savedCard() {
   if (!store.words.length) {
@@ -2633,7 +2685,9 @@ function savedCard() {
         (meaning ? '<span class="wtype">' + esc(meaning) + "</span>" : "") + "</div>" +
       '<input class="note-input" type="text" data-note="' + esc(w.w) + '" placeholder="' + L("أضف ملاحظة أو جملة على الكلمة…", "Add a note or a sentence…") + '" value="' + esc(w.note || "") + '">' +
       '<div class="wacts">' +
-        '<button class="wlisten" type="button" data-say="' + esc(w.w) + '"><span class="ico">' + ICO.sound + "</span>" + L("اسمع الصوت", "Listen") + "</button>" +
+        '<button class="wlisten" type="button" data-say="' + esc(w.w) + '"><span class="ico">' + ICO.sound + "</span>" + L("اسمع", "Listen") + "</button>" +
+        '<button class="wlisten" type="button" data-say-slow="' + esc(w.w) + '">🐢 ' + L("بالراحة", "Slow") + "</button>" +
+        '<button class="wlisten" type="button" data-sayit="' + esc(w.w) + '">🎙 ' + L("قولها", "Say it") + "</button>" +
         '<button class="wdel" type="button" data-del="' + esc(w.w) + '"><span class="ico">' + ICO.trash + "</span>" + L("حذف من القائمة", "Delete") + "</button>" +
         '<span class="wok"><span class="ico" style="color:var(--gold)">' + ICO.check + "</span>" + L("تم الحفظ", "Saved") + "</span>" +
       "</div></div>";
@@ -2698,19 +2752,9 @@ function openLevel3() {
   });
 }
 function b2Steps() {
-  return [
-    { id: "b2l1", kind: "lesson", t: "الدرس 1" },
-    { id: "b2r1", kind: "rev", t: "مراجعة صوتية 1" },
-    { id: "b2l2", kind: "lesson", t: "الدرس 2" },
-    { id: "b2r2", kind: "rev", t: "مراجعة صوتية 2" },
-    { id: "b2l3", kind: "lesson", t: "الدرس 3" },
-    { id: "b2r3", kind: "rev", t: "مراجعة صوتية 3" },
-    { id: "b2l4", kind: "lesson", t: "الدرس 4" },
-    { id: "b2l5", kind: "lesson", t: "الدرس 5" },
-    { id: "b2r4", kind: "rev", t: "مراجعة صوتية 4" },
-    { id: "b2l6", kind: "lesson", t: "الدرس 6" },
-    { id: "b2rv", kind: "rev", t: "المراجعة الشاملة" }
-  ];
+  var out = [];
+  for (var i = 1; i <= 20; i++) out.push({ id: "b2l" + i, kind: "lesson", t: "الدرس " + i });
+  return out;
 }
 function loadLevel4Script() {
   if (window.QulhaLevel4) return Promise.resolve();
@@ -2777,7 +2821,7 @@ function openLevel4Prep() {
   var ts = document.querySelectorAll("nav .tab");
   for (var j = 0; j < ts.length; j++) ts[j].classList.toggle("active", ts[j].getAttribute("data-tab") === "lessons");
   el.innerHTML = '<div class="pr-top"><button class="pr-back" type="button" data-l4back="1">\u2039 رجوع</button><div class="pr-h">' + L("المستوى الرابع • B2", "Level 4 • B2") + "</div></div>" +
-    '<div class="pr-sub" style="margin-bottom:10px">' + L("12 خطوة — 7 دروس و4 مراجعات صوتية ومراجعة شاملة · الحلقات بتتسجل دلوقتي", "12 steps: 7 lessons, 4 audio reviews and a full review · the episodes are being recorded now") + "</div>" +
+    '<div class="pr-sub" style="margin-bottom:10px">' + L("٢٠ درس بمستوى B2 — دروس مرتبة بمستوى CEFR", "20 lessons at B2 level — lessons arranged by CEFR level") + "</div>" +
     '<div class="l1-grid">' + chips.join("") + "</div>" +
     '<div class="l1-legend"><span><i class="lg-open"></i>' + L("مفتوحة", "Open") + '</span><span><i class="lg-done"></i>' + L("خلصت", "Done") + '</span><span><i class="lg-locked"></i>' + L("مقفولة", "Locked") + "</span></div>" +
     '<div class="l1-next">' + L("أول ما الحلقة تنزل هتلاقيها هنا في مكانها بالترتيب ده. لحد ساعتها الخطوات اللي بعدها مقفولة.", "As soon as an episode lands it shows up here in this order. Until then the steps after it stay locked.") + "</div>";
@@ -2878,7 +2922,7 @@ function lookupWord(raw) {
         '<button class="btn btn-ghost btn-sm" type="button" data-save="' + esc(hit[0]) + '" data-mean="' + esc(hit[1]) + '">' + (saved ? "محفوظة" : "احفظ الكلمة") + "</button>" +
       "</div></div>";
   }
-  html += '<div id="dictBox"><div class="hintline">بيدوّر في القاموس…</div></div>';
+  html += '<div id="dictBox"><div class="hintline">' + (hit ? "معاني إضافية من القاموس…" : "بيدوّر في القاموس…") + "</div></div>";
   box.innerHTML = html;
   loadDictScript().then(function () { return window.QulhaDict.render(q); }).then(function (h) {
     const d = document.getElementById("dictBox");
@@ -2971,7 +3015,8 @@ function renderWords() {
 function renderProgress() {
   const el = document.getElementById("view-progress");
   const li = levelInfo();
-  const doneEps = ALL_EPS.filter(function (e) { return isPassed(e.id); }).length;
+  const doneEps = ALL_EPS.filter(function (e) { return isPassed(e.id); }).length + level1Done() + level2Done() + level3Done() + level4Done() + level5Done();
+  const totalEps = ALL_EPS.length + 87;
   const correctTotal = Object.keys(store.best).reduce(function (s, k) { return s + (store.best[k].correct || 0); }, 0);
   const qTotal = ALL_EPS.reduce(function (s, e) { return s + qsFor(e.id).length; }, 0);
   const st = streakNow();
@@ -2993,7 +3038,7 @@ function renderProgress() {
   }).join("");
   const levelCertCards = levelCertTargets().filter(function (x) { return x.done >= x.total; }).map(function (x) {
     return '<div class="card"><div class="series-title">' + L("شهادة إتمام · ", "Certificate of completion · ") + esc(x.name) + "</div>" +
-      '<div class="series-sub">خلصت كل خطوات المستوى ده. اكتب اسمك وطلّع شهادة تحمّلها صورة وتشاركها.</div>' +
+      '<div class="series-sub">خلصت كل دروس المستوى ده في قُلها. دي شهادة إتمام داخلية، مش شهادة CEFR رسمية. اكتب اسمك وطلّعها صورة وتشاركها.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(x.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
   }).join("");
   const certCards = seriesCertCards + levelCertCards;
@@ -3014,7 +3059,7 @@ function renderProgress() {
     "</div>" +
     '<div class="stat2">' +
       '<div class="card stat2-card"><b>' + correctTotal + '</b><span>' + L("إجابة صحيحة", "correct answers") + "</span></div>" +
-      '<div class="card stat2-card"><b>' + doneEps + "/" + ALL_EPS.length + '</b><span>' + L("حلقة مكتملة", "episodes done") + "</span></div>" +
+      '<div class="card stat2-card"><b>' + doneEps + "/" + totalEps + '</b><span>' + L("حلقة وخطوة مكتملة", "episodes & steps done") + "</span></div>" +
       '<div class="card stat2-card"><b>' + st.cur + " " + L("يوم متتالي", "day streak") + '</b><span>' + L("(أفضل: " + st.best + " أيام)", "(best: " + st.best + " days)") + "</span></div>" +
       '<div class="card stat2-card"><b>' + store.words.length + '</b><span>' + L("كلمة محفوظة", "words saved") + "</span></div>" +
     "</div>" +
@@ -4015,12 +4060,18 @@ function init() {
   });
   const wv = document.getElementById("view-words");
   wv.addEventListener("click", function (e) {
-    const t = e.target.closest("[data-say],[data-say-slow],[data-save],[data-del]");
+    const t = e.target.closest("[data-say],[data-say-slow],[data-save],[data-del],[data-sayit]");
     if (!t) return;
     if (t.hasAttribute("data-say")) speak(t.getAttribute("data-say"), 0.95);
     else if (t.hasAttribute("data-say-slow")) speak(t.getAttribute("data-say-slow"), 0.55);
     else if (t.hasAttribute("data-save")) saveWord(t.getAttribute("data-save"), t.getAttribute("data-mean") || "");
     else if (t.hasAttribute("data-del")) delWord(t.getAttribute("data-del"));
+    else if (t.hasAttribute("data-sayit")) {
+      var host = t.closest(".saved-item") || t.parentNode;
+      var box = host.querySelector(".pron-box");
+      if (!box) { box = document.createElement("div"); box.className = "pron-box"; box.id = "pron-" + Math.random().toString(36).slice(2, 8); host.appendChild(box); }
+      startPron(t.getAttribute("data-sayit"), box.id);
+    }
   });
   wv.addEventListener("change", function (e) {
     const n = e.target.closest("[data-note]");
@@ -4089,10 +4140,10 @@ function init() {
     }
     if (t.hasAttribute("data-place")) { openPlacement(); return; }
     if (t.hasAttribute("data-l1")) { openLevel1(); return; }
-    if (t.hasAttribute("data-l2")) { if (!levelUnlocked(2)) { toast(levelLockMsg(2)); return; } openLevel2(); return; }
-    if (t.hasAttribute("data-l3")) { if (!levelUnlocked(3)) { toast(levelLockMsg(3)); return; } openLevel3(); return; }
-    if (t.hasAttribute("data-l4")) { if (!levelUnlocked(4)) { toast(levelLockMsg(4)); return; } openLevel4(); return; }
-    if (t.hasAttribute("data-l5")) { if (!levelUnlocked(5)) { toast(levelLockMsg(5)); return; } openLevel5(); return; }
+    if (t.hasAttribute("data-l2")) { if (!levelUnlocked(2)) { if (window.__qulhaLockedLevel) window.__qulhaLockedLevel(2); else toast(levelLockMsg(2)); return; } openLevel2(); return; }
+    if (t.hasAttribute("data-l3")) { if (!levelUnlocked(3)) { if (window.__qulhaLockedLevel) window.__qulhaLockedLevel(3); else toast(levelLockMsg(3)); return; } openLevel3(); return; }
+    if (t.hasAttribute("data-l4")) { if (!levelUnlocked(4)) { if (window.__qulhaLockedLevel) window.__qulhaLockedLevel(4); else toast(levelLockMsg(4)); return; } openLevel4(); return; }
+    if (t.hasAttribute("data-l5")) { if (!levelUnlocked(5)) { if (window.__qulhaLockedLevel) window.__qulhaLockedLevel(5); else toast(levelLockMsg(5)); return; } openLevel5(); return; }
     if (t.hasAttribute("data-phonics")) { openPhonics(); return; }
     if (t.hasAttribute("data-series")) { openSeries(t.getAttribute("data-series")); return; }
     if (t.hasAttribute("data-gostories")) { showTab("stories"); return; }
@@ -4107,7 +4158,7 @@ function init() {
   showTab("lessons");
   applyI18n();
   startI18nObserver();
-  if (!nameNow()) showOnboard();
+  if (!nameNow() && !store.guest) showOnboard();
 }
 init();
 
@@ -4297,6 +4348,8 @@ QUESTIONS.l3=[["إزاي تسأل «كام واحدة؟» بالإنجليزي؟
   renderProgress();
 })();</script>
 <script src="practice.js"></script>
+<script src="shadowing-data.js"></script>
+<script src="qulha-plus.js"></script>
 <script>
 /* Qulha: ترتيب حلقات الأطفال بالترتيب الصح مهما اتحطت إزاي */
 (function () {

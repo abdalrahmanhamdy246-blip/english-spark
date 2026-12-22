@@ -1,4 +1,4 @@
-/* Qulha — المستوى الرابع (B2): ٧ دروس و٤ مراجعات صوتية ومراجعة شاملة، كل خطوة لوحدها.
+/* Qulha — المستوى الرابع (B2): ٢٠ درس بمستوى B2، كل درس لوحده.
    Data: level1.json (lazy, cached by the SW). */
 (function () {
   var DATA = null, LOADING = null, SRC = "level4.json?v=" + (window.__QV || "107"), KEY = "qulha.b2";
@@ -138,6 +138,7 @@
       });
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:10px">' + esc(D.level.sub) + " · " + doneCount + " من " + steps.length + "</div>" +
+        (D.level.canDo ? '<div class="card" style="margin-bottom:12px"><div class="series-title">هتتدرّب على إيه؟</div><div class="pr-sub" style="margin-top:6px;line-height:1.9">' + esc(D.level.canDo) + "</div></div>" : "") +
         '<div class="l1-grid">' + chips.join("") + "</div>" +
         '<div class="l1-legend"><span><i class="lg-open"></i>' + esc("مفتوحة") + '</span>' +
           '<span><i class="lg-done"></i>' + esc("خلصت") + '</span>' +
@@ -326,9 +327,9 @@
       html += '<h2 class="section-title">اختبار الحلقة</h2>' +
         '<div class="pr-sub" style="margin-bottom:10px;line-height:1.8">ده اختبار الحلقة: ' + ((u.quiz || []).length) + ' أسئلة على اللي اتعلمته فيها. مش هيبان صح ولا غلط غير لما تصحّح، والتصحيح هو اللي بيسجل إنك خلصت الحلقة.</div>' +
         '<div class="card">' +
-        (u.quiz || []).map(function (q, i) {
+        shufIdx((u.quiz || []).length).map(function (i, pos) { var q = u.quiz[i];
           return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
-            '<div class="pr-sub" style="margin-bottom:8px">' + (i + 1) + ". " + esc(q.q) + "</div>" +
+            '<div class="pr-sub" style="margin-bottom:8px">' + (pos + 1) + ". " + esc(q.q) + "</div>" +
             '<div class="pr-btns" style="flex-wrap:wrap">' +
             shufIdx(q.opts.length).map(function (k) { return '<button class="pr-back iso" dir="auto" type="button" data-l1-qz="' + i + ":" + k + '">' + esc(q.opts[k]) + "</button>"; }).join("") +
             '</div><div class="pr-sub" data-l1-qzfb2="' + i + '" style="margin-top:8px;min-height:18px"></div></div>';
@@ -414,7 +415,13 @@
         p[u.id] = { done: true, score: right, of: total, quiz: true, at: Date.now() };
         saveProg(p);
         try { if (window.qulhaAwardStep) window.qulhaAwardStep(u.id, right, total); } catch (e) {}
-        if (fb) fb.innerHTML = "تم ✅ جبت " + right + " من " + total + " في اختبار الحلقة. " + (right === total ? "ممتاز، الحلقة كاملة." : (right >= Math.ceil(total / 2) ? "كويس، راجع اللي غلطت فيه وبعدين كمّل." : "راجع الحلقة تاني، وبعدين ارجع للاختبار."));
+        var topicMsg = "";
+        var topics = {};
+        qs.forEach(function (q, i) { if (!q.topic) return; topics[q.topic] = topics[q.topic] || { r: 0, n: 0 }; topics[q.topic].n++; if (QZ[i] === q.ans) topics[q.topic].r++; });
+        var weak = Object.keys(topics).filter(function (k) { return topics[k].r < topics[k].n; });
+        if (weak.length) topicMsg = "<br>راجع المواضيع دي: " + weak.map(function (k) { return esc(k) + " (" + topics[k].r + "/" + topics[k].n + ")"; }).join(" · ");
+        var passMsg = total >= 30 ? ((right / total) >= 0.7 ? "نجحت في الاختبار الشامل (النجاح من ٧٠٪). " : "لسه ما نجحتش، النجاح من ٧٠٪. راجع المواضيع اللي تحت وحاول تاني، الأسئلة هتترتب بشكل مختلف. ") : "";
+        if (fb) fb.innerHTML = "تم ✅ جبت " + right + " من " + total + " في الاختبار. " + passMsg + (right === total ? "ممتاز، الحلقة كاملة." : (right >= Math.ceil(total / 2) ? "كويس، راجع اللي غلطت فيه وبعدين كمّل." : "راجع الحلقة تاني، وبعدين ارجع للاختبار.")) + topicMsg;
         var bs = el.querySelector("[data-l1-backstage]");
         if (bs) bs.style.display = "block";
       });
