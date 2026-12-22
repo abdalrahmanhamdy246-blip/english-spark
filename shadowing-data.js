@@ -1,4 +1,4 @@
-/* Qulha Shadowing series data — from Qulha_English_Shadowing_A2_B1_B2.pdf (15 episodes). */
+/* Qulha Shadowing series data — 15 episodes A2/B1/B2. Lines may carry "audio" (recorded MP3, lazy-loaded) with device-TTS fallback; episode may carry "introAudio". A2 Ep1 uses final polished dialogue + recorded voices. */
 window.QULHA_SHADOWING=[
  {
   "id": "a2-1",
@@ -14,76 +14,91 @@ window.QULHA_SHADOWING=[
   "lines": [
    {
     "s": "Omar",
-    "t": "Hi, what can I get you?",
-    "ar": "أهلاً، أجيب لك إيه؟"
+    "t": "Hello! What can I get you?",
+    "ar": "أهلاً! أجيب لك إيه؟",
+    "audio": "audio/shadow/a2-1/line01.mp3"
    },
    {
     "s": "Mona",
     "t": "Can I have a cup of coffee, please?",
-    "ar": "ممكن فنجان قهوة لو سمحت؟"
+    "ar": "ممكن فنجان قهوة لو سمحت؟",
+    "audio": "audio/shadow/a2-1/line02.mp3"
    },
    {
     "s": "Omar",
     "t": "Sure. Would you like milk with it?",
-    "ar": "أكيد. تحبي لبن معاها؟"
+    "ar": "أكيد. تحبي لبن معاها؟",
+    "audio": "audio/shadow/a2-1/line03.mp3"
    },
    {
     "s": "Mona",
-    "t": "Yes, a little milk, but no sugar.",
-    "ar": "أيوه، لبن قليل، بس من غير سكر."
+    "t": "Yes, please. A little milk, but no sugar.",
+    "ar": "أيوه لو سمحت. لبن قليل، بس من غير سكر.",
+    "audio": "audio/shadow/a2-1/line04.mp3"
    },
    {
     "s": "Omar",
-    "t": "Small or large?",
-    "ar": "صغير ولا كبير؟"
+    "t": "Would you like a small or a large cup?",
+    "ar": "تحبي كوباية صغيرة ولا كبيرة؟",
+    "audio": "audio/shadow/a2-1/line05.mp3"
    },
    {
     "s": "Mona",
     "t": "A small one, please.",
-    "ar": "صغير لو سمحت."
+    "ar": "صغيرة لو سمحت.",
+    "audio": "audio/shadow/a2-1/line06.mp3"
    },
    {
     "s": "Omar",
-    "t": "Anything to eat?",
-    "ar": "حاجة تتاكل؟"
+    "t": "Would you like anything to eat?",
+    "ar": "تحبي حاجة تتاكل؟",
+    "audio": "audio/shadow/a2-1/line07.mp3"
    },
    {
     "s": "Mona",
     "t": "What do you have today?",
-    "ar": "عندكم إيه النهاردة؟"
+    "ar": "عندكم إيه النهاردة؟",
+    "audio": "audio/shadow/a2-1/line08.mp3"
    },
    {
     "s": "Omar",
-    "t": "We have fresh cake and cheese sandwiches.",
-    "ar": "عندنا كيك طازة وسندويتشات جبنة."
+    "t": "We have chocolate cake and cheese sandwiches today.",
+    "ar": "عندنا كيك شوكولاتة وسندويتشات جبنة النهاردة.",
+    "audio": "audio/shadow/a2-1/line09.mp3"
    },
    {
     "s": "Mona",
-    "t": "I'd like a piece of chocolate cake.",
-    "ar": "عايزة حتة كيك شوكولاتة."
+    "t": "I'd like a piece of chocolate cake, please.",
+    "ar": "عايزة حتة كيك شوكولاتة لو سمحت.",
+    "audio": "audio/shadow/a2-1/line10.mp3"
    },
    {
     "s": "Omar",
-    "t": "Good choice. Is that for here or to go?",
-    "ar": "اختيار حلو. هنا ولا تيك أواي؟"
+    "t": "Good choice! Is that for here or to go?",
+    "ar": "اختيار حلو! هنا ولا تيك أواي؟",
+    "audio": "audio/shadow/a2-1/line11.mp3"
    },
    {
     "s": "Mona",
     "t": "For here, please.",
-    "ar": "هنا لو سمحت."
+    "ar": "هنا لو سمحت.",
+    "audio": "audio/shadow/a2-1/line12.mp3"
    },
    {
     "s": "Omar",
-    "t": "Great. Please take a seat.",
-    "ar": "تمام. اتفضلي اقعدي."
+    "t": "Great. Please take a seat, and I'll bring it to you.",
+    "ar": "تمام. اتفضلي اقعدي، وأنا هجيبهولك.",
+    "audio": "audio/shadow/a2-1/line13.mp3"
    },
    {
     "s": "Mona",
     "t": "Thank you very much.",
-    "ar": "شكرًا جدًا."
+    "ar": "شكرًا جدًا.",
+    "audio": "audio/shadow/a2-1/line14.mp3"
    }
   ],
-  "note": "Can I بتتنطق ملزوقة: /kənaɪ/"
+  "note": "Can I بتتنطق ملزوقة: /kənaɪ/",
+  "introAudio": "audio/shadow/a2-1/intro.mp3"
  },
  {
   "id": "a2-2",

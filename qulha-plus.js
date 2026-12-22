@@ -184,7 +184,24 @@
     }
     return { male: best(false), female: best(true), any: en[0] || null };
   }
-  function speakLine(text, speaker, rate, onend) {
+  var lineAudio = null;
+  function speakLine(text, speaker, rate, onend, audioSrc) {
+    /* recorded line audio (lazy-loaded, not in SW shell); TTS fallback */
+    if (audioSrc) {
+      try {
+        if (lineAudio) { try { lineAudio.pause(); } catch (e) {} }
+        lineAudio = new Audio(audioSrc);
+        lineAudio.playbackRate = (player && player.slow) ? 0.75 : 1;
+        var doneA = false;
+        var finA = function () { if (!doneA) { doneA = true; if (onend) onend(); } };
+        lineAudio.onended = finA;
+        lineAudio.onerror = function () { if (!doneA) { doneA = true; speakLine(text, speaker, rate, onend, null); } };
+        var pr = lineAudio.play();
+        if (pr && pr.catch) pr.catch(function () { if (!doneA) { doneA = true; speakLine(text, speaker, rate, onend, null); } });
+        setTimeout(finA, Math.max(6000, text.length * 220));
+        return;
+      } catch (e) {}
+    }
     if (!("speechSynthesis" in window)) { if (onend) setTimeout(onend, 600); return; }
     var vs = pickVoices();
     var u = new SpeechSynthesisUtterance(text);
@@ -199,7 +216,7 @@
     setTimeout(fin, Math.max(2500, text.length * 160 / rate));
     try { window.speechSynthesis.speak(u); } catch (e) { fin(); }
   }
-  function stopSpeech() { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  function stopSpeech() { try { window.speechSynthesis.cancel(); } catch (e) {} try { if (lineAudio) lineAudio.pause(); } catch (e) {} }
 
   var STAGES = [
     { id: "intro", ar: "المقدمة", en: "Intro" },
@@ -250,7 +267,7 @@
         return '<button class="qep' + (d ? " done" : "") + '" type="button" data-qep="' + e.id + '">' +
           '<span class="qep-n">' + (d ? "✓" : e.num) + "</span>" +
           "<span style=\"flex:1;min-width:0\"><b>" + esc(e.arTitle) + ' · <span dir="ltr">' + esc(e.title) + "</span></b>" +
-          "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
+          "<small>" + esc(e.speakers.join(" & ")) + " · " + esc(e.focus) + (e.introAudio ? " · 🎙 " + L("صوت مسجل", "recorded voice") : "") + " · " + L("حوالي ٥ دقايق", "~5 min") + (d ? " · " + L("خلصتها قبل كده", "completed") : "") + "</small></span>" +
           '<span aria-hidden="true">‹</span></button>';
       }).join("") +
       '<div class="qnote">' + L("مش عارف تبدأ من أي مستوى؟ A2 هادية وواضحة، B1 قريبة من الطبيعي، B2 طبيعية مع ربط الكلمات. جرّب حلقة، ولو سهلة عليك اطلع للمستوى اللي بعده.",
@@ -411,15 +428,15 @@
             speakLine(l.t, l.s, rateNow(), function () {
               if (!player.playing) return;
               gap(Math.max(2200, l.t.length * 130), function () { i++; step(); });
-            });
+            }, l.audio);
           });
-        });
+        }, l.audio);
         return;
       }
       speakLine(l.t, l.s, rateNow(), function () {
         if (!player.playing) return;
         gap(mode === "shadow" ? 250 : 450, function () { i++; step(); });
-      });
+      }, l.audio);
     }
     step();
   }
@@ -450,7 +467,7 @@
         else if (act === "play") {
           if (stage === "intro") {
             stopSpeech();
-            speakLine("Welcome back to Qulha English. Today's topic is: " + player.ep.title + ". First, just listen.", "Omar", 0.92, null);
+            speakLine("Welcome back to Qulha English. Today's topic is: " + player.ep.title + ". First, just listen.", "Omar", 0.92, null, player.ep.introAudio || null);
           } else playSequence(ovl, stage);
         }
       });

@@ -341,6 +341,7 @@
 
       el.innerHTML = html;
       show(el);
+      try { if (window.qulhaLessonTasks) window.qulhaLessonTasks(u, el); } catch (e) {}
 
       /* new lesson words go into the spaced-review deck (no duplicates) */
       if (u.vocab && u.vocab.length) {
