@@ -126,7 +126,7 @@
 
   function shareText() {
     var s = state(), st = streak();
-    return L("خلصت تحدي النهاردة في تطبيق قُلها 🎧 كلمة + شادوينج + سؤال في 5 دقايق" + (st ? "، وسلسلتي " + st + " يوم 🔥" : "") + ". جرّبه إنت كمان:",
+    return L("خلصت تحدي النهاردة في تطبيق قولها 🎧 كلمة + شادوينج + سؤال في 5 دقايق" + (st ? "، وسلسلتي " + st + " يوم 🔥" : "") + ". جرّبه إنت كمان:",
              "I finished today's Qulha challenge 🎧 a word, shadowing and a question in 5 minutes" + (st ? ", " + st + "-day streak 🔥" : "") + ". Try it:");
   }
   function shareHtml() {

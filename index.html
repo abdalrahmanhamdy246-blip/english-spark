@@ -1488,7 +1488,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "274";
+window.__QV = "275";
 /* منع تنزيل الفيديو من قائمة المشغّل (ده إخفاء للزرار مش حماية للملف) */
 (function () {
   function noDl(v) {
@@ -3039,7 +3039,7 @@ function renderProgress() {
   }).join("");
   const levelCertCards = levelCertTargets().filter(function (x) { return x.done >= x.total; }).map(function (x) {
     return '<div class="card"><div class="series-title">' + L("شهادة إتمام · ", "Certificate of completion · ") + esc(x.name) + "</div>" +
-      '<div class="series-sub">خلصت كل دروس المستوى ده في قُلها. دي شهادة إتمام داخلية، مش شهادة CEFR رسمية. اكتب اسمك وطلّعها صورة وتشاركها.</div>' +
+      '<div class="series-sub">خلصت كل دروس المستوى ده في قولها. دي شهادة إتمام داخلية، مش شهادة CEFR رسمية. اكتب اسمك وطلّعها صورة وتشاركها.</div>' +
       '<button class="btn btn-gold btn-block" type="button" data-cert="' + esc(x.id) + '" style="margin-top:12px">طلع الشهادة</button></div>';
   }).join("");
   const certCards = seriesCertCards + levelCertCards;

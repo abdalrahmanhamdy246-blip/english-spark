@@ -1,8 +1,8 @@
-/* Qulha Shadowing series data v264 — 20 episodes A1/A2/B1/B2 (5 each). Dialogue = final video scripts (A1 Ep1 aligned to produced video lines.json: intro + line01-14, Omar/Mona); every line + intro carries recorded MP3 (lazy-loaded) with device-TTS fallback. */
+/* Qulha Shadowing series data v275 — 20 episodes A1/A2/B1/B2 (5 each). Dialogue = final video scripts (A1 Ep1 aligned to produced video lines.json: intro + line01-14, Omar/Mona); every line + intro carries recorded MP3 (lazy-loaded) with device-TTS fallback. */
 window.QULHA_SHADOWING=[
  {
   "id": "a1-1",
-  "youtubeId": null,
+  "youtubeId": "qWeX3YhOkZo",
   "level": "A1",
   "num": 1,
   "title": "Greetings and Introductions",
@@ -311,7 +311,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "a1-4",
-  "youtubeId": null,
+  "youtubeId": "bAI-LC_RESk",
   "level": "A1",
   "num": 4,
   "title": "Food and Drink",
@@ -414,7 +414,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "a1-5",
-  "youtubeId": null,
+  "youtubeId": "PNtwOnu0TbI",
   "level": "A1",
   "num": 5,
   "title": "At the Market",
@@ -798,7 +798,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "a2-4",
-  "youtubeId": null,
+  "youtubeId": "g2Cq2oFRncA",
   "level": "A2",
   "num": 4,
   "title": "Shopping for Clothes",
@@ -887,7 +887,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "a2-5",
-  "youtubeId": null,
+  "youtubeId": "LbrvQnHsM38",
   "level": "A2",
   "num": 5,
   "title": "Making Plans",
@@ -976,7 +976,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b1-1",
-  "youtubeId": null,
+  "youtubeId": "Og1qy5SKceM",
   "level": "B1",
   "num": 1,
   "title": "A Job Interview",
@@ -1065,7 +1065,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b1-2",
-  "youtubeId": null,
+  "youtubeId": "xnC6UIEyDsk",
   "level": "B1",
   "num": 2,
   "title": "Learning a Language",
@@ -1154,7 +1154,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b1-3",
-  "youtubeId": null,
+  "youtubeId": "WDKg8v16Qms",
   "level": "B1",
   "num": 3,
   "title": "Phone Problems",
@@ -1243,7 +1243,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b1-4",
-  "youtubeId": null,
+  "youtubeId": "jLF0ic-qM0A",
   "level": "B1",
   "num": 4,
   "title": "City or Village?",
@@ -1332,7 +1332,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b1-5",
-  "youtubeId": null,
+  "youtubeId": "7BZih4QiPpo",
   "level": "B1",
   "num": 5,
   "title": "A Trip That Went Wrong",
@@ -1421,7 +1421,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b2-1",
-  "youtubeId": null,
+  "youtubeId": "JGyQN1TwbNs",
   "level": "B2",
   "num": 1,
   "title": "Working from Home",
@@ -1510,7 +1510,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b2-2",
-  "youtubeId": null,
+  "youtubeId": "zXq6EKX9jM4",
   "level": "B2",
   "num": 2,
   "title": "Social Media",
@@ -1599,7 +1599,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b2-3",
-  "youtubeId": null,
+  "youtubeId": "jmqpHsZF5wU",
   "level": "B2",
   "num": 3,
   "title": "Asking for a Raise",
@@ -1688,7 +1688,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b2-4",
-  "youtubeId": null,
+  "youtubeId": "AROX1YAoci4",
   "level": "B2",
   "num": 4,
   "title": "Protecting the Environment",
@@ -1777,7 +1777,7 @@ window.QULHA_SHADOWING=[
  },
  {
   "id": "b2-5",
-  "youtubeId": null,
+  "youtubeId": "L0ZzP5GZH_s",
   "level": "B2",
   "num": 5,
   "title": "Changing Careers",

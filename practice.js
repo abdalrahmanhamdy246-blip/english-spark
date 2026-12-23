@@ -605,6 +605,7 @@
   var _showTab = showTab;
   showTab = function (name) {
     if (name !== "practice") { _showTab(name); return; }
+    try { if (typeof setViewMeta === "function") setViewMeta("practice"); } catch (e) {}
     var vs = document.querySelectorAll(".view");
     for (var i = 0; i < vs.length; i++) vs[i].classList.add("hidden");
     view.classList.remove("hidden");
@@ -2468,6 +2469,8 @@
   freezeTick();
   /* أول فتح: شاشة الهدف تظهر بعد ما يخلص ترحيب الاسم، مش فوقه */
   function firstRunTrack() {
+    /* رابط عميق (?go=shadow-a1-1 مثلًا من يوتيوب): ما نغطيش الحلقة بنافذة الهدف */
+    try { if (new URLSearchParams(location.search).get("go")) return; } catch (e) {}
     if (trackNow()) return;
     try { if (localStorage.getItem("qulha.track.skip") === "1") return; } catch (e) {}
     if (document.getElementById("onName")) { setTimeout(firstRunTrack, 700); return; }
