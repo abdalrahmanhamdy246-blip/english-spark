@@ -1488,7 +1488,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "276";
+window.__QV = "278";
 /* منع تنزيل الفيديو من قائمة المشغّل (ده إخفاء للزرار مش حماية للملف) */
 (function () {
   function noDl(v) {
@@ -4306,14 +4306,22 @@ renderLessons();
   }
   window.__qulhaHardReset = hardReset;
   window.__qulhaCheckVersion = function () { checkVersion(); };
+  let checking = false, lastCheck = 0;
   function checkVersion() {
-    if (!window.fetch) return;
+    if (!window.fetch || checking) return;
+    if (Date.now() - lastCheck < 30000) return;
+    checking = true; lastCheck = Date.now();
     fetch("sw.js?cb=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = /qulha-v(\d+)/.exec(t);
       if (!m) return;
       var remote = parseInt(m[1], 10), local = parseInt(window.__QV || "0", 10);
-      if (remote > local) { if (canReset()) hardReset(); else showUpdate(); }
-    }).catch(function () {});
+      if (remote <= local) return;
+      var seen = 0;
+      try { seen = parseInt(localStorage.getItem("qulha.updateAttempt") || "0", 10); } catch (e) {}
+      if (seen >= remote) { showUpdate(); return; }
+      try { localStorage.setItem("qulha.updateAttempt", String(remote)); } catch (e) {}
+      if (canReset()) hardReset(); else showUpdate();
+    }).catch(function () {}).then(function () { checking = false; });
   }
   window.addEventListener("load", function () { setTimeout(checkVersion, 900); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) checkVersion(); });
