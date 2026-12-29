@@ -3,7 +3,7 @@
    كل حلقة: حط رابط يوتيوب في youtube (الأخف، بعد ما الحلقة تنزل علني)
    أو ملف فيديو في src (زي media/phonetics-ep1.mp4).
    لو الاتنين فاضيين الحلقة بتظهر «قريبًا» ومش بتتفتح.
-   الروابط المباشرة: #phonetics و #phonetics/1 لحد #phonetics/6
+   الروابط المباشرة: #phonetics و #phonetics/1 لحد #phonetics/22. الحلقات 7-22 مجدولة يوتيوب كل اثنين 8 مساءً القاهرة من 2027-02-08، وتتفتح في التطبيق تلقائيًا بعد ميعادها.
    ============================================================ */
 (function () {
   "use strict";
@@ -19,9 +19,48 @@
     { n: 5, pair: "bed / bad", title: "bed ولا bad؟", sub: "الفرق بين /e/ و /æ/", dur: "١١:٣٨",
       src: "media/phonetics-ep5.mp4", youtube: "" },
     { n: 6, pair: "cup / cop", title: "cup ولا cop؟", sub: "الفرق بين /ʌ/ و /ɒ/", dur: "١٢:٥٤",
-      src: "media/phonetics-ep6.mp4", youtube: "" }
+      src: "media/phonetics-ep6.mp4", youtube: "" },
+    { n: 7, pair: "ship / chip", title: "ship ولا chip؟", sub: "sh ولا ch — الصوت اللي بيتلخبط", dur: "",
+      src: "", youtube: "NXCjUN335SI", release: "2027-02-08T20:00:00+02:00" },
+    { n: 8, pair: "J", title: "صوت J", sub: "J مش جيم مصرية", dur: "",
+      src: "", youtube: "9YdtH7NPr6U", release: "2027-02-15T20:00:00+02:00" },
+    { n: 9, pair: "note / not", title: "note ولا not؟", sub: "الصوت الطويل والمفتوح", dur: "",
+      src: "", youtube: "BTFmsPx4Bx4", release: "2027-02-22T20:00:00+02:00" },
+    { n: 10, pair: "-ng", title: "آخر الصوت من الأنف", sub: "نهاية -ng من غير جيم زيادة", dur: "",
+      src: "", youtube: "r0VVeNiHNZA", release: "2027-03-01T20:00:00+02:00" },
+    { n: 11, pair: "R / L", title: "الراء واللام", sub: "R و L من غير لخبطة", dur: "",
+      src: "", youtube: "1TQPx10Dll4", release: "2027-03-08T20:00:00+02:00" },
+    { n: 12, pair: "word stress", title: "نبرة الكلمة", sub: "النبرة بتغير المعنى", dur: "",
+      src: "", youtube: "Det-JTiJhLw", release: "2027-03-15T20:00:00+02:00" },
+    { n: 13, pair: "ə", title: "الصوت الضعيف ə", sub: "الشوا — أضعف صوت وأكتر صوت", dur: "",
+      src: "", youtube: "yjLuYFo6aQ8", release: "2027-03-22T20:00:00+02:00" },
+    { n: 14, pair: "sentence stress", title: "نبرة الجملة", sub: "الكلمات المهمة بتعلا", dur: "",
+      src: "", youtube: "vEGpw62Xvu4", release: "2027-03-29T20:00:00+02:00" },
+    { n: 15, pair: "linking", title: "ربط الكلمات", sub: "الكلام بيتلزق في بعضه", dur: "",
+      src: "", youtube: "yOhkRACoZKA", release: "2027-04-05T20:00:00+02:00" },
+    { n: 16, pair: "intonation", title: "لحن السؤال", sub: "صوتك بيطلع وينزل إزاي", dur: "",
+      src: "", youtube: "QQsdaE7TOqY", release: "2027-04-12T20:00:00+02:00" },
+    { n: 17, pair: "-ed", title: "نهاية الماضي ed", sub: "t ولا d ولا id", dur: "",
+      src: "", youtube: "KFzLghSBrxc", release: "2027-04-19T20:00:00+02:00" },
+    { n: 18, pair: "-s", title: "نهاية الجمع s", sub: "s ولا z ولا iz", dur: "",
+      src: "", youtube: "qhTddTQm7Rw", release: "2027-04-26T20:00:00+02:00" },
+    { n: 19, pair: "silent letters", title: "حروف صامتة", sub: "حروف مكتوبة ومش بتتنطق", dur: "",
+      src: "", youtube: "kQWH-9fOaNU", release: "2027-05-03T20:00:00+02:00" },
+    { n: 20, pair: "flap T", title: "التاء الأمريكاني", sub: "water بتتقال إزاي", dur: "",
+      src: "", youtube: "wwc-fqVzpGY", release: "2027-05-10T20:00:00+02:00" },
+    { n: 21, pair: "no extra vowel", title: "من غير «إ» زيادة", sub: "بلاش صوت زيادة قبل الكلمة", dur: "",
+      src: "", youtube: "CgF9O5NIKvY", release: "2027-05-17T20:00:00+02:00" },
+    { n: 22, pair: "final challenge", title: "التحدي الأخير", sub: "اختبار كل اللي اتعلمناه", dur: "",
+      src: "", youtube: "w7WsAGNjkI4", release: "2027-05-24T20:00:00+02:00" }
   ];
-  function ready(ep) { return !!(ep.src || ep.youtube); }
+  function released(ep) { return !ep.release || Date.now() >= Date.parse(ep.release); }
+  function ready(ep) { return !!(ep.src || (ep.youtube && released(ep))); }
+  function releaseLabel(ep) {
+    try {
+      var d = new Date(ep.release);
+      return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }) + " · ٨ مساءً";
+    } catch (e) { return ep.release || ""; }
+  }
   function L2(ar, en) { try { return L(ar, en); } catch (e) { return ar; } }
   function esc2(s) { try { return esc(s); } catch (e) { return String(s == null ? "" : s); } }
 
@@ -112,7 +151,7 @@
 
   function epBadge(ep) {
     var p = loadProg()[ep.n];
-    if (!ready(ep)) return '<span class="phv-badge soon">' + L2("قريبًا", "Soon") + "</span>";
+    if (!ready(ep)) return '<span class="phv-badge soon">' + (ep.release ? L2("مجدولة · " + releaseLabel(ep), "Scheduled · " + ep.release.slice(0, 10)) : L2("قريبًا", "Soon")) + "</span>";
     if (p && p.done) return '<span class="phv-badge done">' + L2("خلصتها ✓", "Done ✓") + "</span>";
     if (p && p.t > 10) return '<span class="phv-badge">' + L2("استكمل", "Resume") + "</span>";
     return '<span class="phv-badge">' + L2("شاهد", "Watch") + (ep.dur ? " · " + ep.dur : "") + "</span>";
@@ -140,10 +179,10 @@
     view.innerHTML = '<div class="phv-wrap">' +
       '<div class="quiz-top"><button class="quiz-close" type="button" id="phvBack">' + L2("رجوع", "Back") + "</button>" +
       '<div class="quiz-head"><h3>' + L2("صوتيات قولها", "Qulha Phonetics") + "</h3><p>" +
-      L2("٦ حلقات فيديو في النطق", "6 pronunciation video episodes") + "</p></div></div>" +
+      L2("٢٢ حلقة فيديو في النطق", "22 pronunciation video episodes") + "</p></div></div>" +
       '<div class="phv-hero"><h3>' + L2("اتكلم بصوت عالي، مش تتفرج بس", "Speak out loud, don't just watch") + "</h3>" +
-      "<p>" + L2("كل حلقة بتظبط صوتين بيتلخبطوا عندنا: بنفهم الفرق، نسمعه، نتمرن شادوينج، ونختبر نفسنا. الست حلقات متاحين دلوقتي.",
-                 "Each episode fixes two sounds that get mixed up: understand, listen, shadow, self-test. All six episodes are available now.") + "</p></div>" +
+      "<p>" + L2("كل حلقة بتظبط صوتين بيتلخبطوا عندنا: بنفهم الفرق، نسمعه، نتمرن شادوينج، ونختبر نفسنا. أول ست حلقات متاحين دلوقتي، وباقي الحلقات مجدولة كل اثنين ٨ مساءً.",
+                 "Each episode fixes two sounds that get mixed up: understand, listen, shadow, self-test. The first six are available now; the rest are scheduled every Monday at 8pm Cairo.") + "</p></div>" +
       player +
       EPISODES.map(function (e) {
         return '<button type="button" class="phv-ep' + (e.n === current ? " on" : "") + (ready(e) ? "" : " soon") +
@@ -160,7 +199,7 @@
       b.addEventListener("click", function () {
         var n = +b.getAttribute("data-phv-ep");
         var e = EPISODES.filter(function (x) { return x.n === n; })[0];
-        if (!e || !ready(e)) { try { toast(L2("الحلقة دي لسه بتتجهز، هتنزل قريب", "This episode is still in the works")); } catch (err) {} return; }
+        if (!e || !ready(e)) { try { toast(e.release ? L2("الحلقة دي مجدولة وهتنزل " + releaseLabel(e), "This episode is scheduled for " + e.release.slice(0, 10)) : L2("الحلقة دي لسه بتتجهز، هتنزل قريب", "This episode is still in the works")); } catch (err) {} return; }
         open(n, true);
       });
     });
@@ -213,7 +252,7 @@
     try { renderLessons(); } catch (e) {}
   }
   function fromHash() {
-    var m = /^#phonetics(?:\/([1-6]))?$/.exec(location.hash || "");
+    var m = /^#phonetics(?:\/([1-9]|1[0-9]|2[0-2]))?$/.exec(location.hash || "");
     if (m) open(m[1] ? +m[1] : null, false);
     else if (!view.classList.contains("hidden")) close(false);
   }
