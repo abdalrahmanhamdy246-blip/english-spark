@@ -5,8 +5,8 @@
    المتصفح/التطبيق هيخرج عادي — دي مش حاجة نقدر نمنعها من صفحة ويب. */
 (function () {
   "use strict";
-  var OVERLAYS = ["quiz", "cert", "story", "review"];
-  var TAB_NAMES = { lessons: "الدروس", words: "الكلمات", progress: "تقدمي", stories: "قصص", practice: "تحدي" };
+  var OVERLAYS = ["quiz", "cert", "story", "review", "convView", "phoneticsView"];
+  var TAB_NAMES = { lessons: "الرئيسية", words: "الكلمات", progress: "تقدمي", stories: "قصص", practice: "تحدي" };
   var stack = [];          /* شاشات سابقة جوه التطبيق */
   var current = null;      /* الشاشة الحالية {sig, tab, overlay, sub, label} */
   var restoring = false;   /* بنرجّع شاشة من السجل، ما نسجّلهاش من جديد */
@@ -83,7 +83,10 @@
   function closeOverlays() {
     OVERLAYS.forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) { el.classList.add("hidden"); }
+      if (!el) return;
+      var own = el.querySelector("[data-qcv-back], #phvBack");
+      if (own && !el.classList.contains("hidden")) own.click();
+      el.classList.add("hidden");
     });
     document.querySelectorAll(".qovl,.qa-ovl,.qi-ovl,.qd-ovl,.pr-ovl").forEach(function (el) {
       var b = el.querySelector(".qback, [id$='Back']");
@@ -153,7 +156,7 @@
     if (!isHome(current)) {
       /* دخول مباشر على قسم (لينك ?go=...): نحط الرئيسية وراه في السجل
          عشان أول رجوع من الموبايل يودّي للرئيسية مش بره التطبيق */
-      var home = { sig: "lessons||", tab: "lessons", overlay: null, sub: "", label: "الدروس" };
+      var home = { sig: "lessons||", tab: "lessons", overlay: null, sub: "", label: "الرئيسية" };
       stack.push(home);
       try {
         history.replaceState({ qback: home.sig }, "");

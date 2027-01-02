@@ -633,6 +633,99 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   unicode-bidi:plaintext;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yt-date{display:block;font-size:11.5px;color:var(--muted);padding:4px 9px 9px}
 
+
+/* ===== v284 studio + adventure map + section colors ===== */
+:root{--lv1:#0b7285;--lv2:#177a4c;--lv3:#2456a6;--lv4:#5f4bb8;--lv5:#b03a2a;
+--sec-shadow:#8a6100;--sec-shadow-bg:#fbf0d6;--sec-phon:#0b7285;--sec-phon-bg:#e0f2f4;
+--sec-conv:#5f4bb8;--sec-conv-bg:#ece8fb}
+[data-theme="dark"]{--lv1:#3ec6d8;--lv2:#4cc38a;--lv3:#8ab4f0;--lv4:#b3a6ff;--lv5:#ff9a86;
+--sec-shadow:#f6d98a;--sec-shadow-bg:#3a3117;--sec-phon:#3ec6d8;--sec-phon-bg:#10333a;
+--sec-conv:#b3a6ff;--sec-conv-bg:#2a2450}
+.studio{background:linear-gradient(165deg,#0d2340 0%,#17395f 58%,#1d4a73 100%);color:#fff;border-radius:26px;padding:18px 16px 16px;margin-bottom:12px;box-shadow:0 10px 28px rgba(13,35,64,.28);overflow:hidden;position:relative}
+.studio:before{content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(227,182,75,.38),rgba(227,182,75,0) 68%)}
+.st-head{display:flex;align-items:center;gap:10px;position:relative}
+.st-logo{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.st-head-t{flex:1;min-width:0}
+.st-head-t b{display:block;font-size:19px;line-height:1.25}
+.st-head-t small{color:#c9d8ea;font-size:12.5px}
+.st-search{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;cursor:pointer;display:grid;place-items:center}
+.st-search .ico svg{width:20px;height:20px}
+.st-h{font-size:28px;margin:13px 0 2px;position:relative;line-height:1.3}
+.st-sub{color:#c9d8ea;font-size:13.5px;margin:0 0 12px;position:relative}
+[data-theme="dark"] .studio .st-phrase,.studio .st-phrase{background:#fff;color:#152539;border-radius:20px;padding:16px 14px 12px;text-align:center;position:relative}
+.st-phrase .phrase-en{font-size:24px;font-weight:800;line-height:1.35;direction:ltr}
+[data-theme="dark"] .studio .st-phrase .phrase-ar,.studio .st-phrase .phrase-ar{color:#42566e;font-size:15px;margin-top:4px}
+.st-wave{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:38px;margin:12px 2px 10px;direction:ltr}
+.st-wave i{width:5px;border-radius:3px;background:#24507f;display:block}
+.st-wave i.g{background:#e3b64b}
+.st-listen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.st-listen button{min-height:44px;border-radius:999px;border:1.5px solid #d8cfb9;background:#f8f5ec;color:#152539;font-family:inherit;font-weight:700;font-size:14px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.st-listen button.main{background:#0d2340;color:#fff;border-color:#0d2340}
+.st-micwrap{text-align:center;margin-top:16px;position:relative}
+.st-mic{width:92px;height:92px;border-radius:50%;border:5px solid #c9962e;background:radial-gradient(circle at 35% 30%,#f6d98a,#e3b64b 70%);color:#0d2340;cursor:pointer;display:inline-grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.st-mic .ico svg{width:46px;height:46px}
+.st-mic:active{transform:scale(.97)}
+.st-mic-t{font-weight:800;font-size:17px;margin-top:10px}
+.st-mic-s{color:#c9d8ea;font-size:13px;margin-top:2px}
+.studio .pron-box{margin-top:10px;text-align:start}
+.studio .pron-line{background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:10px 12px;line-height:1.8}
+.st-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.st-tile{border:1.5px solid var(--line);border-radius:18px;padding:14px 8px 12px;cursor:pointer;font-family:inherit;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--card);color:var(--ink)}
+.st-tile .st-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px}
+.st-tile .st-ic .ico svg{width:21px;height:21px}
+.st-tile b{font-size:16px}
+.st-tile small{color:var(--muted);font-size:12px;line-height:1.5}
+.st-tile.shadow{background:var(--sec-shadow-bg);border-color:var(--sec-shadow)}
+.st-tile.shadow .st-ic{background:var(--gold);color:#0d2340}
+.st-tile.shadow b{color:var(--sec-shadow)}
+.st-tile.phon{background:var(--sec-phon-bg);border-color:var(--sec-phon)}
+.st-tile.phon .st-ic{background:var(--sec-phon);color:#fff}
+.st-tile.phon b{color:var(--sec-phon)}
+.st-tile.conv{background:var(--sec-conv-bg);border-color:var(--sec-conv)}
+.st-tile.conv .st-ic{background:var(--sec-conv);color:#fff}
+.st-tile.conv b{color:var(--sec-conv)}
+[data-theme="dark"] .st-tile.phon .st-ic,[data-theme="dark"] .st-tile.conv .st-ic{color:#0d2340}
+.st-continue{width:100%;min-height:56px;border-radius:18px;border:2px solid var(--gold);background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;margin-bottom:12px;text-align:start}
+.st-continue small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
+.st-continue .st-lv{flex:0 0 auto;border-radius:999px;color:#fff;padding:6px 12px;font-size:14px}
+.st-more-btn{width:100%;min-height:54px;border-radius:18px;border:1.5px dashed var(--dash);background:var(--surface3);color:var(--ink);font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;padding:10px 14px;margin-bottom:12px}
+.st-more[hidden]{display:none}
+.st-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.st-quick button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:8px 4px}
+.lvl-tile[data-l1]{border-color:var(--lv1)} .lvl-tile[data-l1] .lvl-c{color:var(--lv1)}
+.lvl-tile[data-l2]{border-color:var(--lv2)} .lvl-tile[data-l2] .lvl-c{color:var(--lv2)}
+.lvl-tile[data-l3]{border-color:var(--lv3)} .lvl-tile[data-l3] .lvl-c{color:var(--lv3)}
+.lvl-tile[data-l4]{border-color:var(--lv4)} .lvl-tile[data-l4] .lvl-c{color:var(--lv4)}
+.lvl-tile[data-l5]{border-color:var(--lv5)} .lvl-tile[data-l5] .lvl-c{color:var(--lv5)}
+/* adventure map */
+.adv-wrap{--adv:var(--lv1)}
+.adv-l1{--adv:var(--lv1)} .adv-l2{--adv:var(--lv2)} .adv-l3{--adv:var(--lv3)} .adv-l4{--adv:var(--lv4)} .adv-l5{--adv:var(--lv5)}
+.adv-continue{width:100%;min-height:56px;border:0;border-radius:18px;background:var(--adv);color:#fff;font-family:inherit;font-size:16.5px;font-weight:800;cursor:pointer;padding:12px 16px;margin:4px 0 14px;box-shadow:0 8px 20px rgba(13,35,64,.22)}
+[data-theme="dark"] .adv-continue{color:#0d2340}
+.adv-continue small{display:block;font-weight:600;font-size:13px;opacity:.92;margin-top:2px}
+.adv-map{position:relative;padding:6px 0 2px}
+.adv-map:before{content:"";position:absolute;top:14px;bottom:14px;left:50%;width:0;border-inline-start:3px dashed var(--gold);opacity:.75;transform:translateX(-50%)}
+.adv-st{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;margin:0 0 14px;position:relative}
+.adv-node{grid-column:2;justify-self:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--adv);background:var(--card);color:var(--adv);font-family:inherit;font-weight:900;font-size:19px;cursor:pointer;display:grid;place-items:center;position:relative;z-index:1;padding:0}
+.adv-node .st{position:absolute;inset-inline-end:-4px;top:-6px;background:var(--gold);color:#0d2340;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:900}
+.adv-node .st svg{width:12px;height:12px}
+.adv-st.done .adv-node{background:var(--gold);border-color:var(--gold2);color:#0d2340}
+.adv-st.next .adv-node{background:var(--navy);border-color:var(--gold);color:#fff;box-shadow:0 0 0 6px rgba(227,182,75,.30),0 8px 18px rgba(13,35,64,.30);width:66px;height:66px;font-size:21px}
+.adv-st.faded{opacity:.52}
+.adv-st.faded .adv-node{background:var(--surface2);border-color:var(--dash);color:var(--muted)}
+.adv-lab{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:start;min-height:56px;width:100%}
+.adv-st.odd .adv-lab{grid-column:1;grid-row:1}
+.adv-st.even .adv-lab{grid-column:3;grid-row:1}
+.adv-lab b{display:block;font-size:14.5px;line-height:1.55}
+.adv-lab small{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;margin-top:3px}
+.adv-lab small svg{width:15px;height:15px}
+.adv-st.next .adv-lab{border-color:var(--gold);background:var(--sec-shadow-bg)}
+.adv-next-tag{display:inline-block;background:var(--gold);color:#0d2340;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;margin-bottom:5px}
+.adv-legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px;margin:6px 0 10px}
+.adv-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px}
+.adv-legend .lg-done{background:var(--gold)} .adv-legend .lg-next{background:var(--navy);border:2px solid var(--gold)} .adv-legend .lg-faded{background:var(--surface2);border:1.5px solid var(--dash)}
+@media (prefers-reduced-motion:reduce){.st-mic:active{transform:none}}
+
 </style>
 
 <style>
@@ -665,7 +758,7 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
       <div class="hd-chips">
         <span class="chip" id="xpText">0 XP</span>
         <span class="chip hidden" id="streakPill"></span>
-        <span class="hd-brand">· قولها</span>
+        <span class="hd-brand"><img src="icon-192.png" alt="Qulha" style="width:22px;height:22px;border-radius:6px;vertical-align:-6px;object-fit:cover"> قولها</span>
       </div>
     </div>
     <div class="hd-av" id="hdAvatar">Q</div>
@@ -682,7 +775,7 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 <nav class="tabbar">
   <button class="tab active" data-tab="lessons" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 5.5v15"/><path d="M8 7h8"/></svg>
-    الدروس
+    الرئيسية
   </button>
   <button class="tab" data-tab="words" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 9v6"/><path d="M19 9v6"/><path d="M2 11v2"/><path d="M22 11v2"/></svg>
@@ -1488,7 +1581,7 @@ function goalCard() {
 
 /* ---------- مراجعة الكلمات (تكرار متباعد) ---------- */
 /* نسخة التطبيق: بتتغير مع كل نشر عشان السكريبت والبيانات ما يتلخبطوش */
-window.__QV = "283";
+window.__QV = "284";
 /* منع تنزيل الفيديو من قائمة المشغّل (ده إخفاء للزرار مش حماية للملف) */
 (function () {
   function noDl(v) {
@@ -2277,9 +2370,110 @@ function ltabRowHtml() {
     return '<button class="ltabchip' + (lessonsTab === x.id ? " on" : "") + '" type="button" data-ltab="' + x.id + '">' + x.t + "</button>";
   }).join("") + "</div>";
 }
+
+/* ===== v284: Speaking Studio home ===== */
+var STUDIO_INJECTED = ["#qdHome", "#qaHome", "#qiHome", "#qShadowHome", "[data-conversation]", "[data-phonetics-videos]", "#qulhaPlusPreview"];
+function studioCurrentLevel() {
+  var done = [level1Done(), level2Done(), level3Done(), level4Done(), level5Done()];
+  var tot = [25, 20, 20, 20, 20], codes = ["A1", "A2", "B1", "B2", "C1"];
+  for (var i = 0; i < 5; i++) {
+    if (levelUnlocked(i + 1) && done[i] < tot[i]) return { n: i + 1, code: codes[i], done: done[i], tot: tot[i] };
+  }
+  return { n: 5, code: "C1", done: done[4], tot: tot[4] };
+}
+function studioHtml() {
+  var p = phraseOfDay();
+  var cur = studioCurrentLevel();
+  var heights = [12, 22, 30, 18, 34, 26, 14, 28, 36, 20, 30, 16, 24, 34, 18, 28, 12, 22, 30, 16];
+  var wave = heights.map(function (h, i) {
+    return '<i class="' + (i % 4 === 2 ? "g" : "") + '" style="height:' + h + 'px"></i>';
+  }).join("");
+  return '<section class="studio" aria-label="' + L("استوديو الكلام", "Speaking Studio") + '">' +
+    '<div class="st-head"><img class="st-logo" src="icon-192.png" alt="Qulha">' +
+      '<div class="st-head-t"><b>' + L("استوديو الكلام", "Speaking Studio") + '</b><small>' + L("قولها · اسمع - كرر - اتكلم", "Qulha · Listen - Repeat - Speak") + '</small></div>' +
+      '<button class="st-search" type="button" data-goquery="1" aria-label="' + L("دوّر على كلمة", "Search a word") + '"><span class="ico">' + ICO.search + '</span></button></div>' +
+    '<h2 class="st-h">' + L("قولها بصوتك", "Say it in your voice") + '</h2>' +
+    '<p class="st-sub">' + L("جملة النهاردة", "Today's phrase") + ' · <bdi dir="auto">' + esc(p.src) + '</bdi></p>' +
+    '<div class="st-phrase phrase-card"><div class="phrase-en">' + esc(p.en) + '</div>' +
+      '<div class="phrase-ar">' + esc(p.ar) + '</div>' +
+      '<div class="st-wave" aria-hidden="true">' + wave + '</div>' +
+      '<div class="st-listen"><button type="button" class="main" data-say="' + esc(p.en) + '"><span class="ico">' + ICO.sound + '</span>' + L("اسمع الجملة", "Listen") + '</button>' +
+      '<button type="button" data-say-slow="' + esc(p.en) + '"><span class="ico">' + ICO.slow + '</span>' + L("بالراحة", "Slower") + '</button></div></div>' +
+    '<div class="st-micwrap"><button class="st-mic" type="button" id="phraseTalk" aria-label="' + L("سجّل صوتك", "Record your voice") + '"><span class="ico">' + ICO.mic + '</span></button>' +
+      '<div class="st-mic-t">' + L("دوس وسجّل صوتك", "Tap and record") + '</div>' +
+      '<div class="st-mic-s">' + L("هنقارن نطقك بالجملة الأصلية كلمة كلمة", "We compare your pronunciation word by word") + '</div>' +
+      '<div id="phrasePron" class="pron-box"></div></div>' +
+  '</section>' +
+  '<div class="st-tiles">' +
+    '<button class="st-tile shadow" type="button" data-studio-shadow="1"><span class="st-ic"><span class="ico">' + ICO.phones + '</span></span><b>' + L("شادوينج", "Shadowing") + '</b><small>' + L("حلقة اليوم", "Today's episode") + '</small></button>' +
+    '<button class="st-tile phon" type="button" data-studio-phonetics="1"><span class="st-ic"><span class="ico">' + ICO.sound + '</span></span><b>' + L("صوتيات", "Phonetics") + '</b><small>' + L("نطق اليوم", "Today's sounds") + '</small></button>' +
+    '<button class="st-tile conv" type="button" data-studio-conv="1"><span class="st-ic"><span class="ico">' + ICO.mic + '</span></span><b>' + L("محادثة", "Conversation") + '</b><small>' + L("مواقف حقيقية", "Real situations") + '</small></button>' +
+  '</div>' +
+  '<button class="st-continue" type="button" data-l' + cur.n + '="1"><span>' + L("كمّل من حيث وقفت", "Continue where you stopped") +
+    '<small>' + L("المستوى " + cur.code + " · خلصت " + cur.done + " من " + cur.tot + " خطوة", "Level " + cur.code + " · " + cur.done + " of " + cur.tot + " steps done") + '</small></span>' +
+    '<span class="st-lv" style="background:var(--lv' + cur.n + ')">' + cur.code + '</span></button>';
+}
+function studioMoreHtml(inner) {
+  return '<button class="st-more-btn" type="button" id="studioMoreBtn" aria-expanded="false" aria-controls="studioMore">' +
+    L("المزيد: دروس - قصص - اختبارات - كلماتي", "More: lessons - stories - tests - my words") + ' <span aria-hidden="true">▾</span></button>' +
+    '<div class="st-more" id="studioMore" hidden>' +
+    '<div class="st-quick">' +
+      '<button type="button" data-studio-tab="words">' + L("كلماتي", "My words") + '</button>' +
+      '<button type="button" data-studio-tab="stories">' + L("قصص", "Stories") + '</button>' +
+      '<button type="button" data-studio-tab="progress">' + L("تقدمي", "Progress") + '</button>' +
+      '<button type="button" data-studio-tab="practice">' + L("تدريب", "Practice") + '</button>' +
+    '</div>' + ltabRowHtml() + inner + '<div id="studioInjected"></div></div>';
+}
+function studioRelocate(el) {
+  var host = el.querySelector("#studioInjected");
+  if (!host) return;
+  STUDIO_INJECTED.forEach(function (sel) {
+    el.querySelectorAll(sel).forEach(function (node) {
+      if (!host.contains(node)) host.appendChild(node);
+    });
+  });
+}
+function studioWire(el) {
+  var btn = el.querySelector("#studioMoreBtn"), panel = el.querySelector("#studioMore");
+  if (btn && panel) btn.addEventListener("click", function () {
+    var open = panel.hasAttribute("hidden");
+    if (open) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) studioRelocate(el);
+  });
+  el.querySelectorAll("[data-studio-shadow]").forEach(function (b) {
+    b.addEventListener("click", function () { if (window.qulhaOpenShadowing) window.qulhaOpenShadowing("A1"); });
+  });
+  el.querySelectorAll("[data-studio-phonetics]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var card = document.querySelector("[data-phonetics-videos]");
+      if (card) card.click();
+      else { lessonsTab = "sounds"; renderLessons(); window.scrollTo(0, 0); }
+    });
+  });
+  el.querySelectorAll("[data-studio-conv]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (window.qulhaConversation && window.qulhaConversation.open) window.qulhaConversation.open();
+      else { var card = document.querySelector("[data-conversation]"); if (card) card.click(); }
+    });
+  });
+  el.querySelectorAll("[data-studio-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.getAttribute("data-studio-tab")); });
+  });
+  if (!el.__studioObs) {
+    el.__studioObs = new MutationObserver(function () { studioRelocate(el); });
+    el.__studioObs.observe(el, { childList: true, subtree: false });
+  }
+  studioRelocate(el);
+}
+
 function renderLessons() {
   const el = document.getElementById("view-lessons");
   if (seriesView) { renderSeriesView(el); return; }
+  var __kept = [];
+  STUDIO_INJECTED.forEach(function (sel) {
+    el.querySelectorAll(sel).forEach(function (node) { __kept.push(node); node.remove(); });
+  });
   let body = "";
   if (lessonsTab === "series") {
     body = '<h2 class="section-title">' + L("السلاسل والدورات", "Series and courses") + "</h2>" + SERIES.map(seriesCard).join("");
@@ -2289,16 +2483,23 @@ function renderLessons() {
     body = phonicsCardHtml();
   } else {
     var isNewUser = !level1Done() && !level2Done() && !level3Done() && !level4Done() && !level5Done();
-    body = qulhaCardHtml() +
+    body = studioHtml() + studioMoreHtml(
+      qulhaCardHtml() +
       (isNewUser ? placementCardHtml() + levelBigHtml() : levelBigHtml()) +
       levelsHtml() +
       (isNewUser ? "" : placementCardHtml()) +
-      dailyPhraseCard() +
       quickQuizCard() +
       ytSectionHtml() +
-      phonicsCardHtml();
+      phonicsCardHtml());
   }
-  el.innerHTML = ltabRowHtml() + body;
+  el.innerHTML = (lessonsTab === "all" ? "" : ltabRowHtml()) + body;
+  if (lessonsTab === "all") {
+    var __host = el.querySelector("#studioInjected");
+    if (__host) __kept.forEach(function (node) { __host.appendChild(node); });
+    studioWire(el);
+  } else if (__kept.length) {
+    __kept.forEach(function (node) { el.appendChild(node); });
+  }
   el.querySelectorAll("[data-quiz]").forEach(function (b) {
     b.addEventListener("click", function () { startQuiz(b.getAttribute("data-quiz")); });
   });
@@ -4445,9 +4646,9 @@ renderLessons();
 <script src="qulha-phonetics.js?v=283"></script>
 <script src="qulha-conversation.js?v=277"></script>
 <script src="qulha-content-plus-data.js?v=282"></script>
-<script src="qulha-assess-plus-data.js?v=283"></script>
-<script src="qulha-content-plus-ui.js?v=283"></script>
-<script src="qulha-lesson-audio.js?v=283"></script>
+<script src="qulha-assess-plus-data.js?v=284"></script>
+<script src="qulha-content-plus-ui.js?v=284"></script>
+<script src="qulha-lesson-audio.js?v=284"></script>
 </body>
   </html>
 

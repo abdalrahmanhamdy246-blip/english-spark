@@ -108,7 +108,7 @@
     return load().then(function (D) {
       var p = prog(), el = view();
       var steps = stepList(D);
-      var doneCount = 0, nextTitle = "", prevLessonOpen = false, chips = [];
+      var doneCount = 0, nextTitle = "", nextId = "", nextKind = "unit", prevLessonOpen = false, chips = [];
       steps.forEach(function (it, i) {
         var done = passedStep(p[it.id]);
         if (done) doneCount++;
@@ -126,23 +126,31 @@
           if (!r) return;
           kind = "rev"; title = r.title; glyph = ICOH;
         }
-        if (!done && !locked && !nextTitle) nextTitle = title;
+        var isNext = (!done && !locked && !nextTitle);
+        if (isNext) { nextTitle = title; nextId = it.id; nextKind = kind; }
         var cls = done ? "done" : (locked ? "locked" : "open");
         var state = done ? "\u2713" : (locked ? ICOLOCK : "");
-        chips.push('<button class="l1-chip ' + cls + '" type="button" data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '">' +
-          (state ? '<span class="st">' + state + "</span>" : "") +
-          '<span class="n">' + (i + 1) + "</span>" +
-          '<span class="tt">' + esc(title || "") + "</span>" +
-          '<span class="k">' + glyph + "</span></button>");
+        var advCls = done ? "done" : (isNext ? "next" : "faded");
+        chips.push('<div class="adv-st ' + advCls + " " + (i % 2 ? "even" : "odd") + '">' +
+          '<button class="adv-node" type="button" ' + 'data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '"' + ' aria-label="' + esc(title || "") + '">' +
+          (done ? "\u2713" : (i + 1)) +
+          (state && !done ? '<span class="st">' + state + "</span>" : "") + "</button>" +
+          '<button class="adv-lab" type="button" ' + 'data-l1-' + (kind === "rev" ? "rev" : "unit") + '="' + esc(it.id) + '"' + '>' +
+          (isNext ? '<span class="adv-next-tag">' + esc("محطتك الجاية") + "</span>" : "") +
+          "<b>" + esc(title || "") + "</b>" +
+          "<small>" + glyph + esc(kind === "rev" ? "مراجعة" : "حلقة") + " " + (i + 1) + "</small></button></div>");
       });
       var html = top(D.level.title, 'data-l1-back="lessons"') +
         '<div class="pr-sub" style="margin-bottom:10px">' + esc(D.level.sub) + " · " + doneCount + " من " + steps.length + "</div>" +
         (D.level.canDo ? '<div class="card" style="margin-bottom:12px"><div class="series-title">هتتدرّب على إيه؟</div><div class="pr-sub" style="margin-top:6px;line-height:1.9">' + esc(D.level.canDo) + "</div></div>" : "") +
-        '<div class="l1-grid">' + chips.join("") + "</div>" +
-        '<div class="l1-legend"><span><i class="lg-open"></i>' + esc("مفتوحة") + '</span>' +
-          '<span><i class="lg-done"></i>' + esc("خلصت") + '</span>' +
-          '<span><i class="lg-locked"></i>' + esc("مقفولة") + "</span></div>" +
-        (nextTitle ? '<div class="l1-next">' + esc("الجاي: " + nextTitle) + "</div>" : '<div class="l1-next">' + esc("خلصت كل خطوات المستوى ده.") + "</div>");
+        (nextTitle ? '<button class="adv-continue" type="button" data-l1-' + (nextKind === "rev" ? "rev" : "unit") + '="' + esc(nextId) + '">' +
+          esc(doneCount ? "كمّل من حيث وقفت" : "ابدأ المغامرة") + "<small>" + esc("محطتك الجاية: " + nextTitle) + "</small></button>" : "") +
+        '<div class="adv-map">' + chips.join("") + "</div>" +
+        '<div class="adv-legend"><span><i class="lg-done"></i>' + esc("خلصت") + '</span>' +
+          '<span><i class="lg-next"></i>' + esc("محطتك الجاية") + '</span>' +
+          '<span><i class="lg-faded"></i>' + esc("اللي بعدها") + "</span></div>" +
+        (nextTitle ? "" : '<div class="l1-next">' + esc("خلصت كل خطوات المستوى ده.") + "</div>");
+      el.className = "view adv-wrap adv-l3";
       el.innerHTML = html;
       show(el);
       el.querySelectorAll("[data-l1-unit]").forEach(function (b) {
